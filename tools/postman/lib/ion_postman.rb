@@ -26,7 +26,8 @@ module IonPostman
   }.freeze
   COLLECTION_VARIABLES = [
     ["bap_adapter_url", "http://localhost:8081/bap/caller"],
-    ["bpp_adapter_url", ""],
+    ["bpp_adapter_url", "http://localhost:8082/bpp/caller"],
+    ["catalog_publish_url", "http://localhost:8082"],
     ["bap_id", ""],
     ["base_url", ""],
     ["bap_uri", "{{base_url}}/bap/receiver"],
@@ -35,6 +36,11 @@ module IonPostman
     ["networkId", ""],
     ["transaction_id", ""],
     ["bap_base_url", "http://localhost:8081"]
+  ].freeze
+  PRE_REQUEST_SCRIPT = [
+    "if (!pm.collectionVariables.get(\"transaction_id\")) {",
+    "  pm.collectionVariables.set(\"transaction_id\", pm.variables.replaceIn(\"{{$guid}}\"));",
+    "}"
   ].freeze
   POSTMAN_SCHEMA = "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
 
@@ -159,9 +165,26 @@ module IonPostman
       end
 
       CONTEXT_PLACEHOLDERS.each { |key, value| context[key] = value }
+      context.delete("senderId")
+      context.delete("receiverId")
+      context.delete("domain")
       context["transactionId"] = action == "discover" ? "{{$guid}}" : "{{transaction_id}}"
+      replace_catalog_participant!(transformed) if action == "catalog/publish"
       transformed
     end
+
+    def self.replace_catalog_participant!(payload)
+      catalogs = payload.dig("message", "catalogs")
+      unless catalogs.is_a?(Array) && catalogs.all? { |catalog| catalog.is_a?(Hash) }
+        raise Error, "catalog/publish message.catalogs must be an array of objects"
+      end
+
+      catalogs.each do |catalog|
+        catalog["bppId"] = "{{bpp_id}}"
+        catalog["bppUri"] = "{{bpp_uri}}"
+      end
+    end
+    private_class_method :replace_catalog_participant!
 
     def self.without_metadata(value)
       case value
@@ -206,7 +229,8 @@ module IonPostman
           "schema" => POSTMAN_SCHEMA
         },
         "item" => folder_items,
-        "variable" => collection_variables
+        "variable" => collection_variables,
+        "event" => collection_events
       }
     end
 
@@ -261,7 +285,13 @@ module IonPostman
 
     def request_item(example)
       payload = PayloadTransformer.call(example.payload, example.action)
-      adapter_variable = @role == :buyer ? "bap_adapter_url" : "bpp_adapter_url"
+      adapter_variable = if example.action == "catalog/publish"
+                           "catalog_publish_url"
+                         elsif @role == :buyer
+                           "bap_adapter_url"
+                         else
+                           "bpp_adapter_url"
+                         end
       request = {
         "method" => "POST",
         "header" => [
@@ -287,6 +317,18 @@ module IonPostman
       COLLECTION_VARIABLES.map do |key, value|
         { "key" => key, "value" => value, "type" => "string" }
       end
+    end
+
+    def collection_events
+      [
+        {
+          "listen" => "prerequest",
+          "script" => {
+            "type" => "text/javascript",
+            "exec" => PRE_REQUEST_SCRIPT
+          }
+        }
+      ]
     end
 
     def deterministic_id(name)
