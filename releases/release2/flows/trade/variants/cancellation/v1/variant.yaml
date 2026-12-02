@@ -59,7 +59,9 @@ subBranches:
         requiredFields:
           - context.try
           - message.contract.consideration[]
-          - message.contract.settlements[].settlementAttributes.refundAmount
+          - message.contract.settlements[].settlementAttributes.refund.refundAmount
+          - message.contract.settlements[].settlementAttributes.settlementAccounts[holderRole=BAP].allocatedAmount
+          - message.contract.settlements[].settlementAttributes.settlementAccounts[holderRole=BPP].allocatedAmount
         conditionalFields:
           - field: error
             condition: instead of message when the cancellation would be rejected (see rejected)
@@ -69,7 +71,7 @@ subBranches:
       - the BAP shows the cancellation fee and the refund before sending the committing cancel
     schemaPacks:
       trade: [TradeContract/v1, TradeConsideration/v1]
-      common: [Settlement/v1]
+      common: [Payment/v1]
 
   buyer-full:
     id: buyer-full
@@ -94,25 +96,25 @@ subBranches:
           - message.contract.commitments[].status
           - message.contract.consideration[]
           - message.contract.performance[].status
-          - message.contract.settlements[].settlementAttributes.commission
-          - message.contract.settlements[].settlementAttributes.refundAmount
-          - message.contract.settlements[].settlementAttributes.netPayable
+          - message.contract.settlements[].settlementAttributes.amount
+          - message.contract.settlements[].settlementAttributes.refund.refundAmount
+          - message.contract.settlements[].settlementAttributes.refund.refundMethod
+          - message.contract.settlements[].settlementAttributes.settlementAccounts[holderRole=BAP].allocatedAmount
+          - message.contract.settlements[].settlementAttributes.settlementAccounts[holderRole=BPP].allocatedAmount
           - message.contract.contractAttributes.cancellation.reason
         conditionalFields:
           - field: message.contract.consideration[].considerationAttributes.breakup[type=CANCELLATION_FEE]
             condition: on its own ACTIVE consideration when a cancelled commitment's policy charges a fee
-          - field: message.contract.settlements[].settlementAttributes.breakup[code=CANCELLATION]
-            condition: when the cancellation refunds an amount
     businessRules:
       - Contract.status becomes CANCELLED; every commitment is CLOSED (name Cancelled); the performance is CANCELLED
       - the price consideration is CLOSED and keeps its figures; no ACTIVE price consideration remains
       - each cancelled commitment's fee is its offer's policies.cancellation.fee - PERCENTAGE (value 10 is 10 percent) of the amount paid for the commitment, with tax, or a FIXED amount - and the policyRef's cancellationFee when the offer states none; the fees are one ACTIVE consideration with a CANCELLATION_FEE line per commitment charged
-      - the delivery charge is refunded; no buyer finder fee is due, so commission is 0
-      - refundAmount = orderAmount - the fees; netPayable = the fees
-      - the cancellation takes the place of the offers' settlementBasis event, so the settlement's dueDate is settlementWindow after the cancellation
+      - the delivery charge is refunded; no buyer finder fee is due
+      - refund.refundAmount = amount - the cancellation fees, with refundMethod identifying the destination
+      - the BAP allocation is 0 and the BPP allocation is the cancellation fees; reconciliation later confirms those entitlements and calculates the payout due date
     schemaPacks:
       trade: [TradeContract/v1, TradeCommitment/v1, TradeConsideration/v1, TradePerformance/v1]
-      common: [Settlement/v1]
+      common: [Payment/v1]
 
   buyer-partial:
     id: buyer-partial
@@ -141,21 +143,24 @@ subBranches:
           - message.contract.consideration[]
           - message.contract.consideration[].considerationAttributes.buyerFinderFee.feeAmount
           - message.contract.settlements[].considerationId
-          - message.contract.settlements[].settlementAttributes.commission
-          - message.contract.settlements[].settlementAttributes.refundAmount
-          - message.contract.settlements[].settlementAttributes.netPayable
+          - message.contract.settlements[].settlementAttributes.amount
+          - message.contract.settlements[].settlementAttributes.refund.refundAmount
+          - message.contract.settlements[].settlementAttributes.refund.refundMethod
+          - message.contract.settlements[].settlementAttributes.settlementAccounts[holderRole=BAP].allocatedAmount
+          - message.contract.settlements[].settlementAttributes.settlementAccounts[holderRole=BPP].allocatedAmount
           - message.contract.contractAttributes.cancellation.commitmentIds
     businessRules:
       - Contract.status stays ACTIVE; the cancelled commitments are CLOSED (name Cancelled); the others stay ACTIVE
       - the price consideration is CLOSED and a replacement ACTIVE price consideration prices what remains, with the delivery charge, which stays while any item is still ordered
-      - buyerFinderFee.feeAmount on the replacement is recomputed from the offers' terms over what remains, and the settlement's commission equals it
+      - buyerFinderFee.feeAmount on the replacement is recomputed from the offers' terms over what remains
       - the settlement's considerationId names the replacement price consideration
-      - refundAmount = orderAmount - the replacement's totalAmount - any fees
+      - refund.refundAmount = amount - the replacement's totalAmount - any fees
+      - the BAP allocation equals the replacement consideration's buyerFinderFee.feeAmount and the BPP allocation is the remaining amount after the refund and BAP allocation
       - the performance lists only the commitments still ordered
       - the settlementBasis is unchanged, since the remaining commitments are still to be fulfilled
     schemaPacks:
       trade: [TradeContract/v1, TradeCommitment/v1, TradeConsideration/v1, TradePerformance/v1]
-      common: [Settlement/v1]
+      common: [Payment/v1]
 
   rejected:
     id: rejected
@@ -200,25 +205,27 @@ subBranches:
           - message.contract.status
           - message.contract.commitments[].status
           - message.contract.consideration[]
-          - message.contract.settlements[].settlementAttributes.refundAmount
+          - message.contract.settlements[].settlementAttributes.refund.refundAmount
+          - message.contract.settlements[].settlementAttributes.refund.refundMethod
+          - message.contract.settlements[].settlementAttributes.settlementAccounts[holderRole=BAP].allocatedAmount
+          - message.contract.settlements[].settlementAttributes.settlementAccounts[holderRole=BPP].allocatedAmount
           - message.contract.contractAttributes.cancellation.reason
         conditionalFields:
           - field: message.contract.contractAttributes.cancellation.commitmentIds
             condition: when only some commitments are cancelled
-          - field: message.contract.settlements[].settlementAttributes.dueDate
-            condition: when the whole contract is cancelled
     businessRules:
       - the contract changes as in buyer-full or buyer-partial, but no buyer cancellation fee is charged
       - reason.code is one of sellerReasonCodes
-      - the buyer is refunded everything cancelled, including the delivery charge on a full cancellation
+      - the buyer is refunded everything cancelled, including the delivery charge on a full cancellation; a full seller cancellation sets both BAP and BPP allocatedAmount values to 0
       - a seller cancellation whose reason has validCause false is penalised under the policy's sellerPenaltyOnCancelWithoutCause, applied at reconciliation (appliedVia reconcile.slaPenaltyDeduction), not in on_update
     schemaPacks:
       trade: [TradeContract/v1, TradeCommitment/v1, TradeConsideration/v1, TradePerformance/v1]
-      common: [Settlement/v1]
+      common: [Payment/v1]
 
 settlementRules:
-  - The cancellation updates the order's one payment settlement (IONSettlementReconciliation) while it is not yet paid out; refundAmount carries the refund and SEAM has the PJP pay it from the funds it holds.
-  - When the payment settlement has already been paid out (agreed and released), the refund is a correction settlement - its own Settlement.id, relatedSettlementId naming the payment settlement, adjustmentType REFUND - and what the BPP owes back is its recoveryAmount. The paid-out settlement is not sent or paid again.
+  - The cancellation updates the order's IONPayment declaration while the buyer payment has not been paid out; refund carries the buyer-facing amount, reason and destination.
+  - IONPayment.settlementAccounts carries the intended BAP and BPP allocations in transaction messages; reconciliation uses IONSettlementReconciliation to confirm the corresponding commission, netPayable and payout timing from the final contract state.
+  - When the payment settlement has already been paid out (agreed and released), the refund is reported during reconciliation as a correction settlement - its own Settlement.id, relatedSettlementId naming the payment settlement, adjustmentType REFUND - and what the BPP owes back is its recoveryAmount. The paid-out settlement is not sent or paid again.
 
 sellerReasonCodes:
   description: >

@@ -18,9 +18,13 @@ Indonesian payment method objects and PaymentDeclaration wrapper.
 | BNPL | Buy Now Pay Later (Kredivo, Akulaku, etc.) |
 | CardPayment | Credit/debit card (Visa, Mastercard, JCB, UnionPay) |
 
-## PaymentDeclaration
+## IONPayment
+
 Wraps the specific payment instrument with transaction-level context:
-`method`, `collectedBy`, `timing`, `status`, `amount`, `paidAt`, `gatewayRef`, `methodDetail`
+`method`, `collectedBy`, `timing`, `status`, `amount`, `paidAt`, `gatewayRef`,
+`methodDetail`, optional credit terms, refund details, invoice references and
+processing fees. Trade transaction messages use this object in
+`Settlement.settlementAttributes`.
 
 ## Settlement accounts
 
@@ -36,18 +40,21 @@ SEAM verifies the accounts and has each agreed settlement paid into them.
 | `SELLER`, `LOGISTICS`, `PROVIDER`, `OTHER` | Part of the BPP's `netPayable` | By the BPP, when it splits its share |
 
 Each entry carries `bankCode`, `accountNumber`, and `accountName`, with the
-same meanings as in `BankTransfer`, and optionally `holderId`. To split its
-share, the BPP gives each recipient's entry `allocationFor: BPP` and an
-`allocatedAmount`; a complete split adds up to `netPayable`. `holderId` and
-`allocationFor: BPP` are required for `SELLER`, `LOGISTICS`, `PROVIDER` and
-`OTHER`. The BAP agrees the BPP's total, not its split.
+same meanings as in `BankTransfer`, and optionally `holderId`. The BAP adds
+its account in `init` with `allocationFor: BAP` and its commission as
+`allocatedAmount`. The BPP echoes that entry and adds its own in `on_init`
+with `allocationFor: BPP` and the remainder as `allocatedAmount`. To split its
+share further, the BPP gives each recipient's entry `allocationFor: BPP` and
+an `allocatedAmount`; a complete BPP split adds up to the BPP allocation.
+`holderId` and `allocationFor: BPP` are required for `SELLER`, `LOGISTICS`,
+`PROVIDER` and `OTHER`. The BAP agrees the BPP's total, not its downstream
+split.
 
-In Release 2 Trade orders, the payment settlement's `settlementAttributes` is
-[`IONSettlementReconciliation`](../../Settlement/v1/README.md) from
-`init` on. It reuses this pack's definitions and JSON-LD IRIs for
-`settlementAccounts` and for the payment fields (`method`, `paymentRail`,
-`paymentGatewayProvider`, `methodDetail`, `collectedBy`, `timing`, `status`,
-`currency`, `paidAt`, `gatewayRef`), and states the amount as `orderAmount`.
+In Release 2 Trade orders, transaction messages use `IONPayment` from `init`
+on and state the buyer-facing total as `amount`. The separate
+[`IONSettlementReconciliation`](../../Settlement/v1/README.md) object is used
+only by `/reconcile` and `/on_reconcile`. It references this pack's shared
+payment and account definitions but carries its own entitlement arithmetic.
 
 ## Implementation guidance
 
@@ -76,3 +83,4 @@ codes included in this release.
 | v1 | 2026-06-02 | Initial release |
 | v1 | 2026-10-12 | Added `settlementAccounts` (`SettlementAccount` per BAP/BPP) for PJP settlement payouts |
 | v1 | 2026-10-19 | `SettlementAccount`: `holderRole` adds `SELLER`, `LOGISTICS`, `PROVIDER` and `OTHER`; added `holderId`, `allocationFor` and `allocatedAmount` for the BPP's split |
+| v1 | 2026-12-02 | Clarified that Trade transaction messages use `IONPayment`; reconciliation uses the separate `IONSettlementReconciliation` object |

@@ -194,12 +194,13 @@ components:
           type: array
           description: >
             Bank accounts that receive this contract's settlement payout. The
-            BAP declares its account (for the commission) in init; the BPP
-            declares its account (for the order proceeds) in on_init and
-            echoes the BAP's. The BPP may add the accounts of the sellers,
-            logistics providers and other recipients it splits its share
-            among (SettlementAccount.allocatedAmount). Reconciliation passes
-            them to SEAM, which verifies them before any payout.
+            BAP declares its account in init with allocationFor BAP and the
+            commission as allocatedAmount; the BPP declares its account in
+            on_init with allocationFor BPP and the remainder as
+            allocatedAmount, and echoes the BAP's. The BPP may add the
+            accounts of sellers, logistics providers and other recipients it
+            splits its share among. Reconciliation passes the accounts to
+            SEAM, which verifies them before any payout.
           items:
             $ref: '#/components/schemas/SettlementAccount'
       # ION network mandatory: Payment settlement fields required for BI regulatory compliance

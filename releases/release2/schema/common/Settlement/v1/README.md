@@ -1,9 +1,9 @@
 # ION Settlement v1
 
-Attribute pack: `IONSettlementReconciliation`, the order's payment settlement
-on `Settlement.settlementAttributes` from `init` to reconciliation, and the
-`SettlementBasis` and `SettlementWindow` definitions used by the offer's
-settlement policy (`IONTradeOffer.policies.settlement`).
+Attribute pack: `IONSettlementReconciliation`, the participant-entitlement
+snapshot carried in `/reconcile` and `/on_reconcile`, and the `SettlementBasis`
+and `SettlementWindow` definitions used by the offer's settlement policy
+(`IONTradeOffer.policies.settlement`).
 
 Public URLs:
 
@@ -14,9 +14,11 @@ https://schema.ion.id/release2/schema/common/Settlement/v1/context.jsonld
 
 ## Attaches to
 
-`beckn:Settlement.settlementAttributes`, in the order messages from `init` on
-and in the `/reconcile` and `/on_reconcile` messages of
+`beckn:Settlement.settlementAttributes` in the `/reconcile` and
+`/on_reconcile` messages of
 [`core/api/v2.0.0/ion-additional.yaml`](../../../core/README.md#settlement-reconciliation).
+Transaction messages use
+[`IONPayment`](../../Payment/v1/README.md) in the same attachment point.
 
 ## `IONSettlementReconciliation`
 
@@ -41,7 +43,7 @@ ADDITIONAL`.
 | `breakup[]` | Optional itemization: `{code, includedIn, amount, effectOnNetPayable, referenceId}` |
 | `collections[]` | Optional: who collected the buyer's money, how and how much (cash on delivery, credit, transfer, partial or mixed) |
 | `settlementObligations[]` | Optional, informational: who is expected to pay whom |
-| `settlementAccounts[]` | Payout accounts: the BAP's in `init` (required when `commission` > 0), the BPP's from `on_init`, and the recipients the BPP splits `netPayable` among |
+| `settlementAccounts[]` | Payout accounts copied into reconciliation for SEAM verification; the BAP account is required when `commission` > 0, and the BPP may split `netPayable` among recipients |
 | `relatedSettlementId`, `adjustmentType` | On a correction settlement, the earlier settlement it adjusts and how |
 | `accord` | `/on_reconcile` only (required there), per settlement: `true` agrees with the entitlements received; `false` disputes them or leaves the settlement pending |
 | `dueDate` | Payout due date, from the offers' `policies.settlement`; either participant may state it, required when `accord` is `true` |
@@ -92,24 +94,23 @@ part it keeps. A complete split adds up to `netPayable`. The BAP's `accord`
 covers the BPP's total, not the split or its accounts; SEAM verifies the
 accounts before any payout.
 
-## One settlement object through the order
+## Transaction and reconciliation objects
 
-`IONSettlementReconciliation` is the order's settlement from `init` on, carried
-as the `settlementAttributes` of the contract's payment settlement:
+Transaction messages and reconciliation messages use different extension
+objects at `Settlement.settlementAttributes`:
 
-| Step | Sender | Adds or changes |
+| Step | Extension object | Carries |
 |---|---|---|
-| `init` | BAP | its `settlementAccounts` entry, `method`, `paymentRail`, `collectedBy`, `timing`, `status: PENDING`, figures estimated on the quoted price |
-| `on_init` | BPP | its account, the figures on its final price (`commission` = the contract consideration's `buyerFinderFee.feeAmount`) |
-| `confirm` | BAP | `status: PAID`, `paidAt`, `gatewayRef`; `orderAmount` is the amount paid |
-| `on_cancel`, `on_update` | BPP | `commission`, `refundAmount`, `netPayable` |
-| `/reconcile`, `/on_reconcile` | either | each participant's figures, `accord` in the answer |
+| `init`, `on_init` | `IONPayment` | Buyer-facing method, instructions, `amount`, status and applicable payout accounts |
+| `confirm`, `on_confirm`, status and update actions | `IONPayment` | Payment status, confirmation references, invoice or refund information |
+| `/reconcile` | `IONSettlementReconciliation` | The sender's entitlement figures, payout accounts and due date |
+| `/on_reconcile` | `IONSettlementReconciliation` | The counterparty's figures and per-settlement `accord` or dispute |
 
-The figures are estimates until reconciliation. The payment fields (`method`,
-`paymentRail`, `paymentGatewayProvider`, `methodDetail`, `timing`, `status`,
-`paidAt`, `gatewayRef`) reuse the `IONPayment` definitions. Once `status` is not
-`PENDING`, the BPP's own account or its split is required; `paidAt` is required when `status` is
-`PAID`.
+The reconciliation object may repeat payment-identifying fields such as
+`method`, `paymentRail`, `collectedBy`, `status`, `paidAt`, and `gatewayRef` by
+reference to the `IONPayment` definitions. Transaction messages do not carry
+`orderAmount`, `commission`, `netPayable`, `accord`, or other
+reconciliation-only fields.
 
 ## Settlement terms
 
@@ -133,9 +134,10 @@ Earlier versions carried `settlementBasis`, `settlementWindow` and `finderFee`
 on this object. `additionalProperties` is `true`, so orders that still carry
 them stay valid; new settlement objects omit them.
 
-Settlement accounts and the payment fields reuse the
-[`IONPayment`](../../Payment/v1/README.md) definitions and JSON-LD
-IRIs, and `orderAmount` takes the place of `IONPayment.amount`.
+Settlement accounts and payment-identifying fields reuse the
+[`IONPayment`](../../Payment/v1/README.md) definitions and JSON-LD IRIs.
+`orderAmount` is the reconciliation gross amount corresponding to the
+transaction's `IONPayment.amount`.
 
 ## Examples
 
@@ -152,3 +154,4 @@ IRIs, and `orderAmount` takes the place of `IONPayment.amount`.
 | v1 | 2026-10-14 | Initial release: `IONSettlementReconciliation` attribute pack, used by the `/reconcile` and `/on_reconcile` endpoints in `core/api/v2.0.0/ion-additional.yaml` |
 | v1 | 2026-10-19 | Settlement terms moved to the offer: `settlementBasis` and `settlementWindow` to `IONTradeOffer.policies.settlement`, the finder fee to `IONTradeConsideration.buyerFinderFee` on each offer's consideration (the order's total in `buyerFinderFee.feeAmount` on the contract's). `finderFee`, `settlementBasis`, `settlementWindow` and `FinderFee` removed from this pack |
 | v1 | 2026-10-19 | Agreement per settlement. Added `orderDate`, `recoveryAmount`, `breakup`, `collections`, `settlementObligations`, `relatedSettlementId` and `adjustmentType`; `Dispute` gains `field` and `referenceId`, and its codes became an enum separating pending from disputed |
+| v1 | 2026-12-02 | Restricted `IONSettlementReconciliation` usage to `/reconcile` and `/on_reconcile`; transaction messages use `IONPayment` |

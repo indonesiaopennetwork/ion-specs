@@ -660,7 +660,7 @@
       "@id": "ion:settlementAccounts",
       "@type": "rdf:Property",
       "rdfs:label": "settlementAccounts",
-      "rdfs:comment": "Bank accounts where the PJP pays this contract's settlement out of the funds it holds, one per receiving network participant. The BAP declares its account (for the finder fee) in init; the BPP declares its account (for the order proceeds) in on_init and echoes the BAP's. Reconciliation passes them to SEAM for the PJP payout."
+      "rdfs:comment": "Bank accounts that receive this contract's settlement payout. The BAP declares its account in init with allocationFor BAP and the commission as allocatedAmount; the BPP declares its account in on_init with allocationFor BPP and the remainder as allocatedAmount, and echoes the BAP's. The BPP may add the accounts of sellers, logistics providers and other recipients it splits its share among. Reconciliation passes the accounts to SEAM, which verifies them before any payout."
     },
     {
       "@id": "ion:holderRole",

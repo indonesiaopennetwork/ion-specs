@@ -16,7 +16,7 @@
       "schema/extension/trade/TradeConsideration/v1",
       "schema/extension/trade/TradeCommitment/v1",
       "schema/extension/trade/TradeOffer/v1",
-      "schema/common/Settlement/v1"
+      "schema/common/Payment/v1"
     ]
   },
   "context": {
@@ -333,8 +333,8 @@
           "considerationId": "CONSID-001",
           "status": "COMMITTED",
           "settlementAttributes": {
-            "@context": "https://schema.ion.id/release2/schema/common/Settlement/v1/context.jsonld",
-            "@type": "ion:IONSettlementReconciliation",
+            "@context": "https://schema.ion.id/release2/schema/common/Payment/v1/context.jsonld",
+            "@type": "ion:IONPayment",
             "method": "QRIS",
             "paymentRail": "QRIS",
             "collectedBy": "BAP",
@@ -349,30 +349,20 @@
             "paidAt": "2026-09-19T10:32:15.000+07:00",
             "gatewayRef": "GW-QRIS-2026041900001",
             "currency": "IDR",
-            "orderAmount": {
-              "value": 98790
-            },
-            "commission": {
-              "value": 2670
-            },
-            "withholdingAmount": {
-              "value": 0
-            },
-            "refundAmount": {
-              "value": 0
-            },
-            "netPayable": {
-              "value": 96120
-            },
+            "amount": 98790,
             "settlementAccounts": [
               {
                 "holderRole": "BAP",
+                "allocationFor": "BAP",
+                "allocatedAmount": 2670,
                 "bankCode": "MANDIRI",
                 "accountNumber": "1370098765432",
                 "accountName": "PT Buyer App Indonesia"
               },
               {
                 "holderRole": "BPP",
+                "allocationFor": "BPP",
+                "allocatedAmount": 96120,
                 "bankCode": "BCA",
                 "accountNumber": "8730012345",
                 "accountName": "PT Seller App Indonesia"

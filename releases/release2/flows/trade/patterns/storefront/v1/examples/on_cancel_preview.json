@@ -16,7 +16,7 @@
       "schema/extension/trade/TradeConsideration/v1",
       "schema/extension/trade/TradeCommitment/v1",
       "schema/extension/trade/TradeOffer/v1",
-      "schema/common/Settlement/v1"
+      "schema/common/Payment/v1"
     ]
   },
   "context": {
@@ -331,13 +331,13 @@
           "considerationId": "CONSID-001",
           "status": "COMMITTED",
           "settlementAttributes": {
-            "@context": "https://schema.ion.id/release2/schema/common/Settlement/v1/context.jsonld",
-            "@type": "ion:IONSettlementReconciliation",
+            "@context": "https://schema.ion.id/release2/schema/common/Payment/v1/context.jsonld",
+            "@type": "ion:IONPayment",
             "method": "QRIS",
             "paymentRail": "QRIS",
             "collectedBy": "BAP",
             "timing": "ON_ORDER",
-            "status": "PAID",
+            "status": "REFUNDED",
             "methodDetail": {
               "qrisType": "DYNAMIC",
               "qrisString": "00020101021226580014ID.CO.BCA.WWW011893600014301234560208INV00010303UMI51440014ID.CO.QRIS.WWW0215ID20200340123450303UMI5204581253033605405987905802ID5916DOMINOS SUDIRMAN6013JAKARTA PUSAT61051219062560703A016304CCE8",
@@ -347,41 +347,28 @@
             "paidAt": "2026-09-19T10:32:15.000+07:00",
             "gatewayRef": "GW-QRIS-2026041900001",
             "currency": "IDR",
-            "orderAmount": {
-              "value": 98790
-            },
-            "commission": {
-              "value": 0
-            },
-            "withholdingAmount": {
-              "value": 0
-            },
-            "refundAmount": {
-              "value": 98790
-            },
-            "netPayable": {
-              "value": 0
+            "amount": 98790,
+            "refund": {
+              "refundAmount": 98790,
+              "refundReason": "BUYER_CANCELLATION",
+              "refundMethod": "REFUND_TO_ORIGINAL"
             },
             "settlementAccounts": [
               {
                 "holderRole": "BAP",
+                "allocationFor": "BAP",
+                "allocatedAmount": 0,
                 "bankCode": "MANDIRI",
                 "accountNumber": "1370098765432",
                 "accountName": "PT Buyer App Indonesia"
               },
               {
                 "holderRole": "BPP",
+                "allocationFor": "BPP",
+                "allocatedAmount": 0,
                 "bankCode": "BCA",
                 "accountNumber": "8730012345",
                 "accountName": "PT Seller App Indonesia"
-              }
-            ],
-            "dueDate": "2026-09-20",
-            "breakup": [
-              {
-                "code": "CANCELLATION",
-                "includedIn": "REFUND",
-                "amount": 98790
               }
             ]
           }

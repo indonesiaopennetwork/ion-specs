@@ -6,7 +6,7 @@
     "IONSettlementReconciliation": {
       "type": "object",
       "title": "IONSettlementReconciliation",
-      "description": "The order's settlement, carried as one object from init to reconciliation. The BAP declares it in init (its payout account, payment method, status PENDING, and estimated figures); the BPP answers in on_init (its payout account, and the figures on its final price, with commission equal to the contract consideration's buyerFinderFee.feeAmount); the BAP records the payment in confirm (status PAID, paidAt, gatewayRef, orderAmount = amount paid); the BPP keeps the figures current in on_cancel and on_update; and each participant sends its figures in /reconcile and /on_reconcile. Before reconciliation the figures are estimates. The figures are each participant's own calculation of the two network participants' entitlements: commission is the BAP's and netPayable the BPP's. Without ADDITIONAL breakup entries, orderAmount.value = netPayable.value + commission.value + withholdingAmount.value + refundAmount.value; each ADDITIONAL entry's effectOnNetPayable adds to netPayable. A prepaid buyer payment is held at the PJP; collections records who collected the money when it is not (cash on delivery, credit, transfer). Agreement (accord) is per settlement and covers only these entitlements: SEAM separately verifies the funds and the accounts before it has any amount paid out, netPayable to the BPP (or the BPP's recipients in settlementAccounts), commission to the BAP, refundAmount to the buyer, with withholdingAmount kept back. The payment fields reuse the IONPayment definitions. The payout falls due as the commitments' offers state in policies.settlement (IONTradeOffer); with several offers, the one giving the latest due date applies. Earlier versions carried settlementBasis, settlementWindow and finderFee here; orders that still carry them remain valid (additionalProperties is true), but new settlements omit them.\n",
+      "description": "A participant's reconciliation snapshot for one settlement. The sender provides it in /reconcile and the counterparty provides its figures and accord or dispute in /on_reconcile. The figures are each participant's own calculation of the two network participants' entitlements: commission is the BAP's and netPayable the BPP's. Without ADDITIONAL breakup entries, orderAmount.value = netPayable.value + commission.value + withholdingAmount.value + refundAmount.value; each ADDITIONAL entry's effectOnNetPayable adds to netPayable. A prepaid buyer payment is held at the PJP; collections records who collected the money when it is not (cash on delivery, credit, transfer). Agreement (accord) is per settlement and covers only these entitlements: SEAM separately verifies the funds and the accounts before it has any amount paid out, netPayable to the BPP (or the BPP's recipients in settlementAccounts), commission to the BAP, refundAmount to the buyer, with withholdingAmount kept back. Payment-identifying fields and settlement accounts reuse IONPayment definitions; transaction messages themselves use IONPayment rather than this object. The payout falls due as the commitments' offers state in policies.settlement (IONTradeOffer); with several offers, the one giving the latest due date applies. Earlier versions carried settlementBasis, settlementWindow and finderFee here; orders that still carry them remain valid (additionalProperties is true), but new settlements omit them.\n",
       "x-ion-layer": "ion",
       "x-recommended-parent": "Settlement.settlementAttributes",
       "additionalProperties": true,
@@ -173,7 +173,7 @@
             }
           ],
           "minItems": 1,
-          "description": "Payout accounts: the BAP declares its account in init, the BPP adds its own in on_init, and the BPP may add the recipients it splits netPayable among (allocationFor BPP). Once the payment is no longer PENDING, the BPP's own account or its split is required; the BAP account is required when commission is greater than zero.\n"
+          "description": "Payout accounts copied into reconciliation for SEAM verification. The BPP may add recipients among which it splits netPayable (allocationFor BPP). The BPP's own account or its split is required when the payment is no longer PENDING; the BAP account is required when commission is greater than zero.\n"
         },
         "method": {
           "$ref": "https://schema.ion.id/release2/schema/common/Payment/v1/attributes.yaml#/components/schemas/IONPayment/properties/method"
@@ -205,7 +205,7 @@
               "$ref": "#/$defs/ReconAmount"
             }
           ],
-          "description": "Gross amount the buyer pays for this settlement: the order total in init and on_init, the amount paid from confirm on. When a contract has several settlements, each covers its own part.\n"
+          "description": "Gross amount the buyer paid for this settlement, corresponding to IONPayment.amount in the transaction. When a contract has several settlements, each covers its own part.\n"
         },
         "commission": {
           "allOf": [

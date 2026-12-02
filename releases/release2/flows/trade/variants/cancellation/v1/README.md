@@ -62,31 +62,32 @@ The contract is never edited in place:
   delivery charge, which stays while any item is still ordered;
 - the buyer finder fee (`buyerFinderFee.feeAmount`) is recomputed on the
   replacement from the offers' terms, and is 0 when nothing remains;
-- the order's payment settlement
-  ([`IONSettlementReconciliation`](../../../../../schema/common/Settlement/v1/README.md))
-  keeps `orderAmount` and is updated: `commission` follows the buyer finder
-  fee, `refundAmount` is what the buyer gets back, itemised by a
-  `CANCELLATION` breakup entry, and `netPayable` is the rest, including any
-  cancellation fee. The settlement's `considerationId` names the ACTIVE price
-  consideration, or the closed one when nothing remains;
+- the order's
+  [`IONPayment`](../../../../../schema/common/Payment/v1/README.md) declaration
+  keeps the original `amount` and is updated with `status` and the structured
+  `refund` (`refundAmount`, `refundReason`, and `refundMethod`). The
+  BAP and BPP entries in `settlementAccounts` update their `allocatedAmount`
+  values to show the intended post-cancellation payout. The
+  settlement's `considerationId` names the ACTIVE price consideration, or the
+  closed one when nothing remains;
 - `Contract.status` becomes `CANCELLED` and the performance `CANCELLED` when
   nothing remains.
 
 ### Settlement
 
-- **Before payout:** the refund is part of the order's one payment
-  settlement. SEAM has the PJP pay `refundAmount` to the buyer, from the
-  funds it holds, `commission` to the BAP and `netPayable` to the BPP once the
-  settlement is agreed (see the
-  [reconciliation API docs](../../../../../schema/core/README.md#settlement-reconciliation)).
+- **Before payout:** the transaction message records the buyer-facing refund
+  in `IONPayment.refund` and the intended BAP and BPP payout in each account's
+  `allocatedAmount`. The later reconciliation snapshot confirms those
+  entitlements from the final contract state before SEAM releases funds (see
+  the [reconciliation API docs](../../../../../schema/core/README.md#settlement-reconciliation)).
 - **After payout:** when the payment settlement has already been paid out,
   the refund is a separate correction settlement: its own `Settlement.id`,
   `relatedSettlementId` naming the payment settlement, `adjustmentType`
   `REFUND`, and what the BPP owes back in `recoveryAmount`.
 - **Due date:** a fully cancelled contract never reaches its offers'
   `settlementBasis` event (for example `AFTER_DELIVERY`), so the cancellation
-  takes its place: the settlement's `dueDate` is `settlementWindow` after the
-  cancellation. A partial cancellation leaves the basis unchanged.
+  takes its place when reconciliation calculates `dueDate`. A partial
+  cancellation leaves the basis unchanged.
 
 ## Seller reason codes
 
@@ -117,16 +118,18 @@ The examples cancel one order, `ORD-2026-00020001`, while it is `PACKED`:
 | | PPN 11% on items | 22000 | |
 | | **Total paid** | **232000** | Buyer finder fee 3% of items: 6000; payout `AFTER_DELIVERY` + `P1D` |
 
-| Example | Fee | Refund | Commission | Net payable to BPP |
+| Example | Fee | Payment refund | BAP allocation | BPP allocation |
 |---|---|---|---|---|
 | Before cancellation | | 0 | 6000 | 226000 |
 | [Full cancellation](examples/on_cancel.json) (reason `CHANGE_OF_MIND`) | 16650 (10% of L01's 166500 with tax) | 215350 | 0 | 16650 |
 | [Partial: L02](examples/on_cancel_partial.json) (reason `ITEM_NO_LONGER_NEEDED`) | 0 | 55500 | 4500 | 172000 |
 | [Seller cancels](examples/on_update_seller_cancellation.json) (reason `ITEM_OUT_OF_STOCK`) | 0 | 232000 | 0 | 0 |
 
-In each case `orderAmount` = `netPayable` + `commission` + `refundAmount`.
-The full and seller cancellations happen on 20 April, so their `dueDate` is
-2026-04-21.
+The transaction examples carry the original `amount`, the applicable
+`refund.refundAmount`, and the BAP/BPP account allocations. These values add
+back to the original amount. The later reconciliation snapshot confirms the
+same entitlements. The full and seller cancellations happen on 20 April, so
+reconciliation derives a `dueDate` of 2026-04-21.
 The [preview](examples/on_cancel_preview.json) of the full
 cancellation returns the same figures with `context.try: true`. The
 [rejected](examples/on_cancel_rejected.json) example answers the same
