@@ -22,6 +22,13 @@ module FixtureRepository
       "context" => { "action" => action },
       "message" => { "example" => name }
     }
+    if action == "catalog/publish"
+      payload["message"] = {
+        "catalogs" => [
+          { "bppId" => "source-bpp", "bppUri" => "https://source.example/bpp" }
+        ]
+      }
+    end
     payload["_meta"] = { "description" => "Description for #{name}" } if metadata
     path = File.join(directory, "#{name}.json")
     File.write(path, "#{JSON.pretty_generate(payload)}\n")

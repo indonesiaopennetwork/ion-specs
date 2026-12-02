@@ -83,10 +83,12 @@ Callbacks such as `on_discover`, catalog publication, and every other action use
 `{{transaction_id}}`. All actions use `{{$guid}}` for `messageId` and
 `{{$isoTimestamp}}` for `timestamp`.
 
-The requirements name `bpp_adapter_url` as a runtime placeholder but do not
-assign a default. It is therefore declared as an empty collection variable so an
-environment can provide it without the generator inventing a deployment-specific
-value. The other variable defaults follow the requirements verbatim.
+The collection defaults route BPP callbacks through
+`http://localhost:8082/bpp/caller`. Catalog publication is the exception: it
+uses the separate `catalog_publish_url` variable, defaulting to
+`http://localhost:8082`, so `catalog/publish` resolves to the catalog endpoint
+rather than the BPP callback adapter. Active Postman environments can override
+both variables.
 
 ### Ordering decisions
 
@@ -99,8 +101,6 @@ for one action use filename order as the deterministic tie-breaker.
 
 ### Known limitations
 
-- `bpp_adapter_url` has no repository-defined default and must be supplied by an
-  environment.
 - Authentication, signing, environments, and response assertions remain
   deferred.
 
@@ -111,3 +111,19 @@ the custom `isoTimestamp` collection variable introduced in Phase 2. Within one
 action, request names containing `_preview` receive a higher sort priority than
 all non-preview examples. The remaining examples keep deterministic filename
 order, so this narrowly changes only the required preview-before-actual behavior.
+
+## Phase 4: transaction initialization and payload normalization
+
+Both generated collections carry the same collection-level pre-request script.
+It reads `transaction_id` through `pm.collectionVariables`; only when the value
+is empty or unset does it resolve Postman's `{{$guid}}` dynamic variable and
+persist the resulting GUID. This lets later requests reuse one transaction while
+preserving a non-empty collection value configured by the user or a previous
+request.
+
+Payload transformation removes `senderId`, `receiverId`, and `domain` only from
+`context`. For `catalog/publish`, each entry in the required
+`message.catalogs` array receives `{{bpp_id}}` and `{{bpp_uri}}` placeholders.
+Generation fails with an actionable error when that action does not contain an
+array of catalog objects, rather than emitting a collection that cannot apply
+the required participant substitution.

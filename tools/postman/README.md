@@ -35,9 +35,10 @@ Run `ruby generate_collections.rb --help` for all options. Generation is
 deterministic and replaces only the two known output filenames, using atomic
 writes. A symlink or non-file at either output path is rejected.
 
-Buyer requests target `{{bap_adapter_url}}/<context.action>`, and seller-side
-requests target `{{bpp_adapter_url}}/<context.action>`. Environment variables
-can override the collection defaults for each deployment.
+Buyer requests target `{{bap_adapter_url}}/<context.action>`, seller callback
+requests target `{{bpp_adapter_url}}/<context.action>`, and `catalog/publish`
+targets `{{catalog_publish_url}}/catalog/publish`. Environment variables can
+override the collection defaults for each deployment.
 
 ## Phase 1 behavior
 
@@ -66,12 +67,18 @@ with Postman placeholders: `networkId`, `bapId`, `bapUri`, `bppId`, `bppUri`,
 Every request uses `{{$guid}}` for `messageId` and `{{$isoTimestamp}}` for its
 timestamp.
 
+Both collections initialize an empty `transaction_id` once in a collection-level
+pre-request script. Generated bodies omit `context.senderId`,
+`context.receiverId`, and `context.domain`; `catalog/publish` also substitutes
+`{{bpp_id}}` and `{{bpp_uri}}` into every `message.catalogs` entry.
+
 Both collections declare:
 
 | Variable | Collection default |
 |---|---|
 | `bap_adapter_url` | `http://localhost:8081/bap/caller` |
-| `bpp_adapter_url` | Empty; supply through the active environment |
+| `bpp_adapter_url` | `http://localhost:8082/bpp/caller` |
+| `catalog_publish_url` | `http://localhost:8082` |
 | `bap_id` | Empty |
 | `base_url` | Empty |
 | `bap_uri` | `{{base_url}}/bap/receiver` |

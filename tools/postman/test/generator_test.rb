@@ -32,15 +32,20 @@ class GeneratorTest < Minitest::Test
       item_at(buyer, "release2", "trade", "patterns", "storefront", "select")
       refute_includes request_items(buyer.fetch("item")).map { |item| item.fetch("name") }, "on_select"
 
-      item_at(seller, "release2", "trade", "patterns", "storefront", "on_select")
+      on_select = item_at(seller, "release2", "trade", "patterns", "storefront", "on_select")
+      assert_equal "{{bpp_adapter_url}}/on_select", on_select.dig("request", "url", "raw")
       publish = item_at(seller, "release2", "trade", "patterns", "storefront", "publish_catalog")
-      assert_equal "{{bpp_adapter_url}}/catalog/publish", publish.dig("request", "url", "raw")
+      assert_equal "{{catalog_publish_url}}/catalog/publish", publish.dig("request", "url", "raw")
       assert_equal %w[catalog publish], publish.dig("request", "url", "path")
+      publish_body = JSON.parse(publish.dig("request", "body", "raw"))
+      assert_equal "{{bpp_id}}", publish_body.dig("message", "catalogs", 0, "bppId")
+      assert_equal "{{bpp_uri}}", publish_body.dig("message", "catalogs", 0, "bppUri")
       refute_includes request_items(seller.fetch("item")).map { |item| item.fetch("name") }, "select"
 
       expected_variables = {
         "bap_adapter_url" => "http://localhost:8081/bap/caller",
-        "bpp_adapter_url" => "",
+        "bpp_adapter_url" => "http://localhost:8082/bpp/caller",
+        "catalog_publish_url" => "http://localhost:8082",
         "bap_id" => "",
         "base_url" => "",
         "bap_uri" => "{{base_url}}/bap/receiver",
@@ -53,6 +58,19 @@ class GeneratorTest < Minitest::Test
       [buyer, seller].each do |collection|
         variables = collection.fetch("variable").to_h { |variable| [variable.fetch("key"), variable.fetch("value")] }
         assert_equal expected_variables, variables
+        assert_equal [
+          {
+            "listen" => "prerequest",
+            "script" => {
+              "type" => "text/javascript",
+              "exec" => [
+                "if (!pm.collectionVariables.get(\"transaction_id\")) {",
+                "  pm.collectionVariables.set(\"transaction_id\", pm.variables.replaceIn(\"{{$guid}}\"));",
+                "}"
+              ]
+            }
+          }
+        ], collection.fetch("event")
       end
     end
   end
@@ -71,6 +89,9 @@ class GeneratorTest < Minitest::Test
         "messageId" => "source-message",
         "timestamp" => "2026-01-01T00:00:00Z"
       )
+      payload["context"]["senderId"] = "source-sender"
+      payload["context"]["receiverId"] = "source-receiver"
+      payload["context"]["domain"] = "trade"
       payload["message"]["_meta"] = { "internal" => true }
       File.write(path, JSON.pretty_generate(payload))
       example = IonPostman::Discovery.new(releases).call.fetch(0)
@@ -87,10 +108,29 @@ class GeneratorTest < Minitest::Test
       assert_equal "{{$guid}}", body.dig("context", "transactionId")
       assert_equal "{{$guid}}", body.dig("context", "messageId")
       assert_equal "{{$isoTimestamp}}", body.dig("context", "timestamp")
+      refute body.fetch("context").key?("senderId")
+      refute body.fetch("context").key?("receiverId")
+      refute body.fetch("context").key?("domain")
       refute body.key?("_meta")
       refute body.fetch("message").key?("_meta")
       assert example.payload.key?("_meta"), "source payload must not be mutated"
       assert example.payload.fetch("message").key?("_meta"), "nested source metadata must remain intact"
+    end
+  end
+
+  def test_rejects_catalog_publish_without_catalog_objects
+    with_repository do |_root, releases|
+      path = write_example(releases, release: "release1", name: "publish_catalog", action: "catalog/publish")
+      payload = JSON.parse(File.read(path))
+      payload["message"]["catalogs"] = "invalid"
+      File.write(path, JSON.pretty_generate(payload))
+      example = IonPostman::Discovery.new(releases).call.fetch(0)
+
+      error = assert_raises(IonPostman::Error) do
+        IonPostman::CollectionBuilder.new(:seller, [example]).call
+      end
+
+      assert_match(/message\.catalogs must be an array of objects/, error.message)
     end
   end
 

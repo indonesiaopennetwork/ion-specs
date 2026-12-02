@@ -87,7 +87,7 @@ Buyer App requests must target the BAP adapter:
 Examples include `{{bap_adapter_url}}/discover` and
 `{{bap_adapter_url}}/select`.
 
-Seller App requests must target the BPP adapter:
+Seller App callback requests must target the BPP adapter:
 
 ```text
 {{bpp_adapter_url}}/<action>
@@ -95,6 +95,15 @@ Seller App requests must target the BPP adapter:
 
 Examples include `{{bpp_adapter_url}}/on_select` and
 `{{bpp_adapter_url}}/on_status`.
+
+The `catalog/publish` action must target the catalog publication endpoint:
+
+```text
+{{catalog_publish_url}}/<action>
+```
+
+For example, catalog publication targets
+`{{catalog_publish_url}}/catalog/publish`.
 
 Adapter variables may be overridden by the active Postman environment.
 
@@ -114,7 +123,20 @@ following fields must use Postman variables:
 | `messageId` | `{{$guid}}` |
 | `timestamp` | `{{$isoTimestamp}}` |
 
+The generated `context` object must omit `senderId`, `receiverId`, and `domain`
+when any of those keys are present in a source example.
+
+For `catalog/publish`, every object in `message.catalogs` must use
+`{{bpp_id}}` for `bppId` and `{{bpp_uri}}` for `bppUri`.
+
 All other example content must remain available in the generated request body.
+
+## Collection pre-request script
+
+Both collections must define a collection-level pre-request script. When the
+`transaction_id` collection variable is empty or unset, the script must generate
+a GUID from Postman's `{{$guid}}` dynamic variable and store the resolved value
+in `transaction_id`. An existing non-empty value must remain unchanged.
 
 ## Collection variables
 
@@ -123,7 +145,8 @@ Both collections must declare these variables:
 | Variable | Default value |
 |---|---|
 | `bap_adapter_url` | `http://localhost:8081/bap/caller` |
-| `bpp_adapter_url` | Empty |
+| `bpp_adapter_url` | `http://localhost:8082/bpp/caller` |
+| `catalog_publish_url` | `http://localhost:8082` |
 | `bap_id` | Empty |
 | `base_url` | Empty |
 | `bap_uri` | `{{base_url}}/bap/receiver` |
