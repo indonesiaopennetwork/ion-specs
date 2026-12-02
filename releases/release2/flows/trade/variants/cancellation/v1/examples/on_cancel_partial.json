@@ -254,49 +254,37 @@
           "considerationId": "CONSID-ORD-2026-00020001-a1",
           "status": "COMMITTED",
           "settlementAttributes": {
-            "@context": "https://schema.ion.id/release2/schema/common/Settlement/v1/context.jsonld",
-            "@type": "ion:IONSettlementReconciliation",
+            "@context": "https://schema.ion.id/release2/schema/common/Payment/v1/context.jsonld",
+            "@type": "ion:IONPayment",
             "method": "QRIS",
             "collectedBy": "BAP",
             "timing": "ON_ORDER",
-            "status": "PAID",
+            "status": "PARTIALLY_REFUNDED",
             "paidAt": "2026-04-20T09:15:02.000+07:00",
             "gatewayRef": "GW-QRIS-5550001234",
             "currency": "IDR",
-            "orderAmount": {
-              "value": 232000
-            },
-            "commission": {
-              "value": 4500
-            },
-            "withholdingAmount": {
-              "value": 0
-            },
-            "refundAmount": {
-              "value": 55500
-            },
-            "netPayable": {
-              "value": 172000
+            "amount": 232000,
+            "refund": {
+              "refundAmount": 55500,
+              "refundReason": "BUYER_CANCELLATION",
+              "refundMethod": "REFUND_TO_ORIGINAL"
             },
             "settlementAccounts": [
               {
                 "holderRole": "BAP",
+                "allocationFor": "BAP",
+                "allocatedAmount": 4500,
                 "bankCode": "MANDIRI",
                 "accountNumber": "1370098765432",
                 "accountName": "PT Buyer App Indonesia"
               },
               {
                 "holderRole": "BPP",
+                "allocationFor": "BPP",
+                "allocatedAmount": 172000,
                 "bankCode": "BCA",
                 "accountNumber": "8730012345",
                 "accountName": "PT Seller App Indonesia"
-              }
-            ],
-            "breakup": [
-              {
-                "code": "CANCELLATION",
-                "includedIn": "REFUND",
-                "amount": 55500
               }
             ]
           }

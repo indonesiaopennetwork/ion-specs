@@ -26,6 +26,10 @@ module FixtureRepository
       payload["message"] = {
         "catalogs" => [
           { "bppId" => "source-bpp", "bppUri" => "https://source.example/bpp" }
+        ],
+        "publishDirectives" => [
+          { "catalogId" => "catalog-1", "visibleTo" => ["source-network"] },
+          { "catalogId" => "catalog-2" }
         ]
       }
     end

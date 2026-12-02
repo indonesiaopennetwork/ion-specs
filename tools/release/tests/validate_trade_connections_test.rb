@@ -1,6 +1,7 @@
 #!/usr/bin/env ruby
 
 require "fileutils"
+require "json"
 require "minitest/autorun"
 require "open3"
 require "tmpdir"
@@ -33,6 +34,39 @@ class ValidateTradeConnectionsTest < Minitest::Test
     end
   end
 
+  def test_transaction_example_rejects_reconciliation_extension
+    Dir.mktmpdir do |root|
+      build_release(root)
+      write_example(root, "init", "ion:IONSettlementReconciliation")
+
+      output, status = Open3.capture2e("ruby", SCRIPT, root)
+      refute status.success?
+      assert_includes output, "init settlementAttributes must use ion:IONPayment"
+    end
+  end
+
+  def test_examples_use_action_specific_settlement_extensions
+    Dir.mktmpdir do |root|
+      build_release(root)
+      write_example(root, "init", "ion:IONPayment")
+      write_example(root, "reconcile", "ion:IONSettlementReconciliation")
+
+      output, status = Open3.capture2e("ruby", SCRIPT, root)
+      assert status.success?, output
+    end
+  end
+
+  def test_transaction_payment_requires_lifecycle_account_allocations
+    Dir.mktmpdir do |root|
+      build_release(root)
+      write_example(root, "init", "ion:IONPayment", accounts: [])
+
+      output, status = Open3.capture2e("ruby", SCRIPT, root)
+      refute status.success?
+      assert_includes output, "init IONPayment must carry the BAP settlement account"
+    end
+  end
+
   private
 
   def build_release(root)
@@ -55,5 +89,29 @@ class ValidateTradeConnectionsTest < Minitest::Test
       "phases" => { "phase1" => { "steps" => [{ "step" => "reconcile", "schemaPacks" => schema_packs }] } }
     }
     File.write(File.join(directory, "pattern.yaml"), pattern.to_yaml)
+  end
+
+  def write_example(root, action, extension_type, accounts: nil)
+    directory = File.join(root, "flows/trade/patterns/sample/v1/examples")
+    FileUtils.mkdir_p(directory)
+    if accounts.nil? && extension_type == "ion:IONPayment"
+      roles = action == "init" ? %w[BAP] : %w[BAP BPP]
+      accounts = roles.map do |role|
+        { "holderRole" => role, "allocationFor" => role, "allocatedAmount" => 1 }
+      end
+    end
+    settlement_attributes = { "@type" => extension_type }
+    settlement_attributes["settlementAccounts"] = accounts unless accounts.nil?
+    example = {
+      "context" => { "action" => action },
+      "message" => {
+        "contract" => {
+          "settlements" => [
+            { "settlementAttributes" => settlement_attributes }
+          ]
+        }
+      }
+    }
+    File.write(File.join(directory, "#{action}.json"), JSON.pretty_generate(example))
   end
 end

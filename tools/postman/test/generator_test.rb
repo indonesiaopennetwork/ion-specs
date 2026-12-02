@@ -40,6 +40,10 @@ class GeneratorTest < Minitest::Test
       publish_body = JSON.parse(publish.dig("request", "body", "raw"))
       assert_equal "{{bpp_id}}", publish_body.dig("message", "catalogs", 0, "bppId")
       assert_equal "{{bpp_uri}}", publish_body.dig("message", "catalogs", 0, "bppUri")
+      assert_equal [
+        ["{{networkId}}"],
+        ["{{networkId}}"]
+      ], publish_body.dig("message", "publishDirectives").map { |directive| directive.fetch("visibleTo") }
       refute_includes request_items(seller.fetch("item")).map { |item| item.fetch("name") }, "select"
 
       expected_variables = {
@@ -131,6 +135,22 @@ class GeneratorTest < Minitest::Test
       end
 
       assert_match(/message\.catalogs must be an array of objects/, error.message)
+    end
+  end
+
+  def test_rejects_invalid_catalog_publish_directives
+    with_repository do |_root, releases|
+      path = write_example(releases, release: "release1", name: "publish_catalog", action: "catalog/publish")
+      payload = JSON.parse(File.read(path))
+      payload["message"]["publishDirectives"] = "invalid"
+      File.write(path, JSON.pretty_generate(payload))
+      example = IonPostman::Discovery.new(releases).call.fetch(0)
+
+      error = assert_raises(IonPostman::Error) do
+        IonPostman::CollectionBuilder.new(:seller, [example]).call
+      end
+
+      assert_match(/message\.publishDirectives must be an array of objects/, error.message)
     end
   end
 

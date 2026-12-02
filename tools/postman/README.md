@@ -71,6 +71,8 @@ Both collections initialize an empty `transaction_id` once in a collection-level
 pre-request script. Generated bodies omit `context.senderId`,
 `context.receiverId`, and `context.domain`; `catalog/publish` also substitutes
 `{{bpp_id}}` and `{{bpp_uri}}` into every `message.catalogs` entry.
+When publish directives are present, their `visibleTo` values become
+`["{{networkId}}"]`.
 
 Both collections declare:
 

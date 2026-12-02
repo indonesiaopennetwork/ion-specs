@@ -128,6 +128,8 @@ when any of those keys are present in a source example.
 
 For `catalog/publish`, every object in `message.catalogs` must use
 `{{bpp_id}}` for `bppId` and `{{bpp_uri}}` for `bppUri`.
+When `message.publishDirectives` is present, every directive must use
+`["{{networkId}}"]` for `visibleTo`.
 
 All other example content must remain available in the generated request body.
 

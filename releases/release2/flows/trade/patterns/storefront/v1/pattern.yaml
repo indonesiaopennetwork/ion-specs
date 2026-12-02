@@ -147,9 +147,8 @@ phases:
         direction: request
         description: >-
           BAP provides delivery address, payment method, and performance mode.
-          The payment settlement is the order's IONSettlementReconciliation,
-          with figures estimated on the quote (commission as the quote's
-          consideration buyerFinderFee.feeAmount).
+          The settlement carries the order's IONPayment declaration with the
+          quoted amount and the buyer's selected payment method.
         requiredFields:
           - message.contract.participants[participantAttributes.role=PROVIDER].id
           - message.contract.commitments[].id
@@ -168,12 +167,12 @@ phases:
           - message.contract.settlements[].settlementAttributes.collectedBy
           - message.contract.settlements[].settlementAttributes.status
           - message.contract.settlements[].settlementAttributes.currency
-          - message.contract.settlements[].settlementAttributes.orderAmount
-          - message.contract.settlements[].settlementAttributes.commission
-          - message.contract.settlements[].settlementAttributes.netPayable
+          - message.contract.settlements[].settlementAttributes.amount
         conditionalFields:
           - field: message.contract.settlements[].settlementAttributes.settlementAccounts[holderRole=BAP]
             condition: if the offers carry a commission (the PJP pays it into this account)
+          - field: message.contract.settlements[].settlementAttributes.settlementAccounts[holderRole=BAP].allocatedAmount
+            condition: if the offers carry a commission; equals the contract consideration's buyerFinderFee.feeAmount
           - field: message.contract.contractAttributes.invoicePreferences
             condition: if buyer wants tax invoice
           - field: message.contract.contractAttributes.deliveryPreferences
@@ -181,7 +180,7 @@ phases:
           - field: message.contract.contractAttributes.gift
             condition: if gifting is declared
         schemaPacks:
-          common: [Address/v1, Settlement/v1]
+          common: [Address/v1, Payment/v1]
           trade: [TradeParticipant/v1, TradeContract/v1]
 
       - step: on_init
@@ -189,23 +188,24 @@ phases:
         to: BAP
         direction: callback
         description: >-
-          BPP returns payment instructions, the commission amount on the
-          final price consideration, and its account and the figures on the
-          payment settlement. Final quote confirmed.
+          BPP returns payment instructions and its payout account. The final
+          quote and buyer finder fee remain on the consideration.
         requiredFields:
           - message.contract.settlements[].settlementAttributes.methodDetail
           - message.contract.consideration[].considerationAttributes.breakup[]
           - message.contract.consideration[].considerationAttributes.totalAmount
           - message.contract.settlements[].settlementAttributes.currency
-          - message.contract.settlements[].settlementAttributes.orderAmount
-          - message.contract.settlements[].settlementAttributes.commission
-          - message.contract.settlements[].settlementAttributes.netPayable
+          - message.contract.settlements[].settlementAttributes.amount
           - message.contract.settlements[].settlementAttributes.settlementAccounts[holderRole=BPP]
+          - message.contract.settlements[].settlementAttributes.settlementAccounts[holderRole=BPP].allocationFor
+          - message.contract.settlements[].settlementAttributes.settlementAccounts[holderRole=BPP].allocatedAmount
         conditionalFields:
           - field: message.contract.consideration[].considerationAttributes.buyerFinderFee.feeAmount
             condition: if the offers carry a buyer finder fee (computed by the BPP from the final price)
           - field: message.contract.settlements[].settlementAttributes.settlementAccounts[holderRole=BAP]
             condition: echoed if the BAP declared it in init
+          - field: message.contract.settlements[].settlementAttributes.settlementAccounts[holderRole=BAP].allocatedAmount
+            condition: echoed with the BAP account; equals the contract consideration's buyerFinderFee.feeAmount
           - field: message.contract.settlements[].settlementAttributes.methodDetail.qrisString
             condition: for QRIS method
           - field: message.contract.settlements[].settlementAttributes.methodDetail.vaNumber
@@ -213,7 +213,7 @@ phases:
           - field: message.contract.settlements[].settlementAttributes.methodDetail.deepLink
             condition: for EWALLET method
         schemaPacks:
-          common: [Settlement/v1]
+          common: [Payment/v1]
           trade: [TradeConsideration/v1]
 
       - step: confirm
@@ -229,12 +229,14 @@ phases:
           - message.contract.settlements[].settlementAttributes.status
           - message.contract.settlements[].settlementAttributes.method
           - message.contract.settlements[].settlementAttributes.paidAt
-          - message.contract.settlements[].settlementAttributes.orderAmount
+          - message.contract.settlements[].settlementAttributes.amount
         conditionalFields:
           - field: message.contract.contractAttributes.buyerBusinessRegistration
             condition: >
               only when the buyer is a business or asks for a tax invoice; a
               consumer buyer sends no NPWP, NIB or NIK
+        schemaPacks:
+          common: [Payment/v1]
 
       - step: on_confirm
         from: BPP
@@ -256,7 +258,7 @@ phases:
           - field: message.contract.contractAttributes.subscription.billingCycle
             condition: for B2C-SUB commerce pattern
         schemaPacks:
-          common: [Settlement/v1]
+          common: [Payment/v1]
           trade: [TradePerformance/v1, TradeContract/v1]
 
   phase3:

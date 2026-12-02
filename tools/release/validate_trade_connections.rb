@@ -74,6 +74,49 @@ flow_documents.each do |path, document|
   end
 end
 
+reconciliation_actions = %w[reconcile on_reconcile]
+flow_documents.each do |path, document|
+  next unless File.extname(path) == ".json" && document.is_a?(Hash)
+
+  action = document.dig("context", "action")
+  next unless action.is_a?(String)
+
+  expected_type = if reconciliation_actions.include?(action)
+                    "ion:IONSettlementReconciliation"
+                  else
+                    "ion:IONPayment"
+                  end
+  inspect_settlements = nil
+  inspect_settlements = lambda do |value|
+    case value
+    when Hash
+      attributes = value["settlementAttributes"]
+      if attributes.is_a?(Hash) && attributes["@type"] != expected_type
+        errors << "#{relative.call(path)}: #{action} settlementAttributes must use #{expected_type}, " \
+                  "not #{attributes['@type'].inspect}"
+      end
+      if attributes.is_a?(Hash) && attributes["@type"] == "ion:IONPayment"
+        accounts = Array(attributes["settlementAccounts"])
+        required_roles = action == "init" ? %w[BAP] : %w[BAP BPP]
+        required_roles.each do |role|
+          account = accounts.find { |entry| entry.is_a?(Hash) && entry["holderRole"] == role }
+          unless account && account["allocationFor"] == role && account["allocatedAmount"].is_a?(Numeric)
+            errors << "#{relative.call(path)}: #{action} IONPayment must carry the #{role} " \
+                      "settlement account with allocationFor #{role} and numeric allocatedAmount"
+          end
+        end
+        if action == "init" && accounts.any? { |entry| entry.is_a?(Hash) && entry["holderRole"] == "BPP" }
+          errors << "#{relative.call(path)}: init must not carry the BPP settlement account before on_init"
+        end
+      end
+      value.each_value { |child| inspect_settlements.call(child) }
+    when Array
+      value.each { |child| inspect_settlements.call(child) }
+    end
+  end
+  inspect_settlements.call(document)
+end
+
 policy_files = Dir[repository_root.join("policies/**/v1/**/*.yaml").to_s].reject { |path| File.basename(path) == "_schema.yaml" }.sort
 source_iris = []
 policy_files.each do |path|

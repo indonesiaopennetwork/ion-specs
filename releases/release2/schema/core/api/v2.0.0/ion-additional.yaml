@@ -71,11 +71,12 @@ info:
     `relatedSettlementId`.
 
 
-    `IONSettlementReconciliation` is the order's payment settlement from
-    `init` on: the participants' bank accounts (`settlementAccounts`) are
-    agreed on it in `init` and `on_init`, and reconciliation sends the same
-    object with each participant's figures. The settlement terms come from
-    the offers: the payout terms from each offer's `policies.settlement`
+    Transaction messages use `IONPayment` in
+    `Settlement.settlementAttributes`. Reconciliation instead uses
+    `IONSettlementReconciliation`: each participant sends its own entitlement
+    figures and the payout accounts that SEAM must verify. The settlement
+    terms come from the offers: the payout terms from each offer's
+    `policies.settlement`
     (`IONTradeOffer`) and the commission from the buyer finder fee on each
     offer's consideration (`IONTradeConsideration.buyerFinderFee`), whose total
     for the order is the contract consideration's `buyerFinderFee.feeAmount`.
