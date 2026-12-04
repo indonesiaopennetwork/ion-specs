@@ -1,0 +1,140 @@
+{
+  "_meta": {
+    "description": "Eligibility-check variant: on_select with a result per scheme (one eligible, one eligible after a prerequisite) and no price. Illustrative values only.",
+    "pattern": "scheme-facilitation",
+    "step": "on_select",
+    "sent_by": "BPP",
+    "received_by": "BAP",
+    "variant": "eligibility-check"
+  },
+  "context": {
+    "domain": "ion:services",
+    "action": "on_select",
+    "version": "2.0.0",
+    "bapId": "bap.haqdarshak.ion.id",
+    "bapUri": "https://bap.haqdarshak.ion.id",
+    "bppId": "bpp.haqdarshak.ion.id",
+    "bppUri": "https://bpp.haqdarshak.ion.id",
+    "transactionId": "txn-msme-check-001",
+    "messageId": "msg-check-on-select-001",
+    "timestamp": "2026-12-04T10:00:02+07:00",
+    "ttl": "PT30S"
+  },
+  "message": {
+    "contract": {
+      "status": {
+        "code": "DRAFT"
+      },
+      "commitments": [
+        {
+          "id": "CMT-001",
+          "status": {
+            "descriptor": {
+              "code": "DRAFT"
+            }
+          },
+          "resources": [
+            {
+              "resource": {
+                "id": "MSME-KUR"
+              },
+              "quantity": {
+                "unitQuantity": 1,
+                "unitCode": "EA"
+              }
+            }
+          ],
+          "offer": {
+            "id": "OFFER-MSME-ELIGIBILITY-CHECK",
+            "resourceIds": [
+              "MSME-KUR"
+            ],
+            "provider": {
+              "id": "PROV-HQ-001",
+              "descriptor": {
+                "name": "Haqdarshak",
+                "shortDesc": "Pemeriksaan kelayakan skema untuk UMKM"
+              }
+            }
+          },
+          "commitmentAttributes": {
+            "@context": "https://schema.ion.id/release2/schema/extension/services/commitment/v1/context.jsonld",
+            "@type": "ion:IONSocialSchemeCommitmentAttributes",
+            "lineId": "L01",
+            "resourceId": "MSME-KUR",
+            "offerId": "OFFER-MSME-ELIGIBILITY-CHECK",
+            "eligibilityPreCheck": {
+              "outcome": "LIKELY_ELIGIBLE",
+              "failedRuleIds": [],
+              "advisoryRuleIds": [
+                "K6"
+              ],
+              "evaluatedAt": "2026-12-04T10:00:01+07:00"
+            }
+          }
+        },
+        {
+          "id": "CMT-002",
+          "status": {
+            "descriptor": {
+              "code": "DRAFT"
+            }
+          },
+          "resources": [
+            {
+              "resource": {
+                "id": "MSME-BPUM"
+              },
+              "quantity": {
+                "unitQuantity": 1,
+                "unitCode": "EA"
+              }
+            }
+          ],
+          "offer": {
+            "id": "OFFER-MSME-ELIGIBILITY-CHECK",
+            "resourceIds": [
+              "MSME-BPUM"
+            ],
+            "provider": {
+              "id": "PROV-HQ-001",
+              "descriptor": {
+                "name": "Haqdarshak",
+                "shortDesc": "Pemeriksaan kelayakan skema untuk UMKM"
+              }
+            }
+          },
+          "commitmentAttributes": {
+            "@context": "https://schema.ion.id/release2/schema/extension/services/commitment/v1/context.jsonld",
+            "@type": "ion:IONSocialSchemeCommitmentAttributes",
+            "lineId": "L02",
+            "resourceId": "MSME-BPUM",
+            "offerId": "OFFER-MSME-ELIGIBILITY-CHECK",
+            "eligibilityPreCheck": {
+              "outcome": "ELIGIBLE_AFTER_PREREQUISITE",
+              "failedRuleIds": [],
+              "missingPrerequisiteRuleIds": [
+                "B4"
+              ],
+              "unansweredRuleIds": [],
+              "evaluatedAt": "2026-12-04T10:00:01+07:00"
+            }
+          }
+        }
+      ],
+      "contractAttributes": {
+        "@context": "https://schema.ion.id/release2/schema/extension/services/contract/v1/context.jsonld",
+        "@type": "ion:IONSocialSchemeContractAttributes",
+        "msmeProfile": {
+          "isIndonesianCitizen": true,
+          "businessStatus": "RUNNING",
+          "monthsRunning": 18,
+          "licenceType": "NONE",
+          "annualTurnoverIdr": 150000000,
+          "hasActiveLoan": false,
+          "productCategory": "FOOD_AND_BEVERAGE"
+        }
+      }
+    }
+  }
+}
