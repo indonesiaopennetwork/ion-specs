@@ -406,5 +406,43 @@ steps:
         - caseId
         - caseStatus  # must be OPEN
 
+variants:
+  - id: eligibility-check
+    description: >
+      Eligibility check only (no application). A business owner's answers go in
+      `select` once, at contract level (`contractAttributes.msmeProfile`), with one
+      commitment per scheme the buyer holds from `discover`. The seller answers in
+      `on_select` with an `eligibilityPreCheck` on each commitment. No identity is sent
+      (no nik, no fullName), no price is quoted, and the flow stops after `on_select`;
+      the applicant is then sent to the official page (applicationMode EXTERNAL_REDIRECT).
+      init, confirm, status and update are not used.
+    steps: [catalog_publish, discover, on_discover, select, on_select]
+    overrides:
+      select:
+        requiredFields:
+          contractAttributes:
+            - "@context"
+            - "@type"
+          commitmentAttributes:
+            - "@context"
+            - "@type"
+            - lineId
+            - resourceId
+            - offerId
+        note: msmeProfile fields are all optional; an unanswered field is not known yet, never failed. No identifier is allowed.
+      on_select:
+        requiredFields:
+          commitmentAttributes:
+            - "@context"
+            - "@type"
+            - lineId
+            - resourceId
+            - offerId
+            - eligibilityPreCheck.outcome
+        note: considerationAttributes are not required; an eligibility check is free.
+    examples:
+      - examples/select_eligibility_check.json
+      - examples/on_select_eligibility_check.json
+
 alwaysActiveVariants:
   - cross-cutting

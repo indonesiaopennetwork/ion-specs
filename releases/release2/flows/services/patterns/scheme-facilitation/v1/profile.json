@@ -40,5 +40,18 @@
     "enforcedBy": "ONIX",
     "enforcementPoint": "catalog/publish",
     "note": "Offers on this flow SHOULD carry a registered policy IRI for each required category (offerAttributes.cancellationPolicy and offerAttributes.grievanceSlaPolicy)."
-  }
+  },
+  "variants": [
+    {
+      "id": "eligibility-check",
+      "description": "Eligibility check only: msmeProfile at contract level, one commitment per scheme, no identity, no price; stops after on_select.",
+      "steps": [
+        "catalog_publish",
+        "discover",
+        "on_discover",
+        "select",
+        "on_select"
+      ]
+    }
+  ]
 }

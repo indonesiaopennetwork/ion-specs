@@ -67,6 +67,22 @@
         "indonesianCompliance": {
           "$ref": "#/$defs/IndonesianComplianceBlock",
           "description": "Present on every resource published on ION Indonesia. Carries the Indonesia-specific eligibility data-source, verification, and disbursement-channel fields that have no meaning outside this regulatory context.\n"
+        },
+        "translations": {
+          "type": "object",
+          "description": "Optional text in other languages, beside the Bahasa Indonesia text in the fields above. The key is a language code (for example `en`); each value maps a text key to its translation. Text keys: `schemeName`, `benefitDescription`, and `rule.<ruleId>` for an eligibility rule label.\n",
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            }
+          },
+          "example": {
+            "en": {
+              "schemeName": "People's Business Credit (KUR)",
+              "rule.K1": "Indonesian citizen"
+            }
+          }
         }
       },
       "x-ion-closed-extensions": false
@@ -130,6 +146,9 @@
             "SKILL_TRAINING",
             "LEGAL_AID",
             "HEALTHCARE_BENEFIT",
+            "LOAN",
+            "EXPORT_SUPPORT",
+            "EQUITY_INVESTMENT",
             "HOUSING_BENEFIT",
             "FOOD_ASSISTANCE",
             "DISABILITY_SUPPORT",
@@ -199,6 +218,8 @@
               "HOUSEHOLD",
               "FAMILY",
               "MICRO_ENTERPRISE",
+              "SMALL_ENTERPRISE",
+              "MEDIUM_ENTERPRISE",
               "FARMER_GROUP",
               "FISHERFOLK_GROUP",
               "SELF_HELP_GROUP",
@@ -263,12 +284,10 @@
     "EligibilityRule": {
       "type": "object",
       "additionalProperties": false,
-      "description": "A single machine-evaluable eligibility rule: a named criterion, a comparison operator, and the qualifying value.\n",
+      "description": "A single machine-evaluable eligibility rule: a named criterion, a comparison operator, and the qualifying value. A rule whose answer the applicant has not given is NOT YET KNOWN: it is never treated as failed, so a scheme is not hidden because a question was skipped. An ADVISORY rule is a note for the applicant and is not evaluated, so `operator` and `value` are not needed for it (mandatoriness is set by network policy, not here).\n",
       "required": [
         "ruleId",
-        "label",
-        "operator",
-        "value"
+        "label"
       ],
       "properties": {
         "ruleId": {
@@ -280,6 +299,40 @@
           "type": "string",
           "description": "Human-readable question or criterion name.",
           "example": "Pendapatan rumah tangga per bulan"
+        },
+        "kind": {
+          "type": "string",
+          "description": "How the rule counts. MUST (default): the applicant has to meet it. PREREQUISITE: the applicant can meet it first, for example by getting an NIB; the scheme then shows as eligible after the prerequisite. ADVISORY: a note only, never evaluated.\n",
+          "enum": [
+            "MUST",
+            "PREREQUISITE",
+            "ADVISORY"
+          ],
+          "default": "MUST",
+          "example": "PREREQUISITE"
+        },
+        "profileField": {
+          "type": "string",
+          "description": "The applicant answer this rule reads, so a buyer and a seller agree which question feeds which rule. Matches a property of the MSME profile (contract `msmeProfile`).\n",
+          "enum": [
+            "isIndonesianCitizen",
+            "businessStatus",
+            "monthsRunning",
+            "licenceType",
+            "businessScale",
+            "annualTurnoverIdr",
+            "hasActiveLoan",
+            "receivesKur",
+            "isStateEmployee",
+            "ownerGender",
+            "ownerAge",
+            "isLowIncomeHousehold",
+            "productCategory",
+            "usesHalalProcess",
+            "holdsHalalCertificate",
+            "exportsOrPlansToExport"
+          ],
+          "example": "licenceType"
         },
         "operator": {
           "type": "string",
@@ -306,9 +359,18 @@
               "type": "number"
             },
             {
+              "type": "boolean"
+            },
+            {
               "type": "array",
               "items": {
                 "type": "string"
+              }
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "number"
               }
             }
           ],
@@ -389,6 +451,13 @@
           "$ref": "#/$defs/MonetaryAmount",
           "description": "Fixed or maximum benefit amount, when the benefit is monetary."
         },
+        "financingTerms": {
+          "type": "array",
+          "description": "For a loan or financing scheme: the tiers on offer, each with its amount range, interest rate and longest term. Use this instead of one benefitAmount when the amount depends on the tier.\n",
+          "items": {
+            "$ref": "#/$defs/FinancingTier"
+          }
+        },
         "benefitAmountBasis": {
           "type": "string",
           "description": "How the amount in benefitAmount is determined, when it is not a flat fixed sum.",
@@ -419,6 +488,39 @@
           "type": "string",
           "description": "Prose description of what the beneficiary receives, including any component breakdown (e.g. health/education/social-welfare components of PKH). Long-form detail belongs in the Beckn Descriptor.longDesc; this field holds the short structured summary only.\n",
           "example": "Bantuan tunai bersyarat per komponen keluarga penerima manfaat"
+        }
+      }
+    },
+    "FinancingTier": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "tierId"
+      ],
+      "properties": {
+        "tierId": {
+          "type": "string",
+          "example": "KUR-MIKRO"
+        },
+        "label": {
+          "type": "string",
+          "example": "KUR Mikro"
+        },
+        "minAmount": {
+          "$ref": "#/$defs/MonetaryAmount"
+        },
+        "maxAmount": {
+          "$ref": "#/$defs/MonetaryAmount"
+        },
+        "interestRatePercentPerYear": {
+          "type": "number",
+          "minimum": 0,
+          "example": 6
+        },
+        "maxTermMonths": {
+          "type": "integer",
+          "minimum": 1,
+          "example": 36
         }
       }
     },
@@ -467,6 +569,9 @@
             "KARTU_PENYANDANG_DISABILITAS",
             "KARTU_KELUARGA_SEJAHTERA",
             "NPWP",
+            "NIB",
+            "SKU",
+            "BUSINESS_LICENCE",
             "IJAZAH",
             "SURAT_NIKAH",
             "FOTO_RUMAH",
@@ -498,11 +603,12 @@
       "properties": {
         "applicationMode": {
           "type": "string",
-          "description": "Primary application mode. FACILITATED means the ION Seller App's own agent/caseworker submits on the applicant's behalf — the pattern used by scheme-facilitation partners. SELF_SERVICE means the applicant completes the application themselves through a government portal that the Seller App links out to.\n",
+          "description": "Primary application mode. FACILITATED means the ION Seller App's own agent/caseworker submits on the applicant's behalf — the pattern used by scheme-facilitation partners. SELF_SERVICE means the applicant completes the application themselves through a government portal that the Seller App links out to. EXTERNAL_REDIRECT means the Seller App only shows the result and sends the applicant to the official page (`governmentPortalUrl`) with instructions; nothing is submitted through the network.\n",
           "enum": [
             "FACILITATED",
             "SELF_SERVICE",
-            "HYBRID"
+            "HYBRID",
+            "EXTERNAL_REDIRECT"
           ],
           "example": "FACILITATED"
         },
@@ -511,6 +617,53 @@
           "format": "uri",
           "description": "Official application portal URL, when one exists.",
           "example": "https://cekbansos.kemensos.go.id"
+        },
+        "channelType": {
+          "type": "string",
+          "description": "Where the applicant applies. ONLINE: on the official web page. OFFLINE: in person at an office or branch. INTERMEDIARY: through a bank, cooperative or similar body listed in `intermediaries`.\n",
+          "enum": [
+            "ONLINE",
+            "OFFLINE",
+            "INTERMEDIARY"
+          ],
+          "example": "INTERMEDIARY"
+        },
+        "intermediaries": {
+          "type": "array",
+          "description": "The bodies the applicant applies through, when channelType is INTERMEDIARY or OFFLINE.",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "name"
+            ],
+            "properties": {
+              "name": {
+                "type": "string",
+                "example": "Bank BRI"
+              },
+              "type": {
+                "type": "string",
+                "enum": [
+                  "BANK",
+                  "COOPERATIVE",
+                  "STATE_ENTERPRISE",
+                  "OTHER"
+                ],
+                "example": "BANK"
+              }
+            }
+          }
+        },
+        "applicationStatus": {
+          "type": "string",
+          "description": "Whether the scheme is taking applications now. A buyer should not offer a CLOSED scheme as available.",
+          "enum": [
+            "OPEN",
+            "CLOSED",
+            "UPCOMING"
+          ],
+          "example": "OPEN"
         },
         "applicationWindow": {
           "type": "string",

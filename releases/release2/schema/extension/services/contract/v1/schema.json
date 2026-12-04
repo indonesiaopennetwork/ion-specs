@@ -34,6 +34,9 @@
       "x-beckn-attaches-to": "Contract.contractAttributes",
       "additionalProperties": true,
       "properties": {
+        "msmeProfile": {
+          "$ref": "#/$defs/MsmeProfile"
+        },
         "caseId": {
           "type": "string",
           "description": "ION network-wide unique case identifier for this application, assigned at confirm.",
@@ -67,6 +70,88 @@
           "format": "date",
           "description": "Earliest date the applicant may reapply, when caseStatus is CLOSED_REJECTED and the scheme has a cooldown.",
           "example": "2027-01-01"
+        }
+      }
+    },
+    "MsmeProfile": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "A business owner's answers for an eligibility check, sent once at contract level in /select. Every field is optional (an unanswered field is \"not known yet\"). It holds NO identifier: no name, phone, NIK, NIB number or address. ownerGender, ownerAge and isLowIncomeHousehold are sensitive; whether they may be asked is for the ION PII register to decide.\n",
+      "properties": {
+        "isIndonesianCitizen": {
+          "type": "boolean"
+        },
+        "businessStatus": {
+          "type": "string",
+          "enum": [
+            "RUNNING",
+            "PLANNING"
+          ]
+        },
+        "monthsRunning": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "licenceType": {
+          "type": "string",
+          "enum": [
+            "NIB",
+            "SKU",
+            "LOCAL_CERT",
+            "NONE"
+          ]
+        },
+        "businessScale": {
+          "type": "string",
+          "enum": [
+            "MICRO",
+            "SMALL",
+            "MEDIUM",
+            "LARGE"
+          ]
+        },
+        "annualTurnoverIdr": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "hasActiveLoan": {
+          "type": "boolean"
+        },
+        "receivesKur": {
+          "type": "boolean"
+        },
+        "isStateEmployee": {
+          "type": "boolean"
+        },
+        "ownerGender": {
+          "type": "string",
+          "enum": [
+            "FEMALE",
+            "MALE"
+          ]
+        },
+        "ownerAge": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "isLowIncomeHousehold": {
+          "type": "boolean"
+        },
+        "productCategory": {
+          "type": "string",
+          "enum": [
+            "FOOD_AND_BEVERAGE",
+            "OTHER"
+          ]
+        },
+        "usesHalalProcess": {
+          "type": "boolean"
+        },
+        "holdsHalalCertificate": {
+          "type": "boolean"
+        },
+        "exportsOrPlansToExport": {
+          "type": "boolean"
         }
       }
     },

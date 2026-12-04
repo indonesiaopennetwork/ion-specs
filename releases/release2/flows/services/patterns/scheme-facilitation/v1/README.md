@@ -51,18 +51,36 @@ example validates against the Release 2 Beckn core API
 (`schema/core/api/v2.0.0/ion-beckn.yaml`) and every `...Attributes` block
 validates against its Services pack.
 
+## Variant: eligibility-check
+
+For an eligibility check without an application, the pattern has a variant
+(`variants` in `pattern.yaml`, examples `select_eligibility_check.json` and
+`on_select_eligibility_check.json`):
+
+- `select` carries a business owner's answers once, in
+  `contractAttributes.msmeProfile`, and one commitment per scheme. No identity
+  (no `nik`, no `fullName`) is sent.
+- `on_select` returns an `eligibilityPreCheck` on each commitment: `LIKELY_ELIGIBLE`,
+  `ELIGIBLE_AFTER_PREREQUISITE` (with `missingPrerequisiteRuleIds`),
+  `LIKELY_INELIGIBLE` (with `failedRuleIds`) or `INSUFFICIENT_DATA` (with
+  `unansweredRuleIds`). No price is quoted.
+- The flow stops there. The scheme's `applicationChannel` (mode `EXTERNAL_REDIRECT`)
+  sends the applicant to the official page. `init`, `confirm`, `status` and `update` are not used.
+
 ## Open points for review
 
-- **Personal data at select.** The pack's `applicantProfile` requires `nik` and
-  `fullName`, and this flow sends the profile at `select` for the pre-check. The
-  Beckn API text says no personal data is shared at `select`. A
-  minimal-profile variant (no direct identifiers until `init`) may be needed.
-- **Business applicants.** The profile is for individual citizens. Schemes for
-  micro and small businesses need business fields (for example NIB, turnover
-  band, sector, worker count).
-- **External redirect.** A scheme that is applied for on a government portal
-  maps to `applicationChannel.applicationMode: SELF_SERVICE` with
-  `governmentPortalUrl`; a dedicated redirect fulfilment type may be clearer.
+- **Personal data at select (full flow).** The pack's `applicantProfile` no longer
+  requires `nik` and `fullName` in the schema; the full-application flow still
+  lists them as required at `select` in `pattern.yaml`. Beckn says no personal
+  data is shared at `select`, so the eligibility-check variant above is the
+  intended route for a pre-check without identity. Whether the full flow should
+  move its identity to `init` is for ION to decide.
+- **Sensitive answers.** `ownerGender`, `ownerAge` and `isLowIncomeHousehold` in
+  `msmeProfile` may be personal data. They need an entry (or a ruling) in ION's PII
+  register before they travel in `select`.
+- **External redirect.** `applicationChannel.applicationMode` now has `EXTERNAL_REDIRECT`
+  (show the result, then send the applicant to `governmentPortalUrl`); the eligibility-check
+  variant uses it.
 - **Naming and category code.** Pack names follow the source pack (`resource`,
   `offer`, ...) rather than Trade's `TradeResource` style, and `SVC-social` may
   need to become a registered category or CRC code.

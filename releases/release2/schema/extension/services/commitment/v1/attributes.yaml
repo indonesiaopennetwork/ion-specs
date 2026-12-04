@@ -72,10 +72,10 @@ components:
         and, where the applicant proceeds, for the government application
         itself. Only the fields relevant to the scheme's declared eligibility
         rules need be populated at /select — full KTP/KK data is collected at
-        /confirm.
-      required:
-        - nik
-        - fullName
+        /confirm. An eligibility check that carries a business profile uses
+        `msmeProfile` (contract level) instead and sends no identity at all.
+      # required: [] — nik and fullName are needed at /init, not at /select; that is set by
+      # network policy (NFH-012), so an eligibility check carries no identity.
       properties:
         nik:
           type: string
@@ -133,13 +133,28 @@ components:
       properties:
         outcome:
           type: string
-          enum: [LIKELY_ELIGIBLE, LIKELY_INELIGIBLE, INSUFFICIENT_DATA]
+          enum: [LIKELY_ELIGIBLE, ELIGIBLE_AFTER_PREREQUISITE, LIKELY_INELIGIBLE, INSUFFICIENT_DATA]
           example: "LIKELY_ELIGIBLE"
         failedRuleIds:
           type: array
           items:
             type: string
           description: ruleId values (from the scheme's Eligibility block) the applicant did not satisfy, if outcome is LIKELY_INELIGIBLE.
+        missingPrerequisiteRuleIds:
+          type: array
+          items:
+            type: string
+          description: ruleId values of PREREQUISITE rules the applicant can still meet first, if outcome is ELIGIBLE_AFTER_PREREQUISITE.
+        unansweredRuleIds:
+          type: array
+          items:
+            type: string
+          description: ruleId values that could not be evaluated because the answer is not known yet (never counted as failed).
+        advisoryRuleIds:
+          type: array
+          items:
+            type: string
+          description: ruleId values of ADVISORY rules, shown to the applicant as notes.
         evaluatedAt:
           type: string
           format: date-time
