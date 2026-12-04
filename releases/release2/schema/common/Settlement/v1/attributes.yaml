@@ -171,7 +171,8 @@ components:
             for the contract, equal to buyerFinderFee.feeAmount on the
             contract's price consideration in force (IONTradeConsideration),
             which sums the offers' fees. Zero when the offers carry no buyer
-            finder fee.
+            finder fee. It corresponds to the allocatedAmount of the BAP's
+            account (allocationFor BAP) in the transaction's IONPayment.
         withholdingAmount:
           allOf:
             - $ref: '#/components/schemas/ReconAmount'
@@ -183,7 +184,8 @@ components:
             - $ref: '#/components/schemas/ReconAmount'
           description: >
             Total refunded to the buyer for this settlement; breakup entries
-            with includedIn REFUND itemize it.
+            with includedIn REFUND itemize it. It corresponds to
+            IONPayment.refund.refundAmount (cumulative) in the transaction.
         netPayable:
           allOf:
             - $ref: '#/components/schemas/ReconAmount'
@@ -192,7 +194,9 @@ components:
             commission − withholdingAmount − refundAmount, plus the
             effectOnNetPayable of each ADDITIONAL breakup entry. The BPP may
             split it among recipients in settlementAccounts; the BAP agrees
-            the total, not the split.
+            the total, not the split. It corresponds to the sum of the
+            allocatedAmount of the accounts with allocationFor BPP in the
+            transaction's IONPayment.
         recoveryAmount:
           allOf:
             - $ref: '#/components/schemas/ReconAmount'

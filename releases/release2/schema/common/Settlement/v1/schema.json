@@ -213,7 +213,7 @@
               "$ref": "#/$defs/ReconAmount"
             }
           ],
-          "description": "The BAP's entitlement: the buyer finder fee the BPP owes the BAP for the contract, equal to buyerFinderFee.feeAmount on the contract's price consideration in force (IONTradeConsideration), which sums the offers' fees. Zero when the offers carry no buyer finder fee.\n"
+          "description": "The BAP's entitlement: the buyer finder fee the BPP owes the BAP for the contract, equal to buyerFinderFee.feeAmount on the contract's price consideration in force (IONTradeConsideration), which sums the offers' fees. Zero when the offers carry no buyer finder fee. It corresponds to the allocatedAmount of the BAP's account (allocationFor BAP) in the transaction's IONPayment.\n"
         },
         "withholdingAmount": {
           "allOf": [
@@ -229,7 +229,7 @@
               "$ref": "#/$defs/ReconAmount"
             }
           ],
-          "description": "Total refunded to the buyer for this settlement; breakup entries with includedIn REFUND itemize it.\n"
+          "description": "Total refunded to the buyer for this settlement; breakup entries with includedIn REFUND itemize it. It corresponds to IONPayment.refund.refundAmount (cumulative) in the transaction.\n"
         },
         "netPayable": {
           "allOf": [
@@ -237,7 +237,7 @@
               "$ref": "#/$defs/ReconAmount"
             }
           ],
-          "description": "The BPP's total entitlement for this settlement: orderAmount − commission − withholdingAmount − refundAmount, plus the effectOnNetPayable of each ADDITIONAL breakup entry. The BPP may split it among recipients in settlementAccounts; the BAP agrees the total, not the split.\n"
+          "description": "The BPP's total entitlement for this settlement: orderAmount − commission − withholdingAmount − refundAmount, plus the effectOnNetPayable of each ADDITIONAL breakup entry. The BPP may split it among recipients in settlementAccounts; the BAP agrees the total, not the split. It corresponds to the sum of the allocatedAmount of the accounts with allocationFor BPP in the transaction's IONPayment.\n"
         },
         "recoveryAmount": {
           "allOf": [

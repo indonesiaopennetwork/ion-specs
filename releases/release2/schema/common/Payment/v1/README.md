@@ -50,6 +50,14 @@ an `allocatedAmount`; a complete BPP split adds up to the BPP allocation.
 `PROVIDER` and `OTHER`. The BAP agrees the BPP's total, not its downstream
 split.
 
+From `on_init` on, the allocations and the refund account for the whole
+payment: the BAP allocation, plus the allocations with `allocationFor: BPP`,
+plus `refund.refundAmount` (0 without a refund) equals `amount`. `amount`
+stays the amount paid after refunds, and `refund.refundAmount` is the total
+refunded so far across every cancellation and return. `amount` is required
+once `status` is `PAID`, `REFUNDED` or `PARTIALLY_REFUNDED`, and `refund` is
+required once it is `REFUNDED` or `PARTIALLY_REFUNDED`.
+
 In Release 2 Trade orders, transaction messages use `IONPayment` from `init`
 on and state the buyer-facing total as `amount`. The separate
 [`IONSettlementReconciliation`](../../Settlement/v1/README.md) object is used
