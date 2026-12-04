@@ -112,6 +112,20 @@ reference to the `IONPayment` definitions. Transaction messages do not carry
 `orderAmount`, `commission`, `netPayable`, `accord`, or other
 reconciliation-only fields.
 
+Each reconciliation figure has a counterpart in the last `IONPayment` the
+transaction carried. A participant computes its figures from the final
+contract state; where they differ from the transaction values, the figures in
+`/reconcile` and `/on_reconcile` are what `accord` or the dispute covers.
+
+| `IONSettlementReconciliation` | `IONPayment` in the transaction |
+|---|---|
+| `orderAmount.value` | `amount` |
+| `refundAmount.value` | `refund.refundAmount` (cumulative), or 0 without a refund |
+| `commission.value` | `allocatedAmount` of the account with `allocationFor: BAP` |
+| `netPayable.value` | Sum of `allocatedAmount` over the accounts with `allocationFor: BPP` |
+| `withholdingAmount.value` | No counterpart: determined at reconciliation |
+| `method`, `paymentRail`, `paymentGatewayProvider`, `methodDetail`, `timing`, `status`, `paidAt`, `gatewayRef`, `collectedBy`, `currency`, `settlementAccounts` | The same fields, by reference to the `IONPayment` definitions |
+
 ## Settlement terms
 
 The terms are not on the settlement object. The seller publishes them with
