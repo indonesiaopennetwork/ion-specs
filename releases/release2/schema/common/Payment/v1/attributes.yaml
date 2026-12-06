@@ -50,12 +50,26 @@ components:
         - if:
             properties:
               status:
-                const: REFUNDED
+                enum:
+                - REFUNDED
+                - PARTIALLY_REFUNDED
             required:
             - status
           then:
             required:
             - refund
+        - if:
+            properties:
+              status:
+                enum:
+                - PAID
+                - REFUNDED
+                - PARTIALLY_REFUNDED
+            required:
+            - status
+          then:
+            required:
+            - amount
       title: Payment Declaration
       description: 'Contents of a Beckn Settlement''s settlementAttributes bag for a buyer-facing payment event.
         Binds a payment method to a transaction and carries method-specific instrument details in methodDetail.
@@ -109,8 +123,12 @@ components:
           - PARTIALLY_REFUNDED
         amount:
           type: number
-          description: Payment amount in IDR
-          x-ion-condition: Required when payment is confirmed
+          description: >
+            Gross payment amount in IDR: the quoted amount while PENDING, the
+            amount paid once PAID. It stays the amount paid after refunds;
+            refund.refundAmount carries what has been returned. In
+            reconciliation it is IONSettlementReconciliation.orderAmount.value.
+          x-ion-condition: Required when status is PAID, REFUNDED or PARTIALLY_REFUNDED
         currency:
           type: string
           const: IDR
@@ -194,12 +212,18 @@ components:
           type: array
           description: >
             Bank accounts that receive this contract's settlement payout. The
-            BAP declares its account (for the commission) in init; the BPP
-            declares its account (for the order proceeds) in on_init and
-            echoes the BAP's. The BPP may add the accounts of the sellers,
-            logistics providers and other recipients it splits its share
-            among (SettlementAccount.allocatedAmount). Reconciliation passes
-            them to SEAM, which verifies them before any payout.
+            BAP declares its account in init with allocationFor BAP and the
+            commission as allocatedAmount; the BPP declares its account in
+            on_init with allocationFor BPP and the remainder as
+            allocatedAmount, and echoes the BAP's. The BPP may add the
+            accounts of sellers, logistics providers and other recipients it
+            splits its share among. From on_init on, the allocations and the
+            refund account for the whole payment: the BAP allocation, plus
+            the allocations with allocationFor BPP, plus refund.refundAmount
+            (0 when there is no refund) equals amount. Reconciliation passes the accounts to
+            SEAM, which verifies them before any payout; there the BAP's
+            allocatedAmount corresponds to commission and the BPP-side
+            allocations add up to netPayable.
           items:
             $ref: '#/components/schemas/SettlementAccount'
       # ION network mandatory: Payment settlement fields required for BI regulatory compliance
@@ -604,7 +628,11 @@ components:
       properties:
         refundAmount:
           type: number
-          description: Refunded amount in IDR
+          description: >
+            Total amount refunded to the buyer from this payment so far, in
+            IDR: cumulative across every cancellation and return, not only the
+            latest one. In reconciliation it is
+            IONSettlementReconciliation.refundAmount.value.
         refundReason:
           type: string
           enum:

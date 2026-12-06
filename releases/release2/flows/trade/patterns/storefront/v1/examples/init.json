@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "description": "Storefront init \u2014 BAP provides delivery address and payment method. QRIS payment, delivery to South Jakarta. The payment settlement is the order's IONSettlementReconciliation: the BAP proposes a 3% finder fee on the item total, declares its own payout account for it, and estimates the figures on the on_select quote.",
+    "description": "Storefront init \u2014 BAP provides delivery address and payment method. QRIS payment, delivery to South Jakarta. The settlement carries the order's IONPayment declaration: the BAP selects QRIS, declares the amount and its payout account, and leaves the payment pending until confirmation.",
     "pattern": "storefront",
     "step": "init",
     "sent_by": "BAP",
@@ -14,7 +14,7 @@
       "schema/extension/trade/TradeCommitment/v1",
       "schema/extension/trade/TradeConsideration/v1",
       "schema/extension/trade/TradePerformance/v1",
-      "schema/common/Settlement/v1"
+      "schema/common/Payment/v1"
     ]
   },
   "context": {
@@ -275,32 +275,20 @@
           "considerationId": "CONSID-001",
           "status": "DRAFT",
           "settlementAttributes": {
-            "@context": "https://schema.ion.id/release2/schema/common/Settlement/v1/context.jsonld",
-            "@type": "ion:IONSettlementReconciliation",
+            "@context": "https://schema.ion.id/release2/schema/common/Payment/v1/context.jsonld",
+            "@type": "ion:IONPayment",
             "method": "QRIS",
             "paymentRail": "QRIS",
             "collectedBy": "BAP",
             "timing": "ON_ORDER",
             "status": "PENDING",
             "currency": "IDR",
-            "orderAmount": {
-              "value": 98790
-            },
-            "commission": {
-              "value": 2670
-            },
-            "withholdingAmount": {
-              "value": 0
-            },
-            "refundAmount": {
-              "value": 0
-            },
-            "netPayable": {
-              "value": 96120
-            },
+            "amount": 98790,
             "settlementAccounts": [
               {
                 "holderRole": "BAP",
+                "allocationFor": "BAP",
+                "allocatedAmount": 2670,
                 "bankCode": "MANDIRI",
                 "accountNumber": "1370098765432",
                 "accountName": "PT Buyer App Indonesia"

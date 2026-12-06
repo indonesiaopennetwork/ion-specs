@@ -36,20 +36,26 @@ The BPP states the order's total buyer finder fee on the contract's price
 consideration
 ([`IONTradeConsideration`](../../../../../schema/extension/trade/TradeConsideration/v1/README.md)
 `buyerFinderFee.feeAmount`, the sum over the offers ordered) from `on_select`
-on; the settlement's `commission` equals it. The order's payment settlement is one
-[`IONSettlementReconciliation`](../../../../../schema/common/Settlement/v1/README.md)
-object from `init` to reconciliation. It carries the payment, the payout
-accounts, and the figures:
+on. Transaction messages carry an
+[`IONPayment`](../../../../../schema/common/Payment/v1/README.md) declaration
+in `Settlement.settlementAttributes`:
 
 | Step | Sender | Carries |
 |---|---|---|
-| `init` | BAP | The payment method, `status: PENDING`, the BAP's `settlementAccounts` entry for the commission, and figures estimated on the `on_select` quote |
-| `on_init` | BPP | The buyer finder fee `feeAmount` on the final price consideration, the figures on that price, the QRIS `methodDetail`, and the BPP's `settlementAccounts` entry next to the BAP's |
-| `confirm`, `on_confirm` | BAP, BPP | `status: PAID`, `paidAt`, `gatewayRef`, and `orderAmount` as the amount paid, with both accounts |
+| `init` | BAP | The payment method, quoted `amount`, `status: PENDING`, and the BAP account with `allocationFor: BAP` and `allocatedAmount: 2670` |
+| `on_init` | BPP | The final `amount`, QRIS `methodDetail`, the echoed BAP allocation, and the BPP account with `allocationFor: BPP` and `allocatedAmount: 96120` |
+| `confirm`, `on_confirm` | BAP, BPP | `status: PAID`, `paidAt`, `gatewayRef`, the amount paid, and both account allocations |
+
+The account allocations make the intended payout split explicit in the
+transaction: `2670 + 96120 = 98790`. The BAP allocation equals the contract
+consideration's `buyerFinderFee.feeAmount`; the BPP receives the remainder.
 
 The buyer's QRIS payment is held at the PJP, not in either participant's
-account. After delivery and the agreed one-day window, the BPP sends
-[`reconcile.json`](examples/reconcile.json) with its figures:
+account. Transaction messages do not carry participant entitlement arithmetic.
+After delivery and the agreed one-day window, the BPP sends
+[`reconcile.json`](examples/reconcile.json) with an
+[`IONSettlementReconciliation`](../../../../../schema/common/Settlement/v1/README.md)
+snapshot containing its figures:
 order 98790, a 3% commission of 2670 on the 89000 item total, and BPP proceeds
 of 96120. The BAP answers with
 [`on_reconcile.json`](examples/on_reconcile.json) and

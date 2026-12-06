@@ -123,7 +123,8 @@ request.
 
 Payload transformation removes `senderId`, `receiverId`, and `domain` only from
 `context`. For `catalog/publish`, each entry in the required
-`message.catalogs` array receives `{{bpp_id}}` and `{{bpp_uri}}` placeholders.
-Generation fails with an actionable error when that action does not contain an
-array of catalog objects, rather than emitting a collection that cannot apply
-the required participant substitution.
+`message.catalogs` array receives `{{bpp_id}}` and `{{bpp_uri}}` placeholders,
+and each entry in the optional `message.publishDirectives` array receives
+`["{{networkId}}"]` as its `visibleTo` value. Generation fails with an
+actionable error when either present collection is not an array of objects,
+rather than emitting a collection that cannot apply the required substitutions.

@@ -169,11 +169,11 @@ module IonPostman
       context.delete("receiverId")
       context.delete("domain")
       context["transactionId"] = action == "discover" ? "{{$guid}}" : "{{transaction_id}}"
-      replace_catalog_participant!(transformed) if action == "catalog/publish"
+      transform_catalog_publish!(transformed) if action == "catalog/publish"
       transformed
     end
 
-    def self.replace_catalog_participant!(payload)
+    def self.transform_catalog_publish!(payload)
       catalogs = payload.dig("message", "catalogs")
       unless catalogs.is_a?(Array) && catalogs.all? { |catalog| catalog.is_a?(Hash) }
         raise Error, "catalog/publish message.catalogs must be an array of objects"
@@ -183,8 +183,17 @@ module IonPostman
         catalog["bppId"] = "{{bpp_id}}"
         catalog["bppUri"] = "{{bpp_uri}}"
       end
+
+      publish_directives = payload.dig("message", "publishDirectives")
+      return if publish_directives.nil?
+
+      unless publish_directives.is_a?(Array) && publish_directives.all? { |directive| directive.is_a?(Hash) }
+        raise Error, "catalog/publish message.publishDirectives must be an array of objects"
+      end
+
+      publish_directives.each { |directive| directive["visibleTo"] = ["{{networkId}}"] }
     end
-    private_class_method :replace_catalog_participant!
+    private_class_method :transform_catalog_publish!
 
     def self.without_metadata(value)
       case value
