@@ -75,6 +75,23 @@ flow_documents.each do |path, document|
 end
 
 reconciliation_actions = %w[reconcile on_reconcile]
+# True when any consideration in the message states a non-zero buyer finder fee.
+commission_stated = nil
+commission_stated = lambda do |value|
+  case value
+  when Hash
+    fee = value["buyerFinderFee"]
+    if fee.is_a?(Hash) && [fee["feeAmount"], fee["feeValue"]].any? { |v| v.is_a?(Numeric) && v.positive? }
+      true
+    else
+      value.each_value.any? { |child| commission_stated.call(child) }
+    end
+  when Array
+    value.any? { |child| commission_stated.call(child) }
+  else
+    false
+  end
+end
 flow_documents.each do |path, document|
   next unless File.extname(path) == ".json" && document.is_a?(Hash)
 
@@ -96,17 +113,35 @@ flow_documents.each do |path, document|
                   "not #{attributes['@type'].inspect}"
       end
       if attributes.is_a?(Hash) && attributes["@type"] == "ion:IONPayment"
-        accounts = Array(attributes["settlementAccounts"])
-        required_roles = action == "init" ? %w[BAP] : %w[BAP BPP]
+        accounts = Array(attributes["settlementAccounts"]).select { |entry| entry.is_a?(Hash) }
+        # The BAP account is required only when the offers carry a buyer finder
+        # fee (pattern.yaml conditionalFields); once present it must be allocated.
+        bap_required = commission_stated.call(document) ||
+                       accounts.any? { |entry| entry["holderRole"] == "BAP" }
+        required_roles = []
+        required_roles << "BAP" if bap_required
+        required_roles << "BPP" unless action == "init"
         required_roles.each do |role|
-          account = accounts.find { |entry| entry.is_a?(Hash) && entry["holderRole"] == role }
+          account = accounts.find { |entry| entry["holderRole"] == role }
           unless account && account["allocationFor"] == role && account["allocatedAmount"].is_a?(Numeric)
             errors << "#{relative.call(path)}: #{action} IONPayment must carry the #{role} " \
                       "settlement account with allocationFor #{role} and numeric allocatedAmount"
           end
         end
-        if action == "init" && accounts.any? { |entry| entry.is_a?(Hash) && entry["holderRole"] == "BPP" }
+        if action == "init" && accounts.any? { |entry| entry["holderRole"] == "BPP" }
           errors << "#{relative.call(path)}: init must not carry the BPP settlement account before on_init"
+        end
+        # From on_init on: BAP allocation + BPP-side allocations + refund = amount.
+        allocated = accounts.select { |entry| %w[BAP BPP].include?(entry["allocationFor"]) }
+        amount = attributes["amount"]
+        refund = attributes.dig("refund", "refundAmount") || 0
+        if action != "init" && amount.is_a?(Numeric) && refund.is_a?(Numeric) && !allocated.empty? &&
+           allocated.all? { |entry| entry["allocatedAmount"].is_a?(Numeric) }
+          total = allocated.sum { |entry| entry["allocatedAmount"] } + refund
+          if (total - amount).abs > 0.005
+            errors << "#{relative.call(path)}: #{action} IONPayment allocations plus refund.refundAmount " \
+                      "(#{total}) must equal amount (#{amount})"
+          end
         end
       end
       value.each_value { |child| inspect_settlements.call(child) }

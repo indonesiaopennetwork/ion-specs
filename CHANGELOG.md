@@ -3,8 +3,31 @@
 ## Release 2 — Draft (21 November 2026)
 
 Release 2 was opened from the published Release 1 baseline. It is mutable,
-unchannelled, and uses the `https://schema.ion.id/release2/` namespace. No
-post-Release-1 normative changes are included yet.
+unchannelled, and uses the `https://schema.ion.id/release2/` namespace.
+
+### IONPayment in Trade transactions
+
+- Trade transaction messages (`init` through `on_cancel` and `on_update`) carry
+  `IONPayment` (`common/Payment/v1`) in `Settlement.settlementAttributes`;
+  `IONSettlementReconciliation` (`common/Settlement/v1`) is used only in
+  `/reconcile` and `/on_reconcile`. Release 1 implementations that send
+  `IONSettlementReconciliation` in transaction messages fail Release 2
+  validation.
+- The intended payout split moves to `settlementAccounts[].allocationFor` and
+  `allocatedAmount`; from `on_init` on, the BAP and BPP allocations plus
+  `refund.refundAmount` equal `amount`. Cancellations record the cumulative
+  refund in `IONPayment.refund` with status `REFUNDED` or
+  `PARTIALLY_REFUNDED`.
+- `IONPayment` now requires `amount` once `status` is `PAID`, `REFUNDED` or
+  `PARTIALLY_REFUNDED`, and `refund` once it is `REFUNDED` or
+  `PARTIALLY_REFUNDED`.
+- `common/Payment/v1/schema.json` is regenerated from `attributes.yaml`: its
+  definitions are under `$defs` with the root `$ref` pointing to
+  `#/$defs/IONPayment` (title `Payment Declaration`), instead of a top-level
+  `PaymentDeclaration` object. Tools that addressed the old top-level
+  `properties` must follow the `$ref`.
+- The Settlement pack README maps each reconciliation figure to its
+  `IONPayment` counterpart.
 
 ## Release 1 — Published (21 November 2026)
 

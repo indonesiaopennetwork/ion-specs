@@ -59,11 +59,50 @@ class ValidateTradeConnectionsTest < Minitest::Test
   def test_transaction_payment_requires_lifecycle_account_allocations
     Dir.mktmpdir do |root|
       build_release(root)
-      write_example(root, "init", "ion:IONPayment", accounts: [])
+      write_example(root, "init", "ion:IONPayment", accounts: [], commission: 2670)
 
       output, status = Open3.capture2e("ruby", SCRIPT, root)
       refute status.success?
       assert_includes output, "init IONPayment must carry the BAP settlement account"
+    end
+  end
+
+  def test_init_without_commission_does_not_require_bap_account
+    Dir.mktmpdir do |root|
+      build_release(root)
+      write_example(root, "init", "ion:IONPayment", accounts: [])
+
+      output, status = Open3.capture2e("ruby", SCRIPT, root)
+      assert status.success?, output
+    end
+  end
+
+  def test_allocations_and_refund_must_add_up_to_amount
+    Dir.mktmpdir do |root|
+      build_release(root)
+      accounts = [
+        { "holderRole" => "BAP", "allocationFor" => "BAP", "allocatedAmount" => 4500 },
+        { "holderRole" => "BPP", "allocationFor" => "BPP", "allocatedAmount" => 172_000 }
+      ]
+      write_example(root, "on_cancel", "ion:IONPayment", accounts: accounts, amount: 232_000, refund: 55_000)
+
+      output, status = Open3.capture2e("ruby", SCRIPT, root)
+      refute status.success?
+      assert_includes output, "allocations plus refund.refundAmount (231500) must equal amount (232000)"
+    end
+  end
+
+  def test_allocations_and_refund_that_add_up_pass
+    Dir.mktmpdir do |root|
+      build_release(root)
+      accounts = [
+        { "holderRole" => "BAP", "allocationFor" => "BAP", "allocatedAmount" => 4500 },
+        { "holderRole" => "BPP", "allocationFor" => "BPP", "allocatedAmount" => 172_000 }
+      ]
+      write_example(root, "on_cancel", "ion:IONPayment", accounts: accounts, amount: 232_000, refund: 55_500)
+
+      output, status = Open3.capture2e("ruby", SCRIPT, root)
+      assert status.success?, output
     end
   end
 
@@ -91,7 +130,7 @@ class ValidateTradeConnectionsTest < Minitest::Test
     File.write(File.join(directory, "pattern.yaml"), pattern.to_yaml)
   end
 
-  def write_example(root, action, extension_type, accounts: nil)
+  def write_example(root, action, extension_type, accounts: nil, commission: nil, amount: nil, refund: nil)
     directory = File.join(root, "flows/trade/patterns/sample/v1/examples")
     FileUtils.mkdir_p(directory)
     if accounts.nil? && extension_type == "ion:IONPayment"
@@ -102,15 +141,21 @@ class ValidateTradeConnectionsTest < Minitest::Test
     end
     settlement_attributes = { "@type" => extension_type }
     settlement_attributes["settlementAccounts"] = accounts unless accounts.nil?
+    settlement_attributes["amount"] = amount unless amount.nil?
+    settlement_attributes["refund"] = { "refundAmount" => refund } unless refund.nil?
+    contract = {
+      "settlements" => [
+        { "settlementAttributes" => settlement_attributes }
+      ]
+    }
+    unless commission.nil?
+      contract["consideration"] = [
+        { "considerationAttributes" => { "buyerFinderFee" => { "feeAmount" => commission } } }
+      ]
+    end
     example = {
       "context" => { "action" => action },
-      "message" => {
-        "contract" => {
-          "settlements" => [
-            { "settlementAttributes" => settlement_attributes }
-          ]
-        }
-      }
+      "message" => { "contract" => contract }
     }
     File.write(File.join(directory, "#{action}.json"), JSON.pretty_generate(example))
   end
