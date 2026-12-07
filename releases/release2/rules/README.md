@@ -7,7 +7,7 @@ business rules evaluated by the ONIX OPA Policy Checker. It is distinct from
 the independently governed shared policy terms under the repository root
 `policies/` directory.
 
-The current vertical slice contains six active business rules. Inputs to which
+The current vertical slice contains nine active business rules. Inputs to which
 none applies still return a valid result with an empty violation array.
 
 ## Public contract
@@ -32,7 +32,7 @@ rules/
     logistics/             Logistics rules
   tests/                   Rego unit tests and full-envelope smoke inputs
   data/data.json           Generated normative runtime data
-  registry.json            Generated six-rule inventory
+  registry.json            Generated nine-rule inventory
   bundles/                 Canonical signed bundle and public key
 ```
 
@@ -55,11 +55,12 @@ direct ONIX `type: bundle` configuration.
 | `ION-R2-TRD-0005` | Optional external categorisation uses an approved Release 2 taxonomy reference. | `catalog/publish`, `on_discover` | `schema/extension/trade/TradeResource/v1/attributes.yaml` |
 | `ION-R2-TRD-0006` | Discovery filter values match their Resource paths and related-product hints do not self-reference. | `catalog/publish`, `on_discover` | `schema/extension/trade/TradeResource/v1/attributes.yaml` |
 | `ION-R2-TRD-0007` | Discovery tags are unique registered TAG policies with ordered, policy-bounded validity periods. | `catalog/publish`, `on_discover` | `schema/extension/trade/TradeResource/v1/attributes.yaml` |
+| `ION-R2-TRD-0008` | Bundle coverage matches unique grouped mechanics components, and grouped mechanics do not conflict with deprecated flat promotion fields. | `catalog/publish`, `on_discover` | `schema/extension/trade/TradeOffer/v1/attributes.yaml` |
 
 These are cross-field, action-gated requirements. Their target fields remain
 optional in JSON Schema by design, so no schema constraint was removed or
 weakened. Both valid and deliberately rule-invalid attribute objects pass their
-Release 2 packs before Rego is evaluated. All seven Trade rules use
+Release 2 packs before Rego is evaluated. All eight Trade rules use
 `POL_ELIGIBILITY_NOT_MET`: the message is structurally valid but does not meet
 an activated ION network-policy precondition.
 

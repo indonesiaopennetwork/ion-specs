@@ -1,0 +1,20 @@
+{
+  "@context": "https://schema.ion.id/release2/schema/extension/trade/TradeOffer/v1/context.jsonld",
+  "@type": "ion:IONTradeOffer",
+  "offerType": "CASHBACK",
+  "price": {
+    "currency": "IDR",
+    "value": 250000,
+    "components": [
+      {"type": "UNIT", "currency": "IDR", "value": 250000}
+    ]
+  },
+  "mechanics": {
+    "cashback": {
+      "benefit": {"type": "PERCENT", "value": 10, "cap": 30000},
+      "creditedAs": "WALLET",
+      "creditedAfter": "P7D",
+      "fundedBy": "MARKETPLACE"
+    }
+  }
+}

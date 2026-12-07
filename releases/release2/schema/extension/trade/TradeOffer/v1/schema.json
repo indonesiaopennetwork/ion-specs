@@ -3,6 +3,340 @@
   "$id": "https://schema.ion.id/release2/schema/extension/trade/TradeOffer/v1",
   "$ref": "#/$defs/IONTradeOffer",
   "$defs": {
+    "DiscountValue": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "value"
+      ],
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": [
+            "PERCENT",
+            "AMOUNT"
+          ]
+        },
+        "value": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "cap": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "Maximum monetary benefit in the Offer price currency. Applicable only to PERCENT."
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "PERCENT"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "properties": {
+              "value": {
+                "maximum": 100
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "AMOUNT"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "not": {
+              "required": [
+                "cap"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "DiscountMechanics": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "discount",
+        "appliesTo"
+      ],
+      "properties": {
+        "discount": {
+          "$ref": "#/$defs/DiscountValue"
+        },
+        "appliesTo": {
+          "type": "string",
+          "enum": [
+            "ITEM",
+            "BASKET"
+          ],
+          "description": "ITEM is already reflected in the Offer price and must not be applied again. BASKET is evaluated against the transaction basket.\n"
+        },
+        "minBasketAmount": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "Minimum basket value in the Offer price currency."
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "appliesTo": {
+                "const": "BASKET"
+              }
+            },
+            "required": [
+              "appliesTo"
+            ]
+          },
+          "then": {
+            "required": [
+              "minBasketAmount"
+            ]
+          }
+        }
+      ]
+    },
+    "BuyXGetYMechanics": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "buyQuantity",
+        "getQuantity",
+        "rewardScope",
+        "rewardDiscount"
+      ],
+      "properties": {
+        "buyQuantity": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "getQuantity": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "rewardScope": {
+          "type": "string",
+          "enum": [
+            "SAME_RESOURCE",
+            "SAME_FAMILY",
+            "LIST"
+          ]
+        },
+        "rewardResourceIds": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "rewardDiscount": {
+          "$ref": "#/$defs/DiscountValue"
+        },
+        "maxApplicationsPerOrder": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "rewardScope": {
+                "const": "LIST"
+              }
+            },
+            "required": [
+              "rewardScope"
+            ]
+          },
+          "then": {
+            "required": [
+              "rewardResourceIds"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "rewardScope": {
+                "enum": [
+                  "SAME_RESOURCE",
+                  "SAME_FAMILY"
+                ]
+              }
+            },
+            "required": [
+              "rewardScope"
+            ]
+          },
+          "then": {
+            "not": {
+              "required": [
+                "rewardResourceIds"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "BundleMechanics": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "components"
+      ],
+      "properties": {
+        "components": {
+          "type": "array",
+          "minItems": 2,
+          "uniqueItems": true,
+          "description": "Resources and quantities included in the bundle. The bundle selling price is the inherited Offer price; it is not duplicated here.\n",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "resourceId",
+              "quantity"
+            ],
+            "properties": {
+              "resourceId": {
+                "type": "string",
+                "minLength": 1
+              },
+              "quantity": {
+                "type": "integer",
+                "minimum": 1
+              }
+            }
+          }
+        }
+      }
+    },
+    "CashbackMechanics": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "benefit",
+        "creditedAs",
+        "creditedAfter",
+        "fundedBy"
+      ],
+      "properties": {
+        "benefit": {
+          "$ref": "#/$defs/DiscountValue"
+        },
+        "creditedAs": {
+          "type": "string",
+          "enum": [
+            "WALLET",
+            "STORE_CREDIT",
+            "POINTS",
+            "PAYMENT_PARTNER"
+          ]
+        },
+        "creditedAfter": {
+          "type": "string",
+          "format": "duration"
+        },
+        "fundedBy": {
+          "type": "string",
+          "enum": [
+            "SELLER",
+            "MARKETPLACE",
+            "SHARED",
+            "PAYMENT_PARTNER"
+          ]
+        }
+      }
+    },
+    "VoucherMechanics": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "code",
+        "discount"
+      ],
+      "properties": {
+        "code": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "discount": {
+          "$ref": "#/$defs/DiscountValue"
+        },
+        "minBasketAmount": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "Optional minimum basket value in the Offer price currency."
+        }
+      }
+    },
+    "FreeDeliveryMechanics": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "minBasketAmount"
+      ],
+      "properties": {
+        "minBasketAmount": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "Minimum basket value in the Offer price currency."
+        },
+        "maxDiscountAmount": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "Maximum delivery subsidy in the Offer price currency."
+        }
+      }
+    },
+    "PromotionMechanics": {
+      "type": "object",
+      "additionalProperties": false,
+      "minProperties": 1,
+      "maxProperties": 1,
+      "properties": {
+        "discount": {
+          "$ref": "#/$defs/DiscountMechanics"
+        },
+        "buyXGetY": {
+          "$ref": "#/$defs/BuyXGetYMechanics"
+        },
+        "bundle": {
+          "$ref": "#/$defs/BundleMechanics"
+        },
+        "cashback": {
+          "$ref": "#/$defs/CashbackMechanics"
+        },
+        "voucher": {
+          "$ref": "#/$defs/VoucherMechanics"
+        },
+        "freeDelivery": {
+          "$ref": "#/$defs/FreeDeliveryMechanics"
+        }
+      }
+    },
     "IONTradeOffer": {
       "type": "object",
       "title": "IONTradeOffer",
@@ -158,6 +492,187 @@
               }
             }
           }
+        },
+        {
+          "if": {
+            "required": [
+              "mechanics"
+            ]
+          },
+          "then": {
+            "required": [
+              "offerType"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "offerType": {
+                "enum": [
+                  "DISCOUNT",
+                  "FLASH_SALE"
+                ]
+              }
+            },
+            "required": [
+              "offerType"
+            ]
+          },
+          "then": {
+            "required": [
+              "mechanics"
+            ],
+            "properties": {
+              "mechanics": {
+                "required": [
+                  "discount"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "offerType": {
+                "const": "BUY_X_GET_Y"
+              }
+            },
+            "required": [
+              "offerType"
+            ]
+          },
+          "then": {
+            "required": [
+              "mechanics"
+            ],
+            "properties": {
+              "mechanics": {
+                "required": [
+                  "buyXGetY"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "offerType": {
+                "const": "BUNDLE"
+              }
+            },
+            "required": [
+              "offerType"
+            ]
+          },
+          "then": {
+            "required": [
+              "mechanics"
+            ],
+            "properties": {
+              "mechanics": {
+                "required": [
+                  "bundle"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "offerType": {
+                "const": "CASHBACK"
+              }
+            },
+            "required": [
+              "offerType"
+            ]
+          },
+          "then": {
+            "required": [
+              "mechanics"
+            ],
+            "properties": {
+              "mechanics": {
+                "required": [
+                  "cashback"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "offerType": {
+                "const": "VOUCHER"
+              }
+            },
+            "required": [
+              "offerType"
+            ]
+          },
+          "then": {
+            "required": [
+              "mechanics"
+            ],
+            "properties": {
+              "mechanics": {
+                "required": [
+                  "voucher"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "offerType": {
+                "const": "FREE_DELIVERY"
+              }
+            },
+            "required": [
+              "offerType"
+            ]
+          },
+          "then": {
+            "required": [
+              "mechanics"
+            ],
+            "properties": {
+              "mechanics": {
+                "required": [
+                  "freeDelivery"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "offerType": {
+                "enum": [
+                  "LIST_PRICE",
+                  "AUCTION"
+                ]
+              }
+            },
+            "required": [
+              "offerType"
+            ]
+          },
+          "then": {
+            "not": {
+              "required": [
+                "mechanics"
+              ]
+            }
+          }
         }
       ],
       "properties": {
@@ -169,6 +684,10 @@
           ],
           "description": "Optional Network Participant-defined offer attributes. The nested Attributes object supplies its own @context and @type, separating NP vocabulary from ION-defined offer properties. ONIX treats the remaining content as opaque unless validation for that NP context and type is configured explicitly.\n",
           "x-ion-onix-validation": "configured-only"
+        },
+        "mechanics": {
+          "$ref": "#/$defs/PromotionMechanics",
+          "description": "Structured promotion conditions selected by offerType. Exactly one named mechanics group is present. Offer price, validity, covered resourceIds, and stacking rules remain in their existing fields.\n"
         },
         "policies": {
           "allOf": [
@@ -440,17 +959,20 @@
         },
         "minBasketAmount": {
           "type": "number",
-          "description": "Minimum basket value in IDR for offer to be valid.",
+          "deprecated": true,
+          "description": "Legacy draft field. New promotion Offers use the corresponding mechanics group.",
           "example": 50000
         },
         "maxDiscountAmount": {
           "type": "number",
-          "description": "Maximum discount cap in IDR for percentage offers.",
+          "deprecated": true,
+          "description": "Legacy draft field. New promotion Offers use the corresponding mechanics group.",
           "example": 20000
         },
         "voucherCode": {
           "type": "string",
-          "description": "Voucher or promo code to activate offer.",
+          "deprecated": true,
+          "description": "Legacy draft field. New VOUCHER Offers use mechanics.voucher.code.",
           "example": "HEMAT50"
         },
         "usageLimitPerUser": {

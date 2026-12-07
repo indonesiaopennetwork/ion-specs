@@ -1,0 +1,22 @@
+{
+  "@context": "https://schema.ion.id/release2/schema/extension/trade/TradeOffer/v1/context.jsonld",
+  "@type": "ion:IONTradeOffer",
+  "offerType": "BUY_X_GET_Y",
+  "price": {
+    "currency": "IDR",
+    "value": 50000,
+    "components": [
+      {"type": "UNIT", "currency": "IDR", "value": 50000}
+    ]
+  },
+  "mechanics": {
+    "buyXGetY": {
+      "buyQuantity": 2,
+      "getQuantity": 1,
+      "rewardScope": "LIST",
+      "rewardResourceIds": ["RESOURCE-TEA-LEMON-500ML", "RESOURCE-TEA-PEACH-500ML"],
+      "rewardDiscount": {"type": "PERCENT", "value": 100, "cap": 25000},
+      "maxApplicationsPerOrder": 2
+    }
+  }
+}

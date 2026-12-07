@@ -3,7 +3,7 @@
   "schemaVersion": 1,
   "release": 2,
   "publicQuery": "data.ion.release2.result",
-  "count": 8,
+  "count": 9,
   "rules": [
     {
       "id": "ION-R2-COM-0001",
@@ -300,6 +300,45 @@
       ],
       "dataPaths": [
         "data.ion.release2.tag_registry"
+      ],
+      "status": "active"
+    },
+    {
+      "id": "ION-R2-TRD-0008",
+      "title": "Trade Offer grouped promotion mechanics are internally consistent",
+      "description": "Requires BUNDLE resourceIds to match unique mechanics component IDs and prevents legacy flat promotion fields from being combined with grouped mechanics.",
+      "sector": "trade",
+      "actions": [
+        "catalog/publish",
+        "on_discover"
+      ],
+      "package": "ion.release2.trade.offer_mechanics",
+      "ruleName": "violations",
+      "sourceModule": "rules/rego/ion/release2/trade/offer_mechanics.rego",
+      "errorCode": "POL_ELIGIBILITY_NOT_MET",
+      "schemaPaths": [
+        "schema/extension/trade/TradeOffer/v1/attributes.yaml"
+      ],
+      "flowPaths": [
+        "flows/trade/patterns/business-procurement/v1/pattern.yaml",
+        "flows/trade/patterns/digital-goods/v1/pattern.yaml",
+        "flows/trade/patterns/live-commerce/v1/pattern.yaml",
+        "flows/trade/patterns/made-to-order/v1/pattern.yaml",
+        "flows/trade/patterns/marketplace-inhouse/v1/pattern.yaml",
+        "flows/trade/patterns/marketplace-listed/v1/pattern.yaml",
+        "flows/trade/patterns/storefront/v1/pattern.yaml"
+      ],
+      "errorPaths": [
+        "errors/trade.yaml"
+      ],
+      "policyIris": [
+
+      ],
+      "configKeys": [
+
+      ],
+      "dataPaths": [
+
       ],
       "status": "active"
     }

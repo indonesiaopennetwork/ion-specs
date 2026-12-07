@@ -103,7 +103,7 @@ nine included or scoped variant families, and the shared
 
 ### Errors and policies
 
-[`errors/`](errors/) contains 13 Trade errors and 30 Logistics errors.
+[`errors/`](errors/) contains 14 Trade errors and 30 Logistics errors.
 `trade.yaml` and `logistics.yaml` are the authoritative sector sources;
 `registry.json` is their generated combined index.
 
@@ -117,8 +117,8 @@ shared registry published at
 [`rules/`](rules/) contains the Release 2 scaffold for ION-authored Rego
 business rules that depend on this release's message, schema, and flow
 contracts. Its stable public query is `data.ion.release2.result`. The current
-vertical slice enforces one common payment condition and five Trade conditions,
-including external taxonomy registration. Its generated registry and canonical signed draft bundle are
+vertical slice enforces one common payment condition and eight Trade conditions,
+including promotion-mechanics consistency. Its generated registry and canonical signed draft bundle are
 freshness-checked; broader sector coverage and publication readiness are later
 phases. The optional direct ONIX integration has been proven against a pinned
 ONIX revision. Operators can follow the

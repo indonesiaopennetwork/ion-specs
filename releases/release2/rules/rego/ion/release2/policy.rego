@@ -1,6 +1,7 @@
 package ion.release2
 
 import data.ion.release2.common.payment
+import data.ion.release2.trade.offer_mechanics
 import data.ion.release2.trade.offer_price
 import data.ion.release2.trade.provider
 import data.ion.release2.trade.resource_categorisation
@@ -15,6 +16,10 @@ violations contains violation if {
 
 violations contains violation if {
 	some violation in offer_price.violations
+}
+
+violations contains violation if {
+	some violation in offer_mechanics.violations
 }
 
 violations contains violation if {
