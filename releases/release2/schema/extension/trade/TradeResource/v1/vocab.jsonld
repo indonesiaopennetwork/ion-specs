@@ -877,6 +877,54 @@
       "@type": "rdf:Property",
       "rdfs:label": "substitutionAllowed",
       "rdfs:comment": "The seller may substitute an equivalent item if this one runs out."
+    },
+    {
+      "@id": "ion:resourceStructure",
+      "@type": "rdf:Property",
+      "rdfs:label": "resourceStructure",
+      "rdfs:comment": "How this sellable resource is structured. PLAIN is one SKU without selectable SKU variants. VARIANT is one concrete SKU in a family of selectable combinations. WITH_EXTRAS and COMPOSED use Offer customization groups for optional or required add-ons. BUNDLE covers several component resources sold together."
+    },
+    {
+      "@id": "ion:resourceTangibility",
+      "@type": "rdf:Property",
+      "rdfs:label": "resourceTangibility",
+      "rdfs:comment": "Whether fulfilment transfers a physical good or one of the supported forms of digital value. This is independent of resourceStructure: a physical or digital resource may itself be a VARIANT SKU."
+    },
+    {
+      "@id": "ion:parentResourceId",
+      "@type": "rdf:Property",
+      "rdfs:label": "parentResourceId",
+      "rdfs:comment": "Stable family key shared by every SKU in the same variant family. The key groups sibling resources; it does not identify a separately published parent Resource."
+    },
+    {
+      "@id": "ion:isDefaultVariant",
+      "@type": "rdf:Property",
+      "rdfs:label": "isDefaultVariant",
+      "rdfs:comment": "Whether this SKU is the family member a buyer application initially presents. Exactly one SKU in each family is true."
+    },
+    {
+      "@id": "ion:variantGroup",
+      "@type": "rdf:Property",
+      "rdfs:label": "variantGroup",
+      "rdfs:comment": "Identity and primary selection axis of a variant family. Every sibling in the family carries the same object."
+    },
+    {
+      "@id": "ion:variantValues",
+      "@type": "rdf:Property",
+      "rdfs:label": "variantValues",
+      "rdfs:comment": "Ordered option/value selections that identify this concrete SKU. Siblings use the same options in the same order, and the combination is unique within the family."
+    },
+    {
+      "@id": "ion:variantOn",
+      "@type": "rdf:Property",
+      "rdfs:label": "variantOn",
+      "rdfs:comment": "Primary selection option. It must equal the first option in variantValues for every sibling."
+    },
+    {
+      "@id": "ion:option",
+      "@type": "rdf:Property",
+      "rdfs:label": "option",
+      "rdfs:comment": "Machine-readable selection option such as color, size, or storage."
     }
   ]
 }

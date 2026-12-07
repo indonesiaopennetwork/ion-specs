@@ -126,6 +126,8 @@
               "@context": "https://schema.ion.id/release2/schema/extension/trade/TradeResource/v1/context.jsonld",
               "@type": "ion:IONTradeResource",
               "crc": "TRC-food-beverage",
+              "resourceStructure": "COMPOSED",
+              "resourceTangibility": "PHYSICAL",
               "ageRestricted": false,
               "availability": {
                 "status": "IN_STOCK",
@@ -161,10 +163,21 @@
             "offerAttributes": {
               "@context": "https://schema.ion.id/release2/schema/extension/trade/TradeOffer/v1/context.jsonld",
               "@type": "ion:IONTradeOffer",
+              "price": {
+                "currency": "IDR",
+                "value": 89000,
+                "components": [
+                  {
+                    "type": "UNIT",
+                    "currency": "IDR",
+                    "value": 89000
+                  }
+                ]
+              },
               "policies": {
                 "returns": {
                   "allowed": false,
-                  "policyRef": "ion://policy/return.standard.7d-sellerpays"
+                  "policyRef": "ion://policy/return.standard.none"
                 },
                 "cancellation": {
                   "policyRef": "ion://policy/cancel.prepacked.free"

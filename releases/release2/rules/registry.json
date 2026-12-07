@@ -3,7 +3,7 @@
   "schemaVersion": 1,
   "release": 2,
   "publicQuery": "data.ion.release2.result",
-  "count": 3,
+  "count": 4,
   "rules": [
     {
       "id": "ION-R2-COM-0001",
@@ -94,6 +94,40 @@
       ],
       "errorPaths": [
 
+      ],
+      "policyIris": [
+
+      ],
+      "configKeys": [
+
+      ],
+      "dataPaths": [
+
+      ],
+      "status": "active"
+    },
+    {
+      "id": "ION-R2-TRD-0003",
+      "title": "Trade variant families are internally consistent",
+      "description": "Requires each Trade SKU family to declare one default, one shared group and option order, unique combinations, and values that agree with canonical product attributes.",
+      "sector": "trade",
+      "actions": [
+        "catalog/publish",
+        "on_discover"
+      ],
+      "package": "ion.release2.trade.resource_variants",
+      "ruleName": "violations",
+      "sourceModule": "rules/rego/ion/release2/trade/resource_variants.rego",
+      "errorCode": "POL_ELIGIBILITY_NOT_MET",
+      "schemaPaths": [
+        "schema/extension/trade/TradeResource/v1/attributes.yaml"
+      ],
+      "flowPaths": [
+        "flows/trade/patterns/digital-goods/v1/pattern.yaml",
+        "flows/trade/patterns/storefront/v1/pattern.yaml"
+      ],
+      "errorPaths": [
+        "errors/trade.yaml"
       ],
       "policyIris": [
 

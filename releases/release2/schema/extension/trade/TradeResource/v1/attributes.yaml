@@ -6,15 +6,13 @@ info:
     Properties are split across two layers following the Beckn schema inheritance model:
 
     1. RetailResource (schema.beckn.io) — inherited via allOf, not defined here.
-       Covers: resourceStructure, resourceTangibility, variantGroup, variantMatrix,
-       customisationGroups, productCode, images, imageSet, videos, itemRating,
-       logisticsServiceType, availability, identity, physical, packaged
-       (packagedGoodsDeclaration), ageRestricted, minAge, countryOfOrigin,
-       canonicalId, featuredOfferEligible, featuredOfferScore, bundleComposition,
-       brandIdentity, parentResourceId, isDefaultVariant.
+       Covers the upstream retail fields such as category, availability locations,
+       identity, physical characteristics, food declarations, warranties, credentials,
+       active state, and age restriction. It does not define ION's SKU-family model.
 
     2. IONTradeResource (this file) — fields useful for retail across
-       any geography, not yet in RetailResource: name, shortDesc, menuCategory,
+       any geography, not yet in RetailResource: product structure, tangibility,
+       SKU-family variants, name, shortDesc, menuCategory,
        preparationTime, food, preparation, fashion, electronics, beauty, agritech,
        pharmacy, installation, usage, warranty; plus Indonesia-specific fields:
        crc, regulatory, regionOfOrigin, digital, and dataResidency. Indonesia-specific
@@ -61,9 +59,9 @@ components:
       title: IONTradeResource
       description: >
         ION Trade sector resource attributes. Inherits from RetailResource v2.1
-        (schema.beckn.io) via allOf, which provides the core retail fields
-        (resourceStructure, variants, images, availability, physical, packaged
-        goods, age restriction, country of origin, etc.).
+        (schema.beckn.io) via allOf, which provides upstream retail fields such as
+        identity, physical characteristics, food declarations, warranties,
+        credentials, active state, and age restriction.
 
         This schema adds fields that are useful for retail networks in general,
         plus Indonesia-specific regulatory and compliance fields. Properties
@@ -79,12 +77,101 @@ components:
         '@type': ion:IONTradeResource
       allOf:
         - $ref: https://schema.ion.id/release2/schema/vendored/beckn/schemas/RetailResource/2.1/attributes.yaml#/components/schemas/RetailResource
-        # NOTE Conditional validation rules have been removed. They were
-        # If resourceStructure is [VARIANT] then [parentResourceId,isDefaultVariant,variantGroup] are required
-        # If resourceStructure is [COMPOSED, WITH_EXTRAS] then [customizationGroups] is required
-        # If ageRestricted is true, then [minAge] is required
-        # If regionOfOrigin is present, then [geographicIndicaitonCert] is required
+        - if:
+            properties:
+              resourceStructure:
+                const: VARIANT
+            required: [resourceStructure]
+          then:
+            required: [parentResourceId, isDefaultVariant, variantGroup, variantValues]
+        - if:
+            properties:
+              ageRestricted:
+                const: true
+            required: [ageRestricted]
+          then:
+            required: [minAge]
       properties:
+        resourceStructure:
+          type: string
+          enum: [PLAIN, VARIANT, WITH_EXTRAS, COMPOSED, BUNDLE]
+          description: >
+            How this sellable resource is structured. PLAIN is one SKU without
+            selectable SKU variants. VARIANT is one concrete SKU in a family of
+            selectable combinations. WITH_EXTRAS and COMPOSED use Offer
+            customization groups for optional or required add-ons. BUNDLE covers
+            several component resources sold together.
+          x-ion-condition: Required by every Release 2 Trade catalogue pattern.
+
+        resourceTangibility:
+          type: string
+          enum: [PHYSICAL, DIGITAL_VOUCHER, DIGITAL_TOP_UP, DIGITAL_SUBSCRIPTION]
+          description: >
+            Whether fulfilment transfers a physical good or one of the supported
+            forms of digital value. This is independent of resourceStructure: a
+            physical or digital resource may itself be a VARIANT SKU.
+          x-ion-condition: Required by every Release 2 Trade catalogue pattern.
+
+        parentResourceId:
+          type: string
+          minLength: 1
+          description: >
+            Stable family key shared by every SKU in the same variant family.
+            The key groups sibling resources; it does not identify a separately
+            published parent Resource.
+          x-ion-condition: Required when resourceStructure is VARIANT.
+
+        isDefaultVariant:
+          type: boolean
+          description: >
+            Whether this SKU is the family member a buyer application initially
+            presents. Exactly one SKU in each family is true.
+          x-ion-condition: Required when resourceStructure is VARIANT.
+
+        variantGroup:
+          type: object
+          additionalProperties: false
+          description: >
+            Identity and primary selection axis of a variant family. Every sibling
+            in the family carries the same object.
+          required: [id, name, variantOn]
+          properties:
+            id:
+              type: string
+              minLength: 1
+              description: Stable identifier for the variant group.
+            name:
+              $ref: '#/components/schemas/LocalisedText'
+            variantOn:
+              type: string
+              pattern: '^[a-z][A-Za-z0-9]*$'
+              description: >
+                Primary selection option. It must equal the first option in
+                variantValues for every sibling.
+          x-ion-condition: Required when resourceStructure is VARIANT.
+
+        variantValues:
+          type: array
+          minItems: 1
+          description: >
+            Ordered option/value selections that identify this concrete SKU.
+            Siblings use the same options in the same order, and the combination
+            is unique within the family.
+          items:
+            type: object
+            additionalProperties: false
+            required: [option, value]
+            properties:
+              option:
+                type: string
+                pattern: '^[a-z][A-Za-z0-9]*$'
+                description: Machine-readable selection option such as color, size, or storage.
+              value:
+                type: string
+                minLength: 1
+                description: Human-readable value held by this SKU for the option.
+          x-ion-condition: Required when resourceStructure is VARIANT.
+
         # Inherited properties repeated as refs so this pack's standalone JSON-LD
         # context and vocabulary can declare their upstream-owned terms.
         ageRestricted:

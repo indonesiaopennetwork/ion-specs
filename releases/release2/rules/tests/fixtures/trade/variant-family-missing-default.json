@@ -1,0 +1,53 @@
+{
+  "context": {
+    "action": "catalog/publish"
+  },
+  "message": {
+    "catalogs": [
+      {
+        "id": "CAT-PHONES",
+        "resources": [
+          {
+            "id": "PHONE-BLACK-256",
+            "resourceAttributes": {
+              "@type": "ion:IONTradeResource",
+              "resourceStructure": "VARIANT",
+              "resourceTangibility": "PHYSICAL",
+              "parentResourceId": "PHONE-FAMILY",
+              "isDefaultVariant": false,
+              "variantGroup": {
+                "id": "PHONE-VARIANTS",
+                "name": {
+                  "id": "Warna",
+                  "en": "Color"
+                },
+                "variantOn": "color"
+              },
+              "variantValues": [
+                {
+                  "option": "color",
+                  "value": "Phantom Black"
+                },
+                {
+                  "option": "storage",
+                  "value": "256 GB"
+                }
+              ],
+              "physical": {
+                "appearance": {
+                  "color": "Phantom Black"
+                }
+              },
+              "electronics": {
+                "storage": {
+                  "unitQuantity": 256,
+                  "unitText": "GB"
+                }
+              }
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

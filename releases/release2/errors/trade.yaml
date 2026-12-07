@@ -126,7 +126,7 @@
   description:
     en: A flash or capped offer has been fully claimed. The offer's totalStockCap
       has been reached and the offer is no longer available.
-  affected_field: message.catalog.offers[].offerAttributes.totalStockCap
+  affected_field: message.catalogs[].offers[].offerAttributes.totalStockCap
   affected_apis:
   - select
   schema_ref: schema/extension/trade/TradeOffer/v1
@@ -145,7 +145,7 @@
   description:
     en: The current time is past the offer validity schema:endDate, so the
       time-bounded live offer can no longer be selected or confirmed.
-  affected_field: message.catalog.offers[].offerAttributes.validity.schema:endDate
+  affected_field: message.catalogs[].offers[].validity.endDate
   affected_apis:
   - select
   - init
@@ -184,21 +184,20 @@
   category: transaction
   title:
     id: Kombinasi variant tidak valid
-    en: Invalid variant matrix combination
+    en: Variant combination does not exist
   description:
-    en: 'Consumer selected a combination of axis values that is either not permitted
-      by explicitCombinations or has available=false on an axis value. Applies when
-      resource declares variantMatrix.
+    en: 'Consumer selected an option-value combination for which the provider did
+      not publish a Resource in the referenced variant family.
 
       '
-  affected_field: message.contract.commitments[].commitmentAttributes.selectedCustomizations
+  affected_field: message.contract.commitments[].resources[].resource.id
   affected_apis:
   - select
   schema_ref: schema/extension/trade/TradeResource/v1
   flow_ref: flows/trade/patterns/storefront/v1
   resolution:
-    en: Present only valid axis value combinations. Surface available=false values
-      as disabled options.
+    en: Select the Resource ID of a published SKU in the variant family. Buyer
+      applications should present combinations without a Resource as unavailable.
   legacy_code: ION-3020
   sector: trade
 - code: ION-A8001

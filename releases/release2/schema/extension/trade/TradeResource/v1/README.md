@@ -26,9 +26,21 @@ with the optional `maxOrderQty`, `backorderAllowed` and `substitutionAllowed`.
 | Type | Use | Required fields |
 |---|---|---|
 | PLAIN | Single SKU, no choices | availability, images |
-| VARIANT | One of several options of a parent | parentResourceId, variantGroup, isDefaultVariant |
-| WITH_EXTRAS | Base + optional add-ons | customisationGroups |
-| COMPOSED | Base + mandatory/optional groups | customisationGroups |
+| VARIANT | One concrete SKU in a selectable family | `parentResourceId`, `variantGroup`, `variantValues`, `isDefaultVariant` |
+| WITH_EXTRAS | Base SKU with optional add-ons | `offerAttributes.customization.groups[]` |
+| COMPOSED | Base SKU with mandatory or optional groups | `offerAttributes.customization.groups[]` |
+| BUNDLE | Several component resources sold together | Offer and catalogue rules identify the components |
+
+### Variant families
+
+Publish every available size, colour, storage, or other combination as its own
+Resource and Offer. Siblings share `parentResourceId` and an identical
+`variantGroup`. `variantValues` records this SKU's choices in buyer-selection
+order; its first `option` equals `variantGroup.variantOn`. Exactly one sibling is
+the default. A combination with no Resource is unavailable.
+
+Use Offer `customization.groups[]` only for add-ons. A variant SKU with add-ons
+remains `resourceStructure: VARIANT`.
 
 ## Category-specific sub-objects
 | Sub-object | Applicable to |
@@ -74,18 +86,11 @@ Permenkominfo 16/2018 (SDPPI device certification), Permenperin 29/2017 (TKDN)
 
 ## Implementation guidance
 
-The following fields are implementation guidance rather than normative Release 2
-requirements:
-
-- `resourceStructure`
-- `resourceTangibility`
-- `availability`
-- `countryOfOrigin`
-- `ageRestricted`
-- `images`
-
-This is not a normative Release 2 requirement. Per-step requirements must come
-from Trade flow material included in the release.
+The schema defines product structure and its within-object conditions. Per-step
+requirements remain in the Trade flow material. Every included Trade catalogue
+pattern requires `resourceStructure` and `resourceTangibility`; variant family
+consistency across multiple Resources is enforced by the Release 2 executable
+rules.
 
 ## Category-specific required fields
 
@@ -121,3 +126,4 @@ Consult the included Trade error and flow material for Release 2 rejection rules
 |---|---|---|
 | v1 | 2026-06-02 | Initial release |
 | v1 | 2026-10-16 | Draft: structured `fashion` and `electronics` attributes for Indonesian products; `additionalAttributes[]` for seller-defined attributes; `availability` defined (status enum, never a stock count) |
+| v1 | 2026-12-07 | Draft: restored product structure and tangibility, defined SKU-family variants with ordered `variantValues`, and restored conditional requirements. |
