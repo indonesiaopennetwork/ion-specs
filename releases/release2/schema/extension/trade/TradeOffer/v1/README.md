@@ -5,6 +5,15 @@ Terms of sale — cancellation, returns, warranties, COD, promotions.
 ## Attaches to
 `beckn:Offer.offerAttributes`
 
+## Participant extension
+
+`participantExtension` is one optional nested Beckn `Attributes` object for
+Network Participant-defined offer data. It has its own required `@context` and
+`@type`; its remaining properties are governed by that NP context rather than
+the ION Trade Offer vocabulary. ONIX does not validate those remaining
+properties unless validation for the declared NP context and type is configured
+explicitly.
+
 ## Schema layers
 
 `TradeOffer` inherits from upstream `RetailOffer/v2.1` and carries 27 local network-agnostic offer properties. `IONTradeOffer` inherits from `TradeOffer` and carries 5 local ION-specific property groups: policy overlays, payment eligibility, language policy, domestic-logistics weight slabs, and offer customization groups. The root of `schema.json` resolves to `IONTradeOffer`.

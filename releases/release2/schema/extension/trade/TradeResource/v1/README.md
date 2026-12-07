@@ -68,6 +68,15 @@ applicability; Release 2 does not define `policySector`. The
 maps ratified policy metadata used by this release to `TRC-*` values. A missing
 `crc` or a mismatch is advisory in Release 2, not a rejection.
 
+## Participant extension
+
+`participantExtension` is one optional nested Beckn `Attributes` object for
+Network Participant-defined resource data. It has its own required `@context`
+and `@type`; its remaining properties are governed by that NP context rather
+than the ION Trade Resource vocabulary. ONIX does not validate those remaining
+properties unless validation for the declared NP context and type is configured
+explicitly.
+
 ## Discovery hints
 
 `discoveryHints` optionally carries localized search keywords, suggested filters,

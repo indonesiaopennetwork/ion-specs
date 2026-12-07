@@ -79,6 +79,15 @@
         }
       ],
       "properties": {
+        "participantExtension": {
+          "allOf": [
+            {
+              "$ref": "https://schema.ion.id/release2/schema/common/ParticipantExtension/v1/attributes.yaml#/components/schemas/ParticipantExtension"
+            }
+          ],
+          "description": "Optional Network Participant-defined resource attributes. The nested Attributes object supplies its own @context and @type, separating NP vocabulary from ION-defined resource properties. ONIX treats the remaining content as opaque unless validation for that NP context and type is configured explicitly.\n",
+          "x-ion-onix-validation": "configured-only"
+        },
         "resourceStructure": {
           "type": "string",
           "enum": [

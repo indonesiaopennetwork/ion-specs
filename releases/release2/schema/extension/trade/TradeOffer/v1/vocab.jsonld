@@ -602,6 +602,12 @@
       "@type": "rdf:Property",
       "rdfs:label": "value",
       "rdfs:comment": "Price delta value, which may be positive or negative."
+    },
+    {
+      "@id": "ion:participantExtension",
+      "@type": "rdf:Property",
+      "rdfs:label": "participantExtension",
+      "rdfs:comment": "Optional Network Participant-defined offer attributes. The nested Attributes object supplies its own @context and @type, separating NP vocabulary from ION-defined offer properties. ONIX treats the remaining content as opaque unless validation for that NP context and type is configured explicitly."
     }
   ]
 }

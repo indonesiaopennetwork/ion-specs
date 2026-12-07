@@ -143,6 +143,17 @@ components:
                     settlementWindow: P1D
 
       properties:
+        participantExtension:
+          allOf:
+            - $ref: https://schema.ion.id/release2/schema/common/ParticipantExtension/v1/attributes.yaml#/components/schemas/ParticipantExtension
+          description: >
+            Optional Network Participant-defined offer attributes. The nested
+            Attributes object supplies its own @context and @type, separating NP
+            vocabulary from ION-defined offer properties. ONIX treats the
+            remaining content as opaque unless validation for that NP context and
+            type is configured explicitly.
+          x-ion-onix-validation: configured-only
+
         policies:
           allOf:
             - $ref: https://schema.ion.id/release2/schema/vendored/beckn/schemas/RetailOffer/2.1/attributes.yaml#/components/schemas/RetailOffer/properties/policies

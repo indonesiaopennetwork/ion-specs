@@ -44,7 +44,7 @@ standalone attribute packs.
 
 ### Common attribute packs
 
-[`schema/common/`](schema/common/) contains eight reusable v1 packs:
+[`schema/common/`](schema/common/) contains nine reusable v1 packs:
 
 - `Address`
 - `BusinessRegistration`
@@ -52,6 +52,7 @@ standalone attribute packs.
 - `IdentifiableLocation`
 - `IONParticipant`
 - `Payment`
+- `ParticipantExtension`
 - `Settlement`
 - `Tax`
 
