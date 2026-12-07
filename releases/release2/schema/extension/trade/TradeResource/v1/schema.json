@@ -111,16 +111,6 @@
           "description": "Whether fulfilment transfers a physical good or one of the supported forms of digital value. This is independent of resourceStructure: a physical or digital resource may itself be a VARIANT SKU.\n",
           "x-ion-condition": "Required by every Release 2 Trade catalogue pattern."
         },
-        "name": {
-          "$ref": "#/$defs/LocalisedText",
-          "description": "Buyer-facing product name localized for catalogue display.",
-          "x-ion-condition": "Required by every Release 2 Trade catalogue pattern."
-        },
-        "shortDesc": {
-          "$ref": "#/$defs/LocalisedText",
-          "description": "Concise localized product description for search results and listings.",
-          "x-ion-condition": "Required by Storefront, Made-to-Order, Live Commerce, and Digital Goods catalogue patterns."
-        },
         "variantFamilyId": {
           "type": "string",
           "minLength": 1,

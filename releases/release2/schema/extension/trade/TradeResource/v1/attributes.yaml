@@ -123,16 +123,6 @@ components:
             physical or digital resource may itself be a VARIANT SKU.
           x-ion-condition: Required by every Release 2 Trade catalogue pattern.
 
-        name:
-          $ref: '#/components/schemas/LocalisedText'
-          description: Buyer-facing product name localized for catalogue display.
-          x-ion-condition: Required by every Release 2 Trade catalogue pattern.
-
-        shortDesc:
-          $ref: '#/components/schemas/LocalisedText'
-          description: Concise localized product description for search results and listings.
-          x-ion-condition: Required by Storefront, Made-to-Order, Live Commerce, and Digital Goods catalogue patterns.
-
         variantFamilyId:
           type: string
           minLength: 1

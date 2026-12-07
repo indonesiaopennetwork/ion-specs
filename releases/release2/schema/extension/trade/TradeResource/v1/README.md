@@ -24,8 +24,9 @@ with the optional `maxOrderQty`, `backorderAllowed` and `substitutionAllowed`.
 
 ## Resource types
 
-Every catalogue Resource carries localized `name` and `shortDesc` values in
-`resourceAttributes`; individual patterns determine which are required.
+Every catalogue Resource carries its buyer-facing `name` and, where required,
+`shortDesc` in the Beckn `Resource.descriptor`. Both remain the upstream string
+fields. `resourceAttributes` does not duplicate or narrow them.
 
 | Type | Use | Required fields |
 |---|---|---|
@@ -190,3 +191,4 @@ Consult the included Trade error and flow material for Release 2 rejection rules
 | v1 | 2026-10-16 | Draft: structured `fashion` and `electronics` attributes for Indonesian products; `additionalAttributes[]` for seller-defined attributes; `availability` defined (status enum, never a stock count) |
 | v1 | 2026-12-07 | Draft: restored product structure and tangibility, defined SKU-family variants with ordered `variantGroups` and localized `variantValues`, and restored conditional requirements. |
 | v1 | 2026-12-07 | Draft: added optional external `categorisation[]` with release-registered taxonomy references. |
+| v1 | 2026-12-07 | Removed duplicate localized product `name` and `shortDesc`; catalogue flows use the canonical Beckn `Resource.descriptor` strings. |

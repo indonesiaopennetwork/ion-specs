@@ -55,8 +55,8 @@ phases:
           - message.catalogs[].provider.providerAttributes.averagePreparationTime
           - message.catalogs[].provider.availableAt[].geo
           - message.catalogs[].resources[].id
-          - message.catalogs[].resources[].resourceAttributes.name.id
-          - message.catalogs[].resources[].resourceAttributes.shortDesc.id
+          - message.catalogs[].resources[].descriptor.name
+          - message.catalogs[].resources[].descriptor.shortDesc
           - message.catalogs[].resources[].resourceAttributes.resourceStructure
           - message.catalogs[].resources[].resourceAttributes.resourceTangibility
           - message.catalogs[].resources[].resourceAttributes.availability.status
