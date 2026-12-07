@@ -9,6 +9,39 @@ Terms of sale — cancellation, returns, warranties, COD, promotions.
 
 `TradeOffer` inherits from upstream `RetailOffer/v2.1` and carries 27 local network-agnostic offer properties. `IONTradeOffer` inherits from `TradeOffer` and carries 5 local ION-specific property groups: policy overlays, payment eligibility, language policy, domestic-logistics weight slabs, and offer customization groups. The root of `schema.json` resolves to `IONTradeOffer`.
 
+## Catalogue price semantics
+
+For `catalog/publish` and `on_discover`, `offerAttributes.price` describes the
+tax-inclusive selling price for one unit of what the Offer covers:
+
+- `price.value` is the selling price.
+- `price.components` contains exactly one `UNIT` component. Its value is the
+  tax-inclusive list price.
+- A reduced price contains exactly one additional `DISCOUNT` component with a
+  negative value. Without a reduction, no `DISCOUNT` component is sent.
+- Catalogue Offer prices use no other component types. Tax, delivery, fees and
+  other order-level amounts belong in the applicable Consideration breakup.
+- Every component uses the same currency as `price.currency`.
+- The component values sum exactly to `price.value`.
+
+For example, a list price of IDR 99,000 discounted by IDR 10,000 is:
+
+```json
+{
+  "currency": "IDR",
+  "value": 89000,
+  "components": [
+    {"type": "UNIT", "currency": "IDR", "value": 99000},
+    {"type": "DISCOUNT", "currency": "IDR", "value": -10000}
+  ]
+}
+```
+
+A buyer application shows a struck-through list price only when the negative
+`DISCOUNT` component is present. Rule `ION-R2-TRD-0004` enforces these catalogue
+price invariants. Detailed tax breakup and tax calculation are separate work;
+this rule does not choose a tax regime or tax rate.
+
 ## Customization groups
 
 `customization.groups` publishes the choices available for an offer. Each group
@@ -112,3 +145,4 @@ errors.
 | v1 | 2026-06-02 | Initial release |
 | v1 | 2026-10-19 | `policies.settlement`: the seller's payout terms (`settlementBasis`, `settlementWindow`) per offer |
 | v1 | 2026-11-15 | Added native ION offer customization groups and options |
+| v1 | 2026-12-07 | Defined tax-inclusive catalogue list and selling price components, enforced by `ION-R2-TRD-0004`. |

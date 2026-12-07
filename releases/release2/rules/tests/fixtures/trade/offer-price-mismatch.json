@@ -1,0 +1,36 @@
+{
+  "context": {
+    "action": "catalog/publish"
+  },
+  "message": {
+    "catalogs": [
+      {
+        "id": "CAT-PRICE",
+        "offers": [
+          {
+            "id": "OFFER-PRICE-001",
+            "offerAttributes": {
+              "@type": "ion:IONTradeOffer",
+              "price": {
+                "currency": "IDR",
+                "value": 89000,
+                "components": [
+                  {
+                    "type": "UNIT",
+                    "currency": "IDR",
+                    "value": 99000
+                  },
+                  {
+                    "type": "DISCOUNT",
+                    "currency": "IDR",
+                    "value": -9000
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

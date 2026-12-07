@@ -86,6 +86,12 @@ phases:
             condition: required when resourceStructure=VARIANT
           - field: message.catalogs[].resources[].resourceAttributes.variantValues
             condition: required when resourceStructure=VARIANT
+        businessRules:
+          - >-
+            offerAttributes.price.value is the tax-inclusive selling price;
+            price.components contains exactly one tax-inclusive UNIT list price
+            and optionally one negative DISCOUNT, all in price.currency, whose
+            values sum exactly to price.value
         schemaPacks:
           common: [BusinessRegistration/v1, Address/v1]
           trade: [TradeProvider/v1, TradeResource/v1, TradeOffer/v1, TradeConsideration/v1]

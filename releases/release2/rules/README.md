@@ -7,7 +7,7 @@ business rules evaluated by the ONIX OPA Policy Checker. It is distinct from
 the independently governed shared policy terms under the repository root
 `policies/` directory.
 
-The current vertical slice contains four active business rules. Inputs to which
+The current vertical slice contains five active business rules. Inputs to which
 none applies still return a valid result with an empty violation array.
 
 ## Public contract
@@ -32,7 +32,7 @@ rules/
     logistics/             Logistics rules
   tests/                   Rego unit tests and full-envelope smoke inputs
   data/data.json           Normative runtime data; currently empty
-  registry.json            Generated four-rule inventory
+  registry.json            Generated five-rule inventory
   bundles/                 Canonical signed bundle and public key
 ```
 
@@ -51,11 +51,12 @@ direct ONIX `type: bundle` configuration.
 | `ION-R2-TRD-0001` | A Trade provider marked `TEMPORARILY_CLOSED` declares the closure end in `until`. | `catalog/publish`, `on_discover` | `schema/extension/trade/TradeProvider/v1/attributes.yaml` |
 | `ION-R2-TRD-0002` | A Trade provider using `CENTRAL` invoicing declares its issuing `entityId`. | `catalog/publish`, `on_discover` | `schema/extension/trade/TradeProvider/v1/attributes.yaml` |
 | `ION-R2-TRD-0003` | Trade variant families declare one default SKU, consistent axes, unique combinations, and values aligned with canonical product attributes. | `catalog/publish`, `on_discover` | `schema/extension/trade/TradeResource/v1/attributes.yaml` |
+| `ION-R2-TRD-0004` | Catalogue Trade Offer prices declare one UNIT list price, an optional negative DISCOUNT, matching currencies, and components that sum to the selling price. | `catalog/publish`, `on_discover` | `schema/extension/trade/TradeOffer/v1/attributes.yaml` |
 
 These are cross-field, action-gated requirements. Their target fields remain
 optional in JSON Schema by design, so no schema constraint was removed or
 weakened. Both valid and deliberately rule-invalid attribute objects pass their
-Release 2 packs before Rego is evaluated. All three use
+Release 2 packs before Rego is evaluated. All four Trade rules use
 `POL_ELIGIBILITY_NOT_MET`: the message is structurally valid but does not meet
 an activated ION network-policy precondition.
 

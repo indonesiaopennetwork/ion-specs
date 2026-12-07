@@ -3,7 +3,7 @@
   "schemaVersion": 1,
   "release": 2,
   "publicQuery": "data.ion.release2.result",
-  "count": 4,
+  "count": 5,
   "rules": [
     {
       "id": "ION-R2-COM-0001",
@@ -128,6 +128,45 @@
       ],
       "errorPaths": [
         "errors/trade.yaml"
+      ],
+      "policyIris": [
+
+      ],
+      "configKeys": [
+
+      ],
+      "dataPaths": [
+
+      ],
+      "status": "active"
+    },
+    {
+      "id": "ION-R2-TRD-0004",
+      "title": "Catalogue Offer price components identify list and selling prices",
+      "description": "Requires a catalogue Trade Offer price to contain exactly one tax-inclusive UNIT list-price component, at most one negative DISCOUNT component, matching currencies, no other component types, and a component sum equal to the tax-inclusive selling price in price.value.",
+      "sector": "trade",
+      "actions": [
+        "catalog/publish",
+        "on_discover"
+      ],
+      "package": "ion.release2.trade.offer_price",
+      "ruleName": "violations",
+      "sourceModule": "rules/rego/ion/release2/trade/offer_price.rego",
+      "errorCode": "POL_ELIGIBILITY_NOT_MET",
+      "schemaPaths": [
+        "schema/extension/trade/TradeOffer/v1/attributes.yaml"
+      ],
+      "flowPaths": [
+        "flows/trade/patterns/business-procurement/v1/pattern.yaml",
+        "flows/trade/patterns/digital-goods/v1/pattern.yaml",
+        "flows/trade/patterns/live-commerce/v1/pattern.yaml",
+        "flows/trade/patterns/made-to-order/v1/pattern.yaml",
+        "flows/trade/patterns/marketplace-inhouse/v1/pattern.yaml",
+        "flows/trade/patterns/marketplace-listed/v1/pattern.yaml",
+        "flows/trade/patterns/storefront/v1/pattern.yaml"
+      ],
+      "errorPaths": [
+
       ],
       "policyIris": [
 
