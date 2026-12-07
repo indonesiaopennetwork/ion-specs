@@ -70,11 +70,11 @@ phases:
           - message.catalogs[].offers[].offerAttributes.policies.grievanceSla.policyRef
           - message.catalogs[].offers[].offerAttributes.policies.paymentTerms.policyRef
         conditionalFields:
-          - field: message.catalogs[].resources[].resourceAttributes.parentResourceId
+          - field: message.catalogs[].resources[].resourceAttributes.variantFamilyId
             condition: required when resourceStructure=VARIANT
           - field: message.catalogs[].resources[].resourceAttributes.isDefaultVariant
             condition: required when resourceStructure=VARIANT
-          - field: message.catalogs[].resources[].resourceAttributes.variantGroup
+          - field: message.catalogs[].resources[].resourceAttributes.variantGroups
             condition: required when resourceStructure=VARIANT
           - field: message.catalogs[].resources[].resourceAttributes.variantValues
             condition: required when resourceStructure=VARIANT

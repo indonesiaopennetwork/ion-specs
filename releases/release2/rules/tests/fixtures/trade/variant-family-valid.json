@@ -13,24 +13,28 @@
               "@type": "ion:IONTradeResource",
               "resourceStructure": "VARIANT",
               "resourceTangibility": "PHYSICAL",
-              "parentResourceId": "PHONE-FAMILY",
+              "variantFamilyId": "PHONE-FAMILY",
               "isDefaultVariant": true,
-              "variantGroup": {
-                "id": "PHONE-VARIANTS",
-                "name": {
-                  "id": "Warna",
-                  "en": "Color"
-                },
-                "variantOn": "color"
-              },
+              "variantGroups": [
+                {"id": "color", "name": {"id": "Warna", "en": "Color"}},
+                {"id": "storage", "name": {"id": "Penyimpanan", "en": "Storage"}},
+                {"id": "ram", "name": {"id": "Memori", "en": "Memory"}}
+              ],
               "variantValues": [
                 {
                   "option": "color",
-                  "value": "Phantom Black"
+                  "code": "phantom-black",
+                  "value": {"id": "Hitam Phantom", "en": "Phantom Black"}
                 },
                 {
                   "option": "storage",
-                  "value": "256 GB"
+                  "code": "256gb",
+                  "value": {"id": "256 GB", "en": "256 GB"}
+                },
+                {
+                  "option": "ram",
+                  "code": "8gb",
+                  "value": {"id": "8 GB", "en": "8 GB"}
                 }
               ],
               "physical": {
@@ -39,6 +43,10 @@
                 }
               },
               "electronics": {
+                "ram": {
+                  "unitQuantity": 8,
+                  "unitText": "GB"
+                },
                 "storage": {
                   "unitQuantity": 256,
                   "unitText": "GB"
@@ -52,24 +60,28 @@
               "@type": "ion:IONTradeResource",
               "resourceStructure": "VARIANT",
               "resourceTangibility": "PHYSICAL",
-              "parentResourceId": "PHONE-FAMILY",
+              "variantFamilyId": "PHONE-FAMILY",
               "isDefaultVariant": false,
-              "variantGroup": {
-                "id": "PHONE-VARIANTS",
-                "name": {
-                  "id": "Warna",
-                  "en": "Color"
-                },
-                "variantOn": "color"
-              },
+              "variantGroups": [
+                {"id": "color", "name": {"id": "Warna", "en": "Color"}},
+                {"id": "storage", "name": {"id": "Penyimpanan", "en": "Storage"}},
+                {"id": "ram", "name": {"id": "Memori", "en": "Memory"}}
+              ],
               "variantValues": [
                 {
                   "option": "color",
-                  "value": "Navy Blue"
+                  "code": "navy-blue",
+                  "value": {"id": "Biru Navy", "en": "Navy Blue"}
                 },
                 {
                   "option": "storage",
-                  "value": "128 GB"
+                  "code": "128gb",
+                  "value": {"id": "128 GB", "en": "128 GB"}
+                },
+                {
+                  "option": "ram",
+                  "code": "8gb",
+                  "value": {"id": "8 GB", "en": "8 GB"}
                 }
               ],
               "physical": {
@@ -78,6 +90,10 @@
                 }
               },
               "electronics": {
+                "ram": {
+                  "unitQuantity": 8,
+                  "unitText": "GB"
+                },
                 "storage": {
                   "unitQuantity": 128,
                   "unitText": "GB"

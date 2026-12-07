@@ -14,20 +14,24 @@ trade_variant_resources(catalog) := [resource |
 family_ids(catalog) := {family_id |
 	some resource in trade_variant_resources(catalog)
 	attributes := resource.resourceAttributes
-	family_id := object.get(attributes, "parentResourceId", "")
+	family_id := object.get(attributes, "variantFamilyId", "")
 	family_id != ""
 }
 
 family_resources(catalog, family_id) := [resource |
 	some resource in trade_variant_resources(catalog)
-	resource.resourceAttributes.parentResourceId == family_id
+	resource.resourceAttributes.variantFamilyId == family_id
+]
+
+group_ids(resource) := [group.id |
+	some group in object.get(resource.resourceAttributes, "variantGroups", [])
 ]
 
 option_order(resource) := [entry.option |
 	some entry in object.get(resource.resourceAttributes, "variantValues", [])
 ]
 
-combination_key(resource) := concat("|", [sprintf("%s=%s", [lower(entry.option), lower(trim_space(entry.value))]) |
+combination_key(resource) := concat("|", [sprintf("%s=%s", [lower(entry.option), lower(entry.code)]) |
 	some entry in object.get(resource.resourceAttributes, "variantValues", [])
 ])
 
@@ -38,16 +42,18 @@ default_count(resources) := count([resource |
 
 group_mismatch(resources) if {
 	count(resources) > 1
-	baseline := resources[0].resourceAttributes.variantGroup
+	baseline := resources[0].resourceAttributes.variantGroups
 	some resource in array.slice(resources, 1, count(resources))
-	resource.resourceAttributes.variantGroup != baseline
+	resource.resourceAttributes.variantGroups != baseline
 }
 
-option_order_mismatch(resources) if {
-	count(resources) > 1
-	baseline := option_order(resources[0])
-	some resource in array.slice(resources, 1, count(resources))
-	option_order(resource) != baseline
+duplicate_group_ids(resource) if {
+	ids := group_ids(resource)
+	count({id | some id in ids}) != count(ids)
+}
+
+selection_axes_mismatch(resource) if {
+	group_ids(resource) != option_order(resource)
 }
 
 duplicate_combination(resources) if {
@@ -72,7 +78,20 @@ canonical_axis_value(attributes, "storage") := value if {
 	value := sprintf("%v %v", [storage.unitQuantity, storage.unitText])
 }
 
+canonical_axis_value(attributes, "ram") := value if {
+	ram := attributes.electronics.ram
+	value := sprintf("%v %v", [ram.unitQuantity, ram.unitText])
+}
+
 normalized(value) := lower(trim_space(sprintf("%v", [value])))
+
+localized_value_matches(value, canonical) if {
+	normalized(value.id) == normalized(canonical)
+}
+
+localized_value_matches(value, canonical) if {
+	normalized(value.en) == normalized(canonical)
+}
 
 findings contains finding if {
 	input.context.action in applicable_actions
@@ -83,11 +102,26 @@ findings contains finding if {
 	attributes := resource.resourceAttributes
 	object.get(attributes, "@type", "") == "ion:IONTradeResource"
 	object.get(attributes, "resourceStructure", "") == "VARIANT"
-	first := attributes.variantValues[0]
-	first.option != attributes.variantGroup.variantOn
+	duplicate_group_ids(resource)
 	finding := {
 		"code": "POL_ELIGIBILITY_NOT_MET",
-		"message": sprintf("[ION-R2-TRD-0003] message.catalogs[%d].resources[%d].resourceAttributes.variantValues[0].option: must equal variantGroup.variantOn", [catalog_index, resource_index]),
+		"message": sprintf("[ION-R2-TRD-0003] message.catalogs[%d].resources[%d].resourceAttributes.variantGroups: group ids must be unique", [catalog_index, resource_index]),
+	}
+}
+
+findings contains finding if {
+	input.context.action in applicable_actions
+	some catalog_index
+	catalog := input.message.catalogs[catalog_index]
+	some resource_index
+	resource := object.get(catalog, "resources", [])[resource_index]
+	attributes := resource.resourceAttributes
+	object.get(attributes, "@type", "") == "ion:IONTradeResource"
+	object.get(attributes, "resourceStructure", "") == "VARIANT"
+	selection_axes_mismatch(resource)
+	finding := {
+		"code": "POL_ELIGIBILITY_NOT_MET",
+		"message": sprintf("[ION-R2-TRD-0003] message.catalogs[%d].resources[%d].resourceAttributes.variantValues: options must match variantGroups ids exactly once and in group order", [catalog_index, resource_index]),
 	}
 }
 
@@ -113,20 +147,7 @@ findings contains finding if {
 	group_mismatch(resources)
 	finding := {
 		"code": "POL_ELIGIBILITY_NOT_MET",
-		"message": sprintf("[ION-R2-TRD-0003] message.catalogs[%d].resources: variant family %q must use one identical variantGroup", [catalog_index, family_id]),
-	}
-}
-
-findings contains finding if {
-	input.context.action in applicable_actions
-	some catalog_index
-	catalog := input.message.catalogs[catalog_index]
-	some family_id in family_ids(catalog)
-	resources := family_resources(catalog, family_id)
-	option_order_mismatch(resources)
-	finding := {
-		"code": "POL_ELIGIBILITY_NOT_MET",
-		"message": sprintf("[ION-R2-TRD-0003] message.catalogs[%d].resources: variant family %q must use the same options in the same order", [catalog_index, family_id]),
+		"message": sprintf("[ION-R2-TRD-0003] message.catalogs[%d].resources: variant family %q must use identical ordered variantGroups", [catalog_index, family_id]),
 	}
 }
 
@@ -139,7 +160,7 @@ findings contains finding if {
 	duplicate_combination(resources)
 	finding := {
 		"code": "POL_ELIGIBILITY_NOT_MET",
-		"message": sprintf("[ION-R2-TRD-0003] message.catalogs[%d].resources: variant family %q contains a duplicate option-value combination", [catalog_index, family_id]),
+		"message": sprintf("[ION-R2-TRD-0003] message.catalogs[%d].resources: variant family %q contains a duplicate option-code combination", [catalog_index, family_id]),
 	}
 }
 
@@ -155,16 +176,16 @@ findings contains finding if {
 	some value_index
 	entry := attributes.variantValues[value_index]
 	canonical := canonical_axis_value(attributes, lower(entry.option))
-	normalized(entry.value) != normalized(canonical)
+	not localized_value_matches(entry.value, canonical)
 	finding := {
 		"code": "POL_ELIGIBILITY_NOT_MET",
-		"message": sprintf("[ION-R2-TRD-0003] message.catalogs[%d].resources[%d].resourceAttributes.variantValues[%d].value: must agree with the canonical %s attribute", [catalog_index, resource_index, value_index, entry.option]),
+		"message": sprintf("[ION-R2-TRD-0003] message.catalogs[%d].resources[%d].resourceAttributes.variantValues[%d].value: a localized value must agree with the canonical %s attribute", [catalog_index, resource_index, value_index, entry.option]),
 	}
 }
 
 # METADATA
 # title: Trade variant families are internally consistent
-# description: Requires each Trade SKU family to declare one default, one shared group and option order, unique combinations, and values that agree with canonical product attributes.
+# description: Requires each Trade SKU family to declare one default, identical ordered groups, one localized coded value per group, unique combinations, and values that agree with canonical product attributes.
 # scope: rule
 # custom:
 #   ion_rule_id: ION-R2-TRD-0003

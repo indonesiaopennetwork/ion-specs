@@ -83,7 +83,7 @@ components:
                 const: VARIANT
             required: [resourceStructure]
           then:
-            required: [parentResourceId, isDefaultVariant, variantGroup, variantValues]
+            required: [variantFamilyId, isDefaultVariant, variantGroups, variantValues]
         - if:
             properties:
               ageRestricted:
@@ -112,7 +112,17 @@ components:
             physical or digital resource may itself be a VARIANT SKU.
           x-ion-condition: Required by every Release 2 Trade catalogue pattern.
 
-        parentResourceId:
+        name:
+          $ref: '#/components/schemas/LocalisedText'
+          description: Buyer-facing product name localized for catalogue display.
+          x-ion-condition: Required by every Release 2 Trade catalogue pattern.
+
+        shortDesc:
+          $ref: '#/components/schemas/LocalisedText'
+          description: Concise localized product description for search results and listings.
+          x-ion-condition: Required by Storefront, Made-to-Order, Live Commerce, and Digital Goods catalogue patterns.
+
+        variantFamilyId:
           type: string
           minLength: 1
           description: >
@@ -128,48 +138,50 @@ components:
             presents. Exactly one SKU in each family is true.
           x-ion-condition: Required when resourceStructure is VARIANT.
 
-        variantGroup:
-          type: object
-          additionalProperties: false
+        variantGroups:
+          type: array
+          minItems: 1
+          uniqueItems: true
           description: >
-            Identity and primary selection axis of a variant family. Every sibling
-            in the family carries the same object.
-          required: [id, name, variantOn]
-          properties:
-            id:
-              type: string
-              minLength: 1
-              description: Stable identifier for the variant group.
-            name:
-              $ref: '#/components/schemas/LocalisedText'
-            variantOn:
-              type: string
-              pattern: '^[a-z][A-Za-z0-9]*$'
-              description: >
-                Primary selection option. It must equal the first option in
-                variantValues for every sibling.
+            Ordered selection axes for the variant family. Every sibling carries
+            the same groups in the same order. Group ids are unique within the
+            array and are referenced by variantValues.option.
+          items:
+            type: object
+            additionalProperties: false
+            required: [id, name]
+            properties:
+              id:
+                type: string
+                pattern: '^[a-z][A-Za-z0-9]*$'
+                description: Stable machine-readable identifier for the selection axis.
+              name:
+                $ref: '#/components/schemas/LocalisedText'
           x-ion-condition: Required when resourceStructure is VARIANT.
 
         variantValues:
           type: array
           minItems: 1
           description: >
-            Ordered option/value selections that identify this concrete SKU.
-            Siblings use the same options in the same order, and the combination
-            is unique within the family.
+            Ordered selections that identify this concrete SKU. Each option
+            matches one variantGroups.id exactly once and in group order. Siblings
+            use the same groups, and the option/code combination is unique within
+            the family.
           items:
             type: object
             additionalProperties: false
-            required: [option, value]
+            required: [option, code, value]
             properties:
               option:
                 type: string
                 pattern: '^[a-z][A-Za-z0-9]*$'
-                description: Machine-readable selection option such as color, size, or storage.
-              value:
+                description: A variantGroups.id such as color, size, or storage.
+              code:
                 type: string
-                minLength: 1
-                description: Human-readable value held by this SKU for the option.
+                pattern: '^[a-z0-9]+(?:-[a-z0-9]+)*$'
+                description: Stable language-independent code for this option value.
+              value:
+                $ref: '#/components/schemas/LocalisedText'
           x-ion-condition: Required when resourceStructure is VARIANT.
 
         # Inherited properties repeated as refs so this pack's standalone JSON-LD

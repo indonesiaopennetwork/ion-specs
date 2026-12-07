@@ -78,6 +78,14 @@ phases:
             condition: required for regulated product categories
           - field: message.catalogs[].resources[].resourceAttributes.minAge
             condition: required when ageRestricted=true
+          - field: message.catalogs[].resources[].resourceAttributes.variantFamilyId
+            condition: required when resourceStructure=VARIANT
+          - field: message.catalogs[].resources[].resourceAttributes.isDefaultVariant
+            condition: required when resourceStructure=VARIANT
+          - field: message.catalogs[].resources[].resourceAttributes.variantGroups
+            condition: required when resourceStructure=VARIANT
+          - field: message.catalogs[].resources[].resourceAttributes.variantValues
+            condition: required when resourceStructure=VARIANT
         schemaPacks:
           common: [BusinessRegistration/v1, Address/v1]
           trade: [TradeProvider/v1, TradeResource/v1, TradeOffer/v1, TradeConsideration/v1]

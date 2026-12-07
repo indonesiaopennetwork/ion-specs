@@ -16,24 +16,55 @@
     "https://cdn.samsung.com/id/s25-black-back.jpg",
     "https://cdn.samsung.com/id/s25-black-side.jpg"
   ],
-  "parentResourceId": "SAMSUNG-GALAXY-S25-BASE",
+  "variantFamilyId": "SAMSUNG-GALAXY-S25",
   "isDefaultVariant": true,
-  "variantGroup": {
-    "id": "VG-COLOUR",
-    "name": {
-      "id": "Warna",
-      "en": "Color"
+  "variantGroups": [
+    {
+      "id": "color",
+      "name": {
+        "id": "Warna",
+        "en": "Color"
+      }
     },
-    "variantOn": "color"
-  },
+    {
+      "id": "storage",
+      "name": {
+        "id": "Penyimpanan",
+        "en": "Storage"
+      }
+    },
+    {
+      "id": "ram",
+      "name": {
+        "id": "Memori",
+        "en": "Memory"
+      }
+    }
+  ],
   "variantValues": [
     {
       "option": "color",
-      "value": "Phantom Black"
+      "code": "phantom-black",
+      "value": {
+        "id": "Hitam Phantom",
+        "en": "Phantom Black"
+      }
     },
     {
       "option": "storage",
-      "value": "256 GB"
+      "code": "256gb",
+      "value": {
+        "id": "256 GB",
+        "en": "256 GB"
+      }
+    },
+    {
+      "option": "ram",
+      "code": "8gb",
+      "value": {
+        "id": "8 GB",
+        "en": "8 GB"
+      }
     }
   ],
   "availability": {

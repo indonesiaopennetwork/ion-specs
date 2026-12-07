@@ -23,10 +23,14 @@ with the optional `maxOrderQty`, `backorderAllowed` and `substitutionAllowed`.
 `availability` accepts no other fields, so a stock count cannot be published.
 
 ## Resource types
+
+Every catalogue Resource carries localized `name` and `shortDesc` values in
+`resourceAttributes`; individual patterns determine which are required.
+
 | Type | Use | Required fields |
 |---|---|---|
 | PLAIN | Single SKU, no choices | availability, images |
-| VARIANT | One concrete SKU in a selectable family | `parentResourceId`, `variantGroup`, `variantValues`, `isDefaultVariant` |
+| VARIANT | One concrete SKU in a selectable family | `variantFamilyId`, `variantGroups`, `variantValues`, `isDefaultVariant` |
 | WITH_EXTRAS | Base SKU with optional add-ons | `offerAttributes.customization.groups[]` |
 | COMPOSED | Base SKU with mandatory or optional groups | `offerAttributes.customization.groups[]` |
 | BUNDLE | Several component resources sold together | Offer and catalogue rules identify the components |
@@ -34,10 +38,12 @@ with the optional `maxOrderQty`, `backorderAllowed` and `substitutionAllowed`.
 ### Variant families
 
 Publish every available size, colour, storage, or other combination as its own
-Resource and Offer. Siblings share `parentResourceId` and an identical
-`variantGroup`. `variantValues` records this SKU's choices in buyer-selection
-order; its first `option` equals `variantGroup.variantOn`. Exactly one sibling is
-the default. A combination with no Resource is unavailable.
+Resource and Offer. Siblings share `variantFamilyId` and identical ordered
+`variantGroups`. Each `variantValues` entry references one group with `option`,
+provides a stable language-independent `code`, and presents its label as
+`LocalisedText` in `value`. Entries occur once per group and in group order.
+Exactly one sibling is the default. An option-code combination with no Resource
+is unavailable.
 
 Use Offer `customization.groups[]` only for add-ons. A variant SKU with add-ons
 remains `resourceStructure: VARIANT`.
@@ -126,4 +132,4 @@ Consult the included Trade error and flow material for Release 2 rejection rules
 |---|---|---|
 | v1 | 2026-06-02 | Initial release |
 | v1 | 2026-10-16 | Draft: structured `fashion` and `electronics` attributes for Indonesian products; `additionalAttributes[]` for seller-defined attributes; `availability` defined (status enum, never a stock count) |
-| v1 | 2026-12-07 | Draft: restored product structure and tangibility, defined SKU-family variants with ordered `variantValues`, and restored conditional requirements. |
+| v1 | 2026-12-07 | Draft: restored product structure and tangibility, defined SKU-family variants with ordered `variantGroups` and localized `variantValues`, and restored conditional requirements. |
