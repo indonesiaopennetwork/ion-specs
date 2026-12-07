@@ -44,7 +44,7 @@ module IonPolicyRegistry
         relative_path = relative(root, path)
         sector = document["sector"] || (relative_path.include?("/trade/") || TRADE_POLICY_CATEGORIES.include?(category_dir) ? "trade" : "cross-sector")
         validate_logistics_document(document, relative_path, category_dir, errors) if sector == "logistics"
-        policies << {
+        policy = {
           "iri" => iri,
           "category" => document["category"] || category_dir.upcase.tr("-", "_"),
           "subCategory" => document["subCategory"],
@@ -60,6 +60,15 @@ module IonPolicyRegistry
           "sector" => sector,
           "docPath" => relative_path
         }
+        if document.key?("applicableCrcs")
+          applicable_crcs = document["applicableCrcs"]
+          unless applicable_crcs.is_a?(Array) && applicable_crcs.all? { |crc| crc.is_a?(String) && crc.match?(/\ATRC-[a-z0-9]+(?:-[a-z0-9]+)*\z/) }
+            errors << "#{relative_path}: applicableCrcs must be an array of TRC-* codes"
+          end
+          errors << "#{relative_path}: applicableCrcs must not contain duplicates" if applicable_crcs.is_a?(Array) && applicable_crcs.uniq.length != applicable_crcs.length
+          policy["applicableCrcs"] = applicable_crcs
+        end
+        policies << policy
       end
     rescue Psych::SyntaxError => e
       errors << "#{relative(root, path)}: #{e.message.lines.first.strip}"

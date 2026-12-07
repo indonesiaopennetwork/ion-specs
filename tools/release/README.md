@@ -66,6 +66,9 @@ permanent integer releases. It is not copied into individual release bundles.
 - `generate_taxonomy_runtime_data.rb` validates a release-owned external
   taxonomy registry and deterministically derives the Rego runtime data used to
   reject unregistered taxonomy references.
+- `validate_policy_applicability.rb` validates the Release 2 compatibility
+  overlay that maps legacy policy category metadata to existing Trade Resource
+  `crc` codes. It deliberately adds no policy-sector field to the wire model.
 - `validate_trade_connections.rb` checks Trade flow targets, concrete references
   against the shared root policy registry, policy registry uniqueness, and the
   generated Trade error view.

@@ -43,6 +43,44 @@ class GeneratePolicyRegistryTest < Minitest::Test
     end
   end
 
+  def test_preserves_crc_applicability_for_new_policy_versions
+    Dir.mktmpdir do |root|
+      policy_dir = File.join(root, "policies", "return", "v1")
+      FileUtils.mkdir_p(policy_dir)
+      File.write(File.join(policy_dir, "electronics.yaml"), <<~YAML)
+        iri: ion://policy/return.electronics.14d
+        version: 2.0.0
+        status: draft
+        displayText: { id: Pengembalian elektronik }
+        applicableCrcs: [TRC-electronics]
+      YAML
+
+      _, registry, errors = IonPolicyRegistry.build(root)
+
+      assert_empty errors
+      assert_equal ["TRC-electronics"], registry["policies"][0]["applicableCrcs"]
+    end
+  end
+
+  def test_rejects_invalid_crc_applicability
+    Dir.mktmpdir do |root|
+      policy_dir = File.join(root, "policies", "return", "v1")
+      FileUtils.mkdir_p(policy_dir)
+      File.write(File.join(policy_dir, "electronics.yaml"), <<~YAML)
+        iri: ion://policy/return.electronics.14d
+        version: 2.0.0
+        status: draft
+        displayText: { id: Pengembalian elektronik }
+        applicableCrcs: [electronics, electronics]
+      YAML
+
+      _, _, errors = IonPolicyRegistry.build(root)
+
+      assert errors.any? { |error| error.include?("array of TRC-* codes") }
+      assert errors.any? { |error| error.include?("must not contain duplicates") }
+    end
+  end
+
   def test_logistics_policy_requires_explicit_lifecycle_applicability_and_provenance
     Dir.mktmpdir do |root|
       policy_dir = File.join(root, "policies", "sla", "v1")

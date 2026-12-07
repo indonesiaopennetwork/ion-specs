@@ -20,6 +20,14 @@ than an integer release number. Existing releases therefore continue to refer to
 the same semantic IRIs while the policy registry evolves under Council policy
 governance.
 
+For new Trade policy versions, category-specific applicability is expressed as
+`applicableCrcs`, using the same `TRC-*` codes carried by
+`TradeResource.resourceAttributes.crc`. Omitting `applicableCrcs` means the
+policy has no CRC restriction. The generated registry preserves this field.
+The older `applicableCategories` metadata remains on already-ratified policies
+for compatibility; publishers do not need to copy those legacy slugs into a
+separate product or provider field.
+
 Regenerate and check the registry from the repository root with:
 
 ```bash

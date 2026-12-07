@@ -62,6 +62,12 @@ An unregistered or non-approved `taxonomyRef` is rejected by the Release 2
 executable rules. Category-code membership is not yet checked because Release 2
 does not vendor the complete external lists.
 
+The existing optional `crc` is also the coarse category gate for policy
+applicability; Release 2 does not define `policySector`. The
+[policy applicability registry](../../../../registries/policy-applicability.yaml)
+maps ratified policy metadata used by this release to `TRC-*` values. A missing
+`crc` or a mismatch is advisory in Release 2, not a rejection.
+
 ## Category-specific sub-objects
 | Sub-object | Applicable to |
 |---|---|

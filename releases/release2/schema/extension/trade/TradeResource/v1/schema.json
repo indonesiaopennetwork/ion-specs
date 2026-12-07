@@ -1077,9 +1077,10 @@
         "crc": {
           "type": "string",
           "x-attr-ion-layer": "ion",
-          "description": "ION Catalogue Resource Category code classifying this resource within the ION item taxonomy and signaling how a CN may present and discover the resource. Release 2 does not publish a normative CRC registry; values such as TRC-fashion and TRC-electronics are informative examples for future registry work.\n",
+          "description": "ION Catalogue Resource Category code classifying this resource within the ION item taxonomy and signaling how a CN may present and discover the resource. The same code is the coarse category gate for policies with Release 2 applicableCrcs metadata; no separate policy-sector field is used. A missing CRC or a policy mismatch is advisory in Release 2 and does not cause rejection. Release 2 does not publish a normative CRC registry; values such as TRC-fashion and TRC-electronics are informative examples for future registry work.\n",
           "example": "TRC-fashion",
-          "x-ion-enforcement": "optional"
+          "x-ion-enforcement": "optional",
+          "x-ion-policy-applicability-registry": "https://schema.ion.id/release2/schema/registries/policy-applicability.yaml"
         },
         "categorisation": {
           "type": "array",
