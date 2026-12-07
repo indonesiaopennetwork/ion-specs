@@ -13,6 +13,10 @@ module IonPolicyRegistry
     category versionEffectiveFrom applicableCategories applicableResourceTypes
     regulatoryBasis sourceProvenance supersededBy deprecatedAt
   ].freeze
+  SETTLEMENT_BASES = %w[
+    ON_CONFIRMATION AFTER_SHIPMENT AFTER_DELIVERY AFTER_RETURN_WINDOW
+  ].freeze
+  ISO_8601_DURATION = /\AP(?=\d|T\d)(?:\d+Y)?(?:\d+M)?(?:\d+W)?(?:\d+D)?(?:T(?=\d)(?:\d+H)?(?:\d+M)?(?:\d+(?:\.\d+)?S)?)?\z/.freeze
 
   module_function
 
@@ -76,6 +80,11 @@ module IonPolicyRegistry
           policy["sellerAttested"] = document["sellerAttested"]
           policy["verifiedByIon"] = document["verifiedByIon"]
         end
+        if policy["category"] == "SETTLEMENT"
+          validate_settlement_document(document, relative_path, errors)
+          policy["settlementBasis"] = document["settlementBasis"]
+          policy["settlementWindow"] = document["settlementWindow"]
+        end
         policies << policy
       end
     rescue Psych::SyntaxError => e
@@ -130,6 +139,15 @@ module IonPolicyRegistry
     errors << "#{relative_path}: TAG verifiedByIon must be false" unless document["verifiedByIon"] == false
     if document.key?("comparisonScope") && document["comparisonScope"] != "SAME_CRC"
       errors << "#{relative_path}: TAG comparisonScope must be SAME_CRC when present"
+    end
+  end
+
+  def validate_settlement_document(document, relative_path, errors)
+    basis = document["settlementBasis"]
+    window = document["settlementWindow"]
+    errors << "#{relative_path}: settlementBasis must be a supported SettlementBasis" unless SETTLEMENT_BASES.include?(basis)
+    unless window.is_a?(String) && window.match?(ISO_8601_DURATION)
+      errors << "#{relative_path}: settlementWindow must be an ISO 8601 duration"
     end
   end
 

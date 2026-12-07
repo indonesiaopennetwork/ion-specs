@@ -133,6 +133,19 @@ ION uses IRI-encoded policy identifiers for canonical terms:
 | `settlementWindow` | ISO 8601 duration after that event within which the seller is paid, e.g. `P1D` |
 | `policyRef` | Optional ION-registered settlement policy URI |
 
+The shared policy registry currently defines these draft settlement terms:
+
+| Policy IRI | Inline basis | Inline window |
+|---|---|---|
+| `ion://policy/settlement.after-delivery.1d` | `AFTER_DELIVERY` | `P1D` |
+| `ion://policy/settlement.after-delivery.2d` | `AFTER_DELIVERY` | `P2D` |
+| `ion://policy/settlement.after-delivery.7d` | `AFTER_DELIVERY` | `P7D` |
+| `ion://policy/settlement.after-return-window.1d` | `AFTER_RETURN_WINDOW` | `P1D` |
+
+These terms define when payment falls due, not how money moves. When a
+`policyRef` is supplied, its registered basis and window are the values the
+inline `settlementBasis` and `settlementWindow` must represent.
+
 The payout falls due `settlementWindow` after the `settlementBasis` event. When
 an order has several offers, the term giving the latest due date applies to the
 whole contract. `SettlementBasis` and `SettlementWindow` are defined in
@@ -204,3 +217,4 @@ errors.
 | v1 | 2026-11-15 | Added native ION offer customization groups and options |
 | v1 | 2026-12-07 | Defined tax-inclusive catalogue list and selling price components, enforced by `ION-R2-TRD-0004`. |
 | v1 | 2026-12-07 | Added offerType-selected grouped promotion mechanics and examples, with bundle consistency enforced by `ION-R2-TRD-0008`. |
+| v1 | 2026-12-07 | Registered four draft seller-payout timing policies for the inline settlement terms. |

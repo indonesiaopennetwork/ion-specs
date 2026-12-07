@@ -2,7 +2,7 @@
   "_generated": "Do not edit directly. Run tools/policies/generate_registry.rb --write.",
   "_scheme": "ion://policy/{category}.{sector-or-scope}.{variant-name}",
   "version": "2.0.0",
-  "totalPolicies": 96,
+  "totalPolicies": 100,
   "byCategory": {
     "CANCELLATION": 14,
     "DISPUTE": 5,
@@ -16,6 +16,7 @@
     "RE_ATTEMPT": 3,
     "RETURN": 15,
     "RTS_HANDOFF": 2,
+    "SETTLEMENT": 4,
     "SLA": 1,
     "TAG": 7,
     "WARRANTY": 8,
@@ -24,7 +25,7 @@
   "bySector": {
     "cross-sector": 46,
     "logistics": 22,
-    "trade": 28
+    "trade": 32
   },
   "policies": [
     {
@@ -2415,6 +2416,114 @@
       "deprecatedAt": null,
       "sector": "logistics",
       "docPath": "policies/rts-handoff/v1/standard.yaml"
+    },
+    {
+      "iri": "ion://policy/settlement.after-delivery.1d",
+      "category": "SETTLEMENT",
+      "subCategory": null,
+      "version": "1.0.0",
+      "status": "draft",
+      "versionEffectiveFrom": null,
+      "displayText": {
+        "id": "Pembayaran penjual dalam 1 hari setelah pesanan diterima",
+        "en": "Seller payout within 1 day after delivery"
+      },
+      "applicableCategories": [
+
+      ],
+      "applicableResourceTypes": [
+
+      ],
+      "regulatoryBasis": [
+
+      ],
+      "supersededBy": null,
+      "deprecatedAt": null,
+      "sector": "trade",
+      "docPath": "policies/settlement/v1/after-delivery-1d.yaml",
+      "settlementBasis": "AFTER_DELIVERY",
+      "settlementWindow": "P1D"
+    },
+    {
+      "iri": "ion://policy/settlement.after-delivery.2d",
+      "category": "SETTLEMENT",
+      "subCategory": null,
+      "version": "1.0.0",
+      "status": "draft",
+      "versionEffectiveFrom": null,
+      "displayText": {
+        "id": "Pembayaran penjual dalam 2 hari setelah pesanan diterima",
+        "en": "Seller payout within 2 days after delivery"
+      },
+      "applicableCategories": [
+
+      ],
+      "applicableResourceTypes": [
+
+      ],
+      "regulatoryBasis": [
+
+      ],
+      "supersededBy": null,
+      "deprecatedAt": null,
+      "sector": "trade",
+      "docPath": "policies/settlement/v1/after-delivery-2d.yaml",
+      "settlementBasis": "AFTER_DELIVERY",
+      "settlementWindow": "P2D"
+    },
+    {
+      "iri": "ion://policy/settlement.after-delivery.7d",
+      "category": "SETTLEMENT",
+      "subCategory": null,
+      "version": "1.0.0",
+      "status": "draft",
+      "versionEffectiveFrom": null,
+      "displayText": {
+        "id": "Pembayaran penjual dalam 7 hari setelah pesanan diterima",
+        "en": "Seller payout within 7 days after delivery"
+      },
+      "applicableCategories": [
+
+      ],
+      "applicableResourceTypes": [
+
+      ],
+      "regulatoryBasis": [
+
+      ],
+      "supersededBy": null,
+      "deprecatedAt": null,
+      "sector": "trade",
+      "docPath": "policies/settlement/v1/after-delivery-7d.yaml",
+      "settlementBasis": "AFTER_DELIVERY",
+      "settlementWindow": "P7D"
+    },
+    {
+      "iri": "ion://policy/settlement.after-return-window.1d",
+      "category": "SETTLEMENT",
+      "subCategory": null,
+      "version": "1.0.0",
+      "status": "draft",
+      "versionEffectiveFrom": null,
+      "displayText": {
+        "id": "Pembayaran penjual dalam 1 hari setelah masa retur berakhir",
+        "en": "Seller payout within 1 day after the return window closes"
+      },
+      "applicableCategories": [
+
+      ],
+      "applicableResourceTypes": [
+
+      ],
+      "regulatoryBasis": [
+
+      ],
+      "supersededBy": null,
+      "deprecatedAt": null,
+      "sector": "trade",
+      "docPath": "policies/settlement/v1/after-return-window-1d.yaml",
+      "settlementBasis": "AFTER_RETURN_WINDOW",
+      "settlementWindow": "P1D"
     },
     {
       "iri": "ion://policy/sla.standard-95pct",

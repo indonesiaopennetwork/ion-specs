@@ -126,4 +126,49 @@ class GeneratePolicyRegistryTest < Minitest::Test
       assert_equal false, tag["verifiedByIon"]
     end
   end
+
+  def test_preserves_and_validates_settlement_terms
+    Dir.mktmpdir do |root|
+      policy_dir = File.join(root, "policies", "settlement", "v1")
+      FileUtils.mkdir_p(policy_dir)
+      File.write(File.join(policy_dir, "after-delivery-1d.yaml"), <<~YAML)
+        iri: ion://policy/settlement.after-delivery.1d
+        version: 1.0.0
+        status: draft
+        sector: trade
+        category: SETTLEMENT
+        displayText: { id: Penyelesaian satu hari, en: One-day settlement }
+        settlementBasis: AFTER_DELIVERY
+        settlementWindow: P1D
+      YAML
+
+      _, registry, errors = IonPolicyRegistry.build(root)
+
+      assert_empty errors
+      settlement = registry["policies"].first
+      assert_equal "AFTER_DELIVERY", settlement["settlementBasis"]
+      assert_equal "P1D", settlement["settlementWindow"]
+    end
+  end
+
+  def test_rejects_invalid_settlement_terms
+    Dir.mktmpdir do |root|
+      policy_dir = File.join(root, "policies", "settlement", "v1")
+      FileUtils.mkdir_p(policy_dir)
+      File.write(File.join(policy_dir, "invalid.yaml"), <<~YAML)
+        iri: ion://policy/settlement.invalid
+        version: 1.0.0
+        status: draft
+        category: SETTLEMENT
+        displayText: { id: Penyelesaian tidak valid }
+        settlementBasis: AFTER_PAYMENT
+        settlementWindow: one-day
+      YAML
+
+      _, _, errors = IonPolicyRegistry.build(root)
+
+      assert errors.any? { |error| error.include?("settlementBasis") }
+      assert errors.any? { |error| error.include?("settlementWindow") }
+    end
+  end
 end

@@ -1,7 +1,7 @@
 # ION policy terms
 
-This repository-level registry contains 96 policy terms, including seven draft
-TAG terms. Policies are governed independently
+This repository-level registry contains 100 policy terms, including seven draft
+TAG terms and four draft settlement terms. Policies are governed independently
 of integer specification releases. The source YAML documents are authoritative;
 [`registry.json`](registry.json) is their deterministic shared index.
 
@@ -25,6 +25,12 @@ claims. Their registration makes the IRIs and maximum validity periods usable
 by the draft Release 2 contract; it does not imply that ION verified a seller's
 claim. The `best-seller` draft compares products within the same Resource `crc`.
 Moving to external-taxonomy categorisation would require a later policy version.
+
+The settlement terms under [`settlement/v1/`](settlement/v1/) define only when
+payment to the seller falls due. Their `settlementBasis` and
+`settlementWindow` values are published in the registry for comparison with
+the inline Trade Offer settlement terms; they do not define the payment rail or
+movement of funds.
 
 For new Trade policy versions, category-specific applicability is expressed as
 `applicableCrcs`, using the same `TRC-*` codes carried by
