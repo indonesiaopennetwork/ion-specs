@@ -750,6 +750,55 @@ components:
           example: TRC-fashion
           x-ion-enforcement: optional
 
+        categorisation:
+          type: array
+          minItems: 1
+          uniqueItems: true
+          description: >
+            Optional classifications from external product taxonomies approved
+            for this ION release. Each entry identifies the exact taxonomy and
+            version before giving the owner-defined category code. Exactly one
+            entry is primary when the array is present. These classifications
+            support catalogue mapping and discovery; they do not replace the
+            optional ION crc classification.
+          items:
+            type: object
+            additionalProperties: false
+            required: [taxonomyRef, code, primary]
+            properties:
+              taxonomyRef:
+                type: string
+                format: uri
+                pattern: '^ion://taxonomy/[a-z0-9][a-z0-9.-]*/[A-Za-z0-9][A-Za-z0-9._-]*$'
+                description: >
+                  Stable ION taxonomy identifier registered in this release's
+                  external-taxonomy registry. The identifier includes the list
+                  owner and source version, so a later list version receives a
+                  different taxonomyRef.
+                example: ion://taxonomy/shopify-product/2026-08
+              code:
+                type: string
+                minLength: 1
+                maxLength: 256
+                description: >
+                  Category code exactly as published by the external taxonomy
+                  owner. Consumers interpret it only together with taxonomyRef.
+                example: aa-1-2
+              primary:
+                type: boolean
+                description: >
+                  Whether this is the publisher's primary external
+                  classification. Exactly one entry is true when categorisation
+                  is present.
+          contains:
+            type: object
+            properties:
+              primary:
+                const: true
+            required: [primary]
+          minContains: 1
+          maxContains: 1
+
         additionalAttributes:
           type: array
           x-attr-ion-layer: ion

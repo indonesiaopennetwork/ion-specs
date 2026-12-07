@@ -3,7 +3,7 @@
   "schemaVersion": 1,
   "release": 2,
   "publicQuery": "data.ion.release2.result",
-  "count": 5,
+  "count": 6,
   "rules": [
     {
       "id": "ION-R2-COM-0001",
@@ -176,6 +176,46 @@
       ],
       "dataPaths": [
 
+      ],
+      "status": "active"
+    },
+    {
+      "id": "ION-R2-TRD-0005",
+      "title": "Trade external categorisation uses registered taxonomies",
+      "description": "Requires every taxonomyRef in an optional Trade Resource categorisation array to identify an approved external taxonomy version in the Release 2 taxonomy registry.",
+      "sector": "trade",
+      "actions": [
+        "catalog/publish",
+        "on_discover"
+      ],
+      "package": "ion.release2.trade.resource_categorisation",
+      "ruleName": "violations",
+      "sourceModule": "rules/rego/ion/release2/trade/resource_categorisation.rego",
+      "errorCode": "POL_ELIGIBILITY_NOT_MET",
+      "schemaPaths": [
+        "schema/extension/trade/TradeResource/v1/attributes.yaml",
+        "schema/registries/taxonomies.yaml"
+      ],
+      "flowPaths": [
+        "flows/trade/patterns/business-procurement/v1/pattern.yaml",
+        "flows/trade/patterns/digital-goods/v1/pattern.yaml",
+        "flows/trade/patterns/live-commerce/v1/pattern.yaml",
+        "flows/trade/patterns/made-to-order/v1/pattern.yaml",
+        "flows/trade/patterns/marketplace-inhouse/v1/pattern.yaml",
+        "flows/trade/patterns/marketplace-listed/v1/pattern.yaml",
+        "flows/trade/patterns/storefront/v1/pattern.yaml"
+      ],
+      "errorPaths": [
+        "errors/trade.yaml"
+      ],
+      "policyIris": [
+
+      ],
+      "configKeys": [
+
+      ],
+      "dataPaths": [
+        "data.ion.release2.taxonomy_registry"
       ],
       "status": "active"
     }

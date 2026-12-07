@@ -48,6 +48,20 @@ is unavailable.
 Use Offer `customization.groups[]` only for add-ons. A variant SKU with add-ons
 remains `resourceStructure: VARIANT`.
 
+### External categorisation
+
+`categorisation[]` optionally maps a Resource to one or more external product
+taxonomies. Every entry carries a release-registered `taxonomyRef`, the category
+`code` exactly as its owner publishes it, and `primary`. Exactly one entry is
+primary when the array is present. External categorisation supports catalogue
+mapping and discovery; it does not replace the optional ION `crc` field.
+
+Approved taxonomy identifiers and their pinned source versions are published in
+the Release 2 [external taxonomy registry](../../../../registries/taxonomies.yaml).
+An unregistered or non-approved `taxonomyRef` is rejected by the Release 2
+executable rules. Category-code membership is not yet checked because Release 2
+does not vendor the complete external lists.
+
 ## Category-specific sub-objects
 | Sub-object | Applicable to |
 |---|---|
@@ -133,3 +147,4 @@ Consult the included Trade error and flow material for Release 2 rejection rules
 | v1 | 2026-06-02 | Initial release |
 | v1 | 2026-10-16 | Draft: structured `fashion` and `electronics` attributes for Indonesian products; `additionalAttributes[]` for seller-defined attributes; `availability` defined (status enum, never a stock count) |
 | v1 | 2026-12-07 | Draft: restored product structure and tangibility, defined SKU-family variants with ordered `variantGroups` and localized `variantValues`, and restored conditional requirements. |
+| v1 | 2026-12-07 | Draft: added optional external `categorisation[]` with release-registered taxonomy references. |

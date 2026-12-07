@@ -42,6 +42,7 @@ if release_manifest.fetch("schemaVersion", 1) >= 2 && release_root.join("rules")
   insertion = commands.index { |label, _command| label == "Shared policy registry" }
   commands.insert(
     insertion,
+    ["Taxonomy runtime data", ["ruby", "tools/release/generate_taxonomy_runtime_data.rb", release_root.to_s]],
     ["Rego source and metadata", ["ruby", "tools/rego/validate_sources.rb", "--opa", opa, release_root.to_s]],
     ["Generated Rego registry", ["ruby", "tools/rego/generate_registry.rb", release_root.to_s]],
     ["Rego unit and smoke tests", ["ruby", "tools/rego/validate_scaffold.rb", "--opa", opa, release_root.to_s]],

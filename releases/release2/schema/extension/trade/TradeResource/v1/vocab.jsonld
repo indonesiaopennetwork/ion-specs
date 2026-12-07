@@ -931,6 +931,24 @@
       "@type": "rdf:Property",
       "rdfs:label": "shortDesc",
       "rdfs:comment": "Concise localized product description for search results and listings."
+    },
+    {
+      "@id": "ion:categorisation",
+      "@type": "rdf:Property",
+      "rdfs:label": "categorisation",
+      "rdfs:comment": "Optional classifications from external product taxonomies approved for this ION release. Each entry identifies the exact taxonomy and version before giving the owner-defined category code. Exactly one entry is primary when the array is present. These classifications support catalogue mapping and discovery; they do not replace the optional ION crc classification."
+    },
+    {
+      "@id": "ion:taxonomyRef",
+      "@type": "rdf:Property",
+      "rdfs:label": "taxonomyRef",
+      "rdfs:comment": "Stable ION taxonomy identifier registered in this release's external-taxonomy registry. The identifier includes the list owner and source version, so a later list version receives a different taxonomyRef."
+    },
+    {
+      "@id": "ion:primary",
+      "@type": "rdf:Property",
+      "rdfs:label": "primary",
+      "rdfs:comment": "Whether this is the publisher's primary external classification. Exactly one entry is true when categorisation is present."
     }
   ]
 }

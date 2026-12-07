@@ -29,6 +29,12 @@
       },
       {
         "path": "$.availability"
+      },
+      {
+        "path": "$.categorisation[*].taxonomyRef"
+      },
+      {
+        "path": "$.categorisation[*].code"
       }
     ],
     "filterable": [
@@ -43,6 +49,12 @@
       },
       {
         "path": "$.variantGroups[*].id"
+      },
+      {
+        "path": "$.categorisation[*].taxonomyRef"
+      },
+      {
+        "path": "$.categorisation[*].code"
       }
     ],
     "sortable": []

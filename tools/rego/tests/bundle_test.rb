@@ -125,7 +125,17 @@ class BundleTest < Minitest::Test
   def build_release(root)
     release = File.join(root, "releases/release2")
     write(File.join(release, "release.yaml"), "schemaVersion: 2\nrelease: 2\n")
-    write(File.join(release, "rules/data/data.json"), "{}\n")
+    write(File.join(release, "rules/data/data.json"), <<~JSON)
+      {
+        "ion": {
+          "release2": {
+            "taxonomy_registry": {
+              "ion://taxonomy/example/1": {"status": "approved"}
+            }
+          }
+        }
+      }
+    JSON
     write(File.join(release, "rules/rego/ion/release2/policy.rego"), <<~REGO)
       package ion.release2
 

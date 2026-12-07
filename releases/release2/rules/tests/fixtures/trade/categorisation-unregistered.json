@@ -1,0 +1,24 @@
+{
+  "context": {"action": "catalog/publish"},
+  "message": {
+    "catalogs": [
+      {
+        "resources": [
+          {
+            "id": "RESOURCE-001",
+            "resourceAttributes": {
+              "@type": "ion:IONTradeResource",
+              "categorisation": [
+                {
+                  "taxonomyRef": "ion://taxonomy/example/1",
+                  "code": "example-code",
+                  "primary": true
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
