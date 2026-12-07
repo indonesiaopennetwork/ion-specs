@@ -102,7 +102,7 @@ nine included or scoped variant families, and the shared
 
 ### Errors and policies
 
-[`errors/`](errors/) contains 11 Trade errors and 30 Logistics errors.
+[`errors/`](errors/) contains 13 Trade errors and 30 Logistics errors.
 `trade.yaml` and `logistics.yaml` are the authoritative sector sources;
 `registry.json` is their generated combined index.
 

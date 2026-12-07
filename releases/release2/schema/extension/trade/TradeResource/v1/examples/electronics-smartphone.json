@@ -72,6 +72,39 @@
     "maxOrderQty": 2,
     "backorderAllowed": false
   },
+  "discoveryHints": {
+    "searchKeywords": {
+      "id": ["ponsel android", "ponsel 5G"],
+      "en": ["Android phone", "5G smartphone"]
+    },
+    "filters": [
+      {
+        "code": "brand",
+        "label": {"id": "Merek", "en": "Brand"},
+        "values": ["Samsung"],
+        "path": "/identity/brand"
+      },
+      {
+        "code": "operatingSystem",
+        "label": {"id": "Sistem operasi", "en": "Operating system"},
+        "values": ["ANDROID"],
+        "path": "/electronics/osType"
+      }
+    ],
+    "relatedProducts": [
+      {
+        "relation": "ACCESSORY",
+        "resourceId": "SAMSUNG-GALAXY-S25-CASE-BLACK"
+      }
+    ],
+    "tags": [
+      {
+        "tagRef": "ion://policy/tag.best-seller",
+        "validFrom": "2026-12-01T00:00:00+07:00",
+        "validUntil": "2026-12-30T23:59:59+07:00"
+      }
+    ]
+  },
   "identity": {
     "brand": "Samsung",
     "model": "Galaxy S25",

@@ -15,7 +15,7 @@ root `policies/`: a taxonomy identifies a classification system, not contractual
 or behavioural terms. Run the taxonomy-data generator after editing it:
 
 ```bash
-ruby tools/release/generate_taxonomy_runtime_data.rb --write releases/release2
+ruby tools/release/generate_release_runtime_data.rb --write releases/release2
 ```
 
 Release 2 validates that a supplied `taxonomyRef` is approved. It does not yet

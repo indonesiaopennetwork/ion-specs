@@ -99,4 +99,31 @@ class GeneratePolicyRegistryTest < Minitest::Test
       assert errors.any? { |error| error.include?("sourceProvenance") }
     end
   end
+
+  def test_preserves_and_validates_tag_metadata
+    Dir.mktmpdir do |root|
+      policy_dir = File.join(root, "policies", "tag", "v1")
+      FileUtils.mkdir_p(policy_dir)
+      File.write(File.join(policy_dir, "best-seller.yaml"), <<~YAML)
+        iri: ion://policy/tag.best-seller
+        version: 1.0.0
+        status: draft
+        category: TAG
+        displayText: { id: Produk terlaris, en: Best seller }
+        definition: { id: Sepuluh teratas, en: Top ten }
+        maxValidityDays: 30
+        comparisonScope: SAME_CRC
+        sellerAttested: true
+        verifiedByIon: false
+      YAML
+
+      _, registry, errors = IonPolicyRegistry.build(root)
+
+      assert_empty errors
+      tag = registry["policies"].first
+      assert_equal 30, tag["maxValidityDays"]
+      assert_equal "SAME_CRC", tag["comparisonScope"]
+      assert_equal false, tag["verifiedByIon"]
+    end
+  end
 end

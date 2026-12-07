@@ -16,6 +16,121 @@
           },
           "supersededBy": null
         }
+      },
+      "tag_registry": {
+        "ion://policy/tag.back-in-stock": {
+          "iri": "ion://policy/tag.back-in-stock",
+          "version": "1.0.0",
+          "status": "draft",
+          "displayText": {
+            "id": "Tersedia kembali",
+            "en": "Back in stock"
+          },
+          "definition": {
+            "id": "Tersedia kembali setelah kehabisan stok dan diisi ulang dalam 14 hari terakhir.",
+            "en": "Available again after being out of stock and restocked within the preceding 14 days."
+          },
+          "maxValidityDays": 14,
+          "sellerAttested": true,
+          "verifiedByIon": false
+        },
+        "ion://policy/tag.best-seller": {
+          "iri": "ion://policy/tag.best-seller",
+          "version": "1.0.0",
+          "status": "draft",
+          "displayText": {
+            "id": "Produk terlaris",
+            "en": "Best seller"
+          },
+          "definition": {
+            "id": "Termasuk 10 produk teratas penjual berdasarkan unit terjual dalam crc yang sama selama 30 hari terakhir.",
+            "en": "Among the seller's top 10 products by units sold within the same crc during the preceding 30 days."
+          },
+          "maxValidityDays": 30,
+          "comparisonScope": "SAME_CRC",
+          "sellerAttested": true,
+          "verifiedByIon": false
+        },
+        "ion://policy/tag.exclusive": {
+          "iri": "ion://policy/tag.exclusive",
+          "version": "1.0.0",
+          "status": "draft",
+          "displayText": {
+            "id": "Eksklusif",
+            "en": "Exclusive"
+          },
+          "definition": {
+            "id": "Hanya dijual melalui penjual ini di Indonesia.",
+            "en": "Sold only through this seller in Indonesia."
+          },
+          "maxValidityDays": 180,
+          "sellerAttested": true,
+          "verifiedByIon": false
+        },
+        "ion://policy/tag.limited-edition": {
+          "iri": "ion://policy/tag.limited-edition",
+          "version": "1.0.0",
+          "status": "draft",
+          "displayText": {
+            "id": "Edisi terbatas",
+            "en": "Limited edition"
+          },
+          "definition": {
+            "id": "Dibuat atau dipasok dalam jumlah terbatas yang tidak akan diisi ulang.",
+            "en": "Made or supplied in a limited run that will not be restocked."
+          },
+          "maxValidityDays": 90,
+          "sellerAttested": true,
+          "verifiedByIon": false
+        },
+        "ion://policy/tag.new-arrival": {
+          "iri": "ion://policy/tag.new-arrival",
+          "version": "1.0.0",
+          "status": "draft",
+          "displayText": {
+            "id": "Produk baru",
+            "en": "New arrival"
+          },
+          "definition": {
+            "id": "Pertama kali ditawarkan untuk dijual oleh penjual ini dalam 60 hari terakhir.",
+            "en": "First offered for sale by this seller within the preceding 60 days."
+          },
+          "maxValidityDays": 60,
+          "sellerAttested": true,
+          "verifiedByIon": false
+        },
+        "ion://policy/tag.sellers-pick": {
+          "iri": "ion://policy/tag.sellers-pick",
+          "version": "1.0.0",
+          "status": "draft",
+          "displayText": {
+            "id": "Pilihan penjual",
+            "en": "Seller's pick"
+          },
+          "definition": {
+            "id": "Rekomendasi penjual sendiri tanpa klaim penjualan atau kualitas.",
+            "en": "The seller's own recommendation, without a sales or quality claim."
+          },
+          "maxValidityDays": 90,
+          "sellerAttested": true,
+          "verifiedByIon": false
+        },
+        "ion://policy/tag.trending": {
+          "iri": "ion://policy/tag.trending",
+          "version": "1.0.0",
+          "status": "draft",
+          "displayText": {
+            "id": "Sedang tren",
+            "en": "Trending"
+          },
+          "definition": {
+            "id": "Unit terjual dalam 7 hari terakhir lebih banyak daripada 7 hari sebelumnya.",
+            "en": "Units sold during the preceding 7 days exceed units sold during the 7 days before that."
+          },
+          "maxValidityDays": 14,
+          "sellerAttested": true,
+          "verifiedByIon": false
+        }
       }
     }
   }

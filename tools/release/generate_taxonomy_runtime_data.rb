@@ -104,12 +104,14 @@ module IonTaxonomyRuntimeData
 end
 
 if $PROGRAM_NAME == __FILE__
+  warn "generate_taxonomy_runtime_data.rb is deprecated; use generate_release_runtime_data.rb"
+  require_relative "generate_release_runtime_data"
   options = { write: false }
   OptionParser.new do |parser|
     parser.on("--write", "Write rules/data/data.json") { options[:write] = true }
   end.parse!(ARGV)
   release_root = ARGV.fetch(0, "releases/release2")
-  _target, _runtime_data, errors = IonTaxonomyRuntimeData.sync(release_root, write: options[:write])
+  _target, _runtime_data, errors = IonReleaseRuntimeData.sync(release_root, write: options[:write])
   unless errors.empty?
     errors.each { |failure| warn "ERROR: #{failure}" }
     exit 1

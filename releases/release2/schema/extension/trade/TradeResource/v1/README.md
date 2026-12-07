@@ -68,6 +68,33 @@ applicability; Release 2 does not define `policySector`. The
 maps ratified policy metadata used by this release to `TRC-*` values. A missing
 `crc` or a mismatch is advisory in Release 2, not a rejection.
 
+## Discovery hints
+
+`discoveryHints` optionally carries localized search keywords, suggested filters,
+and related-product references. These are advisory inputs to discovery; they do
+not guarantee ranking or placement. Filter `path` values are RFC 6901 JSON
+Pointers relative to `resourceAttributes`, and the declared values describe the
+current SKU rather than its whole variant family.
+
+Each related-product entry names exactly one `resourceId` or `variantFamilyId`.
+The target must belong to the same provider and may appear either in the same
+payload or in that provider's current catalogue. Publishers must not reference
+the current Resource or its own variant family. Resolution against an existing
+catalogue and keyword relevance are catalogue-service checks; schema validation
+cannot establish them.
+
+`discoveryHints.tags[]` carries registered, time-bounded seller claims. Each
+entry has a `tagRef`, `validFrom`, and `validUntil`; the registered TAG policy
+defines its display text, meaning, and maximum validity. An expired tag remains
+historical data but is not displayed. These claims are not ION verification:
+halal, BPOM registration, authenticity, and official-store status come only
+from their verified fields. The draft `best-seller` policy compares products
+within the same Resource `crc`; external categorisation is not used for this
+Release 2 rule.
+Because that comparison population would otherwise be undefined, a Resource
+using the `best-seller` tag must supply `crc`, even though `crc` remains optional
+for Resources that do not use a `SAME_CRC` tag.
+
 ## Category-specific sub-objects
 | Sub-object | Applicable to |
 |---|---|

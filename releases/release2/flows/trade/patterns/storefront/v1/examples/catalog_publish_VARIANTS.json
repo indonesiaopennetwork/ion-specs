@@ -141,6 +141,39 @@
                 "batteryCapacity": {"unitQuantity": 5000, "unitText": "mAh"},
                 "warrantyType": "OFFICIAL"
               },
+              "discoveryHints": {
+                "searchKeywords": {
+                  "id": ["ponsel Aurora", "ponsel 5G"],
+                  "en": ["Aurora phone", "5G smartphone"]
+                },
+                "filters": [
+                  {
+                    "code": "brand",
+                    "label": {"id": "Merek", "en": "Brand"},
+                    "values": ["Aurora"],
+                    "path": "/identity/brand"
+                  },
+                  {
+                    "code": "color",
+                    "label": {"id": "Warna", "en": "Color"},
+                    "values": ["Phantom Black"],
+                    "path": "/physical/appearance/color"
+                  }
+                ],
+                "relatedProducts": [
+                  {
+                    "relation": "SIMILAR",
+                    "resourceId": "PHONE-AURORA-BLACK-512-12"
+                  }
+                ],
+                "tags": [
+                  {
+                    "tagRef": "ion://policy/tag.best-seller",
+                    "validFrom": "2026-12-01T00:00:00+07:00",
+                    "validUntil": "2026-12-30T23:59:59+07:00"
+                  }
+                ]
+              },
               "warranty": {"duration": "P1Y", "type": "MANUFACTURER", "terms": "Garansi resmi Aurora Indonesia selama satu tahun."}
             }
           },

@@ -53,11 +53,13 @@ direct ONIX `type: bundle` configuration.
 | `ION-R2-TRD-0003` | Trade variant families declare one default SKU, consistent axes, unique combinations, and values aligned with canonical product attributes. | `catalog/publish`, `on_discover` | `schema/extension/trade/TradeResource/v1/attributes.yaml` |
 | `ION-R2-TRD-0004` | Catalogue Trade Offer prices declare one UNIT list price, an optional negative DISCOUNT, matching currencies, and components that sum to the selling price. | `catalog/publish`, `on_discover` | `schema/extension/trade/TradeOffer/v1/attributes.yaml` |
 | `ION-R2-TRD-0005` | Optional external categorisation uses an approved Release 2 taxonomy reference. | `catalog/publish`, `on_discover` | `schema/extension/trade/TradeResource/v1/attributes.yaml` |
+| `ION-R2-TRD-0006` | Discovery filter values match their Resource paths and related-product hints do not self-reference. | `catalog/publish`, `on_discover` | `schema/extension/trade/TradeResource/v1/attributes.yaml` |
+| `ION-R2-TRD-0007` | Discovery tags are unique registered TAG policies with ordered, policy-bounded validity periods. | `catalog/publish`, `on_discover` | `schema/extension/trade/TradeResource/v1/attributes.yaml` |
 
 These are cross-field, action-gated requirements. Their target fields remain
 optional in JSON Schema by design, so no schema constraint was removed or
 weakened. Both valid and deliberately rule-invalid attribute objects pass their
-Release 2 packs before Rego is evaluated. All five Trade rules use
+Release 2 packs before Rego is evaluated. All seven Trade rules use
 `POL_ELIGIBILITY_NOT_MET`: the message is structurally valid but does not meet
 an activated ION network-policy precondition.
 

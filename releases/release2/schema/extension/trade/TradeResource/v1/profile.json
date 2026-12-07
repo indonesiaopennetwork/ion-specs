@@ -35,6 +35,15 @@
       },
       {
         "path": "$.categorisation[*].code"
+      },
+      {
+        "path": "$.discoveryHints.searchKeywords"
+      },
+      {
+        "path": "$.discoveryHints.relatedProducts"
+      },
+      {
+        "path": "$.discoveryHints.tags[*].tagRef"
       }
     ],
     "filterable": [
@@ -55,6 +64,12 @@
       },
       {
         "path": "$.categorisation[*].code"
+      },
+      {
+        "path": "$.discoveryHints.filters[*].code"
+      },
+      {
+        "path": "$.discoveryHints.filters[*].values[*]"
       }
     ],
     "sortable": []

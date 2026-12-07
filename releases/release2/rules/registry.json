@@ -3,7 +3,7 @@
   "schemaVersion": 1,
   "release": 2,
   "publicQuery": "data.ion.release2.result",
-  "count": 6,
+  "count": 8,
   "rules": [
     {
       "id": "ION-R2-COM-0001",
@@ -216,6 +216,90 @@
       ],
       "dataPaths": [
         "data.ion.release2.taxonomy_registry"
+      ],
+      "status": "active"
+    },
+    {
+      "id": "ION-R2-TRD-0006",
+      "title": "Trade Resource discovery hints are internally consistent",
+      "description": "Rejects filter paths whose scalar value is not declared by the current SKU and related-product hints that refer to the current Resource or its own variant family.",
+      "sector": "trade",
+      "actions": [
+        "catalog/publish",
+        "on_discover"
+      ],
+      "package": "ion.release2.trade.resource_discovery_hints",
+      "ruleName": "violations",
+      "sourceModule": "rules/rego/ion/release2/trade/resource_discovery_hints.rego",
+      "errorCode": "POL_ELIGIBILITY_NOT_MET",
+      "schemaPaths": [
+        "schema/extension/trade/TradeResource/v1/attributes.yaml"
+      ],
+      "flowPaths": [
+        "flows/trade/patterns/business-procurement/v1/pattern.yaml",
+        "flows/trade/patterns/digital-goods/v1/pattern.yaml",
+        "flows/trade/patterns/live-commerce/v1/pattern.yaml",
+        "flows/trade/patterns/made-to-order/v1/pattern.yaml",
+        "flows/trade/patterns/marketplace-inhouse/v1/pattern.yaml",
+        "flows/trade/patterns/marketplace-listed/v1/pattern.yaml",
+        "flows/trade/patterns/storefront/v1/pattern.yaml"
+      ],
+      "errorPaths": [
+        "errors/trade.yaml"
+      ],
+      "policyIris": [
+
+      ],
+      "configKeys": [
+
+      ],
+      "dataPaths": [
+
+      ],
+      "status": "active"
+    },
+    {
+      "id": "ION-R2-TRD-0007",
+      "title": "Trade Resource discovery tags use registered policies and valid periods",
+      "description": "Requires unique registered TAG policy references, ordered validity timestamps, inclusive calendar periods no longer than each policy's maxValidityDays, and crc when a tag compares within SAME_CRC.",
+      "sector": "trade",
+      "actions": [
+        "catalog/publish",
+        "on_discover"
+      ],
+      "package": "ion.release2.trade.resource_tags",
+      "ruleName": "violations",
+      "sourceModule": "rules/rego/ion/release2/trade/resource_tags.rego",
+      "errorCode": "POL_ELIGIBILITY_NOT_MET",
+      "schemaPaths": [
+        "schema/extension/trade/TradeResource/v1/attributes.yaml"
+      ],
+      "flowPaths": [
+        "flows/trade/patterns/business-procurement/v1/pattern.yaml",
+        "flows/trade/patterns/digital-goods/v1/pattern.yaml",
+        "flows/trade/patterns/live-commerce/v1/pattern.yaml",
+        "flows/trade/patterns/made-to-order/v1/pattern.yaml",
+        "flows/trade/patterns/marketplace-inhouse/v1/pattern.yaml",
+        "flows/trade/patterns/marketplace-listed/v1/pattern.yaml",
+        "flows/trade/patterns/storefront/v1/pattern.yaml"
+      ],
+      "errorPaths": [
+        "errors/trade.yaml"
+      ],
+      "policyIris": [
+        "ion://policy/tag.back-in-stock",
+        "ion://policy/tag.best-seller",
+        "ion://policy/tag.exclusive",
+        "ion://policy/tag.limited-edition",
+        "ion://policy/tag.new-arrival",
+        "ion://policy/tag.sellers-pick",
+        "ion://policy/tag.trending"
+      ],
+      "configKeys": [
+
+      ],
+      "dataPaths": [
+        "data.ion.release2.tag_registry"
       ],
       "status": "active"
     }

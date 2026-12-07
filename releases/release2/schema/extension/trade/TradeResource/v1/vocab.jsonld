@@ -949,6 +949,78 @@
       "@type": "rdf:Property",
       "rdfs:label": "primary",
       "rdfs:comment": "Whether this is the publisher's primary external classification. Exactly one entry is true when categorisation is present."
+    },
+    {
+      "@id": "ion:discoveryHints",
+      "@type": "rdf:Property",
+      "rdfs:label": "discoveryHints",
+      "rdfs:comment": "Optional seller-provided discovery suggestions for this concrete Resource or SKU. Consumers may ignore, reorder, or combine these hints; they confer no entitlement to ranking or placement. Variant families repeat the applicable hints on each concrete SKU."
+    },
+    {
+      "@id": "ion:searchKeywords",
+      "@type": "rdf:Property",
+      "rdfs:label": "searchKeywords",
+      "rdfs:comment": "Search terms relevant to the Resource. Publishers must not use unrelated terms or another company's brand merely to attract traffic."
+    },
+    {
+      "@id": "ion:filters",
+      "@type": "rdf:Property",
+      "rdfs:label": "filters",
+      "rdfs:comment": "Suggested filters and this SKU's own values. When path is supplied it is an RFC 6901 JSON Pointer relative to resourceAttributes, and one of values must equal the scalar at that path."
+    },
+    {
+      "@id": "ion:relatedProducts",
+      "@type": "rdf:Property",
+      "rdfs:label": "relatedProducts",
+      "rdfs:comment": "Related Resource or sibling-family suggestions owned by the same provider. A target may be in this payload or resolvable in the provider's current catalogue. A Resource cannot reference itself or its own variant family."
+    },
+    {
+      "@id": "ion:label",
+      "@type": "rdf:Property",
+      "rdfs:label": "label",
+      "rdfs:comment": "label property."
+    },
+    {
+      "@id": "ion:values",
+      "@type": "rdf:Property",
+      "rdfs:label": "values",
+      "rdfs:comment": "values property."
+    },
+    {
+      "@id": "ion:path",
+      "@type": "rdf:Property",
+      "rdfs:label": "path",
+      "rdfs:comment": "RFC 6901 JSON Pointer relative to resourceAttributes."
+    },
+    {
+      "@id": "ion:relation",
+      "@type": "rdf:Property",
+      "rdfs:label": "relation",
+      "rdfs:comment": "relation property."
+    },
+    {
+      "@id": "ion:resourceId",
+      "@type": "rdf:Property",
+      "rdfs:label": "resourceId",
+      "rdfs:comment": "resourceId property."
+    },
+    {
+      "@id": "ion:tags",
+      "@type": "rdf:Property",
+      "rdfs:label": "tags",
+      "rdfs:comment": "Time-bounded, seller-attested discovery claims from the shared ION TAG policy registry. Buyer applications may show or hide a tag and should identify it as the seller's claim. Verified regulatory, authenticity, and official-store facts do not use tags."
+    },
+    {
+      "@id": "ion:tagRef",
+      "@type": "rdf:Property",
+      "rdfs:label": "tagRef",
+      "rdfs:comment": "Registered ION TAG policy IRI."
+    },
+    {
+      "@id": "ion:validFrom",
+      "@type": "rdf:Property",
+      "rdfs:label": "validFrom",
+      "rdfs:comment": "validFrom property."
     }
   ]
 }

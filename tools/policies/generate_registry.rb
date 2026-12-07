@@ -68,6 +68,14 @@ module IonPolicyRegistry
           errors << "#{relative_path}: applicableCrcs must not contain duplicates" if applicable_crcs.is_a?(Array) && applicable_crcs.uniq.length != applicable_crcs.length
           policy["applicableCrcs"] = applicable_crcs
         end
+        if policy["category"] == "TAG"
+          validate_tag_document(document, relative_path, errors)
+          policy["definition"] = document["definition"]
+          policy["maxValidityDays"] = document["maxValidityDays"]
+          policy["comparisonScope"] = document["comparisonScope"] if document.key?("comparisonScope")
+          policy["sellerAttested"] = document["sellerAttested"]
+          policy["verifiedByIon"] = document["verifiedByIon"]
+        end
         policies << policy
       end
     rescue Psych::SyntaxError => e
@@ -106,6 +114,22 @@ module IonPolicyRegistry
     provenance = document["sourceProvenance"]
     unless provenance.is_a?(Hash) && %w[repository commit path legacyId].all? { |field| provenance[field].is_a?(String) && !provenance[field].empty? }
       errors << "#{relative_path}: sourceProvenance must contain repository, commit, path, and legacyId"
+    end
+  end
+
+  def validate_tag_document(document, relative_path, errors)
+    definition = document["definition"]
+    unless definition.is_a?(Hash) && definition["id"].is_a?(String) && !definition["id"].empty? &&
+           definition["en"].is_a?(String) && !definition["en"].empty?
+      errors << "#{relative_path}: TAG definition must contain non-empty id and en text"
+    end
+    unless document["maxValidityDays"].is_a?(Integer) && document["maxValidityDays"].positive?
+      errors << "#{relative_path}: TAG maxValidityDays must be a positive integer"
+    end
+    errors << "#{relative_path}: TAG sellerAttested must be true" unless document["sellerAttested"] == true
+    errors << "#{relative_path}: TAG verifiedByIon must be false" unless document["verifiedByIon"] == false
+    if document.key?("comparisonScope") && document["comparisonScope"] != "SAME_CRC"
+      errors << "#{relative_path}: TAG comparisonScope must be SAME_CRC when present"
     end
   end
 

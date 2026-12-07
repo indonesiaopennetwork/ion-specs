@@ -9,9 +9,9 @@
     "trade",
     "logistics"
   ],
-  "count": 41,
+  "count": 43,
   "bySector": {
-    "trade": 11,
+    "trade": 13,
     "logistics": 30
   },
   "errors": [
@@ -105,6 +105,54 @@
       "flow_ref": "schema/registries/taxonomies.yaml",
       "resolution": {
         "en": "Use an approved taxonomyRef from the Release 2 external taxonomy registry, or omit the optional categorisation field."
+      },
+      "legacy_code": null,
+      "sector": "trade"
+    },
+    {
+      "code": "ION-A2013",
+      "http_status": 400,
+      "category": "catalog",
+      "title": {
+        "id": "Petunjuk penemuan Resource tidak konsisten",
+        "en": "Inconsistent Resource discovery hints"
+      },
+      "description": {
+        "en": "A filter path does not resolve to one of the values declared for the current SKU, or a related-product entry refers to the current Resource or its own variant family."
+      },
+      "affected_field": "resourceAttributes.discoveryHints.filters[]|discoveryHints.relatedProducts[]",
+      "affected_apis": [
+        "publish_catalog",
+        "on_discover"
+      ],
+      "schema_ref": "schema/extension/trade/TradeResource/v1",
+      "flow_ref": null,
+      "resolution": {
+        "en": "Make every filter path and value agree with the current SKU, and reference a different Resource or variant family owned by the same provider."
+      },
+      "legacy_code": null,
+      "sector": "trade"
+    },
+    {
+      "code": "ION-A2014",
+      "http_status": 400,
+      "category": "catalog",
+      "title": {
+        "id": "Tag penemuan tidak valid",
+        "en": "Invalid discovery tag"
+      },
+      "description": {
+        "en": "A discovery tag is unregistered, duplicated, has reversed timestamps, exceeds the TAG policy's maximum inclusive validity period, or requires a comparison crc that the Resource does not supply."
+      },
+      "affected_field": "resourceAttributes.discoveryHints.tags[]",
+      "affected_apis": [
+        "publish_catalog",
+        "on_discover"
+      ],
+      "schema_ref": "schema/extension/trade/TradeResource/v1",
+      "flow_ref": "https://schema.ion.id/policies/registry.json",
+      "resolution": {
+        "en": "Use a registered active TAG policy once, order validFrom before validUntil, keep the inclusive calendar period within maxValidityDays, and supply crc when the policy comparisonScope is SAME_CRC."
       },
       "legacy_code": null,
       "sector": "trade"
