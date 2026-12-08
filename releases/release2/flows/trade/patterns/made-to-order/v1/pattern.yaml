@@ -13,8 +13,7 @@ description: >
   Consumer orders a product that is prepared or assembled after confirmation.
   This pattern covers custom bakery products, packaged meal kits, tailoring,
   custom-built furniture, and bespoke gifts. Restaurant meals and cloud-kitchen
-  orders belong to Hospitality and are outside Release 2. Compared with
-  Storefront, this pattern uses the MTO performance state machine, requires
+  orders use online-food-delivery. Compared with Storefront, this pattern uses the MTO performance state machine, requires
   preparation durations, and closes cancellation when PREPARING begins.
 
 applicableCategories:
@@ -42,7 +41,6 @@ phases:
         to: ION_CATALOG
         direction: publish
         requiredFields:
-          - context.domain
           - context.bppId
           - context.timestamp
           - message.catalogs[].provider.id
@@ -108,14 +106,12 @@ phases:
         requiredFields:
           - context.transactionId
           - context.messageId
-          - context.domain
           - context.bapId
           - context.bapUri
           - context.bppId
           - context.bppUri
           - context.timestamp
           - context.ttl
-          - context.location.city.code
           - message.contract.participants[role=PROVIDER].id
           - message.contract.commitments[].id
           - message.contract.commitments[].resources[].resource.id
@@ -219,7 +215,7 @@ phases:
           - message.contract.id
           - message.contract.status
           - message.contract.performance[].id
-          - message.contract.performance[].status.descriptor.code
+          - message.contract.performance[].status.code
           - message.contract.performance[].performanceAttributes.fulfillingLocationId
           - message.contract.settlements[].settlementAttributes.status
         conditionalFields:
@@ -245,7 +241,7 @@ phases:
           The seller has begun preparing or assembling the order. The
           cancellation window is now closed.
         requiredFields:
-          - message.contract.performance[].status.descriptor.code
+          - message.contract.performance[].status.code
 
       - step: on_status
         trigger: READY
@@ -255,7 +251,7 @@ phases:
         description: >
           The order is ready for logistics pickup or consumer collection.
         requiredFields:
-          - message.contract.performance[].status.descriptor.code
+          - message.contract.performance[].status.code
         conditionalFields:
           - field: message.contract.performance[].performanceAttributes.selfPickupCode
             condition: present when performanceMode=SELF_PICKUP
@@ -267,7 +263,7 @@ phases:
         direction: unsolicited
         description: The logistics agent has picked up the order.
         requiredFields:
-          - message.contract.performance[].status.descriptor.code
+          - message.contract.performance[].status.code
           - message.contract.performance[].performanceAttributes.trackingNumber
           - message.contract.performance[].performanceAttributes.estimatedDeliveryTime
           - message.contract.performance[].performanceAttributes.agent.name
@@ -284,7 +280,7 @@ phases:
         to: BAP
         direction: unsolicited
         requiredFields:
-          - message.contract.performance[].status.descriptor.code
+          - message.contract.performance[].status.code
 
       - step: on_status
         trigger: DELIVERED
@@ -293,7 +289,7 @@ phases:
         direction: unsolicited
         description: The order is delivered and the Contract becomes COMPLETE.
         requiredFields:
-          - message.contract.performance[].status.descriptor.code
+          - message.contract.performance[].status.code
           - message.contract.status
         conditionalFields:
           - field: message.contract.performance[].performanceAttributes.proofOfDelivery

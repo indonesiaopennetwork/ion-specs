@@ -256,7 +256,7 @@
           "x-ion-condition": "Required for food, beverage and made-to-order items"
         },
         "food": {
-          "description": "Packaged food product attributes for filtering and regulatory compliance. Use for FMCG packaged food, grocery products, bottled beverages, packaged meal kits, snacks, and confectionery sold from warehouse stock. Do not use for restaurant or cloud kitchen menu items — those use MenuItem in the Hospitality sector (hospitality/menu-item/v1). Detailed nutritional information and ingredient lists belong in Descriptor.longDesc for agent readability.\n",
+          "description": "Food attributes for filtering and regulatory compliance. Used for packaged\nfood and beverages sold from stock, and for menu items prepared to order\n(Trade online-food-delivery). Detailed nutritional information and\ningredient lists belong in Descriptor.longDesc for agent readability.\n",
           "allOf": [
             {
               "$ref": "https://schema.ion.id/release2/schema/vendored/beckn/schemas/RetailResource/2.1/attributes.yaml#/components/schemas/RetailResource/properties/food"

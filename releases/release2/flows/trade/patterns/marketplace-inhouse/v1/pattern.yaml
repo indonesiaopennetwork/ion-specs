@@ -32,7 +32,6 @@ phases:
         to: ION_CATALOG
         direction: publish
         requiredFields:
-          - context.domain
           - context.bppId
           - context.timestamp
           - message.catalogs[].provider.id
@@ -163,7 +162,7 @@ phases:
         to: BAP
         direction: unsolicited
         requiredFields:
-          - message.contract.performance[].status.descriptor.code
+          - message.contract.performance[].status.code
           - message.contract.performance[].performanceAttributes.trackingNumber
       - step: on_status
         trigger: DELIVERED
@@ -171,7 +170,7 @@ phases:
         to: BAP
         direction: unsolicited
         requiredFields:
-          - message.contract.performance[].status.descriptor.code
+          - message.contract.performance[].status.code
           - message.contract.status
 
 policyRequirements:

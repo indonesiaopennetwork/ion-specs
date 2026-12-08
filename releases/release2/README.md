@@ -71,8 +71,8 @@ standalone attribute packs.
 - `TradeResource`
 - `TradeSettlement`
 
-[`flows/trade/`](flows/trade/) provides seven v1 reference patterns:
-Storefront, Made-to-Order, Live Commerce, Digital Goods, Business Procurement,
+[`flows/trade/`](flows/trade/) provides eight v1 reference patterns:
+Storefront, Online Food Delivery, Made-to-Order, Live Commerce, Digital Goods, Business Procurement,
 Marketplace In-house, and Marketplace Listed. It also includes the
 During-Transaction and Cancellation v1 variant families. Each flow declares
 the schema packs, state machines, and policies it requires.

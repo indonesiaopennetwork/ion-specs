@@ -5,6 +5,17 @@
 Release 2 was opened from the published Release 1 baseline. It is mutable,
 unchannelled, and uses the `https://schema.ion.id/release2/` namespace.
 
+### Online food delivery in Trade
+
+- New Trade pattern `online-food-delivery/v1` with example messages. Online
+  food ordering moves from Hospitality to Trade in Release 2. Table reservation
+  and dine-in stay in Hospitality.
+- `food-qsr` moves from the Storefront profile to the new pattern.
+- New draft policy `warranty.manufacturer.18m-distance-service`.
+- Trade pattern requirements no longer list `context.domain` or
+  `context.location.city.code`, which the Context schema does not define.
+  Performance status paths now read `status.code`.
+
 ### IONPayment in Trade transactions
 
 - Trade transaction messages (`init` through `on_cancel` and `on_update`) carry

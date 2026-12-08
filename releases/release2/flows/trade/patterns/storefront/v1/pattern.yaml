@@ -12,7 +12,8 @@ implementationMaturity: implementation-ready
 description: >
   Consumer discovers, selects, and purchases a physical product.
   Covers: Packaged Food (FMCG, grocery), Fashion, Electronics, Beauty, Home & Kitchen.
-  NOTE: Restaurant and cloud kitchen food ordering → Hospitality sector.
+  NOTE: Restaurant, cafe and cloud kitchen food ordering uses the Trade
+  online-food-delivery pattern.
   This pattern covers packaged food products sold from warehouse/store stock.
 
 participants:
@@ -30,7 +31,6 @@ phases:
         to: ION_CATALOG
         direction: publish
         requiredFields:
-          - context.domain
           - context.bppId
           - context.timestamp
           - message.catalogs[].provider.id
@@ -69,7 +69,7 @@ phases:
           - field: message.catalogs[].provider.providerAttributes.averagePreparationTime
             condition: required for food/grocery and quick-commerce providers (packaged food only)
           - field: message.catalogs[].resources[].resourceAttributes.food
-            condition: required for packaged food and beverage items (FMCG/grocery — not restaurant meals)
+            condition: required for packaged food and beverage items (FMCG/grocery; prepared meals use online-food-delivery)
           - field: message.catalogs[].resources[].resourceAttributes.packagedGoodsDeclaration
             condition: required for packaged goods
           - field: message.catalogs[].offers[].offerAttributes.customization.groups[]
@@ -114,14 +114,12 @@ phases:
         requiredFields:
           - context.transactionId
           - context.messageId
-          - context.domain
           - context.bapId
           - context.bapUri
           - context.bppId
           - context.bppUri
           - context.timestamp
           - context.ttl
-          - context.location.city.code
           - message.contract.commitments[].offer.provider.id
           - message.contract.commitments[].id
           - message.contract.commitments[].resources[].resource.id
@@ -263,7 +261,7 @@ phases:
           - message.contract.id
           - message.contract.status
           - message.contract.performance[].id
-          - message.contract.performance[].status.descriptor.code
+          - message.contract.performance[].status.code
           - message.contract.settlements[].settlementAttributes.status
           - message.contract.performance[].performanceAttributes.fulfillingLocationId
         conditionalFields:
@@ -314,7 +312,7 @@ phases:
           The package is picked up by logistics; AWB number, tracking URL,
           and ETA are added.
         requiredFields:
-          - message.contract.performance[].status.descriptor.code
+          - message.contract.performance[].status.code
           - message.contract.performance[].performanceAttributes.trackingNumber
           - message.contract.performance[].performanceAttributes.trackingUrl
           - message.contract.performance[].performanceAttributes.estimatedDeliveryTime
@@ -338,7 +336,7 @@ phases:
           Final update correlated to the status request. Package delivered,
           Contract COMPLETE, and the rating window opens.
         requiredFields:
-          - message.contract.performance[].status.descriptor.code
+          - message.contract.performance[].status.code
           - message.contract.status
         conditionalFields:
           - field: message.contract.performance[].performanceAttributes.deliveryProofUrl

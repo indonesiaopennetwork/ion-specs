@@ -2,8 +2,8 @@
 
 This Release 2 flow covers goods prepared or assembled after confirmation:
 custom bakery products, packaged meal kits, tailoring, custom furniture, and
-other made-to-order FMCG. Restaurant meals and cloud-kitchen orders belong to
-Hospitality and are outside Release 2.
+other made-to-order FMCG. Restaurant meals and cloud-kitchen orders use
+[Online Food Delivery](../../online-food-delivery/v1/README.md).
 
 ## API sequence
 

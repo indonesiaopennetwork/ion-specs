@@ -41,7 +41,6 @@ phases:
         to: ION_CATALOG
         direction: publish
         requiredFields:
-          - context.domain
           - context.bppId
           - context.timestamp
           - message.catalogs[].provider.id
@@ -122,7 +121,6 @@ phases:
         requiredFields:
           - context.transactionId
           - context.messageId
-          - context.domain
           - context.bapId
           - context.bapUri
           - context.bppId
@@ -208,12 +206,12 @@ phases:
           - message.contract.id
           - message.contract.status
           - message.contract.performance[].id
-          - message.contract.performance[].status.descriptor.code
+          - message.contract.performance[].status.code
           - message.contract.settlements[].settlementAttributes.status
         businessRules:
           - message.contract.status is ACTIVE
           - >-
-            message.contract.performance[].status.descriptor.code is
+            message.contract.performance[].status.code is
             PENDING_OPERATOR
         schemaPacks:
           common: [Payment/v1]
@@ -232,7 +230,7 @@ phases:
         to: BAP
         direction: unsolicited
         requiredFields:
-          - message.contract.performance[].status.descriptor.code
+          - message.contract.performance[].status.code
 
       - step: on_status
         trigger: DELIVERED
@@ -243,7 +241,7 @@ phases:
           The issuer confirmed delivery. The committed Resource may be enriched
           with the access-controlled redemption URL.
         requiredFields:
-          - message.contract.performance[].status.descriptor.code
+          - message.contract.performance[].status.code
           - message.contract.status
         conditionalFields:
           - field: message.contract.commitments[].resources[].resourceAttributes.digital.redemptionUrl
@@ -261,7 +259,7 @@ phases:
           failure state and initiates a full refund. Release 2 does not define a
           provider-specific failure-reason field.
         requiredFields:
-          - message.contract.performance[].status.descriptor.code
+          - message.contract.performance[].status.code
           - message.contract.settlements[].settlementAttributes.refund.refundAmount
           - message.contract.settlements[].settlementAttributes.refund.refundReason
           - message.contract.settlements[].settlementAttributes.refund.refundMethod

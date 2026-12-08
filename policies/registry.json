@@ -5,7 +5,7 @@
     "TAXONOMY": "ion://policy/taxonomy/{taxonomy-version}"
   },
   "version": "2.0.0",
-  "totalPolicies": 101,
+  "totalPolicies": 102,
   "byCategory": {
     "CANCELLATION": 14,
     "DISPUTE": 5,
@@ -23,13 +23,13 @@
     "SLA": 1,
     "TAG": 7,
     "TAXONOMY": 1,
-    "WARRANTY": 8,
+    "WARRANTY": 9,
     "WEIGHT_DISPUTE": 1
   },
   "bySector": {
     "cross-sector": 47,
     "logistics": 22,
-    "trade": 32
+    "trade": 33
   },
   "policies": [
     {
@@ -2843,6 +2843,39 @@
       "deprecatedAt": null,
       "sector": "trade",
       "docPath": "policies/warranty/v1/extended-paid.yaml"
+    },
+    {
+      "iri": "ion://policy/warranty.manufacturer.18m-distance-service",
+      "category": "WARRANTY",
+      "subCategory": null,
+      "version": "1.0.0",
+      "status": "draft",
+      "versionEffectiveFrom": null,
+      "displayText": {
+        "id": "Garansi resmi produsen 18 bulan",
+        "en": "18-month manufacturer warranty - distance service"
+      },
+      "applicableCategories": [
+
+      ],
+      "applicableResourceTypes": [
+        "PLAIN",
+        "VARIANT",
+        "WITH_EXTRAS",
+        "COMPOSED",
+        "BUNDLE"
+      ],
+      "regulatoryBasis": [
+        "UU 8/1999 Pasal 25",
+        "PP 36/2023 tentang Perlindungan Konsumen"
+      ],
+      "supersededBy": null,
+      "deprecatedAt": null,
+      "sector": "trade",
+      "docPath": "policies/warranty/v1/manufacturer-18m.yaml",
+      "applicableCrcs": [
+        "TRC-electronics"
+      ]
     },
     {
       "iri": "ion://policy/warranty.manufacturer.1y-distance-service",

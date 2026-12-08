@@ -34,7 +34,6 @@ phases:
         direction: publish
         description: Each independent seller publishes its own catalog.
         requiredFields:
-          - context.domain
           - context.bppId
           - context.timestamp
           - message.catalogs[].provider.id
@@ -169,7 +168,7 @@ phases:
         to: MARKETPLACE_BAP
         direction: unsolicited
         requiredFields:
-          - message.contract.performance[].status.descriptor.code
+          - message.contract.performance[].status.code
           - message.contract.performance[].performanceAttributes.trackingNumber
       - step: on_status
         trigger: DELIVERED
@@ -177,7 +176,7 @@ phases:
         to: MARKETPLACE_BAP
         direction: unsolicited
         requiredFields:
-          - message.contract.performance[].status.descriptor.code
+          - message.contract.performance[].status.code
           - message.contract.status
 
 policyRequirements:

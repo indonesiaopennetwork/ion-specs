@@ -8,7 +8,7 @@ require "yaml"
 class TradeResourceDescriptorCompatibilityTest < Minitest::Test
   PATTERNS = %w[
     business-procurement digital-goods live-commerce made-to-order
-    marketplace-inhouse marketplace-listed storefront
+    marketplace-inhouse marketplace-listed online-food-delivery storefront
   ].freeze
 
   def setup

@@ -1,11 +1,14 @@
 # Release 2 Trade flows
 
-Release 2 includes seven validated flows. Storefront is the primary,
-implementation-ready profile and the recommended starting point. The other six
+Release 2 includes eight validated flows. Storefront is the primary,
+implementation-ready profile and the recommended starting point. The other seven
 are reference profiles with narrower implementation coverage:
 
 - [`storefront/v1`](patterns/storefront/v1/) — a standard B2C purchase of a
   packaged physical product, from catalog publication through delivery.
+- [`online-food-delivery/v1`](patterns/online-food-delivery/v1/) — food and
+  drink prepared to order by restaurants, cafes and cloud kitchens, for
+  delivery or pickup.
 - [`made-to-order/v1`](patterns/made-to-order/v1/) — goods prepared or assembled
   after confirmation, with preparation states and a concrete cancellation
   policy that closes at `PREPARING`.

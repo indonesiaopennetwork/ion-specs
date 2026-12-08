@@ -230,10 +230,10 @@ Selecting a CRC determines which ION schema extension packs apply to the resourc
 | CRC selected | Sector | Attribute pack enforced | Key mandatory fields |
 |---|---|---|---|
 | `TRC-health-beauty` | Trade | `releases/release1/schema/extension/trade/TradeResource/v1` → `pharmacy` sub-object | `prescriptionRequired`, `dosageForm`, `strength`, `activeIngredients` |
-| `TRC-food-bev` | Trade | `releases/release1/schema/extension/trade/TradeResource/v1` → `food` sub-object | `food.classification` (halal status), `allergens`, BPOM food registration. **Packaged products only — not food delivery** |
+| `TRC-food-bev` | Trade | `releases/release1/schema/extension/trade/TradeResource/v1` → `food` sub-object | `food.classification` (halal status), `allergens`, BPOM food registration. Packaged food sold from stock, and in Release 2 food prepared to order (`online-food-delivery`) |
 | `TRC-fashion` | Trade | `releases/release1/schema/extension/trade/TradeResource/v1` → `fashion` sub-object | `gender`, `size`, `fabricComposition` |
 | `TRC-electronics` | Trade | `releases/release1/schema/extension/trade/TradeResource/v1` → `electronics` sub-object | `osType`, `connectivity`, `wattage`, `energyRating` |
-| `HSC-restaurant-ordering` | **Hospitality** | `schema/extensions/hospitality/delivery/v1` | `classification` (halal status), `allergens`, `preparationTime`. **Food delivery and online food ordering — GoFood, GrabFood, restaurant apps** |
+| `HSC-restaurant-ordering` | **Hospitality** (Release 1 model) | `schema/extensions/hospitality/delivery/v1` | `classification` (halal status), `allergens`, `preparationTime`. In Release 2, online food ordering is Trade: `TRC-food-bev` with the `online-food-delivery` pattern |
 | `LGC-lastmile` | Logistics | `releases/release1/schema/extension/logistics/LogisticsResource/v1` | `resourceType`, `consignment.quantity`, `packages[].weight`, `packages[].dimensions` |
 
 All Trade CRCs use `releases/release1/schema/extension/trade/TradeResource/v1` — the CRC determines which *conditional sub-object* within that pack is required. Logistics CRCs use the validated draft `releases/release1/schema/extension/logistics/LogisticsResource/v1` pack. Pack documentation lives with each release-local pack.
@@ -385,7 +385,7 @@ New KBLI 2025 codes most relevant to ION's digital-native profiles: `47915` (soc
 | Cross-country portability | ION category codes (Sector + Segment + CRC) are universal — they travel on the wire unchanged regardless of country. Jurisdiction-specific meaning (BPOM, KBLI, PPN) lives in a country overlay that never touches the wire. Indonesia = first deployment of a universal protocol. |
 | Taxonomy decision | ION owns its category codes. The ION category taxonomy is purpose-built to satisfy all five CRC purposes: attribute validation, regulatory routing, pattern eligibility, logistics handling, and discovery across all six ION sectors. |
 | CRC classification test | A proposed category is a distinct CRC if and only if it requires different mandatory attributes, different regulatory checks, or different transaction flows from every other existing CRC. Otherwise merge. |
-| F&B sector placement | F&B (Food & Beverage) / restaurants are in Hospitality sector (HSP-04, HSP-05), not Trade. Packaged food sold in grocery/pharmacy is Trade (`TRC-food-bev`). The test: does the buyer end up owning a physical thing? If yes → Trade. If it's a time-bounded prepared meal → Hospitality. |
+| F&B sector placement | Release 2: online food delivery and pickup from restaurants, cafes and cloud kitchens is Trade (`TRC-food-bev`, `online-food-delivery`), as is packaged food (`storefront`). Table reservation and dine-in stay in Hospitality (HSP-04). |
 | Healthcare sector | No Healthcare sector on ION. Healthcare products (medicines, devices) → Trade. Healthcare services (consultations, diagnostics) → Services (SVC-05). Healthcare capacity (hospital beds) → Hospitality. |
 | Protein powder CRC | `TRC-food-bev` not `TRC-health-beauty`. BPOM classifies protein powder as Pangan Olahan (processed food) with ML registration. Regulatory classification of the item — not where it is sold — determines the CRC. |
 | Extension zones | Four zones inside any Attributes bag: (1) Beckn Defined — @context, @type, Beckn core fields; (2) ION Mandated — ION core + sector + conditional fields; (3) Participant Extensions — NP-declared under own IRI namespace, size-capped, never validated by ION Central; (4) Experimental — SWG pilot fields, auto-expire, x-ion-experimental: true tag. |
@@ -412,7 +412,7 @@ This table shows which CRCs typically appear under each Segment and which patter
 
 | Segment | CRC | Typical Patterns |
 |---|---|---|
-| TRD-01 Grocery, FMCG & Quick Commerce | `TRC-food-bev` | `storefront`, `subscription`, `live-commerce` |
+| TRD-01 Grocery, FMCG & Quick Commerce | `TRC-food-bev` | `storefront`, `online-food-delivery`, `subscription`, `live-commerce` |
 | TRD-01 Grocery, FMCG & Quick Commerce | `TRC-health-beauty` | `storefront`, `subscription` |
 | TRD-01 Grocery, FMCG & Quick Commerce | `TRC-digital` | `digital-goods` |
 | TRD-02 E-commerce & Digital Marketplaces | `TRC-fashion` | `storefront`, `marketplace-listed`, `marketplace-inhouse`, `live-commerce` |
@@ -447,8 +447,8 @@ This table shows which CRCs typically appear under each Segment and which patter
 | HSP-03 Travel Platforms & OTAs | `HSC-accommodation` | `reservation`, `marketplace-listed` |
 | HSP-03 Travel Platforms & OTAs | `HSC-events` | `experience-booking`, `marketplace-listed` |
 | HSP-04 Restaurants & Dining | `HSC-restaurant` | `reservation`, `dine-in-order` |
-| HSP-04 Restaurants & Dining | `HSC-restaurant-ordering` | `delivery-order` |
-| HSP-05 Restaurant & Online Ordering | `HSC-restaurant-ordering` | `delivery-order`, `marketplace-listed` |
+| HSP-04 Restaurants & Dining | `TRC-food-bev` (Trade) | `online-food-delivery` |
+| HSP-05 Restaurant & Online Ordering | `TRC-food-bev` (Trade) | `online-food-delivery` |
 | HSP-06 Events, Catering & MICE | `HSC-events` | `event-commission`, `experience-booking` |
 | HSP-07 Recreation, Attractions & Wellness | `HSC-wellness` | `experience-booking`, `pass` |
 
@@ -507,6 +507,7 @@ This table shows which CRCs typically appear under each Segment and which patter
 | `live-commerce` | A seller runs a live broadcast; buyers discover and purchase during the session. |
 | `digital-goods` | The item delivered is purely digital — no physical fulfilment. |
 | `made-to-order` | The item does not exist until the buyer commissions it. Confirmation triggers production before fulfilment. |
+| `online-food-delivery` | A restaurant, cafe or cloud kitchen prepares food or drink after confirmation, for delivery or pickup. |
 | `subscription` | Buyer commits to recurring delivery or access. Each cycle auto-initiates. |
 | `marketplace-listed` | Seller lists on a third-party marketplace; marketplace intermediates discovery. Seller retains fulfilment. |
 | `marketplace-inhouse` | Marketplace owns both listing and fulfilment. |
@@ -569,7 +570,7 @@ This table shows which CRCs typically appear under each Segment and which patter
 
 | Category Code | Category Name | Suggested Patterns | Variants (beyond happy flow) |
 |---|---|---|
-| `TRD-01` | Grocery, FMCG & Quick Commerce | `storefront`, `subscription`, `live-commerce` | `cash-on-delivery`, `self-pickup`, `redelivery-attempts`, `mid-transaction-changes` |
+| `TRD-01` | Grocery, FMCG & Quick Commerce | `storefront`, `online-food-delivery`, `subscription`, `live-commerce` | `cash-on-delivery`, `self-pickup`, `redelivery-attempts`, `mid-transaction-changes` |
 | `TRD-02` | E-commerce & Digital Marketplaces | `storefront`, `marketplace-listed`, `marketplace-inhouse`, `live-commerce`, `digital-goods` | `cash-on-delivery`, `self-pickup`, `mid-transaction-changes`, `return-to-sender-handoff` |
 | `TRD-03` | Specialty Retail | `storefront`, `made-to-order`, `live-commerce` | `cash-on-delivery`, `self-pickup`, `mid-transaction-changes`, `return-to-sender-handoff` |
 | `TRD-04` | Pharmacy & Health Retail | `storefront`, `subscription` | `cash-on-delivery`, `self-pickup`, `delivery-time-kyc`, `redelivery-attempts` |
@@ -585,7 +586,7 @@ This table shows which CRCs typically appear under each Segment and which patter
 | `HSP-02` | Short-Stay & Alternative Accommodation | `reservation`, `marketplace-listed` | `early-checkin`, `late-checkout`, `mid-transaction-changes` |
 | `HSP-03` | Travel Platforms & OTAs | `reservation`, `experience-booking`, `marketplace-listed` | `mid-transaction-changes` |
 | `HSP-04` | Restaurants & Dining | `reservation`, `dine-in-order` | `mid-transaction-changes` |
-| `HSP-05` | Restaurant & Online Ordering | `delivery-order`, `marketplace-listed` | `cash-on-delivery`, `self-pickup`, `mid-transaction-changes` |
+| `HSP-05` | Restaurant & Online Ordering | `online-food-delivery` (Trade) | `cash-on-delivery`, `self-pickup`, `mid-transaction-changes` |
 | `HSP-06` | Events, Catering & MICE | `event-commission`, `experience-booking` | `scope-change`, `mid-transaction-changes` |
 | `HSP-07` | Recreation, Attractions & Wellness | `experience-booking`, `pass` | `mid-transaction-changes` |
 
@@ -809,7 +810,7 @@ CRCs are ION-owned item classifications. GPC L0 mapping is a crosswalk for selle
 
 | Sector | Patterns |
 |---|---|
-| `trade` | `storefront` · `live-commerce` · `digital-goods` · `made-to-order` · `subscription` · `marketplace-listed` · `marketplace-inhouse` · `business-procurement` · `forward-auction` · `reverse-auction` · `cross-border` · `government` |
+| `trade` | `storefront` · `live-commerce` · `digital-goods` · `made-to-order` · `online-food-delivery` · `subscription` · `marketplace-listed` · `marketplace-inhouse` · `business-procurement` · `forward-auction` · `reverse-auction` · `cross-border` · `government` |
 | `hospitality` | `reservation` · `experience-booking` · `dine-in-order` · `delivery-order` · `event-commission` · `pass` |
 | `logistics` | `parcel` · `hyperlocal` · `freight` · `warehouse` · `roro` · `cross-border` |
 | `mobility` | `on-demand-ride` · `scheduled-journey` · `charter` · `pass` |

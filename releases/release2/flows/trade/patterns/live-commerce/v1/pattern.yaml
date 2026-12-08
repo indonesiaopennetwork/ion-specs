@@ -43,7 +43,6 @@ phases:
         to: ION_CATALOG
         direction: publish
         requiredFields:
-          - context.domain
           - context.bppId
           - context.timestamp
           - message.catalogs[].provider.id
@@ -105,7 +104,6 @@ phases:
         requiredFields:
           - context.transactionId
           - context.messageId
-          - context.domain
           - context.bapId
           - context.bapUri
           - context.bppId
@@ -230,7 +228,7 @@ phases:
           - message.contract.id
           - message.contract.status
           - message.contract.performance[].id
-          - message.contract.performance[].status.descriptor.code
+          - message.contract.performance[].status.code
           - message.contract.performance[].performanceAttributes.fulfillingLocationId
           - message.contract.settlements[].settlementAttributes.status
         schemaPacks:
@@ -254,7 +252,7 @@ phases:
         to: BAP
         direction: unsolicited
         requiredFields:
-          - message.contract.performance[].status.descriptor.code
+          - message.contract.performance[].status.code
           - message.contract.performance[].performanceAttributes.trackingNumber
           - message.contract.performance[].performanceAttributes.estimatedDeliveryTime
 
@@ -264,7 +262,7 @@ phases:
         to: BAP
         direction: unsolicited
         requiredFields:
-          - message.contract.performance[].status.descriptor.code
+          - message.contract.performance[].status.code
 
       - step: on_status
         trigger: DELIVERED
@@ -272,7 +270,7 @@ phases:
         to: BAP
         direction: unsolicited
         requiredFields:
-          - message.contract.performance[].status.descriptor.code
+          - message.contract.performance[].status.code
           - message.contract.status
 
 policyRequirements:

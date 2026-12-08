@@ -1,0 +1,314 @@
+# ION Trade Pattern — online-food-delivery (B2C-OFD)
+# NOT OAS. ION pattern specification document.
+# Defines the API sequence for food and drink prepared to order and delivered or collected.
+
+id: ion-trade-pattern-online-food-delivery-v1
+version: "1.0.0"
+patternName: online-food-delivery
+sector: ion:trade
+status: ready
+implementationRole: reference
+implementationMaturity: reference
+description: >
+  Consumer orders food or drink that a restaurant, cafe, quick-service outlet or
+  cloud kitchen prepares after confirmation, for delivery or self-pickup.
+  Online food delivery is a Trade flow. It uses the MTO performance state
+  machine, requires preparation times and menu structure, and closes free
+  cancellation when PREPARING begins. Packaged food sold from stock uses
+  Storefront.
+
+applicableCategories:
+  - food-qsr
+  - restaurant
+  - cafe
+  - cloud-kitchen
+
+participants:
+  BAP: Buyer App Platform
+  BPP: Buyer Price Provider (seller-facing)
+  ION_CATALOG: ION Catalogue Service (Phase 1 only)
+
+phases:
+  phase1:
+    name: Catalog
+    communication: async pub/sub
+    description: >
+      The Storefront catalog shape plus preparation times, menu sections and
+      food declarations for each item.
+    steps:
+      - step: publish_catalog
+        from: BPP
+        to: ION_CATALOG
+        direction: publish
+        requiredFields:
+          - context.bppId
+          - context.timestamp
+          - message.catalogs[].provider.id
+          - message.catalogs[].provider.descriptor.name
+          - message.catalogs[].provider.providerAttributes.operationalStatus.status
+          - message.catalogs[].provider.providerAttributes.operatingHours[]
+          - message.catalogs[].provider.providerAttributes.providerCategories[]
+          - message.catalogs[].provider.providerAttributes.businessRegistration.nib
+          - message.catalogs[].provider.providerAttributes.invoicing.model
+          - message.catalogs[].provider.providerAttributes.averagePreparationTime
+          - message.catalogs[].provider.availableAt[].geo
+          - message.catalogs[].resources[].id
+          - message.catalogs[].resources[].descriptor.name
+          - message.catalogs[].resources[].descriptor.shortDesc
+          - message.catalogs[].resources[].resourceAttributes.resourceStructure
+          - message.catalogs[].resources[].resourceAttributes.resourceTangibility
+          - message.catalogs[].resources[].resourceAttributes.availability.status
+          - message.catalogs[].resources[].descriptor.mediaFile[].uri
+          - message.catalogs[].resources[].resourceAttributes.identity.originCountry
+          - message.catalogs[].resources[].resourceAttributes.ageRestricted
+          - message.catalogs[].resources[].resourceAttributes.food.classification
+          - message.catalogs[].offers[].id
+          - message.catalogs[].offers[].offerAttributes.price
+          - message.catalogs[].offers[].offerAttributes.policies.cancellation.policyRef
+          - message.catalogs[].offers[].offerAttributes.policies.returns.allowed
+          - message.catalogs[].offers[].offerAttributes.policies.returns.policyRef
+          - message.catalogs[].offers[].offerAttributes.policies.warranty.policyRef
+          - message.catalogs[].offers[].offerAttributes.policies.dispute.policyRef
+          - message.catalogs[].offers[].offerAttributes.policies.grievanceSla.policyRef
+          - message.catalogs[].offers[].offerAttributes.policies.paymentTerms.policyRef
+          - message.catalogs[].offers[].offerAttributes.policies.settlement.settlementBasis
+          - message.catalogs[].offers[].offerAttributes.policies.settlement.settlementWindow
+          - message.catalogs[].offers[].offerAttributes.timeToShip
+          - message.catalogs[].offers[].offerAttributes.paymentConstraints.codAvailable
+          - message.catalogs[].offers[].offerAttributes.contactDetailsConsumerCare
+          - message.catalogs[].offers[].offerAttributes.displayLanguage[]
+        conditionalFields:
+          - field: message.catalogs[].offers[].offerAttributes.customization.groups[]
+            condition: required for COMPOSED and WITH_EXTRAS resources
+          - field: message.catalogs[].resources[].resourceAttributes.preparationTime
+            condition: required for items prepared to order
+          - field: message.catalogs[].resources[].resourceAttributes.menuCategory
+            condition: required for items prepared to order
+          - field: message.catalogs[].resources[].resourceAttributes.packagedGoodsDeclaration
+            condition: required for packaged items on the menu, such as bottled water
+          - field: message.catalogs[].resources[].resourceAttributes.food.allergens[]
+            condition: required when the item contains an allergen in the list
+          - field: message.catalogs[].resources[].resourceAttributes.food.spiceLevel
+            condition: present when spice level is an applicable selection attribute
+        schemaPacks:
+          common: [BusinessRegistration/v1, Address/v1]
+          trade: [TradeProvider/v1, TradeResource/v1, TradeOffer/v1]
+
+      - step: on_discover
+        from: ION_CATALOG
+        to: BAP
+        direction: push
+
+  phase2:
+    name: Transaction
+    communication: direct BAP-BPP
+    steps:
+      - step: select
+        from: BAP
+        to: BPP
+        direction: request
+        description: >
+          Consumer selects menu items and any required
+          customisations. A COMPOSED resource must include every mandatory
+          selection.
+        requiredFields:
+          - context.transactionId
+          - context.messageId
+          - context.bapId
+          - context.bapUri
+          - context.bppId
+          - context.bppUri
+          - context.timestamp
+          - context.ttl
+          - message.contract.commitments[].offer.provider.id
+          - message.contract.commitments[].id
+          - message.contract.commitments[].resources[].resource.id
+          - message.contract.commitments[].resources[].quantity.unitQuantity
+          - message.contract.commitments[].resources[].quantity.unitCode
+          - message.contract.commitments[].offer.id
+          - message.contract.performance[].performanceAttributes.performanceMode
+        conditionalFields:
+          - field: message.contract.commitments[].commitmentAttributes.selectedCustomizations
+            condition: required for COMPOSED and WITH_EXTRAS resources
+
+      - step: on_select
+        from: BPP
+        to: BAP
+        direction: callback
+        description: >
+          BPP returns the quote and an SLA derived from provider and per-resource
+          preparation durations.
+        requiredFields:
+          - message.contract.commitments[].offer.provider.id
+          - message.contract.commitments[].id
+          - message.contract.consideration[].considerationAttributes.breakup[]
+          - message.contract.consideration[].considerationAttributes.totalAmount
+          - message.contract.performance[].performanceAttributes.performanceMode
+          - message.contract.performance[].performanceAttributes.sla
+        conditionalFields:
+          - field: message.contract.consideration[].considerationAttributes.breakup[].taxDetail.rate
+            condition: required on TAX breakup lines
+        schemaPacks:
+          trade: [TradeConsideration/v1, TradePerformance/v1]
+          common: [Tax/v1]
+
+      - step: init
+        from: BAP
+        to: BPP
+        direction: request
+        description: >
+          Consumer provides delivery or self-pickup details and the payment
+          method.
+        requiredFields:
+          - message.contract.participants[role=PROVIDER].id
+          - message.contract.commitments[].id
+          - message.contract.participants[role=BUYER].participantAttributes.person.name
+          - message.contract.participants[role=BUYER].participantAttributes.person.telephone
+          - message.contract.participants[role=BUYER].participantAttributes.billingAddress
+          - message.contract.performance[].id
+          - message.contract.performance[].performanceAttributes.performanceMode
+          - message.contract.settlements[].settlementAttributes.method
+          - message.contract.settlements[].settlementAttributes.paymentRail
+          - message.contract.settlements[].settlementAttributes.collectedBy
+        conditionalFields:
+          - field: message.contract.performance[].performanceAttributes.stops[].location.address
+            condition: required for DELIVERY
+          - field: message.contract.performance[].performanceAttributes.stops[].location.geo
+            condition: required for DELIVERY
+          - field: message.contract.performance[].performanceAttributes.stops[].location.address.postalCode
+            condition: required for DELIVERY
+          - field: message.contract.performance[].performanceAttributes.stops[].location.ionAddressAttributes.provinsiCode
+            condition: required for DELIVERY addresses in Indonesia
+        schemaPacks:
+          common: [Address/v1, Payment/v1]
+          trade: [TradeContract/v1]
+
+      - step: on_init
+        from: BPP
+        to: BAP
+        direction: callback
+        description: BPP returns payment instructions and the confirmed quote.
+        requiredFields:
+          - message.contract.settlements[].settlementAttributes.methodDetail
+          - message.contract.consideration[].considerationAttributes.breakup[]
+          - message.contract.consideration[].considerationAttributes.totalAmount
+        schemaPacks:
+          common: [Payment/v1]
+
+      - step: confirm
+        from: BAP
+        to: BPP
+        direction: request
+        description: Consumer confirms the food order.
+        requiredFields:
+          - message.contract.participants[role=PROVIDER].id
+          - message.contract.commitments[]
+          - message.contract.participants[role=BUYER]
+          - message.contract.performance[]
+          - message.contract.settlements[].settlementAttributes.status
+        conditionalFields:
+          - field: message.contract.contractAttributes.buyerBusinessRegistration
+            condition: >
+              only when the buyer is a business or asks for a tax invoice; a
+              consumer buyer sends no NPWP, NIB or NIK
+
+      - step: on_confirm
+        from: BPP
+        to: BAP
+        direction: callback
+        description: >
+          BPP accepts the contract. Cancellation remains available until the
+          first PREPARING status is reported.
+        requiredFields:
+          - message.contract.id
+          - message.contract.status
+          - message.contract.performance[].id
+          - message.contract.performance[].status.code
+          - message.contract.performance[].performanceAttributes.fulfillingLocationId
+          - message.contract.settlements[].settlementAttributes.status
+        conditionalFields:
+          - field: message.contract.performance[].performanceAttributes.selfPickupCode
+            condition: present when performanceMode=SELF_PICKUP
+        schemaPacks:
+          trade: [TradePerformance/v1, TradeContract/v1]
+          common: [Payment/v1]
+
+  phase3:
+    name: Preparation and Fulfilment
+    description: >
+      The MTO state machine replaces the standard PLANNED/PACKED sequence.
+      PREPARING closes cancellation; READY signals completion of preparation.
+    stateMachine: schema/extension/trade/TradePerformanceStates/v1/states.yaml#mto
+    steps:
+      - step: on_status
+        trigger: PREPARING
+        from: BPP
+        to: BAP
+        direction: unsolicited
+        description: >
+          The kitchen has started preparing the order. The
+          cancellation window is now closed.
+        requiredFields:
+          - message.contract.performance[].status.code
+
+      - step: on_status
+        trigger: READY
+        from: BPP
+        to: BAP
+        direction: unsolicited
+        description: >
+          The order is ready for logistics pickup or consumer collection.
+        requiredFields:
+          - message.contract.performance[].status.code
+        conditionalFields:
+          - field: message.contract.performance[].performanceAttributes.selfPickupCode
+            condition: present when performanceMode=SELF_PICKUP
+
+      - step: on_status
+        trigger: DISPATCHED
+        from: BPP
+        to: BAP
+        direction: unsolicited
+        description: The logistics agent has picked up the order.
+        requiredFields:
+          - message.contract.performance[].status.code
+          - message.contract.performance[].performanceAttributes.trackingNumber
+          - message.contract.performance[].performanceAttributes.estimatedDeliveryTime
+          - message.contract.performance[].performanceAttributes.agent.name
+          - message.contract.performance[].performanceAttributes.agent.phone
+        conditionalFields:
+          - field: message.contract.performance[].performanceAttributes.trackingUrl
+            condition: present when the carrier provides a tracking URL
+          - field: message.contract.performance[].performanceAttributes.agent.photo
+            condition: present when an agent-verification photo is available
+
+      - step: on_status
+        trigger: OUT_FOR_DELIVERY
+        from: BPP
+        to: BAP
+        direction: unsolicited
+        requiredFields:
+          - message.contract.performance[].status.code
+
+      - step: on_status
+        trigger: DELIVERED
+        from: BPP
+        to: BAP
+        direction: unsolicited
+        description: The order is delivered and the Contract becomes COMPLETE.
+        requiredFields:
+          - message.contract.performance[].status.code
+          - message.contract.status
+        conditionalFields:
+          - field: message.contract.performance[].performanceAttributes.proofOfDelivery
+            condition: present when proofOfDeliveryType requires documentary proof
+          - field: message.contract.performance[].performanceAttributes.deliveryOtp
+            condition: present when proofOfDeliveryType=OTP
+
+policyRequirements:
+  cancellation:
+    policyRef: ion://policy/cancel.mto.nofee-before-prepare
+    windowClose: "on_status[PREPARING]"
+    note: >
+      Cancellation is free before PREPARING. Once PREPARING is reported, the
+      order may no longer be cancelled under this policy.
