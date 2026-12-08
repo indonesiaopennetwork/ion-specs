@@ -163,7 +163,7 @@ this policy.
 
 ## Examples
 
-- [`docs/examples/price-tax-discount-offer.json`](docs/examples/price-tax-discount-offer.json) — a complete anonymous Beckn Offer showing tax-inclusive list and selling price components together with its pre-tax discount and PPN consideration breakup.
+- [`docs/examples/catalog-publish-price-tax-discount.json`](docs/examples/catalog-publish-price-tax-discount.json) — a focused anonymous `catalog/publish` message showing a complete Offer with tax-inclusive list and selling price components together with its pre-tax discount and PPN consideration breakup.
 - [`examples/food-offer.json`](examples/food-offer.json) — an F&B offer with customization groups, policies, and settlement terms.
 - [`examples/electronics-offer.json`](examples/electronics-offer.json) — an electronics offer with its policies and settlement terms.
 - [`examples/promotion-discount.json`](examples/promotion-discount.json) — item discount already reflected in the inherited price.

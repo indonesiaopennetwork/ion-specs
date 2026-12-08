@@ -8,7 +8,7 @@ This folder may contain extended conceptual notes, design decision records, and 
 
 ## Examples
 
-- [`examples/price-tax-discount-offer.json`](examples/price-tax-discount-offer.json) — a complete Beckn Offer containing `IONTradeOffer` and `IONTradeConsideration` attributes for one discounted, tax-inclusive catalogue price.
+- [`examples/catalog-publish-price-tax-discount.json`](examples/catalog-publish-price-tax-discount.json) — a focused anonymous `catalog/publish` message containing a complete Beckn Offer with `IONTradeOffer` and `IONTradeConsideration` attributes for one discounted, tax-inclusive catalogue price.
 
 ## Changelog
 

@@ -97,7 +97,7 @@ totalAmount   809100
 ```
 
 See the complete anonymous
-[`Offer` example](../../TradeOffer/v1/docs/examples/price-tax-discount-offer.json),
+[`catalog/publish` Offer example](../../TradeOffer/v1/docs/examples/catalog-publish-price-tax-discount.json),
 which places this consideration beside the matching tax-inclusive `UNIT` and
 `DISCOUNT` price components. The seller chooses the applicable tax regime and
 rate; this example illustrates arithmetic and is not tax advice.
@@ -108,7 +108,7 @@ rate; this example illustrates arithmetic and is not tax advice.
 - [`examples/offer-buyer-finder-fee.json`](examples/offer-buyer-finder-fee.json) — an offer's price consideration with its buyer finder fee terms (3% of the item value).
 - [`examples/contract-buyer-finder-fee.json`](examples/contract-buyer-finder-fee.json) — a contract's price consideration with the order's total buyer finder fee.
 - [`examples/offer-delivery-fee.json`](examples/offer-delivery-fee.json) — an offer's price consideration with the seller's delivery charge per order.
-- [`TradeOffer complete price example`](../../TradeOffer/v1/docs/examples/price-tax-discount-offer.json) — a complete Offer connecting tax-inclusive list and selling prices to this breakup.
+- [`TradeOffer complete price example`](../../TradeOffer/v1/docs/examples/catalog-publish-price-tax-discount.json) — a focused `catalog/publish` message whose complete Offer connects tax-inclusive list and selling prices to this breakup.
 
 ## Per-step required fields
 
