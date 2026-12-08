@@ -877,6 +877,150 @@
       "@type": "rdf:Property",
       "rdfs:label": "substitutionAllowed",
       "rdfs:comment": "The seller may substitute an equivalent item if this one runs out."
+    },
+    {
+      "@id": "ion:resourceStructure",
+      "@type": "rdf:Property",
+      "rdfs:label": "resourceStructure",
+      "rdfs:comment": "How this sellable resource is structured. PLAIN is one SKU without selectable SKU variants. VARIANT is one concrete SKU in a family of selectable combinations. WITH_EXTRAS and COMPOSED use Offer customization groups for optional or required add-ons. BUNDLE covers several component resources sold together."
+    },
+    {
+      "@id": "ion:resourceTangibility",
+      "@type": "rdf:Property",
+      "rdfs:label": "resourceTangibility",
+      "rdfs:comment": "Whether fulfilment transfers a physical good or one of the supported forms of digital value. This is independent of resourceStructure: a physical or digital resource may itself be a VARIANT SKU."
+    },
+    {
+      "@id": "ion:isDefaultVariant",
+      "@type": "rdf:Property",
+      "rdfs:label": "isDefaultVariant",
+      "rdfs:comment": "Whether this SKU is the family member a buyer application initially presents. Exactly one SKU in each family is true."
+    },
+    {
+      "@id": "ion:variantValues",
+      "@type": "rdf:Property",
+      "rdfs:label": "variantValues",
+      "rdfs:comment": "Ordered option/value selections that identify this concrete SKU. Siblings use the same options in the same order, and the combination is unique within the family."
+    },
+    {
+      "@id": "ion:option",
+      "@type": "rdf:Property",
+      "rdfs:label": "option",
+      "rdfs:comment": "Machine-readable selection option such as color, size, or storage."
+    },
+    {
+      "@id": "ion:variantFamilyId",
+      "@type": "rdf:Property",
+      "rdfs:label": "variantFamilyId",
+      "rdfs:comment": "Stable family key shared by every SKU in the same variant family. The key groups sibling resources; it does not identify a separately published parent Resource."
+    },
+    {
+      "@id": "ion:variantGroups",
+      "@type": "rdf:Property",
+      "rdfs:label": "variantGroups",
+      "rdfs:comment": "Ordered selection axes for the variant family. Every sibling carries the same groups in the same order. Group ids are unique within the array and are referenced by variantValues.option."
+    },
+    {
+      "@id": "ion:code",
+      "@type": "rdf:Property",
+      "rdfs:label": "code",
+      "rdfs:comment": "Stable language-independent code for this option value."
+    },
+    {
+      "@id": "ion:categorisation",
+      "@type": "rdf:Property",
+      "rdfs:label": "categorisation",
+      "rdfs:comment": "Optional classifications from external product taxonomies approved through the shared ION policy registry. Each entry identifies the exact taxonomy and version and its owner-defined category code, and may include a human-readable category path. Exactly one entry is primary when the array is present. These classifications support catalogue mapping and discovery; they do not replace the optional ION crc classification."
+    },
+    {
+      "@id": "ion:taxonomyRef",
+      "@type": "rdf:Property",
+      "rdfs:label": "taxonomyRef",
+      "rdfs:comment": "Stable taxonomy policy identifier registered in ION's shared policy registry. The identifier names the list owner and source version, so a later list version receives a different taxonomyRef."
+    },
+    {
+      "@id": "ion:primary",
+      "@type": "rdf:Property",
+      "rdfs:label": "primary",
+      "rdfs:comment": "Whether this is the publisher's primary external classification. Exactly one entry is true when categorisation is present."
+    },
+    {
+      "@id": "ion:discoveryHints",
+      "@type": "rdf:Property",
+      "rdfs:label": "discoveryHints",
+      "rdfs:comment": "Optional seller-provided discovery suggestions for this concrete Resource or SKU. Consumers may ignore, reorder, or combine these hints; they confer no entitlement to ranking or placement. Variant families repeat the applicable hints on each concrete SKU."
+    },
+    {
+      "@id": "ion:searchKeywords",
+      "@type": "rdf:Property",
+      "rdfs:label": "searchKeywords",
+      "rdfs:comment": "Search terms relevant to the Resource. Publishers must not use unrelated terms or another company's brand merely to attract traffic."
+    },
+    {
+      "@id": "ion:filters",
+      "@type": "rdf:Property",
+      "rdfs:label": "filters",
+      "rdfs:comment": "Suggested filters and this SKU's own values. When path is supplied it is an RFC 6901 JSON Pointer relative to resourceAttributes, and one of values must equal the scalar at that path."
+    },
+    {
+      "@id": "ion:relatedProducts",
+      "@type": "rdf:Property",
+      "rdfs:label": "relatedProducts",
+      "rdfs:comment": "Related Resource or sibling-family suggestions owned by the same provider. A target may be in this payload or resolvable in the provider's current catalogue. A Resource cannot reference itself or its own variant family."
+    },
+    {
+      "@id": "ion:label",
+      "@type": "rdf:Property",
+      "rdfs:label": "label",
+      "rdfs:comment": "label property."
+    },
+    {
+      "@id": "ion:values",
+      "@type": "rdf:Property",
+      "rdfs:label": "values",
+      "rdfs:comment": "values property."
+    },
+    {
+      "@id": "ion:path",
+      "@type": "rdf:Property",
+      "rdfs:label": "path",
+      "rdfs:comment": "A path meaningful within its containing object. In categorisation entries this is the external owner's human-readable category hierarchy. In discovery filters it is an RFC 6901 JSON Pointer relative to resourceAttributes."
+    },
+    {
+      "@id": "ion:relation",
+      "@type": "rdf:Property",
+      "rdfs:label": "relation",
+      "rdfs:comment": "relation property."
+    },
+    {
+      "@id": "ion:resourceId",
+      "@type": "rdf:Property",
+      "rdfs:label": "resourceId",
+      "rdfs:comment": "resourceId property."
+    },
+    {
+      "@id": "ion:tags",
+      "@type": "rdf:Property",
+      "rdfs:label": "tags",
+      "rdfs:comment": "Time-bounded, seller-attested discovery claims from the shared ION TAG policy registry. Buyer applications may show or hide a tag and should identify it as the seller's claim. Verified regulatory, authenticity, and official-store facts do not use tags."
+    },
+    {
+      "@id": "ion:tagRef",
+      "@type": "rdf:Property",
+      "rdfs:label": "tagRef",
+      "rdfs:comment": "Registered ION TAG policy IRI."
+    },
+    {
+      "@id": "ion:validFrom",
+      "@type": "rdf:Property",
+      "rdfs:label": "validFrom",
+      "rdfs:comment": "validFrom property."
+    },
+    {
+      "@id": "ion:participantExtension",
+      "@type": "rdf:Property",
+      "rdfs:label": "participantExtension",
+      "rdfs:comment": "Optional Network Participant-defined resource attributes. The nested Attributes object supplies its own @context and @type, separating NP vocabulary from ION-defined resource properties. ONIX treats the remaining content as opaque unless validation for that NP context and type is configured explicitly."
     }
   ]
 }

@@ -33,49 +33,65 @@ phases:
           - context.domain
           - context.bppId
           - context.timestamp
-          - message.catalog.provider.id
-          - message.catalog.provider.descriptor.name
-          - message.catalog.provider.providerAttributes.operationalStatus.status
-          - message.catalog.provider.providerAttributes.operatingHours[]
-          - message.catalog.provider.providerAttributes.providerCategories[]
-          - message.catalog.provider.providerAttributes.businessRegistration.nib
-          - message.catalog.provider.providerAttributes.invoicing.model
-          - message.catalog.provider.availableAt[].gps
-          - message.catalog.resources[].id
-          - message.catalog.resources[].resourceAttributes.name.id
-          - message.catalog.resources[].resourceAttributes.shortDesc.id
-          - message.catalog.resources[].resourceAttributes.shortDesc.id
-          - message.catalog.resources[].resourceAttributes.availability.status
-          - message.catalog.resources[].descriptor.mediaFile[].uri
-          - message.catalog.resources[].resourceAttributes.identity.originCountry
-          - message.catalog.resources[].resourceAttributes.ageRestricted
-          - message.catalog.resources[].resourceAttributes.minAge
-          - message.catalog.offers[].id
-          - message.catalog.offers[].price
-          - message.catalog.offers[].offerAttributes.policies.cancellation.policyRef
-          - message.catalog.offers[].offerAttributes.policies.returns.allowed
-          - message.catalog.offers[].offerAttributes.policies.returns.policyRef
-          - message.catalog.offers[].offerAttributes.policies.warranty.policyRef
-          - message.catalog.offers[].offerAttributes.policies.dispute.policyRef
-          - message.catalog.offers[].offerAttributes.policies.settlement.settlementBasis
-          - message.catalog.offers[].offerAttributes.policies.settlement.settlementWindow
-          - message.catalog.offers[].offerAttributes.timeToShip
-          - message.catalog.offers[].offerAttributes.paymentConstraints.codAvailable
-          - message.catalog.offers[].offerAttributes.contactDetailsConsumerCare
-          - message.catalog.offers[].offerAttributes.displayLanguage[]
+          - message.catalogs[].provider.id
+          - message.catalogs[].provider.descriptor.name
+          - message.catalogs[].provider.providerAttributes.operationalStatus.status
+          - message.catalogs[].provider.providerAttributes.operatingHours[]
+          - message.catalogs[].provider.providerAttributes.providerCategories[]
+          - message.catalogs[].provider.providerAttributes.businessRegistration.nib
+          - message.catalogs[].provider.providerAttributes.invoicing.model
+          - message.catalogs[].provider.availableAt[].geo
+          - message.catalogs[].resources[].id
+          - message.catalogs[].resources[].descriptor.name
+          - message.catalogs[].resources[].descriptor.shortDesc
+          - message.catalogs[].resources[].resourceAttributes.resourceStructure
+          - message.catalogs[].resources[].resourceAttributes.resourceTangibility
+          - message.catalogs[].resources[].resourceAttributes.availability.status
+          - message.catalogs[].resources[].descriptor.mediaFile[].uri
+          - message.catalogs[].resources[].resourceAttributes.identity.originCountry
+          - message.catalogs[].resources[].resourceAttributes.ageRestricted
+          - message.catalogs[].offers[].id
+          - message.catalogs[].offers[].offerAttributes.price
+          - message.catalogs[].offers[].offerAttributes.policies.cancellation.policyRef
+          - message.catalogs[].offers[].offerAttributes.policies.returns.allowed
+          - message.catalogs[].offers[].offerAttributes.policies.returns.policyRef
+          - message.catalogs[].offers[].offerAttributes.policies.warranty.policyRef
+          - message.catalogs[].offers[].offerAttributes.policies.dispute.policyRef
+          - message.catalogs[].offers[].offerAttributes.policies.settlement.settlementBasis
+          - message.catalogs[].offers[].offerAttributes.policies.settlement.settlementWindow
+          - message.catalogs[].offers[].offerAttributes.timeToShip
+          - message.catalogs[].offers[].offerAttributes.paymentConstraints.codAvailable
+          - message.catalogs[].offers[].offerAttributes.contactDetailsConsumerCare
+          - message.catalogs[].offers[].offerAttributes.displayLanguage[]
         conditionalFields:
-          - field: message.catalog.offers[].considerations[].considerationAttributes.buyerFinderFee
+          - field: message.catalogs[].offers[].considerations[].considerationAttributes.buyerFinderFee
             condition: if the seller pays the buyer app a buyer finder fee on the offer (feeType, feeValue, appliesTo)
-          - field: message.catalog.provider.providerAttributes.averagePreparationTime
+          - field: message.catalogs[].provider.providerAttributes.averagePreparationTime
             condition: required for food/grocery and quick-commerce providers (packaged food only)
-          - field: message.catalog.resources[].resourceAttributes.food
+          - field: message.catalogs[].resources[].resourceAttributes.food
             condition: required for packaged food and beverage items (FMCG/grocery — not restaurant meals)
-          - field: message.catalog.resources[].resourceAttributes.packagedGoodsDeclaration
+          - field: message.catalogs[].resources[].resourceAttributes.packagedGoodsDeclaration
             condition: required for packaged goods
-          - field: message.catalog.resources[].resourceAttributes.customisationGroups[]
+          - field: message.catalogs[].offers[].offerAttributes.customization.groups[]
             condition: required for COMPOSED and WITH_EXTRAS resource types
-          - field: message.catalog.resources[].resourceAttributes.regulatory
+          - field: message.catalogs[].resources[].resourceAttributes.regulatory
             condition: required for regulated product categories
+          - field: message.catalogs[].resources[].resourceAttributes.minAge
+            condition: required when ageRestricted=true
+          - field: message.catalogs[].resources[].resourceAttributes.variantFamilyId
+            condition: required when resourceStructure=VARIANT
+          - field: message.catalogs[].resources[].resourceAttributes.isDefaultVariant
+            condition: required when resourceStructure=VARIANT
+          - field: message.catalogs[].resources[].resourceAttributes.variantGroups
+            condition: required when resourceStructure=VARIANT
+          - field: message.catalogs[].resources[].resourceAttributes.variantValues
+            condition: required when resourceStructure=VARIANT
+        businessRules:
+          - >-
+            offerAttributes.price.value is the tax-inclusive selling price;
+            price.components contains exactly one tax-inclusive UNIT list price
+            and optionally one negative DISCOUNT, all in price.currency, whose
+            values sum exactly to price.value
         schemaPacks:
           common: [BusinessRegistration/v1, Address/v1]
           trade: [TradeProvider/v1, TradeResource/v1, TradeOffer/v1, TradeConsideration/v1]

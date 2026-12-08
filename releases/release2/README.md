@@ -44,7 +44,7 @@ standalone attribute packs.
 
 ### Common attribute packs
 
-[`schema/common/`](schema/common/) contains eight reusable v1 packs:
+[`schema/common/`](schema/common/) contains nine reusable v1 packs:
 
 - `Address`
 - `BusinessRegistration`
@@ -52,6 +52,7 @@ standalone attribute packs.
 - `IdentifiableLocation`
 - `IONParticipant`
 - `Payment`
+- `ParticipantExtension`
 - `Settlement`
 - `Tax`
 
@@ -76,6 +77,11 @@ Marketplace In-house, and Marketplace Listed. It also includes the
 During-Transaction and Cancellation v1 variant families. Each flow declares
 the schema packs, state machines, and policies it requires.
 
+Versioned external product taxonomies approved for optional Trade Resource
+`categorisation[]` entries are governed by the repository-level
+[shared policy registry](../../policies/README.md). Release 2 derives the
+taxonomy runtime data used by its executable rules from those shared policies.
+
 ### Logistics
 
 [`schema/extension/logistics/`](schema/extension/logistics/) contains nine v1
@@ -97,7 +103,7 @@ nine included or scoped variant families, and the shared
 
 ### Errors and policies
 
-[`errors/`](errors/) contains 10 Trade errors and 30 Logistics errors.
+[`errors/`](errors/) contains 14 Trade errors and 30 Logistics errors.
 `trade.yaml` and `logistics.yaml` are the authoritative sector sources;
 `registry.json` is their generated combined index.
 
@@ -110,9 +116,9 @@ shared registry published at
 
 [`rules/`](rules/) contains the Release 2 scaffold for ION-authored Rego
 business rules that depend on this release's message, schema, and flow
-contracts. Its stable public query is `data.ion.release2.result`. The initial
-vertical slice enforces one common payment condition and two Trade provider
-conditions. Its generated registry and canonical signed draft bundle are
+contracts. Its stable public query is `data.ion.release2.result`. The current
+vertical slice enforces one common payment condition and eight Trade conditions,
+including promotion-mechanics consistency. Its generated registry and canonical signed draft bundle are
 freshness-checked; broader sector coverage and publication readiness are later
 phases. The optional direct ONIX integration has been proven against a pinned
 ONIX revision. Operators can follow the

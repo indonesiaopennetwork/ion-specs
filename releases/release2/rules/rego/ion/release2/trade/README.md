@@ -1,4 +1,5 @@
 # Trade Rego modules
 
-Release 2 Trade rules will be added here as reviewed vertical slices. This
-directory contains no business rule yet.
+Release 2 Trade rules are added here as reviewed vertical slices. The current
+modules enforce provider-state conditions, variant-family consistency, and
+catalogue Offer list/selling-price consistency for their declared actions.

@@ -17,18 +17,25 @@ The generic monetary fields are inherited from RetailConsideration v2.1:
 - `taxableBase` — amount to which the rate applies
 
 The containing breakup entry's `amount` is the calculated tax amount.
-`IONTaxDetail` adds only `taxRegime`, `taxCategory`, and `eFakturRef`.
+`IONTaxDetail` adds `taxRegime`, the conditional `taxName`, `taxCategory`, and
+`eFakturRef`.
 
-## Implementation guidance
+## Catalogue tax rules
 
-The following fields are implementation guidance rather than normative Release 2
-requirements:
+The seller chooses each applicable regime and rate. ION does not supply a
+default rate or certify that choice. For a catalogue Offer breakup:
 
-- `taxRegime`
-- `taxCategory`
+- use one `TAX` line per applicable tax, with `included: false`;
+- use `taxName` when `taxRegime` is `OTHER`;
+- use `taxCategory` only with `PPN`;
+- use `EXEMPT` alone, with `rate: 0` and a zero tax amount;
+- express `PPH22` and `PPH23` only after warning the seller that they are
+  withholding regimes; and
+- warn when a provider declared as `NON_PKP` supplies a `PPN` line.
 
-This is not a normative Release 2 requirement. Release 2 validation is defined by
-the standalone schema and included Trade flow material.
+See the Trade Consideration
+[catalogue calculation model](../../../extension/trade/TradeConsideration/v1/README.md#catalogue-price-and-tax-breakup)
+for the normative breakup and rounding rules.
 
 ## Used in
 
@@ -44,3 +51,4 @@ codes included in this release.
 | Version | Date | Summary |
 |---|---|---|
 | v1 | 2026-06-02 | Initial release |
+| v1 | 2026-12-07 | Added PBJT and OTHER, conditional taxName, and Release 2 catalogue tax semantics |

@@ -2225,7 +2225,11 @@ components:
                   Links individual resources in a regular catalog to
                   master resources they inherit from, and optionally
                   marks them as variants. Only applies when
-                  `catalogType` is `regular`.
+                  `catalogType` is `regular`. The nested `variant` object
+                  describes a named variation of a master resource, such as a
+                  geographic adaptation. Trade SKU families instead use
+                  `resourceAttributes.variantFamilyId`, `variantGroups`, and
+                  `variantValues` on each concrete Resource.
                 type: array
                 items:
                   type: object

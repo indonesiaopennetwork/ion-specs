@@ -31,8 +31,6 @@ components:
         '@context': https://schema.ion.id/release2/schema/common/Tax/v1/context.jsonld
         '@type': ion:IONTaxDetail
       additionalProperties: true
-      allOf:
-        - $ref: https://schema.ion.id/release2/schema/vendored/beckn/schemas/RetailConsideration/2.1/attributes.yaml#/components/schemas/RetailConsideration/properties/breakup/items/properties/taxDetail
       properties:
         taxRegime:
           type: string
@@ -42,14 +40,26 @@ components:
           - PPH22
           - PPH23
           - PPN_FINAL
+          - PBJT
+          - OTHER
           - EXEMPT
           description: >
             Indonesian tax regime applied by this tax breakup entry. PPN is
             value-added tax; PPNBM is luxury-goods sales tax; PPH22 and PPH23
             are withholding regimes; PPN_FINAL is final VAT for applicable
-            categories; EXEMPT identifies a non-taxable transaction.
+            categories; PBJT is the local tax on specified goods and services;
+            OTHER identifies a seller-declared regime named in taxName; EXEMPT
+            identifies a non-taxable transaction and uses a zero rate.
           example: PPN
           x-ion-regulatory: UU 7/2021 tentang Harmonisasi Peraturan Perpajakan (HPP)
+        taxName:
+          type: string
+          minLength: 1
+          maxLength: 80
+          description: >
+            Seller-declared name of a tax regime not represented by a dedicated
+            taxRegime code. Required only when taxRegime is OTHER.
+          example: Pajak daerah khusus
         taxCategory:
           type: string
           enum:
@@ -71,6 +81,15 @@ components:
             Pajak has been issued. Format: XXX.XXX-YY.XXXXXXXX.
           example: 010.000-26.00000001
           x-ion-regulatory: PMK 168/PMK.010/2023 tentang Faktur Pajak
+      allOf:
+        - $ref: https://schema.ion.id/release2/schema/vendored/beckn/schemas/RetailConsideration/2.1/attributes.yaml#/components/schemas/RetailConsideration/properties/breakup/items/properties/taxDetail
+        - if:
+            properties:
+              taxRegime:
+                const: OTHER
+            required: [taxRegime]
+          then:
+            required: [taxName]
       # rate replaces the removed taxRate and ppnRate/ppnbmRate properties.
       # included replaces the removed taxIncluded property.
       # taxableBase replaces the removed taxBaseAmount property.

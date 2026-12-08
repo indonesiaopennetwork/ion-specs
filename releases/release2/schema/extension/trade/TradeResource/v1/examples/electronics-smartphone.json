@@ -16,20 +16,94 @@
     "https://cdn.samsung.com/id/s25-black-back.jpg",
     "https://cdn.samsung.com/id/s25-black-side.jpg"
   ],
-  "parentResourceId": "SAMSUNG-GALAXY-S25-BASE",
+  "variantFamilyId": "SAMSUNG-GALAXY-S25",
   "isDefaultVariant": true,
-  "variantGroup": {
-    "id": "VG-COLOUR",
-    "name": {
-      "id": "Warna",
-      "en": "Color"
+  "variantGroups": [
+    {
+      "id": "color",
+      "name": {
+        "id": "Warna",
+        "en": "Color"
+      }
     },
-    "variantOn": "color"
-  },
+    {
+      "id": "storage",
+      "name": {
+        "id": "Penyimpanan",
+        "en": "Storage"
+      }
+    },
+    {
+      "id": "ram",
+      "name": {
+        "id": "Memori",
+        "en": "Memory"
+      }
+    }
+  ],
+  "variantValues": [
+    {
+      "option": "color",
+      "code": "phantom-black",
+      "value": {
+        "id": "Hitam Phantom",
+        "en": "Phantom Black"
+      }
+    },
+    {
+      "option": "storage",
+      "code": "256gb",
+      "value": {
+        "id": "256 GB",
+        "en": "256 GB"
+      }
+    },
+    {
+      "option": "ram",
+      "code": "8gb",
+      "value": {
+        "id": "8 GB",
+        "en": "8 GB"
+      }
+    }
+  ],
   "availability": {
     "status": "IN_STOCK",
     "maxOrderQty": 2,
     "backorderAllowed": false
+  },
+  "discoveryHints": {
+    "searchKeywords": {
+      "id": ["ponsel android", "ponsel 5G"],
+      "en": ["Android phone", "5G smartphone"]
+    },
+    "filters": [
+      {
+        "code": "brand",
+        "label": {"id": "Merek", "en": "Brand"},
+        "values": ["Samsung"],
+        "path": "/identity/brand"
+      },
+      {
+        "code": "operatingSystem",
+        "label": {"id": "Sistem operasi", "en": "Operating system"},
+        "values": ["ANDROID"],
+        "path": "/electronics/osType"
+      }
+    ],
+    "relatedProducts": [
+      {
+        "relation": "ACCESSORY",
+        "resourceId": "SAMSUNG-GALAXY-S25-CASE-BLACK"
+      }
+    ],
+    "tags": [
+      {
+        "tagRef": "ion://policy/tag.best-seller",
+        "validFrom": "2026-12-01T00:00:00+07:00",
+        "validUntil": "2026-12-30T23:59:59+07:00"
+      }
+    ]
   },
   "identity": {
     "brand": "Samsung",
@@ -48,8 +122,9 @@
       "breadth": 7.07,
       "height": 0.75
     },
-    "color": "Phantom Black",
-    "colorName": "Phantom Black",
+    "appearance": {
+      "color": "Phantom Black"
+    },
     "weight": {
       "unitQuantity": 162.0,
       "unitCode": "GRM"
@@ -133,6 +208,11 @@
     "duration": "P1Y",
     "type": "MANUFACTURER",
     "terms": "Garansi resmi Samsung Indonesia 1 tahun untuk kerusakan komponen."
+  },
+  "participantExtension": {
+    "@context": "https://sellerapp.example/context/resource/v1",
+    "@type": "SellerResourceExtension",
+    "warehouseBin": "A-17"
   },
   "itemRating": 4.8
 }

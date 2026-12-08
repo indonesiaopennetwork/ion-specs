@@ -37,21 +37,22 @@ phases:
           - context.domain
           - context.bppId
           - context.timestamp
-          - message.catalog.provider.id
-          - message.catalog.provider.providerAttributes.operationalStatus.status
-          - message.catalog.provider.providerAttributes.businessRegistration.nib
-          - message.catalog.resources[].id
-          - message.catalog.resources[].resourceAttributes.name.id
-          - message.catalog.resources[].resourceAttributes.resourceStructure
-          - message.catalog.resources[].resourceAttributes.availability.status
-          - message.catalog.offers[].id
-          - message.catalog.offers[].price
-          - message.catalog.offers[].offerAttributes.policies.cancellation.policyRef
-          - message.catalog.offers[].offerAttributes.policies.returns.policyRef
-          - message.catalog.offers[].offerAttributes.policies.warranty.policyRef
-          - message.catalog.offers[].offerAttributes.policies.dispute.policyRef
-          - message.catalog.offers[].offerAttributes.policies.grievanceSla.policyRef
-          - message.catalog.offers[].offerAttributes.policies.paymentTerms.policyRef
+          - message.catalogs[].provider.id
+          - message.catalogs[].provider.providerAttributes.operationalStatus.status
+          - message.catalogs[].provider.providerAttributes.businessRegistration.nib
+          - message.catalogs[].resources[].id
+          - message.catalogs[].resources[].descriptor.name
+          - message.catalogs[].resources[].resourceAttributes.resourceStructure
+          - message.catalogs[].resources[].resourceAttributes.resourceTangibility
+          - message.catalogs[].resources[].resourceAttributes.availability.status
+          - message.catalogs[].offers[].id
+          - message.catalogs[].offers[].offerAttributes.price
+          - message.catalogs[].offers[].offerAttributes.policies.cancellation.policyRef
+          - message.catalogs[].offers[].offerAttributes.policies.returns.policyRef
+          - message.catalogs[].offers[].offerAttributes.policies.warranty.policyRef
+          - message.catalogs[].offers[].offerAttributes.policies.dispute.policyRef
+          - message.catalogs[].offers[].offerAttributes.policies.grievanceSla.policyRef
+          - message.catalogs[].offers[].offerAttributes.policies.paymentTerms.policyRef
         businessRules:
           - policies.cancellation.policyRef is ion://policy/cancel.standard.until-dispatched
           - policies.returns.policyRef is ion://policy/return.standard.14d-sellerpays

@@ -1,6 +1,6 @@
 # Release 2 errors
 
-Release 2 includes 10 Trade errors whose referenced schemas and flows are present
+Release 2 includes 14 Trade errors whose referenced schemas and flows are present
 in the release and whose policy references resolve against the shared root
 [policy registry](../../../policies/registry.json). It also includes 30
 individually reviewed Logistics errors whose schema pointers, callbacks, and

@@ -510,13 +510,21 @@ Dinda publishes 5 items via `POST /catalog/publish`. Each resource has its `reso
     "countryOfOrigin": "USA",
     "logisticsServiceType": "DOMESTIC_SURFACE",
 
-    "parentResourceId": "RES-APOTEK-SEHAT-005-BASE",
+    "variantFamilyId": "RES-APOTEK-SEHAT-005",
     "isDefaultVariant": true,
-    "variantGroup": {
-      "id": "VG-ON-WHEY-FLAVOUR",
-      "name": { "id": "Pilihan Rasa", "en": "Flavour" },
-      "variantOn": "flavour"
-    },
+    "variantGroups": [
+      {
+        "id": "flavour",
+        "name": { "id": "Pilihan Rasa", "en": "Flavour" }
+      }
+    ],
+    "variantValues": [
+      {
+        "option": "flavour",
+        "code": "chocolate",
+        "value": { "id": "Cokelat", "en": "Chocolate" }
+      }
+    ],
 
     "identity": {
       "brand": "Optimum Nutrition",

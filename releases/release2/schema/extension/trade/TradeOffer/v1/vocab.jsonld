@@ -602,6 +602,192 @@
       "@type": "rdf:Property",
       "rdfs:label": "value",
       "rdfs:comment": "Price delta value, which may be positive or negative."
+    },
+    {
+      "@id": "ion:participantExtension",
+      "@type": "rdf:Property",
+      "rdfs:label": "participantExtension",
+      "rdfs:comment": "Optional Network Participant-defined offer attributes. The nested Attributes object supplies its own @context and @type, separating NP vocabulary from ION-defined offer properties. ONIX treats the remaining content as opaque unless validation for that NP context and type is configured explicitly."
+    },
+    {
+      "@id": "ion:cap",
+      "@type": "rdf:Property",
+      "rdfs:label": "cap",
+      "rdfs:comment": "Maximum monetary benefit in the Offer price currency. Applicable only to PERCENT."
+    },
+    {
+      "@id": "ion:discount",
+      "@type": "rdf:Property",
+      "rdfs:label": "discount",
+      "rdfs:comment": "discount property."
+    },
+    {
+      "@id": "ion:appliesTo",
+      "@type": "rdf:Property",
+      "rdfs:label": "appliesTo",
+      "rdfs:comment": "ITEM is already reflected in the Offer price and must not be applied again. BASKET is evaluated against the transaction basket."
+    },
+    {
+      "@id": "ion:buyQuantity",
+      "@type": "rdf:Property",
+      "rdfs:label": "buyQuantity",
+      "rdfs:comment": "buyQuantity property."
+    },
+    {
+      "@id": "ion:getQuantity",
+      "@type": "rdf:Property",
+      "rdfs:label": "getQuantity",
+      "rdfs:comment": "getQuantity property."
+    },
+    {
+      "@id": "ion:rewardScope",
+      "@type": "rdf:Property",
+      "rdfs:label": "rewardScope",
+      "rdfs:comment": "rewardScope property."
+    },
+    {
+      "@id": "ion:rewardResourceIds",
+      "@type": "rdf:Property",
+      "rdfs:label": "rewardResourceIds",
+      "rdfs:comment": "rewardResourceIds property."
+    },
+    {
+      "@id": "ion:rewardDiscount",
+      "@type": "rdf:Property",
+      "rdfs:label": "rewardDiscount",
+      "rdfs:comment": "rewardDiscount property."
+    },
+    {
+      "@id": "ion:maxApplicationsPerOrder",
+      "@type": "rdf:Property",
+      "rdfs:label": "maxApplicationsPerOrder",
+      "rdfs:comment": "maxApplicationsPerOrder property."
+    },
+    {
+      "@id": "ion:components",
+      "@type": "rdf:Property",
+      "rdfs:label": "components",
+      "rdfs:comment": "Resources and quantities included in the bundle. The bundle selling price is the inherited Offer price; it is not duplicated here."
+    },
+    {
+      "@id": "ion:resourceId",
+      "@type": "rdf:Property",
+      "rdfs:label": "resourceId",
+      "rdfs:comment": "resourceId property."
+    },
+    {
+      "@id": "ion:quantity",
+      "@type": "rdf:Property",
+      "rdfs:label": "quantity",
+      "rdfs:comment": "quantity property."
+    },
+    {
+      "@id": "ion:benefit",
+      "@type": "rdf:Property",
+      "rdfs:label": "benefit",
+      "rdfs:comment": "benefit property."
+    },
+    {
+      "@id": "ion:creditedAs",
+      "@type": "rdf:Property",
+      "rdfs:label": "creditedAs",
+      "rdfs:comment": "creditedAs property."
+    },
+    {
+      "@id": "ion:creditedAfter",
+      "@type": "rdf:Property",
+      "rdfs:label": "creditedAfter",
+      "rdfs:comment": "creditedAfter property."
+    },
+    {
+      "@id": "ion:fundedBy",
+      "@type": "rdf:Property",
+      "rdfs:label": "fundedBy",
+      "rdfs:comment": "fundedBy property."
+    },
+    {
+      "@id": "ion:buyXGetY",
+      "@type": "rdf:Property",
+      "rdfs:label": "buyXGetY",
+      "rdfs:comment": "buyXGetY property."
+    },
+    {
+      "@id": "ion:bundle",
+      "@type": "rdf:Property",
+      "rdfs:label": "bundle",
+      "rdfs:comment": "bundle property."
+    },
+    {
+      "@id": "ion:cashback",
+      "@type": "rdf:Property",
+      "rdfs:label": "cashback",
+      "rdfs:comment": "cashback property."
+    },
+    {
+      "@id": "ion:voucher",
+      "@type": "rdf:Property",
+      "rdfs:label": "voucher",
+      "rdfs:comment": "voucher property."
+    },
+    {
+      "@id": "ion:freeDelivery",
+      "@type": "rdf:Property",
+      "rdfs:label": "freeDelivery",
+      "rdfs:comment": "freeDelivery property."
+    },
+    {
+      "@id": "ion:mechanics",
+      "@type": "rdf:Property",
+      "rdfs:label": "mechanics",
+      "rdfs:comment": "Structured promotion conditions selected by offerType. Exactly one named mechanics group is present. Offer price, validity, covered resourceIds, and stacking rules remain in their existing fields."
+    },
+    {
+      "@id": "ion:DiscountValue",
+      "@type": "rdfs:Class",
+      "rdfs:label": "DiscountValue",
+      "rdfs:comment": "DiscountValue class."
+    },
+    {
+      "@id": "ion:DiscountMechanics",
+      "@type": "rdfs:Class",
+      "rdfs:label": "DiscountMechanics",
+      "rdfs:comment": "DiscountMechanics class."
+    },
+    {
+      "@id": "ion:BuyXGetYMechanics",
+      "@type": "rdfs:Class",
+      "rdfs:label": "BuyXGetYMechanics",
+      "rdfs:comment": "BuyXGetYMechanics class."
+    },
+    {
+      "@id": "ion:BundleMechanics",
+      "@type": "rdfs:Class",
+      "rdfs:label": "BundleMechanics",
+      "rdfs:comment": "BundleMechanics class."
+    },
+    {
+      "@id": "ion:CashbackMechanics",
+      "@type": "rdfs:Class",
+      "rdfs:label": "CashbackMechanics",
+      "rdfs:comment": "CashbackMechanics class."
+    },
+    {
+      "@id": "ion:VoucherMechanics",
+      "@type": "rdfs:Class",
+      "rdfs:label": "VoucherMechanics",
+      "rdfs:comment": "VoucherMechanics class."
+    },
+    {
+      "@id": "ion:FreeDeliveryMechanics",
+      "@type": "rdfs:Class",
+      "rdfs:label": "FreeDeliveryMechanics",
+      "rdfs:comment": "FreeDeliveryMechanics class."
+    },
+    {
+      "@id": "ion:PromotionMechanics",
+      "@type": "rdfs:Class",
+      "rdfs:label": "PromotionMechanics",
+      "rdfs:comment": "PromotionMechanics class."
     }
   ]
 }

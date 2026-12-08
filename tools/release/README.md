@@ -63,6 +63,9 @@ permanent integer releases. It is not copied into individual release bundles.
 - `generate_schema_pack_json.rb` deterministically derives a pack's standalone
   `schema.json` from authoritative `attributes.yaml` components and rewrites
   local component references to JSON Schema `$defs`.
+- `generate_release_runtime_data.rb` validates shared TAXONOMY and TAG policies,
+  then deterministically derives the release's Rego runtime data used for
+  taxonomy and tag validation.
 - `validate_trade_connections.rb` checks Trade flow targets, concrete references
   against the shared root policy registry, policy registry uniqueness, and the
   generated Trade error view.

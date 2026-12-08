@@ -22,7 +22,31 @@
         "path": "$.resourceTangibility"
       },
       {
+        "path": "$.variantFamilyId"
+      },
+      {
+        "path": "$.variantValues"
+      },
+      {
         "path": "$.availability"
+      },
+      {
+        "path": "$.categorisation[*].taxonomyRef"
+      },
+      {
+        "path": "$.categorisation[*].code"
+      },
+      {
+        "path": "$.categorisation[*].path"
+      },
+      {
+        "path": "$.discoveryHints.searchKeywords"
+      },
+      {
+        "path": "$.discoveryHints.relatedProducts"
+      },
+      {
+        "path": "$.discoveryHints.tags[*].tagRef"
       }
     ],
     "filterable": [
@@ -31,6 +55,24 @@
       },
       {
         "path": "$.resourceTangibility"
+      },
+      {
+        "path": "$.variantFamilyId"
+      },
+      {
+        "path": "$.variantGroups[*].id"
+      },
+      {
+        "path": "$.categorisation[*].taxonomyRef"
+      },
+      {
+        "path": "$.categorisation[*].code"
+      },
+      {
+        "path": "$.discoveryHints.filters[*].code"
+      },
+      {
+        "path": "$.discoveryHints.filters[*].values[*]"
       }
     ],
     "sortable": []

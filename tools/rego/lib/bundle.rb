@@ -173,7 +173,7 @@ module IonRegoBundle
     (entries.keys - allowed).each { |name| errors << "bundle contains unexpected file: #{name}" }
     expected.each do |name, content|
       next unless entries.key?(name)
-      errors << "bundle content is stale for #{name}" unless entries.fetch(name) == content
+      errors << "bundle content is stale for #{name}" unless equivalent_content?(name, entries.fetch(name), content)
     end
     validate_manifest(entries[".manifest"], errors)
     validate_signatures(entries, errors)
@@ -185,6 +185,14 @@ module IonRegoBundle
     errors
   rescue Zlib::GzipFile::Error, Gem::Package::TarInvalidError, JSON::ParserError => e
     ["invalid bundle archive: #{e.message}"]
+  end
+
+  def equivalent_content?(name, actual, expected)
+    return JSON.parse(actual) == JSON.parse(expected) if name == "data.json"
+
+    actual == expected
+  rescue JSON::ParserError
+    false
   end
 
   def read_archive(bundle)

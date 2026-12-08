@@ -433,7 +433,7 @@ maintainedArtifacts:
   upstreamCommit: a22300aa83796cb8dfc2b63cd9dd0e36a7f4d3a1
   upstreamUrl: https://raw.githubusercontent.com/beckn/protocol-specifications-v2/a22300aa83796cb8dfc2b63cd9dd0e36a7f4d3a1/api/v2.0.0/beckn.yaml
   upstreamSha256: 5afc7586ef1fbc378ea6abb139292dbe85750e4c5ea1a2fd410a40479aadc0f0
-  releasedSha256: 73780247e58cdec5b0c1edfa5a3bee8cc187bb50f63fc6ba793cbfa3f63d37b6
+  releasedSha256: f9c7e8155356732e19a9ebc7b7ae90e400cf9e46ed7c7d43c270fbd2fb4fa449
   license: CC-BY-NC-SA-4.0
   transformations:
   - Corrected DiscoverAction.matchType.default to the declared ANY enum value.
@@ -516,12 +516,20 @@ notes:
   first substantive rule is introduced.
 - Phase 4 added allowlisted OPA bundle construction, logical source freshness, safe-archive
   and size validation, and ES256 signature verification with key ID default. The committed
-  bundle and public key are generated together with an ephemeral private key that is
-  destroyed after the build; the same artifact pair is selected for testing and publication.
+  bundle and public key are generated together with an ephemeral private key that
+  is destroyed after the build; the same artifact pair is selected for testing and
+  publication.
 - Phase 5 added three initial active rules covering paid settlements requiring paidAt,
   temporarily closed Trade providers require until, and centrally invoicing Trade
   providers require entityId. Their valid and invalid attributes remain schema-valid;
   Rego enforces the action-dependent network conditions.
+- Trade catalogue variant work restored the Release 2 SKU-family fields, added ordered
+  variantGroups and localized coded variantValues with conditional requirements, corrected
+  the seven pattern path sets, and added ION-R2-TRD-0003 for catalogue-wide family
+  consistency.
+- Trade catalogue price work defines tax-inclusive UNIT list prices and optional negative
+  DISCOUNT components that sum to the selling price, with ION-R2-TRD-0004 enforcing
+  the representation on publish and discovery.
 - Phase 6 proved signed-bundle loading and policy decisions through the actual ONIX
   policy-checker package at a pinned revision. The Docker-free integration remains
   an explicit optional author and pre-publication command rather than part of the

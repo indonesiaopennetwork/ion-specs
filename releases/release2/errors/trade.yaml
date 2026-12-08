@@ -78,6 +78,90 @@
       from the current registry.
   legacy_code: ION-2011
   sector: trade
+- code: ION-A2012
+  http_status: 400
+  category: catalog
+  title:
+    id: Referensi taksonomi tidak terdaftar
+    en: Unregistered external taxonomy reference
+  description:
+    en: A Trade Resource categorisation entry names a taxonomyRef that is not approved
+      in the shared ION policy registry. Taxonomy versions are governed independently
+      of integer specification releases.
+  affected_field: resourceAttributes.categorisation[].taxonomyRef
+  affected_apis:
+  - publish_catalog
+  - on_discover
+  schema_ref: schema/extension/trade/TradeResource/v1
+  flow_ref: https://schema.ion.id/policies/taxonomy/v1/shopify-product-2026-08.yaml
+  resolution:
+    en: Use an approved taxonomyRef from the shared ION policy registry,
+      or omit the optional categorisation field.
+  legacy_code: null
+  sector: trade
+- code: ION-A2013
+  http_status: 400
+  category: catalog
+  title:
+    id: Petunjuk penemuan Resource tidak konsisten
+    en: Inconsistent Resource discovery hints
+  description:
+    en: A filter path does not resolve to one of the values declared for the current
+      SKU, or a related-product entry refers to the current Resource or its own
+      variant family.
+  affected_field: resourceAttributes.discoveryHints.filters[]|discoveryHints.relatedProducts[]
+  affected_apis:
+  - publish_catalog
+  - on_discover
+  schema_ref: schema/extension/trade/TradeResource/v1
+  flow_ref: null
+  resolution:
+    en: Make every filter path and value agree with the current SKU, and reference
+      a different Resource or variant family owned by the same provider.
+  legacy_code: null
+  sector: trade
+- code: ION-A2014
+  http_status: 400
+  category: catalog
+  title:
+    id: Tag penemuan tidak valid
+    en: Invalid discovery tag
+  description:
+    en: A discovery tag is unregistered, duplicated, has reversed timestamps,
+      exceeds the TAG policy's maximum inclusive validity period, or requires a
+      comparison crc that the Resource does not supply.
+  affected_field: resourceAttributes.discoveryHints.tags[]
+  affected_apis:
+  - publish_catalog
+  - on_discover
+  schema_ref: schema/extension/trade/TradeResource/v1
+  flow_ref: https://schema.ion.id/policies/registry.json
+  resolution:
+    en: Use a registered active TAG policy once, order validFrom before validUntil,
+      keep the inclusive calendar period within maxValidityDays, and supply crc
+      when the policy comparisonScope is SAME_CRC.
+  legacy_code: null
+  sector: trade
+- code: ION-A2015
+  http_status: 400
+  category: catalog
+  title:
+    id: Mekanisme promosi tidak konsisten
+    en: Inconsistent promotion mechanics
+  description:
+    en: Grouped promotion mechanics conflict with legacy flat fields, contain a
+      duplicate bundle component, or do not match the bundle's Offer resourceIds.
+  affected_field: offerAttributes.mechanics|resourceIds
+  affected_apis:
+  - publish_catalog
+  - on_discover
+  schema_ref: schema/extension/trade/TradeOffer/v1
+  flow_ref: null
+  resolution:
+    en: Send exactly one mechanics group selected by offerType, remove legacy flat
+      promotion fields, and make BUNDLE resourceIds match the unique component IDs.
+  legacy_code: null
+  sector: trade
 - code: ION-A3001
   http_status: 400
   category: transaction
@@ -126,7 +210,7 @@
   description:
     en: A flash or capped offer has been fully claimed. The offer's totalStockCap
       has been reached and the offer is no longer available.
-  affected_field: message.catalog.offers[].offerAttributes.totalStockCap
+  affected_field: message.catalogs[].offers[].offerAttributes.totalStockCap
   affected_apis:
   - select
   schema_ref: schema/extension/trade/TradeOffer/v1
@@ -145,7 +229,7 @@
   description:
     en: The current time is past the offer validity schema:endDate, so the
       time-bounded live offer can no longer be selected or confirmed.
-  affected_field: message.catalog.offers[].offerAttributes.validity.schema:endDate
+  affected_field: message.catalogs[].offers[].validity.endDate
   affected_apis:
   - select
   - init
@@ -184,21 +268,20 @@
   category: transaction
   title:
     id: Kombinasi variant tidak valid
-    en: Invalid variant matrix combination
+    en: Variant combination does not exist
   description:
-    en: 'Consumer selected a combination of axis values that is either not permitted
-      by explicitCombinations or has available=false on an axis value. Applies when
-      resource declares variantMatrix.
+    en: 'Consumer selected an option-value combination for which the provider did
+      not publish a Resource in the referenced variant family.
 
       '
-  affected_field: message.contract.commitments[].commitmentAttributes.selectedCustomizations
+  affected_field: message.contract.commitments[].resources[].resource.id
   affected_apis:
   - select
   schema_ref: schema/extension/trade/TradeResource/v1
   flow_ref: flows/trade/patterns/storefront/v1
   resolution:
-    en: Present only valid axis value combinations. Surface available=false values
-      as disabled options.
+    en: Select the Resource ID of a published SKU in the variant family. Buyer
+      applications should present combinations without a Resource as unavailable.
   legacy_code: ION-3020
   sector: trade
 - code: ION-A8001

@@ -3,7 +3,7 @@
   "schemaVersion": 1,
   "release": 2,
   "publicQuery": "data.ion.release2.result",
-  "count": 3,
+  "count": 9,
   "rules": [
     {
       "id": "ION-R2-COM-0001",
@@ -94,6 +94,241 @@
       ],
       "errorPaths": [
 
+      ],
+      "policyIris": [
+
+      ],
+      "configKeys": [
+
+      ],
+      "dataPaths": [
+
+      ],
+      "status": "active"
+    },
+    {
+      "id": "ION-R2-TRD-0003",
+      "title": "Trade variant families are internally consistent",
+      "description": "Requires each Trade SKU family to declare one default, identical ordered groups, one localized coded value per group, unique combinations, and values that agree with canonical product attributes.",
+      "sector": "trade",
+      "actions": [
+        "catalog/publish",
+        "on_discover"
+      ],
+      "package": "ion.release2.trade.resource_variants",
+      "ruleName": "violations",
+      "sourceModule": "rules/rego/ion/release2/trade/resource_variants.rego",
+      "errorCode": "POL_ELIGIBILITY_NOT_MET",
+      "schemaPaths": [
+        "schema/extension/trade/TradeResource/v1/attributes.yaml"
+      ],
+      "flowPaths": [
+        "flows/trade/patterns/digital-goods/v1/pattern.yaml",
+        "flows/trade/patterns/storefront/v1/pattern.yaml"
+      ],
+      "errorPaths": [
+        "errors/trade.yaml"
+      ],
+      "policyIris": [
+
+      ],
+      "configKeys": [
+
+      ],
+      "dataPaths": [
+
+      ],
+      "status": "active"
+    },
+    {
+      "id": "ION-R2-TRD-0004",
+      "title": "Catalogue Offer price components identify list and selling prices",
+      "description": "Requires a catalogue Trade Offer price to contain exactly one tax-inclusive UNIT list-price component, at most one negative DISCOUNT component, matching currencies, no other component types, and a component sum equal to the tax-inclusive selling price in price.value.",
+      "sector": "trade",
+      "actions": [
+        "catalog/publish",
+        "on_discover"
+      ],
+      "package": "ion.release2.trade.offer_price",
+      "ruleName": "violations",
+      "sourceModule": "rules/rego/ion/release2/trade/offer_price.rego",
+      "errorCode": "POL_ELIGIBILITY_NOT_MET",
+      "schemaPaths": [
+        "schema/extension/trade/TradeOffer/v1/attributes.yaml"
+      ],
+      "flowPaths": [
+        "flows/trade/patterns/business-procurement/v1/pattern.yaml",
+        "flows/trade/patterns/digital-goods/v1/pattern.yaml",
+        "flows/trade/patterns/live-commerce/v1/pattern.yaml",
+        "flows/trade/patterns/made-to-order/v1/pattern.yaml",
+        "flows/trade/patterns/marketplace-inhouse/v1/pattern.yaml",
+        "flows/trade/patterns/marketplace-listed/v1/pattern.yaml",
+        "flows/trade/patterns/storefront/v1/pattern.yaml"
+      ],
+      "errorPaths": [
+
+      ],
+      "policyIris": [
+
+      ],
+      "configKeys": [
+
+      ],
+      "dataPaths": [
+
+      ],
+      "status": "active"
+    },
+    {
+      "id": "ION-R2-TRD-0005",
+      "title": "Trade external categorisation uses registered taxonomies",
+      "description": "Requires every taxonomyRef in an optional Trade Resource categorisation array to identify an approved taxonomy policy in the shared ION policy registry.",
+      "sector": "trade",
+      "actions": [
+        "catalog/publish",
+        "on_discover"
+      ],
+      "package": "ion.release2.trade.resource_categorisation",
+      "ruleName": "violations",
+      "sourceModule": "rules/rego/ion/release2/trade/resource_categorisation.rego",
+      "errorCode": "POL_ELIGIBILITY_NOT_MET",
+      "schemaPaths": [
+        "schema/extension/trade/TradeResource/v1/attributes.yaml"
+      ],
+      "flowPaths": [
+        "flows/trade/patterns/business-procurement/v1/pattern.yaml",
+        "flows/trade/patterns/digital-goods/v1/pattern.yaml",
+        "flows/trade/patterns/live-commerce/v1/pattern.yaml",
+        "flows/trade/patterns/made-to-order/v1/pattern.yaml",
+        "flows/trade/patterns/marketplace-inhouse/v1/pattern.yaml",
+        "flows/trade/patterns/marketplace-listed/v1/pattern.yaml",
+        "flows/trade/patterns/storefront/v1/pattern.yaml"
+      ],
+      "errorPaths": [
+        "errors/trade.yaml"
+      ],
+      "policyIris": [
+        "ion://policy/taxonomy/shopify-product-2026-08"
+      ],
+      "configKeys": [
+
+      ],
+      "dataPaths": [
+        "data.ion.release2.taxonomy_registry"
+      ],
+      "status": "active"
+    },
+    {
+      "id": "ION-R2-TRD-0006",
+      "title": "Trade Resource discovery hints are internally consistent",
+      "description": "Rejects filter paths whose scalar value is not declared by the current SKU and related-product hints that refer to the current Resource or its own variant family.",
+      "sector": "trade",
+      "actions": [
+        "catalog/publish",
+        "on_discover"
+      ],
+      "package": "ion.release2.trade.resource_discovery_hints",
+      "ruleName": "violations",
+      "sourceModule": "rules/rego/ion/release2/trade/resource_discovery_hints.rego",
+      "errorCode": "POL_ELIGIBILITY_NOT_MET",
+      "schemaPaths": [
+        "schema/extension/trade/TradeResource/v1/attributes.yaml"
+      ],
+      "flowPaths": [
+        "flows/trade/patterns/business-procurement/v1/pattern.yaml",
+        "flows/trade/patterns/digital-goods/v1/pattern.yaml",
+        "flows/trade/patterns/live-commerce/v1/pattern.yaml",
+        "flows/trade/patterns/made-to-order/v1/pattern.yaml",
+        "flows/trade/patterns/marketplace-inhouse/v1/pattern.yaml",
+        "flows/trade/patterns/marketplace-listed/v1/pattern.yaml",
+        "flows/trade/patterns/storefront/v1/pattern.yaml"
+      ],
+      "errorPaths": [
+        "errors/trade.yaml"
+      ],
+      "policyIris": [
+
+      ],
+      "configKeys": [
+
+      ],
+      "dataPaths": [
+
+      ],
+      "status": "active"
+    },
+    {
+      "id": "ION-R2-TRD-0007",
+      "title": "Trade Resource discovery tags use registered policies and valid periods",
+      "description": "Requires unique registered TAG policy references, ordered validity timestamps, inclusive calendar periods no longer than each policy's maxValidityDays, and crc when a tag compares within SAME_CRC.",
+      "sector": "trade",
+      "actions": [
+        "catalog/publish",
+        "on_discover"
+      ],
+      "package": "ion.release2.trade.resource_tags",
+      "ruleName": "violations",
+      "sourceModule": "rules/rego/ion/release2/trade/resource_tags.rego",
+      "errorCode": "POL_ELIGIBILITY_NOT_MET",
+      "schemaPaths": [
+        "schema/extension/trade/TradeResource/v1/attributes.yaml"
+      ],
+      "flowPaths": [
+        "flows/trade/patterns/business-procurement/v1/pattern.yaml",
+        "flows/trade/patterns/digital-goods/v1/pattern.yaml",
+        "flows/trade/patterns/live-commerce/v1/pattern.yaml",
+        "flows/trade/patterns/made-to-order/v1/pattern.yaml",
+        "flows/trade/patterns/marketplace-inhouse/v1/pattern.yaml",
+        "flows/trade/patterns/marketplace-listed/v1/pattern.yaml",
+        "flows/trade/patterns/storefront/v1/pattern.yaml"
+      ],
+      "errorPaths": [
+        "errors/trade.yaml"
+      ],
+      "policyIris": [
+        "ion://policy/tag.back-in-stock",
+        "ion://policy/tag.best-seller",
+        "ion://policy/tag.exclusive",
+        "ion://policy/tag.limited-edition",
+        "ion://policy/tag.new-arrival",
+        "ion://policy/tag.sellers-pick",
+        "ion://policy/tag.trending"
+      ],
+      "configKeys": [
+
+      ],
+      "dataPaths": [
+        "data.ion.release2.tag_registry"
+      ],
+      "status": "active"
+    },
+    {
+      "id": "ION-R2-TRD-0008",
+      "title": "Trade Offer grouped promotion mechanics are internally consistent",
+      "description": "Requires BUNDLE resourceIds to match unique mechanics component IDs and prevents legacy flat promotion fields from being combined with grouped mechanics.",
+      "sector": "trade",
+      "actions": [
+        "catalog/publish",
+        "on_discover"
+      ],
+      "package": "ion.release2.trade.offer_mechanics",
+      "ruleName": "violations",
+      "sourceModule": "rules/rego/ion/release2/trade/offer_mechanics.rego",
+      "errorCode": "POL_ELIGIBILITY_NOT_MET",
+      "schemaPaths": [
+        "schema/extension/trade/TradeOffer/v1/attributes.yaml"
+      ],
+      "flowPaths": [
+        "flows/trade/patterns/business-procurement/v1/pattern.yaml",
+        "flows/trade/patterns/digital-goods/v1/pattern.yaml",
+        "flows/trade/patterns/live-commerce/v1/pattern.yaml",
+        "flows/trade/patterns/made-to-order/v1/pattern.yaml",
+        "flows/trade/patterns/marketplace-inhouse/v1/pattern.yaml",
+        "flows/trade/patterns/marketplace-listed/v1/pattern.yaml",
+        "flows/trade/patterns/storefront/v1/pattern.yaml"
+      ],
+      "errorPaths": [
+        "errors/trade.yaml"
       ],
       "policyIris": [
 

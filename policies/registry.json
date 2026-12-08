@@ -1,8 +1,11 @@
 {
   "_generated": "Do not edit directly. Run tools/policies/generate_registry.rb --write.",
   "_scheme": "ion://policy/{category}.{sector-or-scope}.{variant-name}",
+  "_alternateSchemes": {
+    "TAXONOMY": "ion://policy/taxonomy/{taxonomy-version}"
+  },
   "version": "2.0.0",
-  "totalPolicies": 89,
+  "totalPolicies": 101,
   "byCategory": {
     "CANCELLATION": 14,
     "DISPUTE": 5,
@@ -16,14 +19,17 @@
     "RE_ATTEMPT": 3,
     "RETURN": 15,
     "RTS_HANDOFF": 2,
+    "SETTLEMENT": 4,
     "SLA": 1,
+    "TAG": 7,
+    "TAXONOMY": 1,
     "WARRANTY": 8,
     "WEIGHT_DISPUTE": 1
   },
   "bySector": {
-    "cross-sector": 39,
+    "cross-sector": 47,
     "logistics": 22,
-    "trade": 28
+    "trade": 32
   },
   "policies": [
     {
@@ -2416,6 +2422,114 @@
       "docPath": "policies/rts-handoff/v1/standard.yaml"
     },
     {
+      "iri": "ion://policy/settlement.after-delivery.1d",
+      "category": "SETTLEMENT",
+      "subCategory": null,
+      "version": "1.0.0",
+      "status": "draft",
+      "versionEffectiveFrom": null,
+      "displayText": {
+        "id": "Pembayaran penjual dalam 1 hari setelah pesanan diterima",
+        "en": "Seller payout within 1 day after delivery"
+      },
+      "applicableCategories": [
+
+      ],
+      "applicableResourceTypes": [
+
+      ],
+      "regulatoryBasis": [
+
+      ],
+      "supersededBy": null,
+      "deprecatedAt": null,
+      "sector": "trade",
+      "docPath": "policies/settlement/v1/after-delivery-1d.yaml",
+      "settlementBasis": "AFTER_DELIVERY",
+      "settlementWindow": "P1D"
+    },
+    {
+      "iri": "ion://policy/settlement.after-delivery.2d",
+      "category": "SETTLEMENT",
+      "subCategory": null,
+      "version": "1.0.0",
+      "status": "draft",
+      "versionEffectiveFrom": null,
+      "displayText": {
+        "id": "Pembayaran penjual dalam 2 hari setelah pesanan diterima",
+        "en": "Seller payout within 2 days after delivery"
+      },
+      "applicableCategories": [
+
+      ],
+      "applicableResourceTypes": [
+
+      ],
+      "regulatoryBasis": [
+
+      ],
+      "supersededBy": null,
+      "deprecatedAt": null,
+      "sector": "trade",
+      "docPath": "policies/settlement/v1/after-delivery-2d.yaml",
+      "settlementBasis": "AFTER_DELIVERY",
+      "settlementWindow": "P2D"
+    },
+    {
+      "iri": "ion://policy/settlement.after-delivery.7d",
+      "category": "SETTLEMENT",
+      "subCategory": null,
+      "version": "1.0.0",
+      "status": "draft",
+      "versionEffectiveFrom": null,
+      "displayText": {
+        "id": "Pembayaran penjual dalam 7 hari setelah pesanan diterima",
+        "en": "Seller payout within 7 days after delivery"
+      },
+      "applicableCategories": [
+
+      ],
+      "applicableResourceTypes": [
+
+      ],
+      "regulatoryBasis": [
+
+      ],
+      "supersededBy": null,
+      "deprecatedAt": null,
+      "sector": "trade",
+      "docPath": "policies/settlement/v1/after-delivery-7d.yaml",
+      "settlementBasis": "AFTER_DELIVERY",
+      "settlementWindow": "P7D"
+    },
+    {
+      "iri": "ion://policy/settlement.after-return-window.1d",
+      "category": "SETTLEMENT",
+      "subCategory": null,
+      "version": "1.0.0",
+      "status": "draft",
+      "versionEffectiveFrom": null,
+      "displayText": {
+        "id": "Pembayaran penjual dalam 1 hari setelah masa retur berakhir",
+        "en": "Seller payout within 1 day after the return window closes"
+      },
+      "applicableCategories": [
+
+      ],
+      "applicableResourceTypes": [
+
+      ],
+      "regulatoryBasis": [
+
+      ],
+      "supersededBy": null,
+      "deprecatedAt": null,
+      "sector": "trade",
+      "docPath": "policies/settlement/v1/after-return-window-1d.yaml",
+      "settlementBasis": "AFTER_RETURN_WINDOW",
+      "settlementWindow": "P1D"
+    },
+    {
       "iri": "ion://policy/sla.standard-95pct",
       "category": "SLA",
       "subCategory": null,
@@ -2439,6 +2553,265 @@
       "deprecatedAt": null,
       "sector": "logistics",
       "docPath": "policies/sla/v1/standard-95pct.yaml"
+    },
+    {
+      "iri": "ion://policy/tag.back-in-stock",
+      "category": "TAG",
+      "subCategory": null,
+      "version": "1.0.0",
+      "status": "draft",
+      "versionEffectiveFrom": null,
+      "displayText": {
+        "id": "Tersedia kembali",
+        "en": "Back in stock"
+      },
+      "applicableCategories": [
+
+      ],
+      "applicableResourceTypes": [
+
+      ],
+      "regulatoryBasis": [
+
+      ],
+      "supersededBy": null,
+      "deprecatedAt": null,
+      "sector": "cross-sector",
+      "docPath": "policies/tag/v1/back-in-stock.yaml",
+      "definition": {
+        "id": "Tersedia kembali setelah kehabisan stok dan diisi ulang dalam 14 hari terakhir.",
+        "en": "Available again after being out of stock and restocked within the preceding 14 days."
+      },
+      "maxValidityDays": 14,
+      "sellerAttested": true,
+      "verifiedByIon": false
+    },
+    {
+      "iri": "ion://policy/tag.best-seller",
+      "category": "TAG",
+      "subCategory": null,
+      "version": "1.0.0",
+      "status": "draft",
+      "versionEffectiveFrom": null,
+      "displayText": {
+        "id": "Produk terlaris",
+        "en": "Best seller"
+      },
+      "applicableCategories": [
+
+      ],
+      "applicableResourceTypes": [
+
+      ],
+      "regulatoryBasis": [
+
+      ],
+      "supersededBy": null,
+      "deprecatedAt": null,
+      "sector": "cross-sector",
+      "docPath": "policies/tag/v1/best-seller.yaml",
+      "definition": {
+        "id": "Termasuk 10 produk teratas penjual berdasarkan unit terjual dalam crc yang sama selama 30 hari terakhir.",
+        "en": "Among the seller's top 10 products by units sold within the same crc during the preceding 30 days."
+      },
+      "maxValidityDays": 30,
+      "comparisonScope": "SAME_CRC",
+      "sellerAttested": true,
+      "verifiedByIon": false
+    },
+    {
+      "iri": "ion://policy/tag.exclusive",
+      "category": "TAG",
+      "subCategory": null,
+      "version": "1.0.0",
+      "status": "draft",
+      "versionEffectiveFrom": null,
+      "displayText": {
+        "id": "Eksklusif",
+        "en": "Exclusive"
+      },
+      "applicableCategories": [
+
+      ],
+      "applicableResourceTypes": [
+
+      ],
+      "regulatoryBasis": [
+
+      ],
+      "supersededBy": null,
+      "deprecatedAt": null,
+      "sector": "cross-sector",
+      "docPath": "policies/tag/v1/exclusive.yaml",
+      "definition": {
+        "id": "Hanya dijual melalui penjual ini di Indonesia.",
+        "en": "Sold only through this seller in Indonesia."
+      },
+      "maxValidityDays": 180,
+      "sellerAttested": true,
+      "verifiedByIon": false
+    },
+    {
+      "iri": "ion://policy/tag.limited-edition",
+      "category": "TAG",
+      "subCategory": null,
+      "version": "1.0.0",
+      "status": "draft",
+      "versionEffectiveFrom": null,
+      "displayText": {
+        "id": "Edisi terbatas",
+        "en": "Limited edition"
+      },
+      "applicableCategories": [
+
+      ],
+      "applicableResourceTypes": [
+
+      ],
+      "regulatoryBasis": [
+
+      ],
+      "supersededBy": null,
+      "deprecatedAt": null,
+      "sector": "cross-sector",
+      "docPath": "policies/tag/v1/limited-edition.yaml",
+      "definition": {
+        "id": "Dibuat atau dipasok dalam jumlah terbatas yang tidak akan diisi ulang.",
+        "en": "Made or supplied in a limited run that will not be restocked."
+      },
+      "maxValidityDays": 90,
+      "sellerAttested": true,
+      "verifiedByIon": false
+    },
+    {
+      "iri": "ion://policy/tag.new-arrival",
+      "category": "TAG",
+      "subCategory": null,
+      "version": "1.0.0",
+      "status": "draft",
+      "versionEffectiveFrom": null,
+      "displayText": {
+        "id": "Produk baru",
+        "en": "New arrival"
+      },
+      "applicableCategories": [
+
+      ],
+      "applicableResourceTypes": [
+
+      ],
+      "regulatoryBasis": [
+
+      ],
+      "supersededBy": null,
+      "deprecatedAt": null,
+      "sector": "cross-sector",
+      "docPath": "policies/tag/v1/new-arrival.yaml",
+      "definition": {
+        "id": "Pertama kali ditawarkan untuk dijual oleh penjual ini dalam 60 hari terakhir.",
+        "en": "First offered for sale by this seller within the preceding 60 days."
+      },
+      "maxValidityDays": 60,
+      "sellerAttested": true,
+      "verifiedByIon": false
+    },
+    {
+      "iri": "ion://policy/tag.sellers-pick",
+      "category": "TAG",
+      "subCategory": null,
+      "version": "1.0.0",
+      "status": "draft",
+      "versionEffectiveFrom": null,
+      "displayText": {
+        "id": "Pilihan penjual",
+        "en": "Seller's pick"
+      },
+      "applicableCategories": [
+
+      ],
+      "applicableResourceTypes": [
+
+      ],
+      "regulatoryBasis": [
+
+      ],
+      "supersededBy": null,
+      "deprecatedAt": null,
+      "sector": "cross-sector",
+      "docPath": "policies/tag/v1/sellers-pick.yaml",
+      "definition": {
+        "id": "Rekomendasi penjual sendiri tanpa klaim penjualan atau kualitas.",
+        "en": "The seller's own recommendation, without a sales or quality claim."
+      },
+      "maxValidityDays": 90,
+      "sellerAttested": true,
+      "verifiedByIon": false
+    },
+    {
+      "iri": "ion://policy/tag.trending",
+      "category": "TAG",
+      "subCategory": null,
+      "version": "1.0.0",
+      "status": "draft",
+      "versionEffectiveFrom": null,
+      "displayText": {
+        "id": "Sedang tren",
+        "en": "Trending"
+      },
+      "applicableCategories": [
+
+      ],
+      "applicableResourceTypes": [
+
+      ],
+      "regulatoryBasis": [
+
+      ],
+      "supersededBy": null,
+      "deprecatedAt": null,
+      "sector": "cross-sector",
+      "docPath": "policies/tag/v1/trending.yaml",
+      "definition": {
+        "id": "Unit terjual dalam 7 hari terakhir lebih banyak daripada 7 hari sebelumnya.",
+        "en": "Units sold during the preceding 7 days exceed units sold during the 7 days before that."
+      },
+      "maxValidityDays": 14,
+      "sellerAttested": true,
+      "verifiedByIon": false
+    },
+    {
+      "iri": "ion://policy/taxonomy/shopify-product-2026-08",
+      "category": "TAXONOMY",
+      "subCategory": null,
+      "version": "1.0.0",
+      "status": "approved",
+      "versionEffectiveFrom": null,
+      "displayText": {
+        "id": "Taksonomi Produk Standar Shopify",
+        "en": "Shopify Standard Product Taxonomy"
+      },
+      "applicableCategories": [
+
+      ],
+      "applicableResourceTypes": [
+
+      ],
+      "regulatoryBasis": [
+
+      ],
+      "supersededBy": null,
+      "deprecatedAt": null,
+      "sector": "cross-sector",
+      "docPath": "policies/taxonomy/v1/shopify-product-2026-08.yaml",
+      "displayName": "Shopify Standard Product Taxonomy",
+      "owner": "Shopify",
+      "sourceVersion": "2026-08",
+      "sourceUrl": "https://github.com/Shopify/product-taxonomy/releases/tag/v2026-08",
+      "sourceCommit": "2e9aa2e9b882383952c63d212add13eb80f46cf9",
+      "license": {
+        "name": "MIT",
+        "url": "https://github.com/Shopify/product-taxonomy/blob/v2026-08/LICENSE"
+      }
     },
     {
       "iri": "ion://policy/warranty.extended.paid-addon",

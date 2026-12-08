@@ -44,39 +44,41 @@ phases:
           - context.domain
           - context.bppId
           - context.timestamp
-          - message.catalog.provider.id
-          - message.catalog.provider.descriptor.name
-          - message.catalog.provider.providerAttributes.operationalStatus.status
-          - message.catalog.provider.providerAttributes.businessRegistration.nib
-          - message.catalog.resources[].id
-          - message.catalog.resources[].resourceAttributes.name.id
-          - message.catalog.resources[].resourceAttributes.shortDesc.id
-          - message.catalog.resources[].resourceAttributes.resourceStructure
-          - message.catalog.resources[].resourceAttributes.resourceTangibility
-          - message.catalog.resources[].resourceAttributes.availability.status
-          - message.catalog.resources[].resourceAttributes.images[]
-          - message.catalog.resources[].resourceAttributes.digital.digitalCategory
-          - message.catalog.resources[].resourceAttributes.digital.operatorOrIssuer
-          - message.catalog.resources[].resourceAttributes.digital.denomination
-          - message.catalog.resources[].resourceAttributes.digital.deliveryMethod
-          - message.catalog.resources[].resourceAttributes.digital.refundable
-          - message.catalog.resources[].resourceAttributes.digital.cancellable
-          - message.catalog.offers[].id
-          - message.catalog.offers[].price
-          - message.catalog.offers[].offerAttributes.policies.cancellation.policyRef
-          - message.catalog.offers[].offerAttributes.policies.returns.allowed
-          - message.catalog.offers[].offerAttributes.policies.returns.policyRef
-          - message.catalog.offers[].offerAttributes.policies.dispute.policyRef
-          - message.catalog.offers[].offerAttributes.policies.grievanceSla.policyRef
-          - message.catalog.offers[].offerAttributes.policies.paymentTerms.policyRef
+          - message.catalogs[].provider.id
+          - message.catalogs[].provider.descriptor.name
+          - message.catalogs[].provider.providerAttributes.operationalStatus.status
+          - message.catalogs[].provider.providerAttributes.businessRegistration.nib
+          - message.catalogs[].resources[].id
+          - message.catalogs[].resources[].descriptor.name
+          - message.catalogs[].resources[].descriptor.shortDesc
+          - message.catalogs[].resources[].resourceAttributes.resourceStructure
+          - message.catalogs[].resources[].resourceAttributes.resourceTangibility
+          - message.catalogs[].resources[].resourceAttributes.availability.status
+          - message.catalogs[].resources[].descriptor.mediaFile[].uri
+          - message.catalogs[].resources[].resourceAttributes.digital.digitalCategory
+          - message.catalogs[].resources[].resourceAttributes.digital.operatorOrIssuer
+          - message.catalogs[].resources[].resourceAttributes.digital.denomination
+          - message.catalogs[].resources[].resourceAttributes.digital.deliveryMethod
+          - message.catalogs[].resources[].resourceAttributes.digital.refundable
+          - message.catalogs[].resources[].resourceAttributes.digital.cancellable
+          - message.catalogs[].offers[].id
+          - message.catalogs[].offers[].offerAttributes.price
+          - message.catalogs[].offers[].offerAttributes.policies.cancellation.policyRef
+          - message.catalogs[].offers[].offerAttributes.policies.returns.allowed
+          - message.catalogs[].offers[].offerAttributes.policies.returns.policyRef
+          - message.catalogs[].offers[].offerAttributes.policies.dispute.policyRef
+          - message.catalogs[].offers[].offerAttributes.policies.grievanceSla.policyRef
+          - message.catalogs[].offers[].offerAttributes.policies.paymentTerms.policyRef
         conditionalFields:
-          - field: message.catalog.resources[].resourceAttributes.parentResourceId
+          - field: message.catalogs[].resources[].resourceAttributes.variantFamilyId
             condition: required when resourceStructure=VARIANT
-          - field: message.catalog.resources[].resourceAttributes.isDefaultVariant
+          - field: message.catalogs[].resources[].resourceAttributes.isDefaultVariant
             condition: required when resourceStructure=VARIANT
-          - field: message.catalog.resources[].resourceAttributes.variantGroup
+          - field: message.catalogs[].resources[].resourceAttributes.variantGroups
             condition: required when resourceStructure=VARIANT
-          - field: message.catalog.resources[].resourceAttributes.digital.expiryAfterPurchase
+          - field: message.catalogs[].resources[].resourceAttributes.variantValues
+            condition: required when resourceStructure=VARIANT
+          - field: message.catalogs[].resources[].resourceAttributes.digital.expiryAfterPurchase
             condition: present when the voucher or subscription expires after purchase
         businessRules:
           - >-

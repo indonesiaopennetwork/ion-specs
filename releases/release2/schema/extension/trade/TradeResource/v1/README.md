@@ -23,12 +23,82 @@ with the optional `maxOrderQty`, `backorderAllowed` and `substitutionAllowed`.
 `availability` accepts no other fields, so a stock count cannot be published.
 
 ## Resource types
+
+Every catalogue Resource carries its buyer-facing `name` and, where required,
+`shortDesc` in the Beckn `Resource.descriptor`. Both remain the upstream string
+fields. `resourceAttributes` does not duplicate or narrow them.
+
 | Type | Use | Required fields |
 |---|---|---|
 | PLAIN | Single SKU, no choices | availability, images |
-| VARIANT | One of several options of a parent | parentResourceId, variantGroup, isDefaultVariant |
-| WITH_EXTRAS | Base + optional add-ons | customisationGroups |
-| COMPOSED | Base + mandatory/optional groups | customisationGroups |
+| VARIANT | One concrete SKU in a selectable family | `variantFamilyId`, `variantGroups`, `variantValues`, `isDefaultVariant` |
+| WITH_EXTRAS | Base SKU with optional add-ons | `offerAttributes.customization.groups[]` |
+| COMPOSED | Base SKU with mandatory or optional groups | `offerAttributes.customization.groups[]` |
+| BUNDLE | Several component resources sold together | Offer and catalogue rules identify the components |
+
+### Variant families
+
+Publish every available size, colour, storage, or other combination as its own
+Resource and Offer. Siblings share `variantFamilyId` and identical ordered
+`variantGroups`. Each `variantValues` entry references one group with `option`,
+provides a stable language-independent `code`, and presents its label as
+`LocalisedText` in `value`. Entries occur once per group and in group order.
+Exactly one sibling is the default. An option-code combination with no Resource
+is unavailable.
+
+Use Offer `customization.groups[]` only for add-ons. A variant SKU with add-ons
+remains `resourceStructure: VARIANT`.
+
+### External categorisation
+
+`categorisation[]` optionally maps a Resource to one or more external product
+taxonomies. Every entry carries a shared-policy `taxonomyRef`, the category
+`code` exactly as its owner publishes it, and `primary`. An entry may also carry
+the owner's human-readable `path`. The path is descriptive and deliberately has
+no hierarchy syntax constraint; `code` remains authoritative. Exactly one entry
+is primary when the array is present. External categorisation supports catalogue
+mapping and discovery; it does not replace the optional ION `crc` field.
+
+Approved taxonomy identifiers and their pinned source versions are governed in
+the repository-level [shared policy registry](../../../../../../policies/README.md).
+An unregistered or non-approved `taxonomyRef` is rejected by the Release 2
+executable rules using policy-derived runtime data.
+
+## Participant extension
+
+`participantExtension` is one optional nested Beckn `Attributes` object for
+Network Participant-defined resource data. It has its own required `@context`
+and `@type`; its remaining properties are governed by that NP context rather
+than the ION Trade Resource vocabulary. ONIX does not validate those remaining
+properties unless validation for the declared NP context and type is configured
+explicitly.
+
+## Discovery hints
+
+`discoveryHints` optionally carries localized search keywords, suggested filters,
+and related-product references. These are advisory inputs to discovery; they do
+not guarantee ranking or placement. Filter `path` values are RFC 6901 JSON
+Pointers relative to `resourceAttributes`, and the declared values describe the
+current SKU rather than its whole variant family.
+
+Each related-product entry names exactly one `resourceId` or `variantFamilyId`.
+The target must belong to the same provider and may appear either in the same
+payload or in that provider's current catalogue. Publishers must not reference
+the current Resource or its own variant family. Resolution against an existing
+catalogue and keyword relevance are catalogue-service checks; schema validation
+cannot establish them.
+
+`discoveryHints.tags[]` carries registered, time-bounded seller claims. Each
+entry has a `tagRef`, `validFrom`, and `validUntil`; the registered TAG policy
+defines its display text, meaning, and maximum validity. An expired tag remains
+historical data but is not displayed. These claims are not ION verification:
+halal, BPOM registration, authenticity, and official-store status come only
+from their verified fields. The draft `best-seller` policy compares products
+within the same Resource `crc`; external categorisation is not used for this
+Release 2 rule.
+Because that comparison population would otherwise be undefined, a Resource
+using the `best-seller` tag must supply `crc`, even though `crc` remains optional
+for Resources that do not use a `SAME_CRC` tag.
 
 ## Category-specific sub-objects
 | Sub-object | Applicable to |
@@ -74,18 +144,11 @@ Permenkominfo 16/2018 (SDPPI device certification), Permenperin 29/2017 (TKDN)
 
 ## Implementation guidance
 
-The following fields are implementation guidance rather than normative Release 2
-requirements:
-
-- `resourceStructure`
-- `resourceTangibility`
-- `availability`
-- `countryOfOrigin`
-- `ageRestricted`
-- `images`
-
-This is not a normative Release 2 requirement. Per-step requirements must come
-from Trade flow material included in the release.
+The schema defines product structure and its within-object conditions. Per-step
+requirements remain in the Trade flow material. Every included Trade catalogue
+pattern requires `resourceStructure` and `resourceTangibility`; variant family
+consistency across multiple Resources is enforced by the Release 2 executable
+rules.
 
 ## Category-specific required fields
 
@@ -121,3 +184,7 @@ Consult the included Trade error and flow material for Release 2 rejection rules
 |---|---|---|
 | v1 | 2026-06-02 | Initial release |
 | v1 | 2026-10-16 | Draft: structured `fashion` and `electronics` attributes for Indonesian products; `additionalAttributes[]` for seller-defined attributes; `availability` defined (status enum, never a stock count) |
+| v1 | 2026-12-07 | Draft: restored product structure and tangibility, defined SKU-family variants with ordered `variantGroups` and localized `variantValues`, and restored conditional requirements. |
+| v1 | 2026-12-08 | Draft: moved taxonomy registration to shared policy governance and restored the descriptive category `path`. |
+| v1 | 2026-12-07 | Draft: added optional external `categorisation[]` with taxonomy references. |
+| v1 | 2026-12-07 | Removed duplicate localized product `name` and `shortDesc`; catalogue flows use the canonical Beckn `Resource.descriptor` strings. |
