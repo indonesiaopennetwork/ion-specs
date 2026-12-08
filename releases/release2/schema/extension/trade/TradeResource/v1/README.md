@@ -64,12 +64,6 @@ the repository-level [shared policy registry](../../../../../../policies/README.
 An unregistered or non-approved `taxonomyRef` is rejected by the Release 2
 executable rules using policy-derived runtime data.
 
-The existing optional `crc` is also the coarse category gate for policy
-applicability; Release 2 does not define `policySector`. The
-[policy applicability registry](../../../../registries/policy-applicability.yaml)
-maps ratified policy metadata used by this release to `TRC-*` values. A missing
-`crc` or a mismatch is advisory in Release 2, not a rejection.
-
 ## Participant extension
 
 `participantExtension` is one optional nested Beckn `Attributes` object for

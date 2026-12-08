@@ -66,9 +66,6 @@ permanent integer releases. It is not copied into individual release bundles.
 - `generate_release_runtime_data.rb` validates shared TAXONOMY and TAG policies,
   then deterministically derives the release's Rego runtime data used for
   taxonomy and tag validation.
-- `validate_policy_applicability.rb` validates the Release 2 compatibility
-  overlay that maps legacy policy category metadata to existing Trade Resource
-  `crc` codes. It deliberately adds no policy-sector field to the wire model.
 - `validate_trade_connections.rb` checks Trade flow targets, concrete references
   against the shared root policy registry, policy registry uniqueness, and the
   generated Trade error view.
