@@ -163,6 +163,7 @@ this policy.
 
 ## Examples
 
+- [`docs/examples/price-tax-discount-offer.json`](docs/examples/price-tax-discount-offer.json) — a complete anonymous Beckn Offer showing tax-inclusive list and selling price components together with its pre-tax discount and PPN consideration breakup.
 - [`examples/food-offer.json`](examples/food-offer.json) — an F&B offer with customization groups, policies, and settlement terms.
 - [`examples/electronics-offer.json`](examples/electronics-offer.json) — an electronics offer with its policies and settlement terms.
 - [`examples/promotion-discount.json`](examples/promotion-discount.json) — item discount already reflected in the inherited price.
@@ -217,4 +218,5 @@ errors.
 | v1 | 2026-11-15 | Added native ION offer customization groups and options |
 | v1 | 2026-12-07 | Defined tax-inclusive catalogue list and selling price components, enforced by `ION-R2-TRD-0004`. |
 | v1 | 2026-12-07 | Added offerType-selected grouped promotion mechanics and examples, with bundle consistency enforced by `ION-R2-TRD-0008`. |
+| v1 | 2026-12-08 | Added a complete anonymous Offer example connecting tax-inclusive price components to the TradeConsideration tax breakup. |
 | v1 | 2026-12-07 | Registered four draft seller-payout timing policies for the inline settlement terms. |

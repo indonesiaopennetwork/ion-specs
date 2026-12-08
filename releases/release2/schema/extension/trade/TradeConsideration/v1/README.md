@@ -73,12 +73,42 @@ consideration currency, including any tax (`0` is free delivery).
   cancellations and returns, and is refunded once none is.
 - It is not part of the buyer finder fee base.
 
+## Catalogue price and tax breakup
+
+A catalogue Offer states its tax-inclusive list and selling prices in
+`offerAttributes.price`. The Offer's price consideration explains the same
+selling price as pre-tax lines. For a tax-inclusive list price of IDR 899,000,
+a selling price of IDR 809,100, and PPN at 11%:
+
+1. The exact price before tax is `809100 / 1.11`.
+2. `taxableBase` is that result rounded to whole rupiah: `728919`.
+3. `TAX` is 11% of the unrounded base, rounded to whole rupiah: `80181`.
+4. The pre-tax `BASE_PRICE` is `728919 * 899000 / 809100`, rounded: `809910`.
+5. The pre-tax `DISCOUNT` is `728919 - 809910`: `-80991`.
+
+The breakup therefore reconciles exactly:
+
+```text
+BASE_PRICE   809910
+DISCOUNT     -80991
+TAX            80181
+-------------------
+totalAmount   809100
+```
+
+See the complete anonymous
+[`Offer` example](../../TradeOffer/v1/docs/examples/price-tax-discount-offer.json),
+which places this consideration beside the matching tax-inclusive `UNIT` and
+`DISCOUNT` price components. The seller chooses the applicable tax regime and
+rate; this example illustrates arithmetic and is not tax advice.
+
 ## Examples
 
 - [`examples/pizza-order-breakup.json`](examples/pizza-order-breakup.json) — a price breakup with tax.
 - [`examples/offer-buyer-finder-fee.json`](examples/offer-buyer-finder-fee.json) — an offer's price consideration with its buyer finder fee terms (3% of the item value).
 - [`examples/contract-buyer-finder-fee.json`](examples/contract-buyer-finder-fee.json) — a contract's price consideration with the order's total buyer finder fee.
 - [`examples/offer-delivery-fee.json`](examples/offer-delivery-fee.json) — an offer's price consideration with the seller's delivery charge per order.
+- [`TradeOffer complete price example`](../../TradeOffer/v1/docs/examples/price-tax-discount-offer.json) — a complete Offer connecting tax-inclusive list and selling prices to this breakup.
 
 ## Per-step required fields
 
@@ -102,3 +132,4 @@ errors.
 | v1 | 2026-06-02 | Initial release |
 | v1 | 2026-10-22 | `buyerFinderFee` (`IONBuyerFinderFee`): the fee terms on an offer's consideration and the order's total (`feeAmount`) on the contract's price consideration. Replaces the earlier `commission` here and `IONTradeOffer.policies.commission` |
 | v1 | 2026-10-23 | `deliveryFee` (`IONDeliveryFee`): the seller's delivery charge per order on an offer's consideration, charged on the contract as a `DELIVERY_CHARGE` breakup line |
+| v1 | 2026-12-08 | Documented catalogue price, discount, tax, and rounding arithmetic with a linked complete Offer example. |
