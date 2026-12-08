@@ -21,6 +21,8 @@ class GeneratePolicyRegistryTest < Minitest::Test
       _, registry, errors = IonPolicyRegistry.build(root)
       assert_empty errors
       assert_equal 1, registry["totalPolicies"]
+      assert_equal "ion://policy/{category}.{sector-or-scope}.{variant-name}", registry["_scheme"]
+      assert_equal "ion://policy/taxonomy/{taxonomy-version}", registry.dig("_alternateSchemes", "TAXONOMY")
       assert_equal "trade", registry["policies"][0]["sector"]
       assert_equal "policies/return/v1/standard.yaml", registry["policies"][0]["docPath"]
     end
@@ -148,6 +150,59 @@ class GeneratePolicyRegistryTest < Minitest::Test
       settlement = registry["policies"].first
       assert_equal "AFTER_DELIVERY", settlement["settlementBasis"]
       assert_equal "P1D", settlement["settlementWindow"]
+    end
+  end
+
+  def test_preserves_and_validates_taxonomy_terms
+    Dir.mktmpdir do |root|
+      policy_dir = File.join(root, "policies", "taxonomy", "v1")
+      FileUtils.mkdir_p(policy_dir)
+      File.write(File.join(policy_dir, "example-1.yaml"), <<~YAML)
+        iri: ion://policy/taxonomy/example-1
+        version: 1.0.0
+        status: approved
+        category: TAXONOMY
+        displayText: { id: Contoh, en: Example }
+        displayName: Example Taxonomy
+        owner: Example
+        sourceVersion: '1'
+        sourceUrl: https://example.test/releases/1
+        sourceCommit: 2e9aa2e9b882383952c63d212add13eb80f46cf9
+        license: { name: MIT, url: 'https://example.test/LICENSE' }
+        supersededBy: null
+      YAML
+
+      _, registry, errors = IonPolicyRegistry.build(root)
+
+      assert_empty errors
+      taxonomy = registry["policies"].first
+      assert_equal "Example Taxonomy", taxonomy["displayName"]
+      assert_equal "MIT", taxonomy.dig("license", "name")
+    end
+  end
+
+  def test_rejects_invalid_taxonomy_iri_without_prescribing_the_tail
+    Dir.mktmpdir do |root|
+      policy_dir = File.join(root, "policies", "taxonomy", "v1")
+      FileUtils.mkdir_p(policy_dir)
+      File.write(File.join(policy_dir, "invalid.yaml"), <<~YAML)
+        iri: ion://policy/other/example-1
+        version: 1.0.0
+        status: approved
+        category: TAXONOMY
+        displayText: { id: Contoh }
+        displayName: Example Taxonomy
+        owner: Example
+        sourceVersion: '1'
+        sourceUrl: https://example.test/releases/1
+        sourceCommit: 2e9aa2e9b882383952c63d212add13eb80f46cf9
+        license: { name: MIT, url: 'https://example.test/LICENSE' }
+        supersededBy: null
+      YAML
+
+      _, _, errors = IonPolicyRegistry.build(root)
+
+      assert errors.any? { |error| error.include?("must start with ion://policy/taxonomy/") }
     end
   end
 

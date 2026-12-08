@@ -130,7 +130,7 @@ class BundleTest < Minitest::Test
         "ion": {
           "release2": {
             "taxonomy_registry": {
-              "ion://taxonomy/example/1": {"status": "approved"}
+              "ion://policy/taxonomy/example-1": {"status": "approved"}
             }
           }
         }

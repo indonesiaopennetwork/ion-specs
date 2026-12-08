@@ -253,7 +253,6 @@ module IonRegoInventory
         record[field].each { |value| validate_release_path(record["id"], value, prefix, root, errors) }
       end
       record["policyIris"].each do |iri|
-        errors << "#{record['id']}: invalid policy IRI #{iri}" unless iri.match?(/\Aion:\/\/policy\/[a-z0-9][a-z0-9.-]*\z/)
         errors << "#{record['id']}: unresolved policy IRI #{iri}" unless policy_iris.include?(iri)
       end
       record["configKeys"].each do |key|

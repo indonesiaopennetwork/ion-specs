@@ -86,16 +86,16 @@
     en: Unregistered external taxonomy reference
   description:
     en: A Trade Resource categorisation entry names a taxonomyRef that is not approved
-      in the Release 2 external taxonomy registry. Taxonomy versions are registered
-      independently of policy terms.
+      in the shared ION policy registry. Taxonomy versions are governed independently
+      of integer specification releases.
   affected_field: resourceAttributes.categorisation[].taxonomyRef
   affected_apis:
   - publish_catalog
   - on_discover
   schema_ref: schema/extension/trade/TradeResource/v1
-  flow_ref: schema/registries/taxonomies.yaml
+  flow_ref: https://schema.ion.id/policies/taxonomy/v1/shopify-product-2026-08.yaml
   resolution:
-    en: Use an approved taxonomyRef from the Release 2 external taxonomy registry,
+    en: Use an approved taxonomyRef from the shared ION policy registry,
       or omit the optional categorisation field.
   legacy_code: null
   sector: trade

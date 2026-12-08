@@ -3,7 +3,6 @@
 require "json"
 require "optparse"
 require "pathname"
-require_relative "generate_taxonomy_runtime_data"
 require_relative "../policies/generate_registry"
 
 module IonReleaseRuntimeData
@@ -11,18 +10,27 @@ module IonReleaseRuntimeData
 
   def build(release_root)
     root = Pathname.new(File.expand_path(release_root))
-    taxonomy_source, runtime_data, errors = IonTaxonomyRuntimeData.build(root)
     repository_root = root.parent.parent
-    policy_source, policy_registry, policy_errors = IonPolicyRegistry.build(repository_root)
-    errors.concat(policy_errors)
+    policy_source, policy_registry, errors = IonPolicyRegistry.build(repository_root)
 
     release_key = "release#{root.basename.to_s.delete_prefix('release').to_i}"
+    taxonomy_entries = policy_registry.fetch("policies", []).select { |policy| policy["category"] == "TAXONOMY" }.to_h do |policy|
+      [policy.fetch("iri"), policy.slice("iri", "displayName", "owner", "sourceVersion", "status", "sourceUrl", "sourceCommit", "license", "supersededBy").merge("taxonomyRef" => policy.fetch("iri"))]
+    end
+    errors << "policies: at least one TAXONOMY policy is required" if taxonomy_entries.empty?
     tag_entries = policy_registry.fetch("policies", []).select { |policy| policy["category"] == "TAG" }.to_h do |policy|
       [policy.fetch("iri"), policy.slice("iri", "version", "status", "displayText", "definition", "maxValidityDays", "comparisonScope", "sellerAttested", "verifiedByIon")]
     end
     errors << "policies: at least one TAG policy is required" if tag_entries.empty?
-    runtime_data.dig("ion", release_key)["tag_registry"] = tag_entries.sort.to_h unless runtime_data.empty?
-    [[taxonomy_source, policy_source], runtime_data, errors]
+    runtime_data = {
+      "ion" => {
+        release_key => {
+          "taxonomy_registry" => taxonomy_entries.sort.to_h,
+          "tag_registry" => tag_entries.sort.to_h
+        }
+      }
+    }
+    [[policy_source], runtime_data, errors]
   end
 
   def sync(release_root, write: false, out: $stdout)

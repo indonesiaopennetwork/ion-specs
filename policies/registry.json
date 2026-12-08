@@ -1,8 +1,11 @@
 {
   "_generated": "Do not edit directly. Run tools/policies/generate_registry.rb --write.",
   "_scheme": "ion://policy/{category}.{sector-or-scope}.{variant-name}",
+  "_alternateSchemes": {
+    "TAXONOMY": "ion://policy/taxonomy/{taxonomy-version}"
+  },
   "version": "2.0.0",
-  "totalPolicies": 100,
+  "totalPolicies": 101,
   "byCategory": {
     "CANCELLATION": 14,
     "DISPUTE": 5,
@@ -19,11 +22,12 @@
     "SETTLEMENT": 4,
     "SLA": 1,
     "TAG": 7,
+    "TAXONOMY": 1,
     "WARRANTY": 8,
     "WEIGHT_DISPUTE": 1
   },
   "bySector": {
-    "cross-sector": 46,
+    "cross-sector": 47,
     "logistics": 22,
     "trade": 32
   },
@@ -2774,6 +2778,40 @@
       "maxValidityDays": 14,
       "sellerAttested": true,
       "verifiedByIon": false
+    },
+    {
+      "iri": "ion://policy/taxonomy/shopify-product-2026-08",
+      "category": "TAXONOMY",
+      "subCategory": null,
+      "version": "1.0.0",
+      "status": "approved",
+      "versionEffectiveFrom": null,
+      "displayText": {
+        "id": "Taksonomi Produk Standar Shopify",
+        "en": "Shopify Standard Product Taxonomy"
+      },
+      "applicableCategories": [
+
+      ],
+      "applicableResourceTypes": [
+
+      ],
+      "regulatoryBasis": [
+
+      ],
+      "supersededBy": null,
+      "deprecatedAt": null,
+      "sector": "cross-sector",
+      "docPath": "policies/taxonomy/v1/shopify-product-2026-08.yaml",
+      "displayName": "Shopify Standard Product Taxonomy",
+      "owner": "Shopify",
+      "sourceVersion": "2026-08",
+      "sourceUrl": "https://github.com/Shopify/product-taxonomy/releases/tag/v2026-08",
+      "sourceCommit": "2e9aa2e9b882383952c63d212add13eb80f46cf9",
+      "license": {
+        "name": "MIT",
+        "url": "https://github.com/Shopify/product-taxonomy/blob/v2026-08/LICENSE"
+      }
     },
     {
       "iri": "ion://policy/warranty.extended.paid-addon",

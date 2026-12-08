@@ -16,6 +16,9 @@ module IonPolicyRegistry
   SETTLEMENT_BASES = %w[
     ON_CONFIRMATION AFTER_SHIPMENT AFTER_DELIVERY AFTER_RETURN_WINDOW
   ].freeze
+  TAXONOMY_REQUIRED_FIELDS = %w[
+    displayName owner sourceVersion sourceUrl sourceCommit license supersededBy
+  ].freeze
   ISO_8601_DURATION = /\AP(?=\d|T\d)(?:\d+Y)?(?:\d+M)?(?:\d+W)?(?:\d+D)?(?:T(?=\d)(?:\d+H)?(?:\d+M)?(?:\d+(?:\.\d+)?S)?)?\z/.freeze
 
   module_function
@@ -85,6 +88,12 @@ module IonPolicyRegistry
           policy["settlementBasis"] = document["settlementBasis"]
           policy["settlementWindow"] = document["settlementWindow"]
         end
+        if policy["category"] == "TAXONOMY"
+          validate_taxonomy_document(document, relative_path, errors)
+          %w[displayName owner sourceVersion sourceUrl sourceCommit license].each do |field|
+            policy[field] = document[field]
+          end
+        end
         policies << policy
       end
     rescue Psych::SyntaxError => e
@@ -97,6 +106,9 @@ module IonPolicyRegistry
     registry = {
       "_generated" => "Do not edit directly. Run tools/policies/generate_registry.rb --write.",
       "_scheme" => "ion://policy/{category}.{sector-or-scope}.{variant-name}",
+      "_alternateSchemes" => {
+        "TAXONOMY" => "ion://policy/taxonomy/{taxonomy-version}"
+      },
       "version" => "2.0.0",
       "totalPolicies" => policies.length,
       "byCategory" => by_category,
@@ -148,6 +160,23 @@ module IonPolicyRegistry
     errors << "#{relative_path}: settlementBasis must be a supported SettlementBasis" unless SETTLEMENT_BASES.include?(basis)
     unless window.is_a?(String) && window.match?(ISO_8601_DURATION)
       errors << "#{relative_path}: settlementWindow must be an ISO 8601 duration"
+    end
+  end
+
+  def validate_taxonomy_document(document, relative_path, errors)
+    missing = TAXONOMY_REQUIRED_FIELDS.reject { |field| document.key?(field) }
+    errors << "#{relative_path}: missing taxonomy metadata #{missing.join(', ')}" unless missing.empty?
+    iri = document["iri"]
+    unless iri.is_a?(String) && iri.start_with?("ion://policy/taxonomy/") && iri.length > "ion://policy/taxonomy/".length
+      errors << "#{relative_path}: taxonomy IRI must start with ion://policy/taxonomy/"
+    end
+    errors << "#{relative_path}: taxonomy status must be approved or deprecated" unless %w[approved deprecated].include?(document["status"])
+    errors << "#{relative_path}: sourceUrl must be an HTTPS URL" unless document["sourceUrl"].is_a?(String) && document["sourceUrl"].start_with?("https://")
+    errors << "#{relative_path}: sourceCommit must be a 40-character lowercase SHA" unless document["sourceCommit"].to_s.match?(/\A[0-9a-f]{40}\z/)
+    license = document["license"]
+    unless license.is_a?(Hash) && license["name"].is_a?(String) && !license["name"].empty? &&
+           license["url"].is_a?(String) && license["url"].start_with?("https://")
+      errors << "#{relative_path}: license must contain name and HTTPS url"
     end
   end
 

@@ -77,10 +77,10 @@ Marketplace In-house, and Marketplace Listed. It also includes the
 During-Transaction and Cancellation v1 variant families. Each flow declares
 the schema packs, state machines, and policies it requires.
 
-[`schema/registries/taxonomies.yaml`](schema/registries/taxonomies.yaml) records
-the versioned external product taxonomies approved for optional Trade Resource
-`categorisation[]` entries. This release-owned reference-data registry is
-separate from the shared policy registry.
+Versioned external product taxonomies approved for optional Trade Resource
+`categorisation[]` entries are governed by the repository-level
+[shared policy registry](../../policies/README.md). Release 2 derives the
+taxonomy runtime data used by its executable rules from those shared policies.
 
 ### Logistics
 

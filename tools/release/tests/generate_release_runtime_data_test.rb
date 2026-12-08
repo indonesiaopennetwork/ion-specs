@@ -9,13 +9,15 @@ class GenerateReleaseRuntimeDataTest < Minitest::Test
   def test_combines_taxonomy_and_tag_policy_data
     Dir.mktmpdir do |root|
       release = File.join(root, "releases", "release2")
-      write_taxonomy(release)
+      write_taxonomy(root)
       write_tag(root)
 
       _sources, data, errors = IonReleaseRuntimeData.build(release)
 
       assert_empty errors
-      assert_equal "approved", data.dig("ion", "release2", "taxonomy_registry", "ion://taxonomy/example/1", "status")
+      taxonomy = data.dig("ion", "release2", "taxonomy_registry", "ion://policy/taxonomy/example-1")
+      assert_equal "approved", taxonomy["status"]
+      assert_equal "MIT", taxonomy.dig("license", "name")
       tag = data.dig("ion", "release2", "tag_registry", "ion://policy/tag.best-seller")
       assert_equal 30, tag["maxValidityDays"]
       assert_equal "SAME_CRC", tag["comparisonScope"]
@@ -24,21 +26,22 @@ class GenerateReleaseRuntimeDataTest < Minitest::Test
 
   private
 
-  def write_taxonomy(release)
-    directory = File.join(release, "schema", "registries")
+  def write_taxonomy(root)
+    directory = File.join(root, "policies", "taxonomy", "v1")
     FileUtils.mkdir_p(directory)
-    File.write(File.join(directory, "taxonomies.yaml"), <<~YAML)
-      schemaVersion: 1
-      release: 2
-      taxonomies:
-      - taxonomyRef: ion://taxonomy/example/1
-        displayName: Example
-        owner: Example
-        sourceVersion: '1'
-        status: approved
-        sourceUrl: https://example.test/1
-        sourceCommit: 2e9aa2e9b882383952c63d212add13eb80f46cf9
-        license: {name: MIT, url: 'https://example.test/LICENSE'}
+    File.write(File.join(directory, "example-1.yaml"), <<~YAML)
+      iri: ion://policy/taxonomy/example-1
+      version: 1.0.0
+      category: TAXONOMY
+      status: approved
+      displayText: {id: Contoh, en: Example}
+      displayName: Example
+      owner: Example
+      sourceVersion: '1'
+      sourceUrl: https://example.test/1
+      sourceCommit: 2e9aa2e9b882383952c63d212add13eb80f46cf9
+      license: {name: MIT, url: 'https://example.test/LICENSE'}
+      supersededBy: null
     YAML
   end
 

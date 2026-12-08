@@ -761,8 +761,9 @@ components:
           uniqueItems: true
           description: >
             Optional classifications from external product taxonomies approved
-            for this ION release. Each entry identifies the exact taxonomy and
-            version before giving the owner-defined category code. Exactly one
+            through the shared ION policy registry. Each entry identifies the
+            exact taxonomy and version and its owner-defined category code. An
+            entry may also include a human-readable category path. Exactly one
             entry is primary when the array is present. These classifications
             support catalogue mapping and discovery; they do not replace the
             optional ION crc classification.
@@ -774,13 +775,11 @@ components:
               taxonomyRef:
                 type: string
                 format: uri
-                pattern: '^ion://taxonomy/[a-z0-9][a-z0-9.-]*/[A-Za-z0-9][A-Za-z0-9._-]*$'
                 description: >
-                  Stable ION taxonomy identifier registered in this release's
-                  external-taxonomy registry. The identifier includes the list
-                  owner and source version, so a later list version receives a
-                  different taxonomyRef.
-                example: ion://taxonomy/shopify-product/2026-08
+                  Stable taxonomy policy identifier registered in ION's shared
+                  policy registry. The identifier names the list owner and source
+                  version, so a later list version receives a different taxonomyRef.
+                example: ion://policy/taxonomy/shopify-product-2026-08
               code:
                 type: string
                 minLength: 1
@@ -789,6 +788,14 @@ components:
                   Category code exactly as published by the external taxonomy
                   owner. Consumers interpret it only together with taxonomyRef.
                 example: aa-1-2
+              path:
+                type: string
+                minLength: 1
+                description: >
+                  Human-readable category hierarchy exactly as published by the
+                  external taxonomy owner. It is descriptive and is not parsed to
+                  establish category identity; code remains authoritative.
+                example: Apparel & Accessories > Shoes
               primary:
                 type: boolean
                 description: >

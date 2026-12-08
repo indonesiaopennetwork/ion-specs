@@ -182,7 +182,7 @@
     {
       "id": "ION-R2-TRD-0005",
       "title": "Trade external categorisation uses registered taxonomies",
-      "description": "Requires every taxonomyRef in an optional Trade Resource categorisation array to identify an approved external taxonomy version in the Release 2 taxonomy registry.",
+      "description": "Requires every taxonomyRef in an optional Trade Resource categorisation array to identify an approved taxonomy policy in the shared ION policy registry.",
       "sector": "trade",
       "actions": [
         "catalog/publish",
@@ -193,8 +193,7 @@
       "sourceModule": "rules/rego/ion/release2/trade/resource_categorisation.rego",
       "errorCode": "POL_ELIGIBILITY_NOT_MET",
       "schemaPaths": [
-        "schema/extension/trade/TradeResource/v1/attributes.yaml",
-        "schema/registries/taxonomies.yaml"
+        "schema/extension/trade/TradeResource/v1/attributes.yaml"
       ],
       "flowPaths": [
         "flows/trade/patterns/business-procurement/v1/pattern.yaml",
@@ -209,7 +208,7 @@
         "errors/trade.yaml"
       ],
       "policyIris": [
-
+        "ion://policy/taxonomy/shopify-product-2026-08"
       ],
       "configKeys": [
 

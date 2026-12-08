@@ -11,7 +11,7 @@ approved_taxonomy(taxonomy_ref) if {
 
 # METADATA
 # title: Trade external categorisation uses registered taxonomies
-# description: Requires every taxonomyRef in an optional Trade Resource categorisation array to identify an approved external taxonomy version in the Release 2 taxonomy registry.
+# description: Requires every taxonomyRef in an optional Trade Resource categorisation array to identify an approved taxonomy policy in the shared ION policy registry.
 # scope: rule
 # custom:
 #   ion_rule_id: ION-R2-TRD-0005
@@ -23,7 +23,6 @@ approved_taxonomy(taxonomy_ref) if {
 #   status: active
 #   schema_paths:
 #     - schema/extension/trade/TradeResource/v1/attributes.yaml
-#     - schema/registries/taxonomies.yaml
 #   flow_paths:
 #     - flows/trade/patterns/storefront/v1/pattern.yaml
 #     - flows/trade/patterns/made-to-order/v1/pattern.yaml
@@ -34,7 +33,8 @@ approved_taxonomy(taxonomy_ref) if {
 #     - flows/trade/patterns/marketplace-listed/v1/pattern.yaml
 #   error_paths:
 #     - errors/trade.yaml
-#   policy_iris: []
+#   policy_iris:
+#     - ion://policy/taxonomy/shopify-product-2026-08
 #   config_keys: []
 #   data_paths:
 #     - data.ion.release2.taxonomy_registry
@@ -52,6 +52,6 @@ violations contains violation if {
 	not approved_taxonomy(taxonomy_ref)
 	violation := {
 		"code": "POL_ELIGIBILITY_NOT_MET",
-		"message": sprintf("[ION-R2-TRD-0005] message.catalogs[%d].resources[%d].resourceAttributes.categorisation[%d].taxonomyRef: %q is not an approved Release 2 taxonomy", [catalog_index, resource_index, categorisation_index, taxonomy_ref]),
+		"message": sprintf("[ION-R2-TRD-0005] message.catalogs[%d].resources[%d].resourceAttributes.categorisation[%d].taxonomyRef: %q is not an approved ION taxonomy policy", [catalog_index, resource_index, categorisation_index, taxonomy_ref]),
 	}
 }
