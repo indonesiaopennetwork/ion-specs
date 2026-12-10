@@ -104,7 +104,7 @@ rate; this example illustrates arithmetic and is not tax advice.
 
 ## Examples
 
-- [`examples/pizza-order-breakup.json`](examples/pizza-order-breakup.json) — a price breakup with tax.
+- [`examples/pizza-order-breakup.json`](examples/pizza-order-breakup.json) — a pizza order price breakup with tax, delivery, discount, and an IDR 5,000 packaging-material fee.
 - [`examples/offer-buyer-finder-fee.json`](examples/offer-buyer-finder-fee.json) — an offer's price consideration with its buyer finder fee terms (3% of the item value).
 - [`examples/contract-buyer-finder-fee.json`](examples/contract-buyer-finder-fee.json) — a contract's price consideration with the order's total buyer finder fee.
 - [`examples/offer-delivery-fee.json`](examples/offer-delivery-fee.json) — an offer's price consideration with the seller's delivery charge per order.
