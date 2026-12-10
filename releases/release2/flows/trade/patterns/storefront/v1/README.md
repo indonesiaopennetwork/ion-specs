@@ -146,5 +146,14 @@ the concept:
   applied to a qualifying order through a `DISCOUNT` breakup line and
   `appliedVouchers` attribution.
 
+The bundle scenario is likewise limited to two messages:
+
+- [`catalog_publish_bundle.json`](examples/catalog_publish_bundle.json)
+  publishes a `BUNDLE` offer whose `resourceIds` match its component resources
+  and whose inherited `price` is the total bundle price.
+- [`on_select_bundle.json`](examples/on_select_bundle.json) retains both bundle
+  components and their quantities in the commitment while quoting one bundle
+  price for the order.
+
 Use [`pattern.yaml`](pattern.yaml) as the per-step requirements reference. The
 `examples/` directory contains the Release 2 example messages.
