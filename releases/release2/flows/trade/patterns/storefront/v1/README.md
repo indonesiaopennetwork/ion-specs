@@ -134,5 +134,17 @@ Storefront payload carries its relevant localized descriptors and regulatory
 properties through Beckn descriptors and TradeResource rather than separate
 attribute blocks.
 
+## Focused examples
+
+The coupon scenario is intentionally limited to the messages needed to explain
+the concept:
+
+- [`catalog_publish_coupon.json`](examples/catalog_publish_coupon.json) publishes
+  coupon code `HEMAT20` as a `VOUCHER` offer with its eligibility and discount
+  mechanics.
+- [`on_select_coupon.json`](examples/on_select_coupon.json) shows the coupon
+  applied to a qualifying order through a `DISCOUNT` breakup line and
+  `appliedVouchers` attribution.
+
 Use [`pattern.yaml`](pattern.yaml) as the per-step requirements reference. The
 `examples/` directory contains the Release 2 example messages.
