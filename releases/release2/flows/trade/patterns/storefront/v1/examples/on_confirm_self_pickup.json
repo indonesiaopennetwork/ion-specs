@@ -1,0 +1,145 @@
+{
+  "_meta": {
+    "description": "Storefront on_confirm — seller confirms the self-pickup order and issues the code the buyer presents at the selected pickup counter.",
+    "pattern": "storefront",
+    "step": "on_confirm",
+    "sent_by": "BPP",
+    "received_by": "BAP",
+    "becknAction": "OnConfirmAction",
+    "schemaPacks": [
+      "schema/common/Payment/v1",
+      "schema/extension/trade/TradeConsideration/v1",
+      "schema/extension/trade/TradePerformance/v1"
+    ]
+  },
+  "context": {
+    "action": "on_confirm",
+    "version": "2.0.0",
+    "bapId": "buyerapp.ion.id",
+    "bapUri": "https://buyerapp.ion.id/beckn",
+    "bppId": "sellerapp.ion.id",
+    "bppUri": "https://sellerapp.ion.id/beckn",
+    "networkId": "ion.id",
+    "transactionId": "bc46dcc7-fbf7-432f-9b3d-29ac16c847b3",
+    "messageId": "msg-confirm-self-pickup-001",
+    "timestamp": "2026-12-10T13:05:05.000+07:00",
+    "ttl": "PT30S"
+  },
+  "message": {
+    "contract": {
+      "id": "CONTRACT-SELF-PICKUP-001",
+      "status": {
+        "code": "ACTIVE"
+      },
+      "commitments": [
+        {
+          "id": "LINE-PICKUP-001",
+          "status": {
+            "descriptor": {
+              "code": "ACTIVE"
+            }
+          },
+          "resources": [
+            {
+              "resource": {
+                "id": "RESOURCE-COFFEE-BEANS-1KG"
+              },
+              "quantity": {
+                "unitQuantity": 1,
+                "unitCode": "EA"
+              }
+            }
+          ],
+          "offer": {
+            "id": "OFFER-COFFEE-BEANS-001",
+            "resourceIds": [
+              "RESOURCE-COFFEE-BEANS-1KG"
+            ],
+            "provider": {
+              "id": "PROVIDER-COFFEE-SUDIRMAN"
+            }
+          }
+        }
+      ],
+      "consideration": [
+        {
+          "id": "CONSIDERATION-PICKUP-001",
+          "status": {
+            "code": "ACTIVE"
+          },
+          "considerationAttributes": {
+            "@context": "https://schema.ion.id/release2/schema/extension/trade/TradeConsideration/v1/context.jsonld",
+            "@type": "ion:IONTradeConsideration",
+            "currency": "IDR",
+            "totalAmount": 120000,
+            "breakup": [
+              {
+                "type": "BASE_PRICE",
+                "title": "Arabica Coffee Beans 1 kg",
+                "commitmentId": "LINE-PICKUP-001",
+                "resourceId": "RESOURCE-COFFEE-BEANS-1KG",
+                "amount": 120000
+              }
+            ]
+          }
+        }
+      ],
+      "performance": [
+        {
+          "id": "PERFORMANCE-PICKUP-001",
+          "commitmentIds": [
+            "LINE-PICKUP-001"
+          ],
+          "status": {
+            "code": "PLANNED"
+          },
+          "performanceAttributes": {
+            "@context": "https://schema.ion.id/release2/schema/extension/trade/TradePerformance/v1/context.jsonld",
+            "@type": "ion:IONTradePerformance",
+            "performanceMode": "SELF_PICKUP",
+            "supportedPerformanceModes": [
+              "DELIVERY",
+              "SELF_PICKUP"
+            ],
+            "fulfillingLocationId": "LOC-COFFEE-SUDIRMAN",
+            "selfPickupCode": "PU-482930",
+            "sla": {
+              "min": "PT15M",
+              "max": "PT45M",
+              "unitBasis": "ORDER_CONFIRMATION"
+            }
+          }
+        }
+      ],
+      "settlements": [
+        {
+          "id": "SETTLEMENT-PICKUP-001",
+          "considerationId": "CONSIDERATION-PICKUP-001",
+          "status": "COMMITTED",
+          "settlementAttributes": {
+            "@context": "https://schema.ion.id/release2/schema/common/Payment/v1/context.jsonld",
+            "@type": "ion:IONPayment",
+            "method": "QRIS",
+            "paymentRail": "QRIS",
+            "collectedBy": "BAP",
+            "timing": "ON_ORDER",
+            "status": "PAID",
+            "paidAt": "2026-12-10T13:05:00.000+07:00",
+            "currency": "IDR",
+            "amount": 120000,
+            "settlementAccounts": [
+              {
+                "holderRole": "BPP",
+                "allocationFor": "BPP",
+                "allocatedAmount": 120000,
+                "bankCode": "BCA",
+                "accountNumber": "8730012345",
+                "accountName": "PT Seller App Indonesia"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

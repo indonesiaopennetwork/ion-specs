@@ -110,7 +110,7 @@ phases:
         from: BAP
         to: BPP
         direction: request
-        description: BAP sends selected items with quantities and performance preference.
+        description: BAP sends selected items with quantities.
         requiredFields:
           - context.transactionId
           - context.messageId
@@ -128,7 +128,6 @@ phases:
           - message.contract.commitments[].resources[].quantity.unitQuantity
           - message.contract.commitments[].resources[].quantity.unitCode
           - message.contract.commitments[].offer.id
-          - message.contract.performance[].performanceAttributes.performanceMode
         conditionalFields:
           - field: message.contract.commitments[].commitmentAttributes.selectedCustomizations
             condition: required for COMPOSED and WITH_EXTRAS resources
@@ -143,7 +142,6 @@ phases:
           - message.contract.commitments[].id
           - message.contract.consideration[].considerationAttributes.breakup[]
           - message.contract.consideration[].considerationAttributes.totalAmount
-          - message.contract.performance[].performanceAttributes.performanceMode
           - message.contract.performance[].performanceAttributes.supportedPerformanceModes
           - message.contract.performance[].performanceAttributes.sla
         conditionalFields:
@@ -162,7 +160,9 @@ phases:
         to: BPP
         direction: request
         description: >-
-          BAP provides delivery address, payment method, and performance mode.
+          BAP chooses one of the supported performance modes, provides a
+          delivery address when that mode is DELIVERY, and selects the payment
+          method.
           The settlement carries the order's IONPayment declaration with the
           quoted amount and the buyer's selected payment method.
         requiredFields:
@@ -174,10 +174,6 @@ phases:
           - message.contract.participants[participantAttributes.role=BUYER].participantAttributes.billingAddress
           - message.contract.performance[].id
           - message.contract.performance[].performanceAttributes.performanceMode
-          - message.contract.performance[].performanceAttributes.stops[].location.address
-          - message.contract.performance[].performanceAttributes.stops[].location.geo
-          - message.contract.performance[].performanceAttributes.stops[].location.address.postalCode
-          - message.contract.performance[].performanceAttributes.stops[].location.ionAddressAttributes.provinsiCode
           - message.contract.settlements[].settlementAttributes.method
           - message.contract.settlements[].settlementAttributes.paymentRail
           - message.contract.settlements[].settlementAttributes.collectedBy
@@ -185,6 +181,16 @@ phases:
           - message.contract.settlements[].settlementAttributes.currency
           - message.contract.settlements[].settlementAttributes.amount
         conditionalFields:
+          - field: message.contract.performance[].performanceAttributes.fulfillingLocationId
+            condition: required when performanceMode=SELF_PICKUP
+          - field: message.contract.performance[].performanceAttributes.stops[].location.address
+            condition: required for the delivery destination when performanceMode=DELIVERY
+          - field: message.contract.performance[].performanceAttributes.stops[].location.geo
+            condition: required for the delivery destination when performanceMode=DELIVERY
+          - field: message.contract.performance[].performanceAttributes.stops[].location.address.postalCode
+            condition: required for the delivery destination when performanceMode=DELIVERY
+          - field: message.contract.performance[].performanceAttributes.stops[].location.ionAddressAttributes.provinsiCode
+            condition: required for the delivery destination when performanceMode=DELIVERY
           - field: message.contract.settlements[].settlementAttributes.settlementAccounts[holderRole=BAP]
             condition: if the offers carry a commission (the PJP pays it into this account)
           - field: message.contract.settlements[].settlementAttributes.settlementAccounts[holderRole=BAP].allocatedAmount

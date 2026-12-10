@@ -155,5 +155,18 @@ The bundle scenario is likewise limited to two messages:
   components and their quantities in the commitment while quoting one bundle
   price for the order.
 
+The self-pickup scenario uses only the steps where pickup capabilities are
+advertised, selected, or confirmed:
+
+- [`on_select_self_pickup.json`](examples/on_select_self_pickup.json) confirms
+  the supported modes, available pickup location and preparation SLA; it does
+  not select a mode, and its quote has no `DELIVERY_CHARGE` breakup line.
+- [`init_self_pickup.json`](examples/init_self_pickup.json) shows the BAP choosing
+  `SELF_PICKUP` and the provider location through `fulfillingLocationId`, without
+  sending delivery-route stops.
+- [`on_confirm_self_pickup.json`](examples/on_confirm_self_pickup.json) issues
+  the `selfPickupCode` presented at the pickup counter and intentionally carries
+  neither `deliveryOtp` nor delivery-route stops.
+
 Use [`pattern.yaml`](pattern.yaml) as the per-step requirements reference. The
 `examples/` directory contains the Release 2 example messages.

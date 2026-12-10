@@ -1,0 +1,134 @@
+{
+  "_meta": {
+    "description": "Storefront init — after receiving supported modes in on_select, the BAP chooses self-pickup and the Sudirman pickup location; no delivery destination is sent.",
+    "pattern": "storefront",
+    "step": "init",
+    "sent_by": "BAP",
+    "received_by": "BPP",
+    "becknAction": "InitAction",
+    "schemaPacks": [
+      "schema/common/Payment/v1",
+      "schema/extension/trade/TradeParticipant/v1",
+      "schema/extension/trade/TradePerformance/v1"
+    ]
+  },
+  "context": {
+    "action": "init",
+    "version": "2.0.0",
+    "bapId": "buyerapp.ion.id",
+    "bapUri": "https://buyerapp.ion.id/beckn",
+    "bppId": "sellerapp.ion.id",
+    "bppUri": "https://sellerapp.ion.id/beckn",
+    "networkId": "ion.id",
+    "transactionId": "bc46dcc7-fbf7-432f-9b3d-29ac16c847b3",
+    "messageId": "msg-init-self-pickup-001",
+    "timestamp": "2026-12-10T13:02:00.000+07:00",
+    "ttl": "PT30S"
+  },
+  "message": {
+    "contract": {
+      "status": {
+        "code": "DRAFT"
+      },
+      "participants": [
+        {
+          "id": "PROVIDER-COFFEE-SUDIRMAN",
+          "participantAttributes": {
+            "@context": "https://schema.ion.id/release2/schema/extension/trade/TradeParticipant/v1/context.jsonld",
+            "@type": "ion:IONTradeParticipant",
+            "role": "PROVIDER"
+          }
+        },
+        {
+          "id": "BUYER-SELF-PICKUP-001",
+          "participantAttributes": {
+            "@context": "https://schema.ion.id/release2/schema/extension/trade/TradeParticipant/v1/context.jsonld",
+            "@type": "ion:IONTradeParticipant",
+            "role": "BUYER",
+            "person": {
+              "id": "BUYER-SELF-PICKUP-001",
+              "name": "Ayu Lestari",
+              "telephone": "+628123456789"
+            },
+            "billingAddress": {
+              "addressCountry": "ID",
+              "addressRegion": "DKI Jakarta",
+              "addressLocality": "Jakarta Selatan",
+              "streetAddress": "Jl. Gatot Subroto No. 10",
+              "postalCode": "12930"
+            }
+          }
+        }
+      ],
+      "commitments": [
+        {
+          "id": "LINE-PICKUP-001",
+          "status": {
+            "descriptor": {
+              "code": "DRAFT"
+            }
+          },
+          "resources": [
+            {
+              "resource": {
+                "id": "RESOURCE-COFFEE-BEANS-1KG"
+              },
+              "quantity": {
+                "unitQuantity": 1,
+                "unitCode": "EA"
+              }
+            }
+          ],
+          "offer": {
+            "id": "OFFER-COFFEE-BEANS-001",
+            "resourceIds": [
+              "RESOURCE-COFFEE-BEANS-1KG"
+            ],
+            "provider": {
+              "id": "PROVIDER-COFFEE-SUDIRMAN"
+            }
+          }
+        }
+      ],
+      "performance": [
+        {
+          "id": "PERFORMANCE-PICKUP-001",
+          "commitmentIds": [
+            "LINE-PICKUP-001"
+          ],
+          "status": {
+            "code": "PLANNED"
+          },
+          "performanceAttributes": {
+            "@context": "https://schema.ion.id/release2/schema/extension/trade/TradePerformance/v1/context.jsonld",
+            "@type": "ion:IONTradePerformance",
+            "performanceMode": "SELF_PICKUP",
+            "supportedPerformanceModes": [
+              "DELIVERY",
+              "SELF_PICKUP"
+            ],
+            "fulfillingLocationId": "LOC-COFFEE-SUDIRMAN"
+          }
+        }
+      ],
+      "settlements": [
+        {
+          "id": "SETTLEMENT-PICKUP-001",
+          "considerationId": "CONSIDERATION-PICKUP-001",
+          "status": "PENDING",
+          "settlementAttributes": {
+            "@context": "https://schema.ion.id/release2/schema/common/Payment/v1/context.jsonld",
+            "@type": "ion:IONPayment",
+            "method": "QRIS",
+            "paymentRail": "QRIS",
+            "collectedBy": "BAP",
+            "timing": "ON_ORDER",
+            "status": "PENDING",
+            "currency": "IDR",
+            "amount": 120000
+          }
+        }
+      ]
+    }
+  }
+}
