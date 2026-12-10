@@ -69,6 +69,19 @@
           "description": "Selected mode by which this performance is executed. Values align with the modes declared by inherited supportedPerformanceModes. DELIVERY uses logistics to deliver to the recipient; SELF_PICKUP requires collection from the provider; SERVICE represents a performed service; DINE_IN is consumption on premises; and CURBSIDE is collection at a designated vehicle pickup point.\n",
           "example": "DELIVERY"
         },
+        "serviceLevel": {
+          "type": "string",
+          "enum": [
+            "ECONOMY",
+            "STANDARD",
+            "EXPRESS",
+            "SAME_DAY",
+            "NEXT_DAY",
+            "SCHEDULED"
+          ],
+          "description": "Machine-readable delivery-speed or scheduling class for this Performance. Values align with LogisticsOffer ServiceDefinition's serviceLevel enum. When on_select returns multiple performances offering DELIVERY for the same commitments, serviceLevel and sla distinguish the mutually exclusive options; the BAP selects one by returning its Performance id and performanceMode DELIVERY in init.\n",
+          "example": "EXPRESS"
+        },
         "trackingNumber": {
           "type": "string",
           "description": "Carrier-issued identifier used to track the shipment. This network-neutral term covers airway bills, courier consignment numbers, postal tracking numbers, and equivalent identifiers.\n",

@@ -136,7 +136,11 @@ phases:
         from: BPP
         to: BAP
         direction: callback
-        description: BPP validates availability, computes quote, returns supported modes and SLA.
+        description: >-
+          BPP validates availability, computes the quote, and returns supported
+          modes and SLA. Multiple performances offering DELIVERY with the same
+          commitmentIds are mutually exclusive delivery-speed options; each has
+          a unique id, serviceLevel, and SLA for selection by id in init.
         requiredFields:
           - message.contract.commitments[].offer.provider.id
           - message.contract.commitments[].id
@@ -151,6 +155,8 @@ phases:
             condition: if the offers carry a buyer finder fee (the order's total over the offers ordered)
           - field: message.contract.performance[].performanceAttributes.handling[]
             condition: required for cold-chain or fragile items
+          - field: message.contract.performance[].performanceAttributes.serviceLevel
+            condition: required when multiple performances offering DELIVERY are returned as selectable delivery-speed options
         schemaPacks:
           trade: [TradeConsideration/v1, TradePerformance/v1]
           common: [Tax/v1]
@@ -160,8 +166,9 @@ phases:
         to: BPP
         direction: request
         description: >-
-          BAP chooses one of the supported performance modes, provides a
-          delivery address when that mode is DELIVERY, and selects the payment
+          BAP chooses one of the supported performance modes and, when quoted,
+          one of the alternative delivery-speed Performance ids; provides a
+          delivery address when that mode is DELIVERY; and selects the payment
           method.
           The settlement carries the order's IONPayment declaration with the
           quoted amount and the buyer's selected payment method.
@@ -183,6 +190,8 @@ phases:
         conditionalFields:
           - field: message.contract.performance[].performanceAttributes.fulfillingLocationId
             condition: required when performanceMode=SELF_PICKUP
+          - field: message.contract.performance[].performanceAttributes.serviceLevel
+            condition: required when selecting a quoted delivery-speed option; must match the selected on_select Performance id
           - field: message.contract.performance[].performanceAttributes.stops[].location.address
             condition: required for the delivery destination when performanceMode=DELIVERY
           - field: message.contract.performance[].performanceAttributes.stops[].location.geo

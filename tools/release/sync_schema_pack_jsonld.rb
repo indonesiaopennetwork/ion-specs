@@ -14,6 +14,8 @@ module IonSchemaPackJSONLD
     when Hash
       if value["properties"].is_a?(Hash)
         value["properties"].each do |name, schema|
+          next if name.start_with?("@")
+
           result[name] ||= schema.is_a?(Hash) ? schema["description"].to_s.strip : ""
         end
       end

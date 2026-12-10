@@ -168,5 +168,13 @@ advertised, selected, or confirmed:
   the `selfPickupCode` presented at the pickup counter and intentionally carries
   neither `deliveryOtp` nor delivery-route stops.
 
+The delivery-speed scenario needs only the quote that advertises the choices:
+
+- [`on_select_delivery_speed.json`](examples/on_select_delivery_speed.json)
+  returns `STANDARD` and `EXPRESS` performances offering DELIVERY for the same
+  commitment and quoted price. Their unique Performance ids, service levels,
+  and SLAs identify mutually exclusive options; the BAP returns the chosen
+  Performance id with `performanceMode: DELIVERY` in `init`.
+
 Use [`pattern.yaml`](pattern.yaml) as the per-step requirements reference. The
 `examples/` directory contains the Release 2 example messages.

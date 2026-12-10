@@ -33,8 +33,14 @@ The pack's own `x-jsonld` metadata describes this common schema artifact. It is
 not the value publishers send: each `participantExtension` instance supplies the
 Network Participant's context and type.
 
+The pack context declares the exact Beckn `Attributes/v2.0` IRI used as the
+vocabulary superclass. JSON-LD keywords such as `@context` and `@type` remain
+schema properties but are not ordinary vocabulary terms and therefore are
+excluded from cross-file property-term parity checks.
+
 ## Changelog
 
 | Version | Date | Summary |
 |---|---|---|
 | v1 | 2026-12-07 | Added the reusable participant-extension boundary. |
+| v1 | 2026-12-10 | Declared the Beckn superclass term and clarified JSON-LD keyword validation. |

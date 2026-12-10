@@ -1,0 +1,133 @@
+{
+  "_meta": {
+    "description": "Storefront on_select — seller offers STANDARD and EXPRESS delivery performances with different SLAs and the same quoted price for one order line; the BAP selects one Performance id and DELIVERY mode in init.",
+    "pattern": "storefront",
+    "step": "on_select",
+    "sent_by": "BPP",
+    "received_by": "BAP",
+    "becknAction": "OnSelectAction",
+    "schemaPacks": [
+      "schema/extension/trade/TradeConsideration/v1",
+      "schema/extension/trade/TradePerformance/v1"
+    ]
+  },
+  "context": {
+    "action": "on_select",
+    "version": "2.0.0",
+    "bapId": "buyerapp.ion.id",
+    "bapUri": "https://buyerapp.ion.id/beckn",
+    "bppId": "sellerapp.ion.id",
+    "bppUri": "https://sellerapp.ion.id/beckn",
+    "networkId": "ion.id",
+    "transactionId": "6423d7c0-637a-4b02-bfd4-0ea680aa8d17",
+    "messageId": "msg-on-select-delivery-speed-001",
+    "timestamp": "2026-12-10T14:00:05.000+07:00",
+    "ttl": "PT30S"
+  },
+  "message": {
+    "contract": {
+      "status": {
+        "code": "DRAFT"
+      },
+      "commitments": [
+        {
+          "id": "LINE-DELIVERY-SPEED-001",
+          "status": {
+            "descriptor": {
+              "code": "DRAFT"
+            }
+          },
+          "resources": [
+            {
+              "resource": {
+                "id": "RESOURCE-RUNNING-SHOES-001"
+              },
+              "quantity": {
+                "unitQuantity": 1,
+                "unitCode": "EA"
+              }
+            }
+          ],
+          "offer": {
+            "id": "OFFER-RUNNING-SHOES-001",
+            "resourceIds": [
+              "RESOURCE-RUNNING-SHOES-001"
+            ],
+            "provider": {
+              "id": "PROVIDER-SPORTS-JAKARTA"
+            }
+          }
+        }
+      ],
+      "consideration": [
+        {
+          "id": "CONSIDERATION-DELIVERY-SPEED-001",
+          "status": {
+            "code": "QUOTED"
+          },
+          "considerationAttributes": {
+            "@context": "https://schema.ion.id/release2/schema/extension/trade/TradeConsideration/v1/context.jsonld",
+            "@type": "ion:IONTradeConsideration",
+            "currency": "IDR",
+            "totalAmount": 850000,
+            "breakup": [
+              {
+                "type": "BASE_PRICE",
+                "title": "Running shoes",
+                "commitmentId": "LINE-DELIVERY-SPEED-001",
+                "resourceId": "RESOURCE-RUNNING-SHOES-001",
+                "amount": 850000
+              }
+            ]
+          }
+        }
+      ],
+      "performance": [
+        {
+          "id": "PERFORMANCE-DELIVERY-STANDARD-001",
+          "commitmentIds": [
+            "LINE-DELIVERY-SPEED-001"
+          ],
+          "status": {
+            "code": "PLANNED"
+          },
+          "performanceAttributes": {
+            "@context": "https://schema.ion.id/release2/schema/extension/trade/TradePerformance/v1/context.jsonld",
+            "@type": "ion:IONTradePerformance",
+            "supportedPerformanceModes": [
+              "DELIVERY"
+            ],
+            "serviceLevel": "STANDARD",
+            "sla": {
+              "min": "PT24H",
+              "max": "PT48H",
+              "unitBasis": "ORDER_CONFIRMATION"
+            }
+          }
+        },
+        {
+          "id": "PERFORMANCE-DELIVERY-EXPRESS-001",
+          "commitmentIds": [
+            "LINE-DELIVERY-SPEED-001"
+          ],
+          "status": {
+            "code": "PLANNED"
+          },
+          "performanceAttributes": {
+            "@context": "https://schema.ion.id/release2/schema/extension/trade/TradePerformance/v1/context.jsonld",
+            "@type": "ion:IONTradePerformance",
+            "supportedPerformanceModes": [
+              "DELIVERY"
+            ],
+            "serviceLevel": "EXPRESS",
+            "sla": {
+              "min": "PT2H",
+              "max": "PT4H",
+              "unitBasis": "ORDER_CONFIRMATION"
+            }
+          }
+        }
+      ]
+    }
+  }
+}

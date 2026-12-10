@@ -265,6 +265,12 @@
       "@type": "rdf:Property",
       "rdfs:label": "phone",
       "rdfs:comment": "phone property."
+    },
+    {
+      "@id": "ion:serviceLevel",
+      "@type": "rdf:Property",
+      "rdfs:label": "serviceLevel",
+      "rdfs:comment": "Machine-readable delivery-speed or scheduling class for this Performance. Values align with LogisticsOffer ServiceDefinition's serviceLevel enum. When on_select returns multiple performances offering DELIVERY for the same commitments, serviceLevel and sla distinguish the mutually exclusive options; the BAP selects one by returning its Performance id and performanceMode DELIVERY in init."
     }
   ]
 }
