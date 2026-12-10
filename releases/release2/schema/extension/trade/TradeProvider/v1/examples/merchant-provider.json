@@ -35,7 +35,36 @@
     "nib": "1234567890123"
   },
   "providerCategories": [
-    "FMCG"
+    "TRC-food-bev"
+  ],
+  "serviceabilityByCategory": [
+    {
+      "categoryId": "TRC-food-bev",
+      "locationId": "FC-PROVIDER-001",
+      "geo": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [106.78, -6.20],
+            [106.84, -6.20],
+            [106.84, -6.27],
+            [106.78, -6.27],
+            [106.78, -6.20]
+          ]
+        ]
+      }
+    },
+    {
+      "categoryId": "TRC-food-bev",
+      "administrativeArea": {
+        "addressCountry": "ID",
+        "provinsiCode": "BPS-31",
+        "kabupatenCode": "3171",
+        "postalCodes": [
+          "12190"
+        ]
+      }
+    }
   ],
   "participantExtension": {
     "@context": "https://sellerapp.example/context/provider/v1",

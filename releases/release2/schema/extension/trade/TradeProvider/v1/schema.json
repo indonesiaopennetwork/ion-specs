@@ -169,21 +169,43 @@
         },
         "serviceabilityByCategory": {
           "type": "array",
-          "description": "Provider-level geographic serviceability overrides for a category. Offer- or Resource-specific serviceability takes precedence.\n",
+          "description": "Provider-level serviceability overrides for a category, expressed as GeoJSON, an Indonesian administrative area, or both. Existing geo-only entries remain valid. When locationId is omitted, the area applies provider-wide and the fulfilling location is selected during contracting. When both geo and administrativeArea are present, a destination must match both. Offer- or Resource-specific serviceability takes precedence.\n",
           "items": {
             "type": "object",
             "additionalProperties": false,
+            "anyOf": [
+              {
+                "required": [
+                  "geo"
+                ]
+              },
+              {
+                "required": [
+                  "administrativeArea"
+                ]
+              }
+            ],
             "properties": {
               "categoryId": {
                 "type": "string",
-                "description": "Identifier of the applicable trade category."
+                "description": "ION Catalogue Resource Category code to which this serviceability rule applies. The value uses the same TRC-* identifier space as TradeResource.resourceAttributes.crc and should occur in the enclosing providerCategories array.\n",
+                "example": "TRC-food-bev"
               },
               "locationId": {
                 "type": "string",
                 "description": "Optional identifier of the providerLocations origin to which this area applies.\n"
               },
               "geo": {
-                "$ref": "https://schema.ion.id/release2/schema/vendored/beckn/schemas/GeoJSONGeometry/2.0/attributes.yaml#/components/schemas/GeoJSONGeometry"
+                "$ref": "https://schema.ion.id/release2/schema/vendored/beckn/schemas/GeoJSONGeometry/2.0/attributes.yaml#/components/schemas/GeoJSONGeometry",
+                "description": "Geographic service area. Retained unchanged for backward compatibility."
+              },
+              "administrativeArea": {
+                "allOf": [
+                  {
+                    "$ref": "https://schema.ion.id/release2/schema/common/AdministrativeArea/v1/attributes.yaml#/components/schemas/AdministrativeArea"
+                  }
+                ],
+                "description": "Administrative or postal service area. When locationId is absent, this area applies provider-wide.\n"
               }
             }
           }
@@ -197,28 +219,14 @@
         "providerCategories": {
           "type": "array",
           "uniqueItems": true,
-          "description": "Categories in which the provider operates. Values are category identifiers governed by the applicable trade taxonomy rather than a closed schema enum.\n",
+          "description": "ION Catalogue Resource Category codes represented in this provider's catalogue. Values use the same TRC-* identifier space as TradeResource.resourceAttributes.crc. Release 2 does not publish a normative CRC registry, so this remains an open string array; the listed values are informative examples rather than an enum.\n",
           "items": {
             "type": "string"
           },
           "x-ion-suggested-values": [
-            "RESTAURANT",
-            "CLOUD_KITCHEN",
-            "GROCERY",
-            "PHARMACY",
-            "FASHION",
-            "ELECTRONICS",
-            "BEAUTY",
-            "FMCG",
-            "AGRITECH",
-            "B2B_DISTRIBUTOR",
-            "QUICK_COMMERCE",
-            "HOME_AND_KITCHEN",
-            "PET_SUPPLIES",
-            "BOOKS_STATIONERY",
-            "TOYS_GAMES",
-            "SPORTS_OUTDOORS",
-            "AUTOMOTIVE_PARTS"
+            "TRC-food-bev",
+            "TRC-fashion",
+            "TRC-electronics"
           ]
         },
         "logistics": {
@@ -332,6 +340,7 @@
               "categoryIds": {
                 "type": "array",
                 "uniqueItems": true,
+                "description": "ION Catalogue Resource Category codes to which the licence applies, using the same TRC-* identifier space as TradeResource.resourceAttributes.crc.\n",
                 "items": {
                   "type": "string"
                 }

@@ -44,8 +44,9 @@ standalone attribute packs.
 
 ### Common attribute packs
 
-[`schema/common/`](schema/common/) contains nine reusable v1 packs:
+[`schema/common/`](schema/common/) contains ten reusable v1 packs:
 
+- `AdministrativeArea`
 - `Address`
 - `BusinessRegistration`
 - `Grievance`

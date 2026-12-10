@@ -1,0 +1,41 @@
+{
+  "@context": {
+    "ion": "https://schema.ion.id/release2/schema/common/AdministrativeArea/v1#",
+    "ionAddress": "https://schema.ion.id/core/address/v1#",
+    "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "schema": "https://schema.org/"
+  },
+  "@graph": [
+    {
+      "@id": "ion:AdministrativeArea",
+      "@type": "rdfs:Class",
+      "rdfs:label": "Administrative Area",
+      "rdfs:comment": "An Indonesian administrative or postal area expressed with canonical country, BPS, and postal identifiers for matching rules that apply to an area rather than a particular address."
+    },
+    {
+      "@id": "schema:addressCountry",
+      "@type": "rdf:Property",
+      "rdfs:label": "addressCountry",
+      "rdfs:comment": "ISO 3166-1 alpha-2 country code. AdministrativeArea v1 is limited to Indonesia."
+    },
+    {
+      "@id": "ionAddress:provinsiCode",
+      "@type": "rdf:Property",
+      "rdfs:label": "provinsiCode",
+      "rdfs:comment": "Canonical BPS province code, including the BPS- prefix."
+    },
+    {
+      "@id": "ionAddress:kabupatenCode",
+      "@type": "rdf:Property",
+      "rdfs:label": "kabupatenCode",
+      "rdfs:comment": "Canonical four-digit BPS kabupaten or kota code."
+    },
+    {
+      "@id": "ion:postalCodes",
+      "@type": "rdf:Property",
+      "rdfs:label": "postalCodes",
+      "rdfs:comment": "Indonesian five-digit postal codes included in the area; any listed value may match while other properties remain cumulative constraints."
+    }
+  ]
+}

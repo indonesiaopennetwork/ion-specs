@@ -65,7 +65,7 @@
       "@id": "ion:locationId",
       "@type": "rdf:Property",
       "rdfs:label": "locationId",
-      "rdfs:comment": "Identifier of a Provider.availableAt location."
+      "rdfs:comment": "Identifier of an IONTradeProvider.providerLocations entry."
     },
     {
       "@id": "ion:type",
@@ -113,7 +113,7 @@
       "@id": "ion:serviceabilityByCategory",
       "@type": "rdf:Property",
       "rdfs:label": "serviceabilityByCategory",
-      "rdfs:comment": "Provider-level geographic serviceability override for a category."
+      "rdfs:comment": "Provider-level serviceability override for a category, expressed as GeoJSON, an administrative area, or both."
     },
     {
       "@id": "beckn:geo",
@@ -125,7 +125,7 @@
       "@id": "ion:categoryId",
       "@type": "rdf:Property",
       "rdfs:label": "categoryId",
-      "rdfs:comment": "Identifier of an applicable trade category."
+      "rdfs:comment": "ION Catalogue Resource Category code to which a serviceability rule applies, using the same TRC-* identifier space as TradeResource.resourceAttributes.crc."
     },
     {
       "@id": "ion:averagePreparationTime",
@@ -137,7 +137,7 @@
       "@id": "ion:providerCategories",
       "@type": "rdf:Property",
       "rdfs:label": "providerCategories",
-      "rdfs:comment": "Category identifiers in which the provider operates."
+      "rdfs:comment": "ION Catalogue Resource Category codes represented in the provider catalogue, using the same TRC-* identifier space as TradeResource.resourceAttributes.crc."
     },
     {
       "@id": "ion:logistics",
@@ -221,7 +221,7 @@
       "@id": "ion:categoryIds",
       "@type": "rdf:Property",
       "rdfs:label": "categoryIds",
-      "rdfs:comment": "Provider category identifiers to which a licence applies."
+      "rdfs:comment": "ION Catalogue Resource Category codes to which a provider licence applies."
     },
     {
       "@id": "ion:licenseType",
@@ -258,6 +258,12 @@
       "@type": "rdf:Property",
       "rdfs:label": "participantExtension",
       "rdfs:comment": "Optional Network Participant-defined provider attributes. The nested Attributes object supplies its own @context and @type, separating NP vocabulary from ION-defined provider properties. ONIX treats the remaining content as opaque unless validation for that NP context and type is configured explicitly."
+    },
+    {
+      "@id": "ion:administrativeArea",
+      "@type": "rdf:Property",
+      "rdfs:label": "administrativeArea",
+      "rdfs:comment": "Administrative or postal service area. When locationId is absent, this area applies provider-wide."
     }
   ]
 }

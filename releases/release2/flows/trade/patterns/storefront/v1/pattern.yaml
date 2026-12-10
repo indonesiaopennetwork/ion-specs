@@ -93,7 +93,7 @@ phases:
             and optionally one negative DISCOUNT, all in price.currency, whose
             values sum exactly to price.value
         schemaPacks:
-          common: [BusinessRegistration/v1, Address/v1]
+          common: [AdministrativeArea/v1, BusinessRegistration/v1, Address/v1]
           trade: [TradeProvider/v1, TradeResource/v1, TradeOffer/v1, TradeConsideration/v1]
 
       - step: on_discover
