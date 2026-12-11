@@ -11,12 +11,9 @@ See `attributes.yaml` for complete field definitions.
 
 ## Participant extension
 
-`participantExtension` is one optional nested Beckn `Attributes` object for
-Network Participant-defined provider data. It has its own required `@context`
-and `@type`; its remaining properties are governed by that NP context rather
-than the ION Trade Provider vocabulary. ONIX does not validate those remaining
-properties unless validation for the declared NP context and type is configured
-explicitly.
+`participantExtension` is one optional opaque key-value object for Network
+Participant-defined provider data. Keys are strings, values may be any JSON
+value, and the ION schema does not constrain or interpret the entries.
 
 ## Implementation guidance
 
