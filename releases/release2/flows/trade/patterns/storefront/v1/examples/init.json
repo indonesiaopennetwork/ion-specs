@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "description": "Storefront init \u2014 BAP provides delivery address and payment method. QRIS payment, delivery to South Jakarta. The settlement carries the order's IONPayment declaration: the BAP selects QRIS, declares the amount and its payout account, and leaves the payment pending until confirmation.",
+    "description": "Storefront init — BAP provides delivery address and payment method. QRIS payment, delivery to South Jakarta. The settlement carries the order's IONPayment declaration: the BAP selects QRIS, declares the amount and its payout account, and leaves the payment pending until confirmation.",
     "pattern": "storefront",
     "step": "init",
     "sent_by": "BAP",
@@ -37,7 +37,7 @@
       },
       "participants": [
         {
-          "id": "PROV-DOMINOS-SUDIRMAN-001",
+          "id": "PROV-NUSANTARA-HOME-SUDIRMAN-001",
           "participantAttributes": {
             "@context": "https://schema.ion.id/release2/schema/extension/trade/TradeParticipant/v1/context.jsonld",
             "@type": "ion:IONTradeParticipant",
@@ -81,7 +81,7 @@
           "resources": [
             {
               "resource": {
-                "id": "PIZZA-PEPPERONI-LARGE"
+                "id": "MUG-CERAMIC-300ML"
               },
               "quantity": {
                 "unitQuantity": 1,
@@ -90,21 +90,21 @@
             }
           ],
           "offer": {
-            "id": "OFFER-PIZZA-001",
+            "id": "OFFER-MUG-001",
             "resourceIds": [
-              "PIZZA-PEPPERONI-LARGE"
+              "MUG-CERAMIC-300ML"
             ],
             "provider": {
-              "id": "PROV-DOMINOS-SUDIRMAN-001",
+              "id": "PROV-NUSANTARA-HOME-SUDIRMAN-001",
               "descriptor": {
-                "name": "Domino's Pizza Sudirman"
+                "name": "Nusantara Home Sudirman"
               },
               "providerAttributes": {
                 "@context": "https://schema.ion.id/release2/schema/extension/trade/TradeProvider/v1/context.jsonld",
                 "@type": "ion:IONTradeProvider",
                 "providerLocations": [
                   {
-                    "id": "FC-DOMINOS-SUDIRMAN-001",
+                    "id": "FC-NUSANTARA-HOME-SUDIRMAN-001",
                     "geo": {
                       "type": "Point",
                       "coordinates": [
@@ -125,7 +125,7 @@
             },
             "considerations": [
               {
-                "id": "CONSID-OFFER-PIZZA-001",
+                "id": "CONSID-OFFER-MUG-001",
                 "considerationAttributes": {
                   "@context": "https://schema.ion.id/release2/schema/extension/trade/TradeConsideration/v1/context.jsonld",
                   "@type": "ion:IONTradeConsideration",
@@ -149,18 +149,7 @@
           },
           "commitmentAttributes": {
             "@context": "https://schema.ion.id/release2/schema/extension/trade/TradeCommitment/v1/context.jsonld",
-            "@type": "ion:IONTradeCommitment",
-            "selectedCustomizations": [
-              {
-                "groupId": "CG-CRUST",
-                "optionId": "OPT-THIN"
-              },
-              {
-                "groupId": "CG-SAUCE",
-                "optionId": "OPT-TOMATO"
-              }
-            ],
-            "specialInstructions": "Tolong dipotong 8 bagian."
+            "@type": "ion:IONTradeCommitment"
           }
         }
       ],
@@ -182,9 +171,9 @@
             ],
             "breakup": [
               {
-                "title": "Pepperoni Pizza Large",
+                "title": "Ceramic Mug 300 ml",
                 "commitmentId": "L01",
-                "resourceId": "PIZZA-PEPPERONI-LARGE",
+                "resourceId": "MUG-CERAMIC-300ML",
                 "amount": 89000,
                 "type": "BASE_PRICE"
               },
@@ -237,15 +226,15 @@
                   "geo": {
                     "type": "Point",
                     "coordinates": [
-                  106.807,
-                  -6.2271
+                      106.807,
+                      -6.2271
                     ]
                   },
                   "address": {
-                "streetAddress": "No. 45, Gedung Sudirman Plaza, Jl. Jend. Sudirman",
-                "addressLocality": "Jakarta Selatan",
+                    "streetAddress": "No. 45, Gedung Sudirman Plaza, Jl. Jend. Sudirman",
+                    "addressLocality": "Jakarta Selatan",
                     "addressRegion": "DKI Jakarta",
-                "postalCode": "12190",
+                    "postalCode": "12190",
                     "addressCountry": "ID"
                   },
                   "ionAddressAttributes": {
@@ -253,8 +242,8 @@
                     "@type": "ion:IONAddress",
                     "provinsiCode": "BPS-31",
                     "kabupatenCode": "3171",
-                "kelurahan": "Senayan",
-                "kecamatan": "Kebayoran Baru"
+                    "kelurahan": "Senayan",
+                    "kecamatan": "Kebayoran Baru"
                   }
                 },
                 "contact": {
@@ -300,7 +289,6 @@
       "contractAttributes": {
         "@context": "https://schema.ion.id/release2/schema/extension/trade/TradeContract/v1/context.jsonld",
         "@type": "ion:IONTradeContract",
-        "buyerInstructions": "Tinggalkan di depan pintu jika tidak ada di rumah.",
         "invoicePreferences": {
           "invoiceType": "RECEIPT"
         },

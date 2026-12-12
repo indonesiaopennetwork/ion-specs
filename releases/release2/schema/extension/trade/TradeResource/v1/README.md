@@ -2,9 +2,9 @@
 
 Physical product attributes for all Trade sector categories.
 
-> **Sector boundary:** This pack covers packaged, stocked physical products.
-> Restaurant meals and prepared-to-order food delivery belong to Hospitality,
-> which is not included in Release 2.
+> **Sector boundary:** This pack covers physical products, including prepared food for the OFD profile.
+> Restaurant meals and prepared-to-order food delivery belong to the Trade Online Food Delivery profile,
+> which is included as a draft reference profile in Release 2.
 
 ## Attaches to
 `beckn:Resource.resourceAttributes`

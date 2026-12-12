@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "description": "Storefront status — BAP requests the current state of the confirmed pizza order.",
+    "description": "Storefront status — BAP requests the current state of the confirmed mug order.",
     "pattern": "storefront",
     "step": "status",
     "sent_by": "BAP",
@@ -35,7 +35,7 @@
           "resources": [
             {
               "resource": {
-                "id": "PIZZA-PEPPERONI-LARGE"
+                "id": "MUG-CERAMIC-300ML"
               },
               "quantity": {
                 "unitQuantity": 1,
@@ -44,9 +44,9 @@
             }
           ],
           "offer": {
-            "id": "OFFER-PIZZA-001",
+            "id": "OFFER-MUG-001",
             "resourceIds": [
-              "PIZZA-PEPPERONI-LARGE"
+              "MUG-CERAMIC-300ML"
             ]
           }
         }

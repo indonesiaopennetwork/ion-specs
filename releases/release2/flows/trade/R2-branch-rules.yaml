@@ -1,0 +1,148 @@
+version: 1.0.0
+scope: Trade R2 optional common branches; mutually supported at integration; not universal Storefront requirements
+contractPath: message.contract.contractAttributes.changeRequest
+branches:
+  quantity-reduction:
+    requirementIds:
+    - C21
+    - C38
+    initiator: BAP
+    initialAction: update
+    changeType: QUANTITY_REDUCTION
+    approvalStates:
+    - PROPOSED
+    - ACCEPTED
+    - REJECTED
+    rule: Reprice promotion eligibility; on_update returns accepted current snapshot and refund event if paid.
+  short-supply:
+    requirementIds:
+    - C22
+    - C38
+    - QC-01
+    - OFD-03
+    initiator: BPP
+    initialAction: on_update
+    changeType: SHORT_SUPPLY
+    approvalStates:
+    - PROPOSED
+    - ACCEPTED
+    - REJECTED
+    rule: QC/OFD only for unilateral reduction, agreed partialFulfilmentAccepted, independent remainder and no increased
+      charge. Otherwise explicit acceptance. Retain allocated discount.
+  substitution:
+    requirementIds:
+    - C22
+    - QC-01
+    - OFD-01
+    initiator: BPP
+    initialAction: on_update
+    changeType: SUBSTITUTION
+    approvalStates:
+    - PROPOSED
+    - ACCEPTED
+    - REJECTED
+    rule: Proposal lists original and replacement IDs, quote, refund/additional payment. BAP explicitly accepts
+      through update; BPP on_update commits after any required payment. Never replace silently.
+  delivery-change:
+    requirementIds:
+    - C20
+    initiator: BAP
+    initialAction: update
+    changeType: DELIVERY_CHANGE
+    approvalStates:
+    - PROPOSED
+    - ACCEPTED
+    - REJECTED
+    rule: Address/serviceability and changed fee revalidated; instructions accepted if fulfilment stage permits.
+  split-shipment:
+    requirementIds:
+    - C18
+    - C19
+    initiator: BPP
+    initialAction: on_update
+    changeType: SPLIT_SHIPMENT
+    approvalStates:
+    - PROPOSED
+    - ACCEPTED
+    - REJECTED
+    rule: Exact active forward quantities conserved. No extra charges or deteriorated commitment without BAP consent.
+  return:
+    requirementIds:
+    - C28
+    - C39
+    initiator: BAP
+    initialAction: update
+    changeType: RETURN
+    approvalStates:
+    - PROPOSED
+    - ACCEPTED
+    - REJECTED
+    rule: Request affected quantities; accepted return creates linked reverse performance. Pickup/drop-off, inspection
+      and refund timing according to policy. Disputes use support.
+  replacement:
+    requirementIds:
+    - C29
+    initiator: BAP
+    initialAction: update
+    changeType: REPLACEMENT
+    approvalStates:
+    - PROPOSED
+    - ACCEPTED
+    - REJECTED
+    rule: Link replacement performance to original; no duplicate sale; cost responsibility from policy.
+  exchange:
+    requirementIds:
+    - C29
+    initiator: BAP
+    initialAction: update
+    changeType: EXCHANGE
+    approvalStates:
+    - PROPOSED
+    - ACCEPTED
+    - REJECTED
+    rule: Return original product then new independently priced contract via select/init/confirm referencing parentContractId.
+      No overwrite of original. Credit/refund and new payment separately tracked.
+  delivery-failure:
+    requirementIds:
+    - C23
+    initiator: BPP
+    initialAction: on_status
+    changeType: null
+    approvalStates: []
+    rule: Use DELIVERY_ATTEMPT_FAILED then reattempt or DELIVERY_FAILED; final failure may create linked RTO performance
+      via on_update. Charges/refund by reason and policy.
+  cancellation:
+    requirementIds:
+    - C24
+    - C25
+    - C26
+    - C27
+    initiator: BAP
+    initialAction: cancel
+    changeType: null
+    approvalStates: []
+    rule: context.try=true previews no mutation; actual cancel/on_cancel handles whole order or whole line. Partial
+      unit reduction uses update.
+  payment-recovery:
+    requirementIds:
+    - C14
+    - C15
+    - C16
+    - C37
+    initiator: BAP
+    initialAction: confirm
+    changeType: null
+    approvalStates: []
+    rule: PAID or verified AUTHORIZED before prepaid confirm. Retry same logical request on unknown result; status/on_status
+      recovery when order ID known. BPP irreversible fulfilment waits for ACK of accepted on_confirm or authenticated
+      equivalent state recovery. Definite rejection triggers reversal or refund.
+  food-remedy:
+    requirementIds:
+    - OFD-06
+    - C39
+    initiator: BAP
+    initialAction: support
+    changeType: null
+    approvalStates: []
+    rule: Existing grievance resolution proposal/acceptance; original collector executes refund event or linked
+      replacement. No routine physical prepared-food returns.

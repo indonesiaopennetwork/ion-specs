@@ -45,11 +45,11 @@ ADDITIONAL`.
 | `settlementObligations[]` | Optional, informational: who is expected to pay whom |
 | `settlementAccounts[]` | Payout accounts copied into reconciliation for SEAM verification; the BAP account is required when `commission` > 0, and the BPP may split `netPayable` among recipients |
 | `relatedSettlementId`, `adjustmentType` | On a correction settlement, the earlier settlement it adjusts and how |
-| `accord` | `/on_reconcile` only (required there), per settlement: `true` agrees with the entitlements received; `false` disputes them or leaves the settlement pending |
+| `accord` | RESPOND and FINAL on either endpoint; absent in PROPOSE. True matches preceding figures, false disputes or leaves pending. FINAL by initiator is required for agreement. |
 | `dueDate` | Payout due date, from the offers' `policies.settlement`; either participant may state it, required when `accord` is `true` |
 | `dispute` | `{code, field, referenceId, description}`; required when `accord` is `false` |
 
-Every amount is a `ReconAmount` with `value` and, in `/on_reconcile`, a
+Every amount is a `ReconAmount` with `value` and, in a RESPOND message, a
 `diffValue` (the answering participant's value minus the value it answers)
 when the two differ. No tax is withheld from payouts in Release 2.
 
@@ -103,8 +103,8 @@ objects at `Settlement.settlementAttributes`:
 |---|---|---|
 | `init`, `on_init` | `IONPayment` | Buyer-facing method, instructions, `amount`, status and applicable payout accounts |
 | `confirm`, `on_confirm`, status and update actions | `IONPayment` | Payment status, confirmation references, invoice or refund information |
-| `/reconcile` | `IONSettlementReconciliation` | The sender's entitlement figures, payout accounts and due date |
-| `/on_reconcile` | `IONSettlementReconciliation` | The counterparty's figures and per-settlement `accord` or dispute |
+| `/reconcile` | `IONSettlementReconciliation` | BAP figures, proposal/response/final according to phase |
+| `/on_reconcile` | `IONSettlementReconciliation` | BPP figures, proposal/response/final according to phase |
 
 The reconciliation object may repeat payment-identifying fields such as
 `method`, `paymentRail`, `collectedBy`, `status`, `paidAt`, and `gatewayRef` by
@@ -169,3 +169,6 @@ transaction's `IONPayment.amount`.
 | v1 | 2026-10-19 | Settlement terms moved to the offer: `settlementBasis` and `settlementWindow` to `IONTradeOffer.policies.settlement`, the finder fee to `IONTradeConsideration.buyerFinderFee` on each offer's consideration (the order's total in `buyerFinderFee.feeAmount` on the contract's). `finderFee`, `settlementBasis`, `settlementWindow` and `FinderFee` removed from this pack |
 | v1 | 2026-10-19 | Agreement per settlement. Added `orderDate`, `recoveryAmount`, `breakup`, `collections`, `settlementObligations`, `relatedSettlementId` and `adjustmentType`; `Dispute` gains `field` and `referenceId`, and its codes became an enum separating pending from disputed |
 | v1 | 2026-12-02 | Restricted `IONSettlementReconciliation` usage to `/reconcile` and `/on_reconcile`; transaction messages use `IONPayment` |
+
+
+R2 role-bound phase rules in [core API](../../../core/README.md) override older two-message descriptions. Only FINAL establishes commercial agreement; the two parties may negotiate commission adjustments. SEAM is downstream.

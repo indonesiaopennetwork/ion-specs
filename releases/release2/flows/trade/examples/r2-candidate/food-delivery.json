@@ -1,0 +1,436 @@
+{
+  "description": "OFD extension fragments: cloud kitchen, prepared-food classification, menu choices, separate preparation and delivery estimates. No guaranteed modification or allergen assurance.",
+  "fragments": [
+    {
+      "pack": "TradeProvider",
+      "data": {
+        "@context": "https://schema.ion.id/release2/schema/extension/trade/TradeProvider/v1/context.jsonld",
+        "@type": "ion:IONTradeProvider",
+        "operationalStatus": {
+          "status": "OPEN"
+        },
+        "providerLocations": [
+          {
+            "id": "FC-PROVIDER-001",
+            "geo": {
+              "type": "Point",
+              "coordinates": [
+                106.8111,
+                -6.2604
+              ]
+            },
+            "address": {
+              "streetAddress": "Jl. Jend. Sudirman",
+              "addressLocality": "Jakarta Selatan",
+              "addressRegion": "DKI Jakarta",
+              "postalCode": "12190",
+              "addressCountry": "ID"
+            }
+          }
+        ],
+        "invoicing": {
+          "model": "CENTRAL",
+          "entityId": "PROVIDER-001"
+        },
+        "verification": {
+          "status": "APPROVED",
+          "level": "STANDARD"
+        },
+        "businessRegistration": {
+          "nib": "1234567890123"
+        },
+        "providerCategories": [
+          "FMCG"
+        ],
+        "participantExtension": {
+          "@context": "https://sellerapp.example/context/provider/v1",
+          "@type": "SellerProviderExtension",
+          "merchantTier": "GOLD"
+        },
+        "locationRoles": [
+          {
+            "locationId": "FC-PROVIDER-001",
+            "role": "CLOUD_KITCHEN",
+            "customerPickupAvailable": false
+          }
+        ]
+      }
+    },
+    {
+      "pack": "TradeResource",
+      "data": {
+        "@context": "https://schema.ion.id/release2/schema/extension/trade/TradeResource/v1/context.jsonld",
+        "@type": "ion:IONTradeResource",
+        "_comment": "Prepared-food OFD classification; legacy sample retained elsewhere.",
+        "quantity": {
+          "value": 1,
+          "unit": "piece"
+        },
+        "resourceStructure": "COMPOSED",
+        "resourceTangibility": "PHYSICAL",
+        "logisticsServiceType": "HYPERLOCAL",
+        "ageRestricted": false,
+        "countryOfOrigin": "IDN",
+        "images": [
+          "https://cdn.dominos.co.id/products/pepperoni-primary.jpg",
+          "https://cdn.dominos.co.id/products/pepperoni-slice.jpg"
+        ],
+        "availability": {
+          "status": "IN_STOCK",
+          "maxOrderQty": 10,
+          "backorderAllowed": false,
+          "substitutionAllowed": false
+        },
+        "identity": {
+          "brand": "Domino's",
+          "sku": "DOM-PEP-REG"
+        },
+        "food": {
+          "classification": [
+            "HALAL"
+          ],
+          "allergens": [
+            "GLUTEN",
+            "DAIRY",
+            "EGGS"
+          ],
+          "cuisineType": "Italian",
+          "spiceLevel": "NONE"
+        },
+        "regulatory": {
+          "registrations": [
+            {
+              "scheme": "BPOM_MD",
+              "id": "MD265230999001",
+              "role": "MANUFACTURER",
+              "validUntil": "2028-01-01"
+            }
+          ]
+        },
+        "foodRegulatoryDeclaration": {
+          "additives": [
+            {
+              "type": "CONTAINS",
+              "value": "Gluten"
+            },
+            {
+              "type": "CONTAINS",
+              "value": "Dairy"
+            }
+          ]
+        },
+        "preparation": {
+          "instructions": "Dipanggang dalam oven konveksi 250°C selama 8-10 menit",
+          "storage": "Konsumsi segera setelah pengiriman",
+          "shelfLife": "PT2H"
+        },
+        "preparationTime": "PT15M",
+        "menuCategory": {
+          "id": "CAT-PIZZA",
+          "name": {
+            "id": "Pizza",
+            "en": "Pizza"
+          },
+          "sequence": 1
+        },
+        "customisationGroups": [
+          {
+            "id": "CG-SIZE",
+            "name": {
+              "id": "Pilih Ukuran",
+              "en": "Choose Size"
+            },
+            "selectionType": "SINGLE_REQUIRED",
+            "sequence": 1,
+            "options": [
+              {
+                "id": "OPT-REGULAR",
+                "label": {
+                  "id": "Regular (25cm)",
+                  "en": "Regular (25cm)"
+                },
+                "priceDelta": {
+                  "type": "FIXED",
+                  "value": 0
+                },
+                "available": true
+              },
+              {
+                "id": "OPT-LARGE",
+                "label": {
+                  "id": "Large (30cm)",
+                  "en": "Large (30cm)"
+                },
+                "priceDelta": {
+                  "type": "FIXED",
+                  "value": 30000
+                },
+                "available": true
+              },
+              {
+                "id": "OPT-JUMBO",
+                "label": {
+                  "id": "Jumbo (35cm)",
+                  "en": "Jumbo (35cm)"
+                },
+                "priceDelta": {
+                  "type": "FIXED",
+                  "value": 60000
+                },
+                "available": true
+              }
+            ]
+          },
+          {
+            "id": "CG-CRUST",
+            "name": {
+              "id": "Pilih Pinggiran",
+              "en": "Choose Crust"
+            },
+            "selectionType": "SINGLE_REQUIRED",
+            "sequence": 2,
+            "options": [
+              {
+                "id": "OPT-CLASSIC",
+                "label": {
+                  "id": "Classic Hand Tossed",
+                  "en": "Classic Hand Tossed"
+                },
+                "priceDelta": {
+                  "type": "FIXED",
+                  "value": 0
+                },
+                "available": true
+              },
+              {
+                "id": "OPT-THIN",
+                "label": {
+                  "id": "Thin Crust",
+                  "en": "Thin Crust"
+                },
+                "priceDelta": {
+                  "type": "FIXED",
+                  "value": 0
+                },
+                "available": true
+              },
+              {
+                "id": "OPT-CHEESE-BURST",
+                "label": {
+                  "id": "Cheese Burst",
+                  "en": "Cheese Burst"
+                },
+                "priceDelta": {
+                  "type": "FIXED",
+                  "value": 15000
+                },
+                "available": true
+              }
+            ]
+          },
+          {
+            "id": "CG-EXTRAS",
+            "name": {
+              "id": "Tambahan Topping",
+              "en": "Extra Toppings"
+            },
+            "selectionType": "MULTIPLE_OPTIONAL",
+            "maxSelections": 3,
+            "sequence": 3,
+            "options": [
+              {
+                "id": "OPT-EXTRA-CHEESE",
+                "label": {
+                  "id": "Extra Keju",
+                  "en": "Extra Cheese"
+                },
+                "priceDelta": {
+                  "type": "FIXED",
+                  "value": 8000
+                },
+                "available": true
+              },
+              {
+                "id": "OPT-JALAPENO",
+                "label": {
+                  "id": "Jalapeno",
+                  "en": "Jalapeño"
+                },
+                "priceDelta": {
+                  "type": "FIXED",
+                  "value": 5000
+                },
+                "available": true
+              },
+              {
+                "id": "OPT-MUSHROOM",
+                "label": {
+                  "id": "Jamur",
+                  "en": "Mushroom"
+                },
+                "priceDelta": {
+                  "type": "FIXED",
+                  "value": 5000
+                },
+                "available": true
+              }
+            ]
+          }
+        ],
+        "itemRating": 4.6,
+        "crc": "TRC-restaurant-ordering"
+      }
+    },
+    {
+      "pack": "TradeOffer",
+      "data": {
+        "@context": "https://schema.ion.id/release2/schema/extension/trade/TradeOffer/v1/context.jsonld",
+        "@type": "ion:IONTradeOffer",
+        "timeToShip": "PT30M",
+        "selfPickupOtp": true,
+        "selfPickupInstructions": "Tunjukkan kode pickup di kasir",
+        "proofOfDeliveryType": "PHOTO",
+        "contactDetailsConsumerCare": {
+          "name": "Customer Service Domino's",
+          "email": "cs@dominos.co.id",
+          "phone": "021-500300"
+        },
+        "displayLanguage": [
+          "id",
+          "en"
+        ],
+        "customization": {
+          "groups": [
+            {
+              "code": "CG-CRUST",
+              "name": "Pizza Crust",
+              "selection": "SINGLE_REQUIRED",
+              "options": [
+                {
+                  "code": "OPT-THIN",
+                  "name": "Thin Crust",
+                  "priceDelta": {
+                    "type": "FIXED",
+                    "value": 0
+                  },
+                  "available": true
+                },
+                {
+                  "code": "OPT-PAN",
+                  "name": "Pan Crust",
+                  "priceDelta": {
+                    "type": "FIXED",
+                    "value": 5000
+                  },
+                  "available": true
+                }
+              ]
+            },
+            {
+              "code": "CG-SAUCE",
+              "name": "Sauce",
+              "selection": "SINGLE_REQUIRED",
+              "options": [
+                {
+                  "code": "OPT-TOMATO",
+                  "name": "Tomato Sauce",
+                  "priceDelta": {
+                    "type": "FIXED",
+                    "value": 0
+                  },
+                  "available": true
+                },
+                {
+                  "code": "OPT-BBQ",
+                  "name": "BBQ Sauce",
+                  "priceDelta": {
+                    "type": "FIXED",
+                    "value": 3000
+                  },
+                  "available": true
+                }
+              ]
+            }
+          ]
+        },
+        "policies": {
+          "returns": {
+            "allowed": false,
+            "policyRef": "ion://policy/return.standard.none"
+          },
+          "cancellation": {
+            "allowedReasons": [
+              "CHANGE_OF_MIND",
+              "WRONG_ITEM_ORDERED"
+            ],
+            "policyRef": "ion://policy/cancel.mto.nofee-before-prepare"
+          },
+          "warranty": {
+            "policyRef": "ion://policy/warranty.standard.none"
+          },
+          "dispute": {
+            "policyRef": "ion://policy/dispute.consumer.bpsk"
+          },
+          "grievanceSla": {
+            "policyRef": "ion://policy/grievance-sla.consumer.standard"
+          },
+          "paymentTerms": {
+            "policyRef": "ion://policy/payment-terms.upfront.full"
+          },
+          "settlement": {
+            "settlementBasis": "AFTER_DELIVERY",
+            "settlementWindow": "P1D"
+          }
+        },
+        "paymentConstraints": {
+          "codAvailable": true
+        },
+        "commercialModel": "ALL_INCLUSIVE",
+        "deliveryOptions": [
+          {
+            "id": "NOW",
+            "name": "Deliver now",
+            "charge": 10000,
+            "estimatedDuration": "PT30M"
+          }
+        ]
+      }
+    },
+    {
+      "pack": "TradeCommitment",
+      "data": {
+        "@context": "https://schema.ion.id/release2/schema/extension/trade/TradeCommitment/v1/context.jsonld",
+        "@type": "ion:IONTradeCommitment",
+        "selectedCustomizations": [
+          {
+            "groupId": "CG-CRUST",
+            "optionId": "OPT-THIN"
+          },
+          {
+            "groupId": "CG-SAUCE",
+            "optionId": "OPT-TOMATO"
+          }
+        ],
+        "specialInstructions": "Less spicy if possible."
+      }
+    },
+    {
+      "pack": "TradePerformance",
+      "data": {
+        "@context": "https://schema.ion.id/release2/schema/extension/trade/TradePerformance/v1/context.jsonld",
+        "@type": "ion:IONTradePerformance",
+        "performanceMode": "DELIVERY",
+        "fulfillingLocationId": "FC-PROVIDER-001",
+        "logisticsArrangedBy": "BAP",
+        "estimatedPreparationTime": "PT15M",
+        "estimatedDeliveryTime": "2026-12-12T10:45:00+07:00",
+        "deliveryOptionId": "NOW",
+        "deliveryInstructions": "Call on arrival.",
+        "supportedPerformanceModes": [
+          "DELIVERY"
+        ],
+        "estimatedDeliveryDuration": "PT15M"
+      }
+    }
+  ]
+}

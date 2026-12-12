@@ -271,6 +271,72 @@
       "@type": "rdf:Property",
       "rdfs:label": "serviceLevel",
       "rdfs:comment": "Machine-readable delivery-speed or scheduling class for this Performance. Values align with LogisticsOffer ServiceDefinition's serviceLevel enum. When on_select returns multiple performances offering DELIVERY for the same commitments, serviceLevel and sla distinguish the mutually exclusive options; the BAP selects one by returning its Performance id and performanceMode DELIVERY in init."
+    },
+    {
+      "@id": "ion:logisticsArrangedBy",
+      "@type": "rdf:Property",
+      "rdfs:label": "logisticsArrangedBy",
+      "rdfs:comment": "Party arranging logistics; omission retains existing seller-arranged behaviour."
+    },
+    {
+      "@id": "ion:deliveryOptionId",
+      "@type": "rdf:Property",
+      "rdfs:label": "deliveryOptionId",
+      "rdfs:comment": "Selected seller-defined delivery option ID."
+    },
+    {
+      "@id": "ion:commitmentAllocations",
+      "@type": "rdf:Property",
+      "rdfs:label": "commitmentAllocations",
+      "rdfs:comment": "Required for a commitment split across multiple performances; sums must equal the applicable commitment quantity."
+    },
+    {
+      "@id": "ion:relatedPerformanceId",
+      "@type": "rdf:Property",
+      "rdfs:label": "relatedPerformanceId",
+      "rdfs:comment": "Original forward performance ID for a linked return, replacement or RTO."
+    },
+    {
+      "@id": "ion:estimatedPreparationTime",
+      "@type": "rdf:Property",
+      "rdfs:label": "estimatedPreparationTime",
+      "rdfs:comment": "OFD only: estimated duration until ready for handover."
+    },
+    {
+      "@id": "ion:deliveryInstructions",
+      "@type": "rdf:Property",
+      "rdfs:label": "deliveryInstructions",
+      "rdfs:comment": "Accepted fulfilment-specific delivery instructions."
+    },
+    {
+      "@id": "ion:deliveryCharge",
+      "@type": "rdf:Property",
+      "rdfs:label": "deliveryCharge",
+      "rdfs:comment": "Selected shipment charge in contract currency, included exactly once in consideration."
+    },
+    {
+      "@id": "ion:commitmentId",
+      "@type": "rdf:Property",
+      "rdfs:label": "commitmentId",
+      "rdfs:comment": "Core commitment ID."
+    },
+    {
+      "@id": "ion:resourceId",
+      "@type": "rdf:Property",
+      "rdfs:label": "resourceId",
+      "rdfs:comment": "Resource ID within commitment."
+    },
+    {
+      "@id": "ion:quantity",
+      "@type": "rdf:Property",
+      "rdfs:label": "quantity",
+      "rdfs:comment": "Allocated quantity in original commitment unit."
+    },
+    {
+      "@id": "ion:estimatedDeliveryDuration",
+      "@type": "rdf:Property",
+      "rdfs:label": "estimatedDeliveryDuration",
+      "rdfs:comment": "OFD only: estimated transport duration after kitchen handover; not total time from order acceptance."
     }
   ]
 }

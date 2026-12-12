@@ -1,0 +1,141 @@
+{
+  "description": "Business-rule vectors; not wire messages. Run with corresponding common branch and existing wire examples. IDR amounts exclude tax/delivery unless stated.",
+  "cases": [
+    {
+      "id": "buyer-quantity",
+      "initialQuantity": 3,
+      "unitPrice": 50000,
+      "initialDiscount": 30000,
+      "initialTotal": 120000,
+      "newQuantity": 2,
+      "initiator": "BAP",
+      "discountAfter": 0,
+      "finalTotal": 100000,
+      "refund": 20000
+    },
+    {
+      "id": "seller-short-supply",
+      "pattern": "quick-commerce",
+      "partialFulfilmentAccepted": true,
+      "initialQuantity": 3,
+      "unitPrice": 50000,
+      "initialDiscount": 30000,
+      "initialTotal": 120000,
+      "newQuantity": 2,
+      "initiator": "BPP",
+      "discountAfter": 20000,
+      "finalTotal": 80000,
+      "refund": 40000
+    },
+    {
+      "id": "split-mixed",
+      "provider": "P1",
+      "commitment": "L1",
+      "quantity": 3,
+      "allocations": [
+        {
+          "mode": "DELIVERY",
+          "quantity": 2,
+          "charge": 5000
+        },
+        {
+          "mode": "SELF_PICKUP",
+          "quantity": 1,
+          "charge": 0
+        }
+      ],
+      "totalDeliveryCharge": 5000
+    },
+    {
+      "id": "cost-plus",
+      "networkPrice": 100000,
+      "buyerMarkup": 10000,
+      "customerPrice": 110000,
+      "sellerEntitlement": 100000,
+      "networkFinderFee": 0
+    },
+    {
+      "id": "all-inclusive",
+      "networkPrice": 100000,
+      "networkFinderFee": 10000,
+      "sellerEntitlement": 90000
+    },
+    {
+      "id": "buyer-promotion",
+      "networkPrice": 95000,
+      "buyerDiscount": 15000,
+      "customerPrice": 80000
+    },
+    {
+      "id": "seller-COD",
+      "networkPrice": 100000,
+      "collector": "BPP",
+      "commission": 5000,
+      "settlementDirection": "BPP_TO_BAP",
+      "amount": 5000
+    },
+    {
+      "id": "post-final-refund",
+      "originalOrder": 100000,
+      "originalFee": 5000,
+      "refund": 30000,
+      "revisedFee": 3500,
+      "adjustmentRecovery": 28500
+    },
+    {
+      "id": "rto",
+      "states": [
+        "DISPATCHED",
+        "DELIVERY_ATTEMPT_FAILED",
+        "OUT_FOR_DELIVERY",
+        "DELIVERY_FAILED"
+      ],
+      "reverseStates": [
+        "RTO_INITIATED",
+        "RTO_IN_TRANSIT",
+        "RTO_DELIVERED"
+      ]
+    },
+    {
+      "id": "exchange",
+      "originalContract": "C1",
+      "newContract": "C2",
+      "parentContractId": "C1",
+      "originalSKU": "SIZE-S",
+      "newSKU": "SIZE-M",
+      "originalReturn": 100000,
+      "newSale": 110000,
+      "customerDifference": 10000
+    },
+    {
+      "id": "replacement",
+      "originalContract": "C1",
+      "originalPerformance": "F1",
+      "replacementPerformance": "F2",
+      "newSale": false,
+      "additionalSettlement": 0
+    },
+    {
+      "id": "confirm-recovery",
+      "payment": "PAID",
+      "confirmOutcome": "UNKNOWN",
+      "expected": "retry same logical identity; do not pay or order twice"
+    },
+    {
+      "id": "marketplace",
+      "providerIds": [
+        "P1",
+        "P2"
+      ],
+      "customerCheckoutCount": 1,
+      "networkOrderCount": 2
+    },
+    {
+      "id": "ofd",
+      "preparationDuration": "PT15M",
+      "deliveryDuration": "PT15M",
+      "scheduled": true,
+      "expected": "two separate estimates; no physical food return"
+    }
+  ]
+}

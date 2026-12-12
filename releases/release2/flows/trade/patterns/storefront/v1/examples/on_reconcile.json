@@ -1,10 +1,10 @@
 {
   "_meta": {
-    "description": "Storefront on_reconcile \u2014 the BAP agrees with the BPP's figures. Both participants have agreed, so SEAM instructs the PJP to pay 96120 to the BPP and 2670 to the BAP.",
+    "description": "BPP propose in BPP-initiated reconciliation; not final.",
     "pattern": "storefront",
     "step": "on_reconcile",
-    "sent_by": "BAP",
-    "received_by": "BPP",
+    "sent_by": "BPP",
+    "received_by": "BAP",
     "schemaPacks": [
       "schema/common/Settlement/v1"
     ]
@@ -16,17 +16,16 @@
     "bapUri": "https://buyerapp.ion.id/beckn",
     "bppId": "sellerapp.ion.id",
     "bppUri": "https://sellerapp.ion.id/beckn",
-    "senderId": "buyerapp.ion.id",
-    "receiverId": "sellerapp.ion.id",
+    "senderId": "sellerapp.ion.id",
+    "receiverId": "buyerapp.ion.id",
     "networkId": "ion.id",
     "transactionId": "9fdb667c-76c6-456a-9742-ba9caa5eb765",
     "messageId": "5e6f7a8b-9c0d-4e1f-8a2b-3c4d5e6f7a8b",
-    "timestamp": "2026-09-20T17:05:00.000+07:00",
+    "timestamp": "2026-09-20T17:00:00.000+07:00",
     "ttl": "PT30S"
   },
   "message": {
     "settlementDate": "2026-09-20",
-    "reconciliationStatus": "AGREED",
     "contracts": [
       {
         "id": "4f9c2b7e-1a3d-4e5f-8b6a-9c0d1e2f3a4b",
@@ -41,7 +40,7 @@
             "resources": [
               {
                 "resource": {
-                  "id": "PIZZA-PEPPERONI-LARGE"
+                  "id": "MUG-CERAMIC-300ML"
                 },
                 "quantity": {
                   "unitQuantity": 1,
@@ -50,9 +49,9 @@
               }
             ],
             "offer": {
-              "id": "OFFER-PIZZA-001",
+              "id": "OFFER-MUG-001",
               "resourceIds": [
-                "PIZZA-PEPPERONI-LARGE"
+                "MUG-CERAMIC-300ML"
               ]
             }
           }
@@ -100,7 +99,6 @@
                   "accountName": "PT Seller App Indonesia"
                 }
               ],
-              "accord": true,
               "dueDate": "2026-09-20"
             }
           }
@@ -114,18 +112,15 @@
       "settlementDate": "2026-09-20",
       "contractCount": 1,
       "settlementCount": 1,
-      "agreedCount": 1,
-      "disputedCount": 0,
-      "pendingCount": 0,
       "totalOrderAmount": 98790,
       "totalCommission": 2670,
       "totalWithholding": 0,
       "totalRefund": 0,
-      "totalNetPayable": 96120,
-      "totalAgreedCommission": 2670,
-      "totalUnreconciledCommission": 0,
-      "totalAgreedNetPayable": 96120,
-      "totalUnreconciledNetPayable": 0
-    }
+      "totalNetPayable": 96120
+    },
+    "phase": "PROPOSE",
+    "initiatedBy": "BPP",
+    "reconciliationStatus": "PENDING",
+    "orderDate": "2026-09-19"
   }
 }

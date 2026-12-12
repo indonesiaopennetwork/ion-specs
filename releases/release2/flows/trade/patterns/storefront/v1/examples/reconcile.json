@@ -1,10 +1,10 @@
 {
   "_meta": {
-    "description": "Storefront reconcile \u2014 after delivery the BPP (seller app) sends its settlement figures for the confirmed QRIS order. The PJP holds 98790; the BPP claims 96120 and the BAP's 3% finder fee on the 89000 item total is 2670.",
+    "description": "BAP respond in BPP-initiated reconciliation; not final.",
     "pattern": "storefront",
     "step": "reconcile",
-    "sent_by": "BPP",
-    "received_by": "BAP",
+    "sent_by": "BAP",
+    "received_by": "BPP",
     "schemaPacks": [
       "schema/common/Settlement/v1"
     ]
@@ -16,16 +16,17 @@
     "bapUri": "https://buyerapp.ion.id/beckn",
     "bppId": "sellerapp.ion.id",
     "bppUri": "https://sellerapp.ion.id/beckn",
-    "senderId": "sellerapp.ion.id",
-    "receiverId": "buyerapp.ion.id",
+    "senderId": "buyerapp.ion.id",
+    "receiverId": "sellerapp.ion.id",
     "networkId": "ion.id",
     "transactionId": "9fdb667c-76c6-456a-9742-ba9caa5eb765",
-    "messageId": "5e6f7a8b-9c0d-4e1f-8a2b-3c4d5e6f7a8b",
-    "timestamp": "2026-09-20T17:00:00.000+07:00",
+    "messageId": "bc7d2774-bcdd-5da2-8cd2-725bc071518f",
+    "timestamp": "2026-09-20T17:05:00.000+07:00",
     "ttl": "PT30S"
   },
   "message": {
     "settlementDate": "2026-09-20",
+    "reconciliationStatus": "PENDING",
     "contracts": [
       {
         "id": "4f9c2b7e-1a3d-4e5f-8b6a-9c0d1e2f3a4b",
@@ -40,7 +41,7 @@
             "resources": [
               {
                 "resource": {
-                  "id": "PIZZA-PEPPERONI-LARGE"
+                  "id": "MUG-CERAMIC-300ML"
                 },
                 "quantity": {
                   "unitQuantity": 1,
@@ -49,9 +50,9 @@
               }
             ],
             "offer": {
-              "id": "OFFER-PIZZA-001",
+              "id": "OFFER-MUG-001",
               "resourceIds": [
-                "PIZZA-PEPPERONI-LARGE"
+                "MUG-CERAMIC-300ML"
               ]
             }
           }
@@ -99,6 +100,7 @@
                   "accountName": "PT Seller App Indonesia"
                 }
               ],
+              "accord": true,
               "dueDate": "2026-09-20"
             }
           }
@@ -112,11 +114,22 @@
       "settlementDate": "2026-09-20",
       "contractCount": 1,
       "settlementCount": 1,
+      "agreedCount": 1,
+      "disputedCount": 0,
+      "pendingCount": 0,
       "totalOrderAmount": 98790,
       "totalCommission": 2670,
       "totalWithholding": 0,
       "totalRefund": 0,
-      "totalNetPayable": 96120
-    }
+      "totalNetPayable": 96120,
+      "totalAgreedCommission": 2670,
+      "totalUnreconciledCommission": 0,
+      "totalAgreedNetPayable": 96120,
+      "totalUnreconciledNetPayable": 0
+    },
+    "phase": "RESPOND",
+    "initiatedBy": "BPP",
+    "inReplyToMessageId": "5e6f7a8b-9c0d-4e1f-8a2b-3c4d5e6f7a8b",
+    "orderDate": "2026-09-19"
   }
 }

@@ -1,6 +1,6 @@
 # Trade Storefront Pattern v1
 
-This is the primary, implementation-ready Release 2 flow for a consumer
+This is the primary Release 2 reference flow for a consumer
 purchasing a packaged physical product for delivery or self-pickup. It is the
 recommended starting point for Release 2 implementers.
 
@@ -13,12 +13,12 @@ BAP -> select -> BPP -> on_select
 BAP -> init -> BPP -> on_init
 BAP -> confirm -> BPP -> on_confirm
 BPP -> on_status [PACKED, DISPATCHED, OUT_FOR_DELIVERY, DELIVERED]
-BPP -> reconcile -> BAP -> on_reconcile    (after the settlement falls due)
+Either initiates; BAP sends reconcile, BPP sends on_reconcile (PROPOSE / RESPOND / FINAL)
 BAP -> support -> BPP -> on_support        (optional grievance, after on_confirm)
 ```
 
-Release 2 does not include the former cross-cutting branches. Six other Trade
-patterns are included as validated reference profiles with narrower
+Release 2 does not include the former cross-cutting branches. Other Trade
+patterns are included as reference profiles with narrower
 implementation coverage. The `/raise` family is outside this flow.
 
 ## Settlement terms
@@ -52,19 +52,7 @@ consideration's `buyerFinderFee.feeAmount`; the BPP receives the remainder.
 
 The buyer's QRIS payment is held at the PJP, not in either participant's
 account. Transaction messages do not carry participant entitlement arithmetic.
-After delivery and the agreed one-day window, the BPP sends
-[`reconcile.json`](examples/reconcile.json) with an
-[`IONSettlementReconciliation`](../../../../../schema/common/Settlement/v1/README.md)
-snapshot containing its figures:
-order 98790, a 3% commission of 2670 on the 89000 item total, and BPP proceeds
-of 96120. The BAP answers with
-[`on_reconcile.json`](examples/on_reconcile.json) and
-`accord: true`, so the settlement is agreed and SEAM, after verifying the funds
-and accounts, has the PJP pay 96120 to the BPP and 2670 to the BAP. Either
-participant may start reconciliation. Agreement is per settlement; a batch
-with agreed, disputed and pending settlements, where only the unresolved ones
-are sent again, is shown in the
-[reconciliation API docs](../../../../../schema/core/README.md#settlement-reconciliation).
+After delivery and the agreed settlement window, either participant may initiate. The example BPP proposal is `on_reconcile.json`, BAP response is `reconcile.json`, and BPP reaffirmation is `on_reconcile_final.json`. Only the final mutually accepted figures close reconciliation; see the core API. SEAM is outside R2.
 
 ## Grievance
 
@@ -81,7 +69,7 @@ rejected, the pickup never happens, the QC result is disputed or the refund
 never arrives), and it links the return performance, refund settlement or
 contract in `relatedReferences`.
 
-The example is a buyer grievance: the pizza arrived crushed, the seller offers
+The example is a buyer grievance: the packaged product arrived damaged, the seller offers
 a partial refund and the buyer accepts it.
 
 | Step | Sender | Example | Carries |
@@ -178,3 +166,5 @@ The delivery-speed scenario needs only the quote that advertises the choices:
 
 Use [`pattern.yaml`](pattern.yaml) as the per-step requirements reference. The
 `examples/` directory contains the Release 2 example messages.
+
+See [common lifecycle rules](../../../R2-lifecycle-rules.md) and [common branches](../../../R2-branch-rules.yaml) for optional post-confirmation workflows.

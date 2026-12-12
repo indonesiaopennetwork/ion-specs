@@ -12,7 +12,9 @@
     "made-to-order",
     "business-procurement",
     "marketplace-inhouse",
-    "marketplace-listed"
+    "marketplace-listed",
+    "quick-commerce",
+    "online-food-delivery"
   ],
   "includedSubBranches": [
     "fulfillment-type",
@@ -20,26 +22,34 @@
     "payment-COD-BAP-collected",
     "payment-COD-BPP-collected",
     "multi-fulfillment",
-    "cancellation-terms"
+    "cancellation-terms",
+    "payment-prepaid-BPP-collected"
   ],
   "excludedSubBranches": [
-    "payment-prepaid-BPP-collected",
     "on-network-LSP",
     "technical-cancellation-confirm-failure-BAP",
     "technical-cancellation-confirm-failure-BPP"
   ],
   "schemaPacksRequired": {
-    "common": ["Payment/v1"],
-    "trade": ["TradeOffer/v1", "TradeCommitment/v1", "TradeConsideration/v1", "TradePerformance/v1"]
+    "common": [
+      "Payment/v1"
+    ],
+    "trade": [
+      "TradeOffer/v1",
+      "TradeCommitment/v1",
+      "TradeConsideration/v1",
+      "TradePerformance/v1"
+    ]
   },
   "type": "Variant",
   "variantName": "during-transaction",
   "sector": "ion:trade",
   "policyRequirements": {
-    "requiredCategories": ["PAYMENT_TERMS"],
+    "requiredCategories": [
+      "PAYMENT_TERMS"
+    ],
     "enforcedBy": "ONIX",
     "enforcementPoint": "catalog/publish and on_confirm",
     "note": "Payment branches use the concrete payment-terms policy selected by their parent pattern."
   }
 }
-

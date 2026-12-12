@@ -51,7 +51,10 @@
                 "id": "STORE-NUSANTARA-MOBILE-001",
                 "geo": {
                   "type": "Point",
-                  "coordinates": [106.8272, -6.1754]
+                  "coordinates": [
+                    106.8272,
+                    -6.1754
+                  ]
                 },
                 "address": {
                   "streetAddress": "Jl. Medan Merdeka Selatan No. 10",
@@ -88,7 +91,10 @@
             {
               "geo": {
                 "type": "Point",
-                "coordinates": [106.8272, -6.1754]
+                "coordinates": [
+                  106.8272,
+                  -6.1754
+                ]
               }
             }
           ]
@@ -115,46 +121,129 @@
               "variantFamilyId": "AURORA-X1",
               "isDefaultVariant": true,
               "variantGroups": [
-                {"id": "color", "name": {"id": "Warna", "en": "Color"}},
-                {"id": "storage", "name": {"id": "Penyimpanan", "en": "Storage"}},
-                {"id": "ram", "name": {"id": "Memori", "en": "Memory"}}
+                {
+                  "id": "color",
+                  "name": {
+                    "id": "Warna",
+                    "en": "Color"
+                  }
+                },
+                {
+                  "id": "storage",
+                  "name": {
+                    "id": "Penyimpanan",
+                    "en": "Storage"
+                  }
+                },
+                {
+                  "id": "ram",
+                  "name": {
+                    "id": "Memori",
+                    "en": "Memory"
+                  }
+                }
               ],
               "variantValues": [
-                {"option": "color", "code": "phantom-black", "value": {"id": "Hitam Phantom", "en": "Phantom Black"}},
-                {"option": "storage", "code": "256gb", "value": {"id": "256 GB", "en": "256 GB"}},
-                {"option": "ram", "code": "8gb", "value": {"id": "8 GB", "en": "8 GB"}}
+                {
+                  "option": "color",
+                  "code": "phantom-black",
+                  "value": {
+                    "id": "Hitam Phantom",
+                    "en": "Phantom Black"
+                  }
+                },
+                {
+                  "option": "storage",
+                  "code": "256gb",
+                  "value": {
+                    "id": "256 GB",
+                    "en": "256 GB"
+                  }
+                },
+                {
+                  "option": "ram",
+                  "code": "8gb",
+                  "value": {
+                    "id": "8 GB",
+                    "en": "8 GB"
+                  }
+                }
               ],
               "ageRestricted": false,
-              "availability": {"status": "IN_STOCK", "maxOrderQty": 2, "backorderAllowed": false},
-              "identity": {"brand": "Aurora", "model": "X1", "originCountry": "IDN", "sku": "AUR-X1-BLK-256-8"},
-              "physical": {"appearance": {"color": "Phantom Black"}},
+              "availability": {
+                "status": "IN_STOCK",
+                "maxOrderQty": 2,
+                "backorderAllowed": false
+              },
+              "identity": {
+                "brand": "Aurora",
+                "model": "X1",
+                "originCountry": "IDN",
+                "sku": "AUR-X1-BLK-256-8"
+              },
+              "physical": {
+                "appearance": {
+                  "color": "Phantom Black"
+                }
+              },
               "electronics": {
                 "deviceType": "SMARTPHONE",
                 "modelNumber": "AX1-2568",
                 "osType": "ANDROID",
-                "connectivity": ["WIFI", "BLUETOOTH", "NFC", "USB_C", "SUB6_5G"],
-                "ram": {"unitQuantity": 8, "unitText": "GB"},
-                "storage": {"unitQuantity": 256, "unitText": "GB"},
+                "connectivity": [
+                  "WIFI",
+                  "BLUETOOTH",
+                  "NFC",
+                  "USB_C",
+                  "SUB6_5G"
+                ],
+                "ram": {
+                  "unitQuantity": 8,
+                  "unitText": "GB"
+                },
+                "storage": {
+                  "unitQuantity": 256,
+                  "unitText": "GB"
+                },
                 "screenSizeInch": 6.5,
-                "batteryCapacity": {"unitQuantity": 5000, "unitText": "mAh"},
+                "batteryCapacity": {
+                  "unitQuantity": 5000,
+                  "unitText": "mAh"
+                },
                 "warrantyType": "OFFICIAL"
               },
               "discoveryHints": {
                 "searchKeywords": {
-                  "id": ["ponsel Aurora", "ponsel 5G"],
-                  "en": ["Aurora phone", "5G smartphone"]
+                  "id": [
+                    "ponsel Aurora",
+                    "ponsel 5G"
+                  ],
+                  "en": [
+                    "Aurora phone",
+                    "5G smartphone"
+                  ]
                 },
                 "filters": [
                   {
                     "code": "brand",
-                    "label": {"id": "Merek", "en": "Brand"},
-                    "values": ["Aurora"],
+                    "label": {
+                      "id": "Merek",
+                      "en": "Brand"
+                    },
+                    "values": [
+                      "Aurora"
+                    ],
                     "path": "/identity/brand"
                   },
                   {
                     "code": "color",
-                    "label": {"id": "Warna", "en": "Color"},
-                    "values": ["Phantom Black"],
+                    "label": {
+                      "id": "Warna",
+                      "en": "Color"
+                    },
+                    "values": [
+                      "Phantom Black"
+                    ],
                     "path": "/physical/appearance/color"
                   }
                 ],
@@ -172,7 +261,11 @@
                   }
                 ]
               },
-              "warranty": {"duration": "P1Y", "type": "MANUFACTURER", "terms": "Garansi resmi Aurora Indonesia selama satu tahun."}
+              "warranty": {
+                "duration": "P1Y",
+                "type": "MANUFACTURER",
+                "terms": "Garansi resmi Aurora Indonesia selama satu tahun."
+              }
             }
           },
           {
@@ -180,7 +273,12 @@
             "descriptor": {
               "name": "Aurora X1 Phantom Black 512 GB / 12 GB",
               "shortDesc": "Aurora X1 in Phantom Black with 512 GB storage and 12 GB RAM.",
-              "mediaFile": [{"mimeType": "image/jpeg", "uri": "https://cdn.nusantara-mobile.id/aurora-x1/phantom-black.jpg"}]
+              "mediaFile": [
+                {
+                  "mimeType": "image/jpeg",
+                  "uri": "https://cdn.nusantara-mobile.id/aurora-x1/phantom-black.jpg"
+                }
+              ]
             },
             "resourceAttributes": {
               "@context": "https://schema.ion.id/release2/schema/extension/trade/TradeResource/v1/context.jsonld",
@@ -191,26 +289,102 @@
               "variantFamilyId": "AURORA-X1",
               "isDefaultVariant": false,
               "variantGroups": [
-                {"id": "color", "name": {"id": "Warna", "en": "Color"}},
-                {"id": "storage", "name": {"id": "Penyimpanan", "en": "Storage"}},
-                {"id": "ram", "name": {"id": "Memori", "en": "Memory"}}
+                {
+                  "id": "color",
+                  "name": {
+                    "id": "Warna",
+                    "en": "Color"
+                  }
+                },
+                {
+                  "id": "storage",
+                  "name": {
+                    "id": "Penyimpanan",
+                    "en": "Storage"
+                  }
+                },
+                {
+                  "id": "ram",
+                  "name": {
+                    "id": "Memori",
+                    "en": "Memory"
+                  }
+                }
               ],
               "variantValues": [
-                {"option": "color", "code": "phantom-black", "value": {"id": "Hitam Phantom", "en": "Phantom Black"}},
-                {"option": "storage", "code": "512gb", "value": {"id": "512 GB", "en": "512 GB"}},
-                {"option": "ram", "code": "12gb", "value": {"id": "12 GB", "en": "12 GB"}}
+                {
+                  "option": "color",
+                  "code": "phantom-black",
+                  "value": {
+                    "id": "Hitam Phantom",
+                    "en": "Phantom Black"
+                  }
+                },
+                {
+                  "option": "storage",
+                  "code": "512gb",
+                  "value": {
+                    "id": "512 GB",
+                    "en": "512 GB"
+                  }
+                },
+                {
+                  "option": "ram",
+                  "code": "12gb",
+                  "value": {
+                    "id": "12 GB",
+                    "en": "12 GB"
+                  }
+                }
               ],
               "ageRestricted": false,
-              "availability": {"status": "IN_STOCK", "maxOrderQty": 2, "backorderAllowed": false},
-              "identity": {"brand": "Aurora", "model": "X1", "originCountry": "IDN", "sku": "AUR-X1-BLK-512-12"},
-              "physical": {"appearance": {"color": "Phantom Black"}},
-              "electronics": {
-                "deviceType": "SMARTPHONE", "modelNumber": "AX1-51212", "osType": "ANDROID",
-                "connectivity": ["WIFI", "BLUETOOTH", "NFC", "USB_C", "SUB6_5G"],
-                "ram": {"unitQuantity": 12, "unitText": "GB"}, "storage": {"unitQuantity": 512, "unitText": "GB"},
-                "screenSizeInch": 6.5, "batteryCapacity": {"unitQuantity": 5000, "unitText": "mAh"}, "warrantyType": "OFFICIAL"
+              "availability": {
+                "status": "IN_STOCK",
+                "maxOrderQty": 2,
+                "backorderAllowed": false
               },
-              "warranty": {"duration": "P1Y", "type": "MANUFACTURER", "terms": "Garansi resmi Aurora Indonesia selama satu tahun."}
+              "identity": {
+                "brand": "Aurora",
+                "model": "X1",
+                "originCountry": "IDN",
+                "sku": "AUR-X1-BLK-512-12"
+              },
+              "physical": {
+                "appearance": {
+                  "color": "Phantom Black"
+                }
+              },
+              "electronics": {
+                "deviceType": "SMARTPHONE",
+                "modelNumber": "AX1-51212",
+                "osType": "ANDROID",
+                "connectivity": [
+                  "WIFI",
+                  "BLUETOOTH",
+                  "NFC",
+                  "USB_C",
+                  "SUB6_5G"
+                ],
+                "ram": {
+                  "unitQuantity": 12,
+                  "unitText": "GB"
+                },
+                "storage": {
+                  "unitQuantity": 512,
+                  "unitText": "GB"
+                },
+                "screenSizeInch": 6.5,
+                "batteryCapacity": {
+                  "unitQuantity": 5000,
+                  "unitText": "mAh"
+                },
+                "warrantyType": "OFFICIAL"
+              },
+              "warranty": {
+                "duration": "P1Y",
+                "type": "MANUFACTURER",
+                "terms": "Garansi resmi Aurora Indonesia selama satu tahun."
+              }
             }
           },
           {
@@ -218,7 +392,12 @@
             "descriptor": {
               "name": "Aurora X1 Ocean Blue 256 GB / 8 GB",
               "shortDesc": "Aurora X1 in Ocean Blue with 256 GB storage and 8 GB RAM.",
-              "mediaFile": [{"mimeType": "image/jpeg", "uri": "https://cdn.nusantara-mobile.id/aurora-x1/ocean-blue.jpg"}]
+              "mediaFile": [
+                {
+                  "mimeType": "image/jpeg",
+                  "uri": "https://cdn.nusantara-mobile.id/aurora-x1/ocean-blue.jpg"
+                }
+              ]
             },
             "resourceAttributes": {
               "@context": "https://schema.ion.id/release2/schema/extension/trade/TradeResource/v1/context.jsonld",
@@ -229,26 +408,102 @@
               "variantFamilyId": "AURORA-X1",
               "isDefaultVariant": false,
               "variantGroups": [
-                {"id": "color", "name": {"id": "Warna", "en": "Color"}},
-                {"id": "storage", "name": {"id": "Penyimpanan", "en": "Storage"}},
-                {"id": "ram", "name": {"id": "Memori", "en": "Memory"}}
+                {
+                  "id": "color",
+                  "name": {
+                    "id": "Warna",
+                    "en": "Color"
+                  }
+                },
+                {
+                  "id": "storage",
+                  "name": {
+                    "id": "Penyimpanan",
+                    "en": "Storage"
+                  }
+                },
+                {
+                  "id": "ram",
+                  "name": {
+                    "id": "Memori",
+                    "en": "Memory"
+                  }
+                }
               ],
               "variantValues": [
-                {"option": "color", "code": "ocean-blue", "value": {"id": "Biru Laut", "en": "Ocean Blue"}},
-                {"option": "storage", "code": "256gb", "value": {"id": "256 GB", "en": "256 GB"}},
-                {"option": "ram", "code": "8gb", "value": {"id": "8 GB", "en": "8 GB"}}
+                {
+                  "option": "color",
+                  "code": "ocean-blue",
+                  "value": {
+                    "id": "Biru Laut",
+                    "en": "Ocean Blue"
+                  }
+                },
+                {
+                  "option": "storage",
+                  "code": "256gb",
+                  "value": {
+                    "id": "256 GB",
+                    "en": "256 GB"
+                  }
+                },
+                {
+                  "option": "ram",
+                  "code": "8gb",
+                  "value": {
+                    "id": "8 GB",
+                    "en": "8 GB"
+                  }
+                }
               ],
               "ageRestricted": false,
-              "availability": {"status": "LOW_STOCK", "maxOrderQty": 1, "backorderAllowed": false},
-              "identity": {"brand": "Aurora", "model": "X1", "originCountry": "IDN", "sku": "AUR-X1-BLU-256-8"},
-              "physical": {"appearance": {"color": "Ocean Blue"}},
-              "electronics": {
-                "deviceType": "SMARTPHONE", "modelNumber": "AX1-2568", "osType": "ANDROID",
-                "connectivity": ["WIFI", "BLUETOOTH", "NFC", "USB_C", "SUB6_5G"],
-                "ram": {"unitQuantity": 8, "unitText": "GB"}, "storage": {"unitQuantity": 256, "unitText": "GB"},
-                "screenSizeInch": 6.5, "batteryCapacity": {"unitQuantity": 5000, "unitText": "mAh"}, "warrantyType": "OFFICIAL"
+              "availability": {
+                "status": "LOW_STOCK",
+                "maxOrderQty": 1,
+                "backorderAllowed": false
               },
-              "warranty": {"duration": "P1Y", "type": "MANUFACTURER", "terms": "Garansi resmi Aurora Indonesia selama satu tahun."}
+              "identity": {
+                "brand": "Aurora",
+                "model": "X1",
+                "originCountry": "IDN",
+                "sku": "AUR-X1-BLU-256-8"
+              },
+              "physical": {
+                "appearance": {
+                  "color": "Ocean Blue"
+                }
+              },
+              "electronics": {
+                "deviceType": "SMARTPHONE",
+                "modelNumber": "AX1-2568",
+                "osType": "ANDROID",
+                "connectivity": [
+                  "WIFI",
+                  "BLUETOOTH",
+                  "NFC",
+                  "USB_C",
+                  "SUB6_5G"
+                ],
+                "ram": {
+                  "unitQuantity": 8,
+                  "unitText": "GB"
+                },
+                "storage": {
+                  "unitQuantity": 256,
+                  "unitText": "GB"
+                },
+                "screenSizeInch": 6.5,
+                "batteryCapacity": {
+                  "unitQuantity": 5000,
+                  "unitText": "mAh"
+                },
+                "warrantyType": "OFFICIAL"
+              },
+              "warranty": {
+                "duration": "P1Y",
+                "type": "MANUFACTURER",
+                "terms": "Garansi resmi Aurora Indonesia selama satu tahun."
+              }
             }
           },
           {
@@ -256,7 +511,12 @@
             "descriptor": {
               "name": "Aurora X1 Ocean Blue 512 GB / 12 GB",
               "shortDesc": "Aurora X1 in Ocean Blue with 512 GB storage and 12 GB RAM.",
-              "mediaFile": [{"mimeType": "image/jpeg", "uri": "https://cdn.nusantara-mobile.id/aurora-x1/ocean-blue.jpg"}]
+              "mediaFile": [
+                {
+                  "mimeType": "image/jpeg",
+                  "uri": "https://cdn.nusantara-mobile.id/aurora-x1/ocean-blue.jpg"
+                }
+              ]
             },
             "resourceAttributes": {
               "@context": "https://schema.ion.id/release2/schema/extension/trade/TradeResource/v1/context.jsonld",
@@ -267,105 +527,353 @@
               "variantFamilyId": "AURORA-X1",
               "isDefaultVariant": false,
               "variantGroups": [
-                {"id": "color", "name": {"id": "Warna", "en": "Color"}},
-                {"id": "storage", "name": {"id": "Penyimpanan", "en": "Storage"}},
-                {"id": "ram", "name": {"id": "Memori", "en": "Memory"}}
+                {
+                  "id": "color",
+                  "name": {
+                    "id": "Warna",
+                    "en": "Color"
+                  }
+                },
+                {
+                  "id": "storage",
+                  "name": {
+                    "id": "Penyimpanan",
+                    "en": "Storage"
+                  }
+                },
+                {
+                  "id": "ram",
+                  "name": {
+                    "id": "Memori",
+                    "en": "Memory"
+                  }
+                }
               ],
               "variantValues": [
-                {"option": "color", "code": "ocean-blue", "value": {"id": "Biru Laut", "en": "Ocean Blue"}},
-                {"option": "storage", "code": "512gb", "value": {"id": "512 GB", "en": "512 GB"}},
-                {"option": "ram", "code": "12gb", "value": {"id": "12 GB", "en": "12 GB"}}
+                {
+                  "option": "color",
+                  "code": "ocean-blue",
+                  "value": {
+                    "id": "Biru Laut",
+                    "en": "Ocean Blue"
+                  }
+                },
+                {
+                  "option": "storage",
+                  "code": "512gb",
+                  "value": {
+                    "id": "512 GB",
+                    "en": "512 GB"
+                  }
+                },
+                {
+                  "option": "ram",
+                  "code": "12gb",
+                  "value": {
+                    "id": "12 GB",
+                    "en": "12 GB"
+                  }
+                }
               ],
               "ageRestricted": false,
-              "availability": {"status": "PREORDER", "maxOrderQty": 1, "backorderAllowed": true},
-              "identity": {"brand": "Aurora", "model": "X1", "originCountry": "IDN", "sku": "AUR-X1-BLU-512-12"},
-              "physical": {"appearance": {"color": "Ocean Blue"}},
-              "electronics": {
-                "deviceType": "SMARTPHONE", "modelNumber": "AX1-51212", "osType": "ANDROID",
-                "connectivity": ["WIFI", "BLUETOOTH", "NFC", "USB_C", "SUB6_5G"],
-                "ram": {"unitQuantity": 12, "unitText": "GB"}, "storage": {"unitQuantity": 512, "unitText": "GB"},
-                "screenSizeInch": 6.5, "batteryCapacity": {"unitQuantity": 5000, "unitText": "mAh"}, "warrantyType": "OFFICIAL"
+              "availability": {
+                "status": "PREORDER",
+                "maxOrderQty": 1,
+                "backorderAllowed": true
               },
-              "warranty": {"duration": "P1Y", "type": "MANUFACTURER", "terms": "Garansi resmi Aurora Indonesia selama satu tahun."}
+              "identity": {
+                "brand": "Aurora",
+                "model": "X1",
+                "originCountry": "IDN",
+                "sku": "AUR-X1-BLU-512-12"
+              },
+              "physical": {
+                "appearance": {
+                  "color": "Ocean Blue"
+                }
+              },
+              "electronics": {
+                "deviceType": "SMARTPHONE",
+                "modelNumber": "AX1-51212",
+                "osType": "ANDROID",
+                "connectivity": [
+                  "WIFI",
+                  "BLUETOOTH",
+                  "NFC",
+                  "USB_C",
+                  "SUB6_5G"
+                ],
+                "ram": {
+                  "unitQuantity": 12,
+                  "unitText": "GB"
+                },
+                "storage": {
+                  "unitQuantity": 512,
+                  "unitText": "GB"
+                },
+                "screenSizeInch": 6.5,
+                "batteryCapacity": {
+                  "unitQuantity": 5000,
+                  "unitText": "mAh"
+                },
+                "warrantyType": "OFFICIAL"
+              },
+              "warranty": {
+                "duration": "P1Y",
+                "type": "MANUFACTURER",
+                "terms": "Garansi resmi Aurora Indonesia selama satu tahun."
+              }
             }
           }
         ],
         "offers": [
           {
             "id": "OFFER-AURORA-BLACK-256-8",
-            "resourceIds": ["PHONE-AURORA-BLACK-256-8"],
+            "resourceIds": [
+              "PHONE-AURORA-BLACK-256-8"
+            ],
             "offerAttributes": {
               "@context": "https://schema.ion.id/release2/schema/extension/trade/TradeOffer/v1/context.jsonld",
               "@type": "ion:IONTradeOffer",
-              "price": {"currency": "IDR", "value": 8999000, "components": [{"type": "UNIT", "currency": "IDR", "value": 8999000}]},
+              "price": {
+                "currency": "IDR",
+                "value": 8999000,
+                "components": [
+                  {
+                    "type": "UNIT",
+                    "currency": "IDR",
+                    "value": 8999000
+                  }
+                ]
+              },
               "policies": {
-                "returns": {"allowed": true, "policyRef": "ion://policy/return.electronics.14d-unopened-or-defective-sellerpays"},
-                "cancellation": {"policyRef": "ion://policy/cancel.prepacked.free"},
-                "warranty": {"policyRef": "ion://policy/warranty.manufacturer.1y-distance-service"},
-                "dispute": {"policyRef": "ion://policy/dispute.consumer.bpsk"},
-                "grievanceSla": {"policyRef": "ion://policy/grievance-sla.consumer.standard"},
-                "paymentTerms": {"policyRef": "ion://policy/payment-terms.upfront.full"},
-                "settlement": {"settlementBasis": "AFTER_DELIVERY", "settlementWindow": "P1D"}
+                "returns": {
+                  "allowed": true,
+                  "policyRef": "ion://policy/return.electronics.14d-unopened-or-defective-sellerpays"
+                },
+                "cancellation": {
+                  "policyRef": "ion://policy/cancel.prepacked.free"
+                },
+                "warranty": {
+                  "policyRef": "ion://policy/warranty.manufacturer.1y-distance-service"
+                },
+                "dispute": {
+                  "policyRef": "ion://policy/dispute.consumer.bpsk"
+                },
+                "grievanceSla": {
+                  "policyRef": "ion://policy/grievance-sla.consumer.standard"
+                },
+                "paymentTerms": {
+                  "policyRef": "ion://policy/payment-terms.upfront.full"
+                },
+                "settlement": {
+                  "settlementBasis": "AFTER_DELIVERY",
+                  "settlementWindow": "P1D"
+                }
               },
               "timeToShip": "PT4H",
-              "paymentConstraints": {"codAvailable": false},
-              "contactDetailsConsumerCare": {"name": "Nusantara Mobile Care", "email": "care@nusantara-mobile.id", "phone": "+62215550101"},
-              "displayLanguage": ["id", "en"]
+              "paymentConstraints": {
+                "codAvailable": false
+              },
+              "contactDetailsConsumerCare": {
+                "name": "Nusantara Mobile Care",
+                "email": "care@nusantara-mobile.id",
+                "phone": "+62215550101"
+              },
+              "displayLanguage": [
+                "id",
+                "en"
+              ]
             }
           },
           {
             "id": "OFFER-AURORA-BLACK-512-12",
-            "resourceIds": ["PHONE-AURORA-BLACK-512-12"],
+            "resourceIds": [
+              "PHONE-AURORA-BLACK-512-12"
+            ],
             "offerAttributes": {
-              "@context": "https://schema.ion.id/release2/schema/extension/trade/TradeOffer/v1/context.jsonld", "@type": "ion:IONTradeOffer",
-              "price": {"currency": "IDR", "value": 10999000, "components": [{"type": "UNIT", "currency": "IDR", "value": 10999000}]},
-              "policies": {
-                "returns": {"allowed": true, "policyRef": "ion://policy/return.electronics.14d-unopened-or-defective-sellerpays"}, "cancellation": {"policyRef": "ion://policy/cancel.prepacked.free"},
-                "warranty": {"policyRef": "ion://policy/warranty.manufacturer.1y-distance-service"}, "dispute": {"policyRef": "ion://policy/dispute.consumer.bpsk"},
-                "grievanceSla": {"policyRef": "ion://policy/grievance-sla.consumer.standard"}, "paymentTerms": {"policyRef": "ion://policy/payment-terms.upfront.full"},
-                "settlement": {"settlementBasis": "AFTER_DELIVERY", "settlementWindow": "P1D"}
+              "@context": "https://schema.ion.id/release2/schema/extension/trade/TradeOffer/v1/context.jsonld",
+              "@type": "ion:IONTradeOffer",
+              "price": {
+                "currency": "IDR",
+                "value": 10999000,
+                "components": [
+                  {
+                    "type": "UNIT",
+                    "currency": "IDR",
+                    "value": 10999000
+                  }
+                ]
               },
-              "timeToShip": "PT4H", "paymentConstraints": {"codAvailable": false},
-              "contactDetailsConsumerCare": {"name": "Nusantara Mobile Care", "email": "care@nusantara-mobile.id", "phone": "+62215550101"}, "displayLanguage": ["id", "en"]
+              "policies": {
+                "returns": {
+                  "allowed": true,
+                  "policyRef": "ion://policy/return.electronics.14d-unopened-or-defective-sellerpays"
+                },
+                "cancellation": {
+                  "policyRef": "ion://policy/cancel.prepacked.free"
+                },
+                "warranty": {
+                  "policyRef": "ion://policy/warranty.manufacturer.1y-distance-service"
+                },
+                "dispute": {
+                  "policyRef": "ion://policy/dispute.consumer.bpsk"
+                },
+                "grievanceSla": {
+                  "policyRef": "ion://policy/grievance-sla.consumer.standard"
+                },
+                "paymentTerms": {
+                  "policyRef": "ion://policy/payment-terms.upfront.full"
+                },
+                "settlement": {
+                  "settlementBasis": "AFTER_DELIVERY",
+                  "settlementWindow": "P1D"
+                }
+              },
+              "timeToShip": "PT4H",
+              "paymentConstraints": {
+                "codAvailable": false
+              },
+              "contactDetailsConsumerCare": {
+                "name": "Nusantara Mobile Care",
+                "email": "care@nusantara-mobile.id",
+                "phone": "+62215550101"
+              },
+              "displayLanguage": [
+                "id",
+                "en"
+              ]
             }
           },
           {
             "id": "OFFER-AURORA-BLUE-256-8",
-            "resourceIds": ["PHONE-AURORA-BLUE-256-8"],
+            "resourceIds": [
+              "PHONE-AURORA-BLUE-256-8"
+            ],
             "offerAttributes": {
-              "@context": "https://schema.ion.id/release2/schema/extension/trade/TradeOffer/v1/context.jsonld", "@type": "ion:IONTradeOffer",
-              "price": {"currency": "IDR", "value": 8999000, "components": [{"type": "UNIT", "currency": "IDR", "value": 8999000}]},
-              "policies": {
-                "returns": {"allowed": true, "policyRef": "ion://policy/return.electronics.14d-unopened-or-defective-sellerpays"}, "cancellation": {"policyRef": "ion://policy/cancel.prepacked.free"},
-                "warranty": {"policyRef": "ion://policy/warranty.manufacturer.1y-distance-service"}, "dispute": {"policyRef": "ion://policy/dispute.consumer.bpsk"},
-                "grievanceSla": {"policyRef": "ion://policy/grievance-sla.consumer.standard"}, "paymentTerms": {"policyRef": "ion://policy/payment-terms.upfront.full"},
-                "settlement": {"settlementBasis": "AFTER_DELIVERY", "settlementWindow": "P1D"}
+              "@context": "https://schema.ion.id/release2/schema/extension/trade/TradeOffer/v1/context.jsonld",
+              "@type": "ion:IONTradeOffer",
+              "price": {
+                "currency": "IDR",
+                "value": 8999000,
+                "components": [
+                  {
+                    "type": "UNIT",
+                    "currency": "IDR",
+                    "value": 8999000
+                  }
+                ]
               },
-              "timeToShip": "PT4H", "paymentConstraints": {"codAvailable": false},
-              "contactDetailsConsumerCare": {"name": "Nusantara Mobile Care", "email": "care@nusantara-mobile.id", "phone": "+62215550101"}, "displayLanguage": ["id", "en"]
+              "policies": {
+                "returns": {
+                  "allowed": true,
+                  "policyRef": "ion://policy/return.electronics.14d-unopened-or-defective-sellerpays"
+                },
+                "cancellation": {
+                  "policyRef": "ion://policy/cancel.prepacked.free"
+                },
+                "warranty": {
+                  "policyRef": "ion://policy/warranty.manufacturer.1y-distance-service"
+                },
+                "dispute": {
+                  "policyRef": "ion://policy/dispute.consumer.bpsk"
+                },
+                "grievanceSla": {
+                  "policyRef": "ion://policy/grievance-sla.consumer.standard"
+                },
+                "paymentTerms": {
+                  "policyRef": "ion://policy/payment-terms.upfront.full"
+                },
+                "settlement": {
+                  "settlementBasis": "AFTER_DELIVERY",
+                  "settlementWindow": "P1D"
+                }
+              },
+              "timeToShip": "PT4H",
+              "paymentConstraints": {
+                "codAvailable": false
+              },
+              "contactDetailsConsumerCare": {
+                "name": "Nusantara Mobile Care",
+                "email": "care@nusantara-mobile.id",
+                "phone": "+62215550101"
+              },
+              "displayLanguage": [
+                "id",
+                "en"
+              ]
             }
           },
           {
             "id": "OFFER-AURORA-BLUE-512-12",
-            "resourceIds": ["PHONE-AURORA-BLUE-512-12"],
+            "resourceIds": [
+              "PHONE-AURORA-BLUE-512-12"
+            ],
             "offerAttributes": {
-              "@context": "https://schema.ion.id/release2/schema/extension/trade/TradeOffer/v1/context.jsonld", "@type": "ion:IONTradeOffer",
-              "price": {"currency": "IDR", "value": 10999000, "components": [{"type": "UNIT", "currency": "IDR", "value": 10999000}]},
-              "policies": {
-                "returns": {"allowed": true, "policyRef": "ion://policy/return.electronics.14d-unopened-or-defective-sellerpays"}, "cancellation": {"policyRef": "ion://policy/cancel.prepacked.free"},
-                "warranty": {"policyRef": "ion://policy/warranty.manufacturer.1y-distance-service"}, "dispute": {"policyRef": "ion://policy/dispute.consumer.bpsk"},
-                "grievanceSla": {"policyRef": "ion://policy/grievance-sla.consumer.standard"}, "paymentTerms": {"policyRef": "ion://policy/payment-terms.upfront.full"},
-                "settlement": {"settlementBasis": "AFTER_DELIVERY", "settlementWindow": "P1D"}
+              "@context": "https://schema.ion.id/release2/schema/extension/trade/TradeOffer/v1/context.jsonld",
+              "@type": "ion:IONTradeOffer",
+              "price": {
+                "currency": "IDR",
+                "value": 10999000,
+                "components": [
+                  {
+                    "type": "UNIT",
+                    "currency": "IDR",
+                    "value": 10999000
+                  }
+                ]
               },
-              "timeToShip": "P7D", "paymentConstraints": {"codAvailable": false},
-              "contactDetailsConsumerCare": {"name": "Nusantara Mobile Care", "email": "care@nusantara-mobile.id", "phone": "+62215550101"}, "displayLanguage": ["id", "en"]
+              "policies": {
+                "returns": {
+                  "allowed": true,
+                  "policyRef": "ion://policy/return.electronics.14d-unopened-or-defective-sellerpays"
+                },
+                "cancellation": {
+                  "policyRef": "ion://policy/cancel.prepacked.free"
+                },
+                "warranty": {
+                  "policyRef": "ion://policy/warranty.manufacturer.1y-distance-service"
+                },
+                "dispute": {
+                  "policyRef": "ion://policy/dispute.consumer.bpsk"
+                },
+                "grievanceSla": {
+                  "policyRef": "ion://policy/grievance-sla.consumer.standard"
+                },
+                "paymentTerms": {
+                  "policyRef": "ion://policy/payment-terms.upfront.full"
+                },
+                "settlement": {
+                  "settlementBasis": "AFTER_DELIVERY",
+                  "settlementWindow": "P1D"
+                }
+              },
+              "timeToShip": "P7D",
+              "paymentConstraints": {
+                "codAvailable": false
+              },
+              "contactDetailsConsumerCare": {
+                "name": "Nusantara Mobile Care",
+                "email": "care@nusantara-mobile.id",
+                "phone": "+62215550101"
+              },
+              "displayLanguage": [
+                "id",
+                "en"
+              ]
             }
           }
         ]
       }
     ],
     "publishDirectives": [
-      {"catalogId": "CAT-NUSANTARA-MOBILE-001", "visibleTo": ["ion.id/testnet"], "catalogType": "REGULAR"}
+      {
+        "catalogId": "CAT-NUSANTARA-MOBILE-001",
+        "visibleTo": [
+          "ion.id/testnet"
+        ],
+        "catalogType": "REGULAR"
+      }
     ]
   }
 }

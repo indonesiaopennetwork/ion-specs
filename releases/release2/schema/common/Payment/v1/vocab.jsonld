@@ -685,6 +685,84 @@
       "@type": "rdf:Property",
       "rdfs:label": "allocatedAmount",
       "rdfs:comment": "Part of the allocationFor share this account receives, in the settlement currency."
+    },
+    {
+      "@id": "ion:refundEvents",
+      "@type": "rdf:Property",
+      "rdfs:label": "refundEvents",
+      "rdfs:comment": "Optional individual network-value refund events. Cumulative refund.refundAmount counts COMPLETED events only; never include independent BAP discounts or markup."
+    },
+    {
+      "@id": "ion:id",
+      "@type": "rdf:Property",
+      "rdfs:label": "id",
+      "rdfs:comment": "id property."
+    },
+    {
+      "@id": "ion:reason",
+      "@type": "rdf:Property",
+      "rdfs:label": "reason",
+      "rdfs:comment": "reason property."
+    },
+    {
+      "@id": "ion:commitmentId",
+      "@type": "rdf:Property",
+      "rdfs:label": "commitmentId",
+      "rdfs:comment": "commitmentId property."
+    },
+    {
+      "@id": "ion:resourceId",
+      "@type": "rdf:Property",
+      "rdfs:label": "resourceId",
+      "rdfs:comment": "resourceId property."
+    },
+    {
+      "@id": "ion:quantity",
+      "@type": "rdf:Property",
+      "rdfs:label": "quantity",
+      "rdfs:comment": "quantity property."
+    },
+    {
+      "@id": "ion:paymentReference",
+      "@type": "rdf:Property",
+      "rdfs:label": "paymentReference",
+      "rdfs:comment": "paymentReference property."
+    },
+    {
+      "@id": "ion:executionReference",
+      "@type": "rdf:Property",
+      "rdfs:label": "executionReference",
+      "rdfs:comment": "executionReference property."
+    },
+    {
+      "@id": "ion:updatedAt",
+      "@type": "rdf:Property",
+      "rdfs:label": "updatedAt",
+      "rdfs:comment": "updatedAt property."
+    },
+    {
+      "@id": "ion:RefundEvent",
+      "@type": "rdfs:Class",
+      "rdfs:label": "RefundEvent",
+      "rdfs:comment": "RefundEvent class."
+    },
+    {
+      "@id": "ion:authorization",
+      "@type": "rdf:Property",
+      "rdfs:label": "authorization",
+      "rdfs:comment": "Optional verified payment authorisation (not capture). Release on definite rejection; capture only once."
+    },
+    {
+      "@id": "ion:reference",
+      "@type": "rdf:Property",
+      "rdfs:label": "reference",
+      "rdfs:comment": "reference property."
+    },
+    {
+      "@id": "ion:authorizedAt",
+      "@type": "rdf:Property",
+      "rdfs:label": "authorizedAt",
+      "rdfs:comment": "authorizedAt property."
     }
   ]
 }

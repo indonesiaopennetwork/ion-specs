@@ -6,14 +6,31 @@ status: preview
 implementationRole: reference
 implementationMaturity: preview
 subBranches:
-  tracking: {steps: [track, on_track], schemaPack: LogisticsTracking/v1}
-  status-query: {steps: [status, on_status]}
-  support: {steps: [support, on_support]}
-  rating: {steps: [rate, on_rate]}
+  tracking:
+    steps:
+    - track
+    - on_track
+    schemaPack: LogisticsTracking/v1
+  status-query:
+    steps:
+    - status
+    - on_status
+  support:
+    steps:
+    - support
+    - on_support
+  rating:
+    steps:
+    - rate
+    - on_rate
   reconciliation:
     endpointClass: ION_EXTENSION
-    steps: [reconcile, on_reconcile]
+    steps:
+    - reconcile
+    - on_reconcile
     schemaPack: Settlement/v1
 rules:
-  - Every listed step resolves to the Release 2 core or ION-additional API contract.
-  - Legacy raise actions are excluded because Release 2 defines no such endpoints.
+- Every listed step resolves to the Release 2 core or ION-additional API contract.
+- Legacy raise actions are excluded because Release 2 defines no such endpoints.
+- Reconciliation follows shared role-bound PROPOSE / RESPOND / FINAL semantics, with either initiator and BAP reconcile
+  / BPP on_reconcile; test Logistics consumers against the changed common contract.

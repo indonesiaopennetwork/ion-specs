@@ -6,8 +6,8 @@
     "bapUri": "https://bap.example.id/beckn",
     "bppId": "bpp.example.id",
     "bppUri": "https://bpp.example.id/beckn",
-    "senderId": "bap.example.id",
-    "receiverId": "bpp.example.id",
+    "senderId": "bpp.example.id",
+    "receiverId": "bap.example.id",
     "transactionId": "7d0c5c2e-6a0e-4f4b-9b0e-3c1f2a9d8e10",
     "messageId": "b1c2d3e4-0000-4000-8000-000000000001",
     "networkId": "ion.id",
@@ -15,7 +15,6 @@
   },
   "message": {
     "settlementDate": "2026-09-30",
-    "reconciliationStatus": "DISPUTED",
     "contracts": [
       {
         "id": "0f8b6d3e-2c4a-4b8e-9d1f-6a7b8c9d0e1f",
@@ -52,6 +51,7 @@
               "collectedBy": "BAP",
               "currency": "IDR",
               "orderDate": "2026-09-28",
+              "dueDate": "2026-10-01",
               "orderAmount": {
                 "value": 98900
               },
@@ -104,9 +104,7 @@
                   "reportedCollectedAmount": 98900,
                   "referenceId": "GW-QRIS-9876543210"
                 }
-              ],
-              "accord": true,
-              "dueDate": "2026-10-01"
+              ]
             }
           }
         ]
@@ -145,13 +143,13 @@
               "@type": "ion:IONSettlementReconciliation",
               "collectedBy": "BAP",
               "currency": "IDR",
-              "orderDate": "2026-09-27",
+              "orderDate": "2026-09-28",
+              "dueDate": "2026-10-01",
               "orderAmount": {
                 "value": 150000
               },
               "commission": {
-                "value": 4500,
-                "diffValue": 300
+                "value": 4200
               },
               "withholdingAmount": {
                 "value": 0
@@ -160,8 +158,7 @@
                 "value": 20000
               },
               "netPayable": {
-                "value": 125500,
-                "diffValue": -300
+                "value": 125800
               },
               "settlementAccounts": [
                 {
@@ -178,13 +175,7 @@
                   "accountNumber": "1234567890",
                   "accountName": "PT Seller App Indonesia"
                 }
-              ],
-              "accord": false,
-              "dispute": {
-                "code": "COMMISSION_MISMATCH",
-                "field": "commission",
-                "description": "commission 4200 is 3% of a 140000 item total; the buyer app's copy has a 150000 item total, so 4500"
-              }
+              ]
             }
           }
         ]
@@ -224,6 +215,7 @@
               "collectedBy": "BPP",
               "currency": "IDR",
               "orderDate": "2026-09-28",
+              "dueDate": "2026-09-30",
               "orderAmount": {
                 "value": 60000
               },
@@ -280,13 +272,7 @@
                   "purpose": "BAP_COMMISSION",
                   "dueDate": "2026-09-30"
                 }
-              ],
-              "accord": false,
-              "dispute": {
-                "code": "AWAITING_INFORMATION",
-                "referenceId": "AWB-77120045",
-                "description": "The buyer app has no delivery confirmation for this cash-on-delivery order yet; it will check the figures once the courier's delivery is confirmed."
-              }
+              ]
             }
           }
         ]
@@ -299,21 +285,11 @@
       "settlementDate": "2026-09-30",
       "contractCount": 3,
       "settlementCount": 3,
-      "agreedCount": 1,
-      "disputedCount": 1,
-      "pendingCount": 1,
-      "agreedSettlementCount": 1,
-      "disputedSettlementCount": 1,
-      "pendingSettlementCount": 1,
       "totalOrderAmount": 308900,
-      "totalCommission": 8670,
+      "totalCommission": 8370,
       "totalWithholding": 0,
       "totalRefund": 20000,
-      "totalNetPayable": 280230,
-      "totalAgreedCommission": 2670,
-      "totalUnreconciledCommission": 6000,
-      "totalAgreedNetPayable": 96230,
-      "totalUnreconciledNetPayable": 184000,
+      "totalNetPayable": 280530,
       "orderDayCounts": [
         {
           "orderDate": "2026-09-27",
@@ -326,6 +302,10 @@
           "remainingOrderCount": 3
         }
       ]
-    }
+    },
+    "phase": "PROPOSE",
+    "initiatedBy": "BPP",
+    "reconciliationStatus": "PENDING",
+    "orderDate": "2026-09-28"
   }
 }

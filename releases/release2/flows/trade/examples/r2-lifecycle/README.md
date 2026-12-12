@@ -1,0 +1,3 @@
+# R2 minimum supplementary examples
+
+Use Storefront v1 full baseline and the existing promotion/variant fixtures. OFD reuses the original prepared-food flow with its own CRC and kitchen callbacks. `return.json` and `substitution.json` contain selected complete envelopes (alternate branches, not one combined order); `branch-cases.json` contains compact business assertions for remaining scenarios, not wire payloads. Reconciliation has two independent initiator sequences in the common core examples. Common schema fragments are in `../r2-candidate`. Review all examples against live ONIX and the full policy engine; they are not certified test results.

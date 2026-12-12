@@ -676,6 +676,49 @@
         }
       ],
       "properties": {
+        "commercialModel": {
+          "type": "string",
+          "description": "Seller-permitted commercial model. Omitted means ALL_INCLUSIVE. COST_PLUS excludes buyer markup from the network price and does not carry a buyer finder fee.",
+          "enum": [
+            "ALL_INCLUSIVE",
+            "COST_PLUS"
+          ]
+        },
+        "deliveryOptions": {
+          "type": "array",
+          "minItems": 1,
+          "description": "Optional seller-defined alternatives; only the selected option enters the quote.",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "name",
+              "charge",
+              "estimatedDuration"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "description": "Seller-defined delivery option identifier."
+              },
+              "name": {
+                "type": "string",
+                "description": "Seller-defined display name."
+              },
+              "charge": {
+                "type": "number",
+                "description": "Tax-inclusive charge in offer currency.",
+                "minimum": 0
+              },
+              "estimatedDuration": {
+                "type": "string",
+                "description": "Expected fulfilment duration.",
+                "format": "duration"
+              }
+            }
+          }
+        },
         "participantExtension": {
           "type": "object",
           "additionalProperties": true,
@@ -1275,6 +1318,34 @@
             "required": [
               "method"
             ]
+          }
+        },
+        "modifierAvailability": {
+          "type": "array",
+          "description": "OFD only: outlet-specific availability override for existing customisation group/option. Absent means published option availability applies.",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "locationId",
+              "groupId",
+              "optionId",
+              "available"
+            ],
+            "properties": {
+              "locationId": {
+                "type": "string"
+              },
+              "groupId": {
+                "type": "string"
+              },
+              "optionId": {
+                "type": "string"
+              },
+              "available": {
+                "type": "boolean"
+              }
+            }
           }
         }
       }

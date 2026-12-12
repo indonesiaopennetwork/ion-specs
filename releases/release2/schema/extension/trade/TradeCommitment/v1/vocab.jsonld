@@ -77,6 +77,30 @@
       "@type": "rdf:Property",
       "rdfs:label": "label",
       "rdfs:comment": "Human-readable display label for the selection."
+    },
+    {
+      "@id": "ion:promotionAllocations",
+      "@type": "rdf:Property",
+      "rdfs:label": "promotionAllocations",
+      "rdfs:comment": "Allocation of seller-published discount to this line at confirmation, retained for subsequent adjustments."
+    },
+    {
+      "@id": "ion:substitutionForCommitmentId",
+      "@type": "rdf:Property",
+      "rdfs:label": "substitutionForCommitmentId",
+      "rdfs:comment": "Original commitment ID for an explicitly accepted substitute; original commitment remains auditable."
+    },
+    {
+      "@id": "ion:offerId",
+      "@type": "rdf:Property",
+      "rdfs:label": "offerId",
+      "rdfs:comment": "Seller-published promotion identifier."
+    },
+    {
+      "@id": "ion:amount",
+      "@type": "rdf:Property",
+      "rdfs:label": "amount",
+      "rdfs:comment": "Non-negative allocated discount in committed price currency."
     }
   ]
 }

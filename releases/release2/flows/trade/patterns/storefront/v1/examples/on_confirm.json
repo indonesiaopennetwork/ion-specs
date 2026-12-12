@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "description": "B2C-SF on_confirm \u2014 BPP confirms a food QSR order. Beckn v2.0 Contract shape.",
+    "description": "B2C-SF on_confirm — BPP confirms a packaged retail order. Beckn v2.0 Contract shape.",
     "pattern": "B2C-SF",
     "step": "on_confirm",
     "sent_by": "BPP",
@@ -40,7 +40,7 @@
       },
       "participants": [
         {
-          "id": "PROV-DOMINOS-SUDIRMAN-001",
+          "id": "PROV-NUSANTARA-HOME-SUDIRMAN-001",
           "participantAttributes": {
             "@context": "https://schema.ion.id/release2/schema/extension/trade/TradeParticipant/v1/context.jsonld",
             "@type": "ion:IONTradeParticipant",
@@ -82,21 +82,21 @@
             }
           },
           "offer": {
-            "id": "OFFER-PIZZA-001",
+            "id": "OFFER-MUG-001",
             "resourceIds": [
-              "PIZZA-PEPPERONI-LARGE"
+              "MUG-CERAMIC-300ML"
             ],
             "provider": {
-              "id": "PROV-DOMINOS-SUDIRMAN-001",
+              "id": "PROV-NUSANTARA-HOME-SUDIRMAN-001",
               "descriptor": {
-                "name": "Domino's Pizza Sudirman"
+                "name": "Nusantara Home Sudirman"
               },
               "providerAttributes": {
                 "@context": "https://schema.ion.id/release2/schema/extension/trade/TradeProvider/v1/context.jsonld",
                 "@type": "ion:IONTradeProvider",
                 "providerLocations": [
                   {
-                    "id": "FC-DOMINOS-SUDIRMAN-001",
+                    "id": "FC-NUSANTARA-HOME-SUDIRMAN-001",
                     "geo": {
                       "type": "Point",
                       "coordinates": [
@@ -117,7 +117,7 @@
             },
             "considerations": [
               {
-                "id": "CONSID-OFFER-PIZZA-001",
+                "id": "CONSID-OFFER-MUG-001",
                 "considerationAttributes": {
                   "@context": "https://schema.ion.id/release2/schema/extension/trade/TradeConsideration/v1/context.jsonld",
                   "@type": "ion:IONTradeConsideration",
@@ -171,7 +171,7 @@
           "resources": [
             {
               "resource": {
-                "id": "PIZZA-PEPPERONI-LARGE"
+                "id": "MUG-CERAMIC-300ML"
               },
               "quantity": {
                 "unitQuantity": 1,
@@ -181,18 +181,7 @@
           ],
           "commitmentAttributes": {
             "@context": "https://schema.ion.id/release2/schema/extension/trade/TradeCommitment/v1/context.jsonld",
-            "@type": "ion:IONTradeCommitment",
-            "selectedCustomizations": [
-              {
-                "groupId": "CG-CRUST",
-                "optionId": "OPT-THIN"
-              },
-              {
-                "groupId": "CG-SAUCE",
-                "optionId": "OPT-TOMATO"
-              }
-            ],
-            "specialInstructions": "Tolong dipotong 8 bagian."
+            "@type": "ion:IONTradeCommitment"
           }
         }
       ],
@@ -214,9 +203,9 @@
             ],
             "breakup": [
               {
-                "title": "Pepperoni Pizza Large",
+                "title": "Ceramic Mug 300 ml",
                 "commitmentId": "L01",
-                "resourceId": "PIZZA-PEPPERONI-LARGE",
+                "resourceId": "MUG-CERAMIC-300ML",
                 "amount": 89000,
                 "type": "BASE_PRICE"
               },
@@ -256,7 +245,7 @@
           "performanceAttributes": {
             "@context": "https://schema.ion.id/release2/schema/extension/trade/TradePerformance/v1/context.jsonld",
             "@type": "ion:IONTradePerformance",
-            "fulfillingLocationId": "FC-DOMINOS-SUDIRMAN-001",
+            "fulfillingLocationId": "FC-NUSANTARA-HOME-SUDIRMAN-001",
             "performanceMode": "DELIVERY",
             "sla": {
               "min": "PT5M",
@@ -338,8 +327,8 @@
             "status": "PAID",
             "methodDetail": {
               "qrisType": "DYNAMIC",
-              "qrisString": "00020101021226580014ID.CO.BCA.WWW011893600014301234560208INV00010303UMI51440014ID.CO.QRIS.WWW0215ID20200340123450303UMI5204581253033605405987905802ID5916DOMINOS SUDIRMAN6013JAKARTA PUSAT61051219062560703A016304CCE8",
-              "merchantId": "QRIS-DOMINOS-SUDIRMAN-001",
+              "qrisString": "00020101021226580014ID.CO.BCA.WWW011893600014301234560208INV00010303UMI51440014ID.CO.QRIS.WWW0215ID20200340123450303UMI5204581253033605405987905802ID5916NUSANTARA HOME6013JAKARTA PUSAT61051219062560703A016304CCE8",
+              "merchantId": "QRIS-NUSANTARA-HOME-SUDIRMAN-001",
               "expiresAt": "2026-09-19T10:45:00.000+07:00"
             },
             "paidAt": "2026-09-19T10:32:15.000+07:00",
@@ -373,7 +362,6 @@
         "invoicePreferences": {
           "invoiceType": "RECEIPT"
         },
-        "buyerInstructions": "Tinggalkan di depan pintu jika tidak ada di rumah.",
         "deliveryPreferences": {
           "leaveAtDoor": true
         }

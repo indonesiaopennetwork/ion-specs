@@ -1,0 +1,472 @@
+{
+  "description": "Focused extension fragments: cost-plus, seller-defined delivery, dark-store availability, optional reservation, promotion allocation and two performances. Illustrative IDs; not an end-to-end transaction.",
+  "fragments": [
+    {
+      "pack": "TradeProvider",
+      "data": {
+        "@context": "https://schema.ion.id/release2/schema/extension/trade/TradeProvider/v1/context.jsonld",
+        "@type": "ion:IONTradeProvider",
+        "operationalStatus": {
+          "status": "OPEN"
+        },
+        "providerLocations": [
+          {
+            "id": "FC-PROVIDER-001",
+            "geo": {
+              "type": "Point",
+              "coordinates": [
+                106.8111,
+                -6.2604
+              ]
+            },
+            "address": {
+              "streetAddress": "Jl. Jend. Sudirman",
+              "addressLocality": "Jakarta Selatan",
+              "addressRegion": "DKI Jakarta",
+              "postalCode": "12190",
+              "addressCountry": "ID"
+            }
+          }
+        ],
+        "invoicing": {
+          "model": "CENTRAL",
+          "entityId": "PROVIDER-001"
+        },
+        "verification": {
+          "status": "APPROVED",
+          "level": "STANDARD"
+        },
+        "businessRegistration": {
+          "nib": "1234567890123"
+        },
+        "providerCategories": [
+          "FMCG"
+        ],
+        "participantExtension": {
+          "@context": "https://sellerapp.example/context/provider/v1",
+          "@type": "SellerProviderExtension",
+          "merchantTier": "GOLD"
+        },
+        "locationRoles": [
+          {
+            "locationId": "FC-PROVIDER-001",
+            "role": "DARK_STORE",
+            "customerPickupAvailable": false
+          }
+        ]
+      }
+    },
+    {
+      "pack": "TradeResource",
+      "data": {
+        "@context": "https://schema.ion.id/release2/schema/extension/trade/TradeResource/v1/context.jsonld",
+        "@type": "ion:IONTradeResource",
+        "_comment": "Example: Samsung Galaxy S25 — VARIANT resource (TRC-electronics)",
+        "quantity": {
+          "value": 1,
+          "unit": "piece"
+        },
+        "resourceStructure": "VARIANT",
+        "resourceTangibility": "PHYSICAL",
+        "logisticsServiceType": "DOMESTIC_SURFACE",
+        "ageRestricted": false,
+        "countryOfOrigin": "KOR",
+        "images": [
+          "https://cdn.samsung.com/id/s25-black-front.jpg",
+          "https://cdn.samsung.com/id/s25-black-back.jpg",
+          "https://cdn.samsung.com/id/s25-black-side.jpg"
+        ],
+        "variantFamilyId": "SAMSUNG-GALAXY-S25",
+        "isDefaultVariant": true,
+        "variantGroups": [
+          {
+            "id": "color",
+            "name": {
+              "id": "Warna",
+              "en": "Color"
+            }
+          },
+          {
+            "id": "storage",
+            "name": {
+              "id": "Penyimpanan",
+              "en": "Storage"
+            }
+          },
+          {
+            "id": "ram",
+            "name": {
+              "id": "Memori",
+              "en": "Memory"
+            }
+          }
+        ],
+        "variantValues": [
+          {
+            "option": "color",
+            "code": "phantom-black",
+            "value": {
+              "id": "Hitam Phantom",
+              "en": "Phantom Black"
+            }
+          },
+          {
+            "option": "storage",
+            "code": "256gb",
+            "value": {
+              "id": "256 GB",
+              "en": "256 GB"
+            }
+          },
+          {
+            "option": "ram",
+            "code": "8gb",
+            "value": {
+              "id": "8 GB",
+              "en": "8 GB"
+            }
+          }
+        ],
+        "availability": {
+          "status": "IN_STOCK",
+          "maxOrderQty": 2,
+          "backorderAllowed": false
+        },
+        "discoveryHints": {
+          "searchKeywords": {
+            "id": [
+              "ponsel android",
+              "ponsel 5G"
+            ],
+            "en": [
+              "Android phone",
+              "5G smartphone"
+            ]
+          },
+          "filters": [
+            {
+              "code": "brand",
+              "label": {
+                "id": "Merek",
+                "en": "Brand"
+              },
+              "values": [
+                "Samsung"
+              ],
+              "path": "/identity/brand"
+            },
+            {
+              "code": "operatingSystem",
+              "label": {
+                "id": "Sistem operasi",
+                "en": "Operating system"
+              },
+              "values": [
+                "ANDROID"
+              ],
+              "path": "/electronics/osType"
+            }
+          ],
+          "relatedProducts": [
+            {
+              "relation": "ACCESSORY",
+              "resourceId": "SAMSUNG-GALAXY-S25-CASE-BLACK"
+            }
+          ],
+          "tags": [
+            {
+              "tagRef": "ion://policy/tag.best-seller",
+              "validFrom": "2026-12-01T00:00:00+07:00",
+              "validUntil": "2026-12-30T23:59:59+07:00"
+            }
+          ]
+        },
+        "identity": {
+          "brand": "Samsung",
+          "model": "Galaxy S25",
+          "modelYear": 2025,
+          "sku": "SAM-S25-8-256-BLK"
+        },
+        "productCode": {
+          "type": "GTIN",
+          "value": "8806095548227"
+        },
+        "physical": {
+          "dimensions": {
+            "unit": "CM",
+            "length": 14.62,
+            "breadth": 7.07,
+            "height": 0.75
+          },
+          "appearance": {
+            "color": "Phantom Black"
+          },
+          "weight": {
+            "unitQuantity": 162.0,
+            "unitCode": "GRM"
+          }
+        },
+        "packaged": {
+          "netQuantity": {
+            "value": 1,
+            "unit": "PIECE"
+          },
+          "manufacturerOrPacker": {
+            "type": "MANUFACTURER",
+            "name": "Samsung Electronics Co., Ltd.",
+            "address": "129, Samsung-ro, Yeongtong-gu, Suwon-si, Gyeonggi-do, Korea"
+          },
+          "monthYearOfManufacture": "12/2024",
+          "commonOrGenericName": "Smartphone"
+        },
+        "regulatory": {
+          "registrations": [
+            {
+              "scheme": "SNI",
+              "id": "SNI-2024-EL-001234",
+              "role": "BRAND_OWNER",
+              "validUntil": "2026-12-31"
+            }
+          ]
+        },
+        "credentials": [
+          {
+            "type": "SNI",
+            "uri": "https://registry.bsn.go.id/sni/2024-EL-001234",
+            "issuer": "BSN",
+            "validTo": "2026-12-31"
+          }
+        ],
+        "electronics": {
+          "osType": "ANDROID",
+          "connectivity": [
+            "WIFI",
+            "BLUETOOTH",
+            "NFC",
+            "USB_C",
+            "SUB6_5G"
+          ],
+          "voltage": {
+            "minQuantity": 100,
+            "maxQuantity": 240,
+            "unitText": "V"
+          },
+          "energyRating": 4,
+          "deviceType": "SMARTPHONE",
+          "modelNumber": "SM-A556E",
+          "processor": "Exynos 1480",
+          "ram": {
+            "unitQuantity": 8,
+            "unitText": "GB"
+          },
+          "storage": {
+            "unitQuantity": 256,
+            "unitText": "GB"
+          },
+          "screenSizeInch": 6.6,
+          "displayType": "Super AMOLED",
+          "batteryCapacity": {
+            "unitQuantity": 5000,
+            "unitText": "mAh"
+          },
+          "powerSource": "RECHARGEABLE_BATTERY",
+          "ipRating": "IP67",
+          "warrantyType": "OFFICIAL",
+          "sdppiCertificate": "87654/SDPPI/2024",
+          "tkdnPercentage": 35,
+          "inTheBox": [
+            "Kabel USB-C",
+            "Ejector pin",
+            "Buku panduan"
+          ]
+        },
+        "warranty": {
+          "duration": "P1Y",
+          "type": "MANUFACTURER",
+          "terms": "Garansi resmi Samsung Indonesia 1 tahun untuk kerusakan komponen."
+        },
+        "participantExtension": {
+          "@context": "https://sellerapp.example/context/resource/v1",
+          "@type": "SellerResourceExtension",
+          "warehouseBin": "A-17"
+        },
+        "itemRating": 4.8,
+        "locationAvailability": [
+          {
+            "locationId": "FC-PROVIDER-001",
+            "status": "IN_STOCK",
+            "maxOrderQty": 5
+          }
+        ]
+      }
+    },
+    {
+      "pack": "TradeOffer",
+      "data": {
+        "@context": "https://schema.ion.id/release2/schema/extension/trade/TradeOffer/v1/context.jsonld",
+        "@type": "ion:IONTradeOffer",
+        "_comment": "Example: Electronics offer — manufacturer warranty 1 year, COD unavailable",
+        "timeToShip": "P1D",
+        "proofOfDeliveryType": "OTP",
+        "contactDetailsConsumerCare": {
+          "name": "Samsung Care Indonesia",
+          "email": "support@samsung.co.id",
+          "phone": "0800-112-8888"
+        },
+        "displayLanguage": [
+          "id",
+          "en"
+        ],
+        "policies": {
+          "returns": {
+            "allowed": true,
+            "method": "SELLER_PICKUP",
+            "evidenceRequirement": "VIDEO_UNBOXING_REQUIRED",
+            "evidenceMinPhotos": 3,
+            "policyRef": "ion://policy/return.electronics.14d-unopened-or-defective-sellerpays"
+          },
+          "cancellation": {
+            "allowedReasons": [
+              "CHANGE_OF_MIND",
+              "WRONG_ITEM_ORDERED",
+              "FOUND_BETTER_PRICE"
+            ],
+            "policyRef": "ion://policy/cancel.prepacked.free"
+          },
+          "warranty": {
+            "policyRef": "ion://policy/warranty.manufacturer.1y-distance-service"
+          },
+          "dispute": {
+            "policyRef": "ion://policy/dispute.consumer.bpsk"
+          },
+          "grievanceSla": {
+            "policyRef": "ion://policy/grievance-sla.consumer.standard"
+          },
+          "paymentTerms": {
+            "policyRef": "ion://policy/payment-terms.upfront.full"
+          },
+          "settlement": {
+            "settlementBasis": "AFTER_RETURN_WINDOW",
+            "settlementWindow": "P2D"
+          }
+        },
+        "paymentConstraints": {
+          "codAvailable": false
+        },
+        "participantExtension": {
+          "@context": "https://sellerapp.example/context/offer/v1",
+          "@type": "SellerOfferExtension",
+          "channelCode": "MOBILE_APP"
+        },
+        "commercialModel": "COST_PLUS",
+        "deliveryOptions": [
+          {
+            "id": "STD",
+            "name": "Regular",
+            "charge": 5000,
+            "estimatedDuration": "P1D"
+          },
+          {
+            "id": "FAST",
+            "name": "Express",
+            "charge": 15000,
+            "estimatedDuration": "PT2H"
+          }
+        ]
+      }
+    },
+    {
+      "pack": "TradeContract",
+      "data": {
+        "@context": "https://schema.ion.id/release2/schema/extension/trade/TradeContract/v1/context.jsonld",
+        "@type": "ion:IONTradeContract",
+        "commercialModel": "COST_PLUS",
+        "partialFulfilmentAccepted": true,
+        "inventoryReservationExpiresAt": "2026-12-12T10:15:00+07:00"
+      }
+    },
+    {
+      "pack": "TradeCommitment",
+      "data": {
+        "@context": "https://schema.ion.id/release2/schema/extension/trade/TradeCommitment/v1/context.jsonld",
+        "@type": "ion:IONTradeCommitment",
+        "promotionAllocations": [
+          {
+            "offerId": "PROMO-01",
+            "amount": 30000
+          }
+        ]
+      }
+    },
+    {
+      "pack": "TradePerformance",
+      "data": {
+        "@context": "https://schema.ion.id/release2/schema/extension/trade/TradePerformance/v1/context.jsonld",
+        "@type": "ion:IONTradePerformance",
+        "performanceMode": "DELIVERY",
+        "fulfillingLocationId": "FC-PROVIDER-001",
+        "logisticsArrangedBy": "BPP",
+        "deliveryOptionId": "STD",
+        "deliveryCharge": 5000,
+        "commitmentAllocations": [
+          {
+            "commitmentId": "L01",
+            "resourceId": "SKU-01",
+            "quantity": 2
+          }
+        ],
+        "supportedPerformanceModes": [
+          "DELIVERY"
+        ]
+      }
+    },
+    {
+      "pack": "TradePerformance",
+      "data": {
+        "@context": "https://schema.ion.id/release2/schema/extension/trade/TradePerformance/v1/context.jsonld",
+        "@type": "ion:IONTradePerformance",
+        "performanceMode": "DELIVERY",
+        "fulfillingLocationId": "FC-PROVIDER-001",
+        "logisticsArrangedBy": "BPP",
+        "deliveryOptionId": "STD",
+        "deliveryCharge": 0,
+        "commitmentAllocations": [
+          {
+            "commitmentId": "L01",
+            "resourceId": "SKU-01",
+            "quantity": 1
+          }
+        ],
+        "supportedPerformanceModes": [
+          "DELIVERY"
+        ]
+      }
+    },
+    {
+      "pack": "TradeConsideration",
+      "data": {
+        "@context": "https://schema.ion.id/release2/schema/extension/trade/TradeConsideration/v1/context.jsonld",
+        "@type": "ion:IONTradeConsideration",
+        "totalAmount": 125000,
+        "currency": "IDR",
+        "breakup": [
+          {
+            "type": "BASE_PRICE",
+            "title": "3 units",
+            "amount": 150000
+          },
+          {
+            "type": "DISCOUNT",
+            "title": "Seller promotion",
+            "amount": -30000
+          },
+          {
+            "type": "DELIVERY_CHARGE",
+            "title": "Regular",
+            "amount": 5000
+          }
+        ]
+      }
+    }
+  ]
+}

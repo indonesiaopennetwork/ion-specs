@@ -52,6 +52,65 @@
         }
       ],
       "properties": {
+        "logisticsArrangedBy": {
+          "type": "string",
+          "description": "Party arranging logistics; omission retains existing seller-arranged behaviour.",
+          "enum": [
+            "BAP",
+            "BPP"
+          ]
+        },
+        "deliveryOptionId": {
+          "type": "string",
+          "description": "Selected seller-defined delivery option ID."
+        },
+        "commitmentAllocations": {
+          "type": "array",
+          "minItems": 1,
+          "description": "Required for a commitment split across multiple performances; sums must equal the applicable commitment quantity.",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "commitmentId",
+              "resourceId",
+              "quantity"
+            ],
+            "properties": {
+              "commitmentId": {
+                "type": "string",
+                "description": "Core commitment ID."
+              },
+              "resourceId": {
+                "type": "string",
+                "description": "Resource ID within commitment."
+              },
+              "quantity": {
+                "type": "number",
+                "description": "Allocated quantity in original commitment unit.",
+                "exclusiveMinimum": 0
+              }
+            }
+          }
+        },
+        "relatedPerformanceId": {
+          "type": "string",
+          "description": "Original forward performance ID for a linked return, replacement or RTO."
+        },
+        "estimatedPreparationTime": {
+          "type": "string",
+          "description": "OFD only: estimated duration until ready for handover.",
+          "format": "duration"
+        },
+        "deliveryInstructions": {
+          "type": "string",
+          "description": "Accepted fulfilment-specific delivery instructions."
+        },
+        "deliveryCharge": {
+          "type": "number",
+          "description": "Selected shipment charge in contract currency, included exactly once in consideration.",
+          "minimum": 0
+        },
         "fulfillingLocationId": {
           "type": "string",
           "description": "Identifier of the Provider operating location from which this Performance is fulfilled. It applies to this execution unit rather than the Contract as a whole, allowing different performances in one Contract to originate from different locations.\n",
@@ -347,6 +406,11 @@
               }
             }
           }
+        },
+        "estimatedDeliveryDuration": {
+          "type": "string",
+          "format": "duration",
+          "description": "OFD only: estimated transport duration after kitchen handover; not total time from order acceptance."
         }
       }
     }

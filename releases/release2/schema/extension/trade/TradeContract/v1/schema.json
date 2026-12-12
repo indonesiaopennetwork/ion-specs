@@ -1,15 +1,12 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://schema.ion.id/release2/schema/extension/trade/TradeContract/v1",
-  "title": "ION Trade Contract Schema Pack v1",
-  "description": "JSON Schema 2020-12 mirror of the trade/contract/v1 OpenAPI schema pack.",
-  "type": "object",
   "$ref": "#/$defs/IONTradeContract",
   "$defs": {
     "IONTradeContract": {
       "type": "object",
       "title": "IONTradeContract",
-      "description": "ION trade contract attributes. Inherits directly from RetailContract v2.1 and combines generic contract semantics with Indonesia-specific invoice preferences and buyer business registration. Properties originating in the former ION-specific layer are identified by x-attr-ion-layer: ion.",
+      "description": "ION trade contract attributes. Inherits directly from RetailContract v2.1 and combines generic contract semantics with Indonesia-specific invoice preferences and buyer business registration.\nProperties originating in the former ION-specific layer are identified by x-attr-ion-layer: ion.\n",
       "x-ion-layer": "ion",
       "x-ion-split-version": "0.7.0",
       "x-recommended-parent": "Contract.contractAttributes",
@@ -25,6 +22,149 @@
         }
       ],
       "properties": {
+        "commercialModel": {
+          "type": "string",
+          "description": "Seller-permitted commercial model. Omitted means ALL_INCLUSIVE. COST_PLUS excludes buyer markup from the network price and does not carry a buyer finder fee.",
+          "enum": [
+            "ALL_INCLUSIVE",
+            "COST_PLUS"
+          ]
+        },
+        "partialFulfilmentAccepted": {
+          "type": "boolean",
+          "description": "Buyer preference agreed by seller; unilateral short supply only in Quick Commerce and Online Food Delivery."
+        },
+        "inventoryReservationExpiresAt": {
+          "type": "string",
+          "description": "Expiry of optional seller inventory hold; not a payment or order confirmation.",
+          "format": "date-time"
+        },
+        "changeRequest": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "Optional negotiated change. Accepted change must preserve immutable original transaction evidence.",
+          "required": [
+            "id",
+            "type",
+            "initiatedBy",
+            "status"
+          ],
+          "properties": {
+            "id": {
+              "type": "string",
+              "description": "Stable change proposal identifier."
+            },
+            "type": {
+              "type": "string",
+              "description": "Change purpose.",
+              "enum": [
+                "QUANTITY_REDUCTION",
+                "SHORT_SUPPLY",
+                "SUBSTITUTION",
+                "DELIVERY_CHANGE",
+                "SPLIT_SHIPMENT",
+                "RETURN",
+                "REPLACEMENT",
+                "EXCHANGE"
+              ]
+            },
+            "initiatedBy": {
+              "type": "string",
+              "description": "Originating party.",
+              "enum": [
+                "BAP",
+                "BPP"
+              ]
+            },
+            "status": {
+              "type": "string",
+              "description": "Business approval state, distinct from protocol ACK.",
+              "enum": [
+                "PROPOSED",
+                "ACCEPTED",
+                "REJECTED"
+              ]
+            },
+            "reason": {
+              "type": "string",
+              "description": "Reason for proposed or accepted change."
+            },
+            "commitmentIds": {
+              "type": "array",
+              "minItems": 1,
+              "description": "Affected commitment IDs.",
+              "items": {
+                "type": "string",
+                "description": "Existing commitment ID."
+              }
+            },
+            "proposal": {
+              "type": "object",
+              "additionalProperties": false,
+              "description": "Proposed terms; contract remains current until acceptance. For any revised quote specify the total and currency.",
+              "properties": {
+                "lines": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "commitmentId",
+                      "resourceId",
+                      "quantity"
+                    ],
+                    "properties": {
+                      "commitmentId": {
+                        "type": "string"
+                      },
+                      "resourceId": {
+                        "type": "string"
+                      },
+                      "quantity": {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      "replacementResourceId": {
+                        "type": "string"
+                      },
+                      "replacementOfferId": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                },
+                "totalAmount": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "currency": {
+                  "type": "string",
+                  "enum": [
+                    "IDR"
+                  ]
+                },
+                "refundAmount": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "additionalPaymentAmount": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "performanceIds": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "quoteReference": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
         "quoteReference": {
           "$ref": "https://schema.ion.id/release2/schema/vendored/beckn/schemas/RetailContract/2.1/attributes.yaml#/components/schemas/RetailContract/properties/quoteReference"
         },
@@ -39,7 +179,7 @@
         },
         "purchaseOrderReference": {
           "type": "string",
-          "description": "Buyer-issued purchase-order reference, distinct from the inherited seller quoteReference.",
+          "description": "Buyer-issued purchase-order reference for business or government procurement. This is distinct from inherited quoteReference, which identifies the seller quote or pro-forma invoice preceding the Contract.\n",
           "example": "PO-2026-00456"
         },
         "parentContractId": {
@@ -48,12 +188,12 @@
               "$ref": "https://schema.ion.id/release2/schema/vendored/beckn/schemas/Contract/2.0/attributes.yaml#/components/schemas/Contract/properties/id"
             }
           ],
-          "description": "Identifier of the parent Contract when this Contract is a child transaction."
+          "description": "Identifier of the parent Contract when this Contract is a child transaction, such as a recurring delivery generated by a subscription. Trade-to-logistics linkage belongs on LogisticsContract.parentContractReference instead.\n"
         },
         "cancellation": {
           "type": "object",
           "additionalProperties": false,
-          "description": "Cancellation request or outcome recorded on this Contract.",
+          "description": "Cancellation request or outcome recorded on this Contract. The reason code should match the cancellation policy governing the selected Offer. Partial cancellation identifies the affected core Commitment IDs.\n",
           "properties": {
             "reason": {
               "allOf": [
@@ -61,7 +201,7 @@
                   "$ref": "https://schema.ion.id/release2/schema/vendored/beckn/schemas/Descriptor/2.1/attributes.yaml#/components/schemas/Descriptor"
                 }
               ],
-              "description": "Machine- and human-readable cancellation reason."
+              "description": "Machine- and human-readable cancellation reason. Descriptor.code is the policy-comparable reason code.\n"
             },
             "commitmentIds": {
               "type": "array",
@@ -73,22 +213,24 @@
             },
             "forced": {
               "type": "boolean",
-              "description": "True when cancellation is forced because the provider missed the applicable SLA."
+              "description": "True when cancellation is forced because the provider missed the applicable response or status SLA.\n"
             },
             "lastProviderInteractionAt": {
               "type": "string",
-              "format": "date-time"
+              "format": "date-time",
+              "description": "Timestamp of the last provider interaction supporting a forced cancellation.\n"
             },
             "expectedStatusBy": {
               "type": "string",
-              "format": "date-time"
+              "format": "date-time",
+              "description": "Time by which the provider was expected to report the next status under the governing SLA.\n"
             }
           }
         },
         "subscription": {
           "type": "object",
           "additionalProperties": false,
-          "description": "Contract-level terms and current state for a recurring trade subscription.",
+          "description": "Contract-level terms and current state for a recurring trade subscription. Individual billing obligations and payment events remain in Consideration, Payment, and Settlement.\n",
           "properties": {
             "billingCycle": {
               "type": "string",
@@ -102,7 +244,8 @@
             },
             "trialDays": {
               "type": "integer",
-              "minimum": 0
+              "minimum": 0,
+              "description": "Number of trial days before recurring billing begins."
             },
             "status": {
               "type": "string",
@@ -110,15 +253,18 @@
                 "ACTIVE",
                 "PAUSED",
                 "CANCELLED"
-              ]
+              ],
+              "description": "Current subscription lifecycle state."
             },
             "pausedUntil": {
               "type": "string",
-              "format": "date-time"
+              "format": "date-time",
+              "description": "Time at which a paused subscription resumes automatically."
             },
             "nextBillingAt": {
               "type": "string",
-              "format": "date-time"
+              "format": "date-time",
+              "description": "Expected next billing event for the subscription."
             }
           }
         },
@@ -129,29 +275,36 @@
             },
             {
               "type": "object",
-              "description": "Inherited source enriched with channel-neutral attribution.",
+              "description": "Inherited transaction source enriched with channel-neutral content, creator, affiliate, and group-buy attribution.\n",
               "properties": {
                 "sessionId": {
-                  "type": "string"
+                  "type": "string",
+                  "description": "Source session identifier, such as a live-stream session."
                 },
                 "creatorId": {
-                  "type": "string"
+                  "type": "string",
+                  "description": "Creator or streamer participant identifier."
                 },
                 "affiliateId": {
-                  "type": "string"
+                  "type": "string",
+                  "description": "Affiliate participant identifier."
                 },
                 "platform": {
-                  "type": "string"
+                  "type": "string",
+                  "description": "Platform on which the source content was presented."
                 },
                 "contentId": {
-                  "type": "string"
+                  "type": "string",
+                  "description": "Video, post, advertisement, episode, or other source-content identifier."
                 },
                 "contentTimestampSeconds": {
                   "type": "integer",
-                  "minimum": 0
+                  "minimum": 0,
+                  "description": "Playback position at which the traded resource was presented."
                 },
                 "groupBuyId": {
-                  "type": "string"
+                  "type": "string",
+                  "description": "Group-buy session identifier."
                 }
               }
             }
@@ -164,7 +317,7 @@
             },
             {
               "type": "object",
-              "description": "Inherited gifting preferences enriched with recipient and presentation details.",
+              "description": "Inherited gifting preferences enriched with recipient and presentation details.\n",
               "properties": {
                 "recipientName": {
                   "type": "string"
@@ -174,24 +327,27 @@
                 },
                 "hideSenderInfo": {
                   "type": "boolean",
-                  "default": false
+                  "default": false,
+                  "description": "Whether sender identity is hidden from recipient-visible material."
                 },
                 "showPrice": {
                   "type": "boolean",
-                  "default": false
+                  "default": false,
+                  "description": "Whether prices appear on recipient-visible material."
                 }
               }
             }
           ]
         },
         "invoicePreferences": {
+          "x-attr-ion-layer": "ion",
           "allOf": [
             {
               "$ref": "https://schema.ion.id/release2/schema/vendored/beckn/schemas/RetailContract/2.1/attributes.yaml#/components/schemas/RetailContract/properties/invoicePreferences"
             },
             {
               "type": "object",
-              "description": "Inherited invoice preferences enriched with the requested ION invoice-document type.",
+              "description": "Inherited invoice preferences enriched with the requested ION invoice-document type. Tax identity remains in inherited taxId.\n",
               "properties": {
                 "invoiceType": {
                   "type": "string",
@@ -202,21 +358,21 @@
                     "SURAT_TAGIHAN",
                     "COMMERCIAL_INVOICE"
                   ],
+                  "description": "Requested invoice-document type. TAX_INVOICE and EINVOICE are used for Indonesian tax invoicing; SURAT_TAGIHAN is a commercial billing document; COMMERCIAL_INVOICE supports cross-border trade.\n",
                   "x-ion-regulatory": "PMK 168/PMK.010/2023 tentang Faktur Pajak"
                 }
               }
             }
-          ],
-          "x-attr-ion-layer": "ion"
+          ]
         },
         "buyerBusinessRegistration": {
+          "x-attr-ion-layer": "ion",
           "allOf": [
             {
-              "$ref": "https://schema.ion.id/release2/schema/common/BusinessRegistration/v1/schema.json"
+              "$ref": "https://schema.ion.id/release2/schema/common/BusinessRegistration/v1/attributes.yaml#/components/schemas/IONBusinessRegistration"
             }
           ],
-          "description": "Verified Indonesian business registration of the buying organisation.",
-          "x-attr-ion-layer": "ion"
+          "description": "Verified Indonesian business registration of the buying organisation when business identity is required for procurement, credit, or tax invoicing.\n"
         }
       },
       "x-ion-closed-extensions": false

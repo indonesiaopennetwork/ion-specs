@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "description": "Storefront discover — BAP searches the ION catalog for Domino's Pizza providers at postal code 12190.",
+    "description": "Storefront discover — BAP searches the ION catalog for Nusantara Home Mug providers at postal code 12190.",
     "pattern": "storefront",
     "step": "discover",
     "sent_by": "BAP",
@@ -25,7 +25,7 @@
     "intent": {
       "filters": {
         "type": "jsonpath",
-        "expression": "$[?(search(@.provider.descriptor.name, \"Domino's Pizza\") && @.provider.providerAttributes.providerLocations[?(@.address.postalCode == \"12190\")])]"
+        "expression": "$[?(search(@.provider.descriptor.name, \"Nusantara Home Mug\") && @.provider.providerAttributes.providerLocations[?(@.address.postalCode == \"12190\")])]"
       }
     }
   }

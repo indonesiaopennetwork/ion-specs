@@ -48,6 +48,41 @@
         }
       ],
       "properties": {
+        "locationRoles": {
+          "type": "array",
+          "minItems": 1,
+          "description": "Optional location classification; no additional participant role.",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "locationId",
+              "role"
+            ],
+            "properties": {
+              "locationId": {
+                "type": "string",
+                "description": "Existing provider location ID."
+              },
+              "role": {
+                "type": "string",
+                "description": "Location function.",
+                "enum": [
+                  "RETAIL_STORE",
+                  "DARK_STORE",
+                  "WAREHOUSE",
+                  "DISTRIBUTION_CENTRE",
+                  "RESTAURANT",
+                  "CLOUD_KITCHEN"
+                ]
+              },
+              "customerPickupAvailable": {
+                "type": "boolean",
+                "description": "Whether customer pickup is offered at this location."
+              }
+            }
+          }
+        },
         "participantExtension": {
           "type": "object",
           "additionalProperties": true,
@@ -209,7 +244,7 @@
         "averagePreparationTime": {
           "type": "string",
           "format": "duration",
-          "description": "Provider-level average duration from confirmation until a resource is ready for pickup or delivery. A Resource-specific preparation duration takes precedence.\n",
+          "description": "OFD provider-level average duration from confirmation until a resource is ready for pickup or delivery. A Resource-specific preparation duration takes precedence.\n",
           "example": "PT25M"
         },
         "providerCategories": {

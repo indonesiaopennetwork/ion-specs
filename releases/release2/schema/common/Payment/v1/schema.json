@@ -77,6 +77,24 @@
               "amount"
             ]
           }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "AUTHORIZED"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "required": [
+              "authorization",
+              "amount"
+            ]
+          }
         }
       ],
       "title": "Payment Declaration",
@@ -133,7 +151,8 @@
             "PAID",
             "FAILED",
             "REFUNDED",
-            "PARTIALLY_REFUNDED"
+            "PARTIALLY_REFUNDED",
+            "AUTHORIZED"
           ]
         },
         "amount": {
@@ -248,6 +267,41 @@
           "description": "Bank accounts that receive this contract's settlement payout. The BAP declares its account in init with allocationFor BAP and the commission as allocatedAmount; the BPP declares its account in on_init with allocationFor BPP and the remainder as allocatedAmount, and echoes the BAP's. The BPP may add the accounts of sellers, logistics providers and other recipients it splits its share among. From on_init on, the allocations and the refund account for the whole payment: the BAP allocation, plus the allocations with allocationFor BPP, plus refund.refundAmount (0 when there is no refund) equals amount. Reconciliation passes the accounts to SEAM, which verifies them before any payout; there the BAP's allocatedAmount corresponds to commission and the BPP-side allocations add up to netPayable.\n",
           "items": {
             "$ref": "#/$defs/SettlementAccount"
+          }
+        },
+        "refundEvents": {
+          "type": "array",
+          "description": "Optional individual network-value refund events. Cumulative refund.refundAmount counts COMPLETED events only; never include independent BAP discounts or markup.",
+          "items": {
+            "$ref": "#/$defs/RefundEvent"
+          }
+        },
+        "authorization": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "Optional verified payment authorisation (not capture). Release on definite rejection; capture only once.",
+          "required": [
+            "reference",
+            "authorizedAt",
+            "amount"
+          ],
+          "properties": {
+            "reference": {
+              "type": "string",
+              "minLength": 1
+            },
+            "authorizedAt": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "expiresAt": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "amount": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            }
           }
         }
       },
@@ -853,6 +907,82 @@
           }
         }
       }
+    },
+    "RefundEvent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "amount",
+        "currency",
+        "reason",
+        "status"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "amount": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "currency": {
+          "type": "string",
+          "enum": [
+            "IDR"
+          ]
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "REQUESTED",
+            "INITIATED",
+            "COMPLETED",
+            "FAILED"
+          ]
+        },
+        "commitmentId": {
+          "type": "string"
+        },
+        "resourceId": {
+          "type": "string"
+        },
+        "quantity": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "paymentReference": {
+          "type": "string"
+        },
+        "executionReference": {
+          "type": "string"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "COMPLETED"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "executionReference"
+            ]
+          }
+        }
+      ]
     }
   }
 }

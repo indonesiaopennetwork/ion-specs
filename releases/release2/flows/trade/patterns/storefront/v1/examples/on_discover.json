@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "description": "Storefront on_discover — ION Discovery Service returns the matching Domino's Pizza Sudirman catalog.",
+    "description": "Storefront on_discover — ION Discovery Service returns the matching Nusantara Home Sudirman catalog.",
     "pattern": "storefront",
     "step": "on_discover",
     "sent_by": "ION Discovery Service",
@@ -31,16 +31,16 @@
   "message": {
     "catalogs": [
       {
-        "id": "CAT-DOMINOS-SUDIRMAN-001",
+        "id": "CAT-NUSANTARA-HOME-SUDIRMAN-001",
         "bppId": "sellerapp.ion.id",
         "bppUri": "https://sellerapp.ion.id/beckn",
         "descriptor": {
-          "name": "Domino's Pizza Sudirman Catalog"
+          "name": "Nusantara Home Sudirman Catalog"
         },
         "provider": {
-          "id": "PROV-DOMINOS-SUDIRMAN-001",
+          "id": "PROV-NUSANTARA-HOME-SUDIRMAN-001",
           "descriptor": {
-            "name": "Domino's Pizza Sudirman"
+            "name": "Nusantara Home Sudirman"
           },
           "providerAttributes": {
             "@context": "https://schema.ion.id/release2/schema/extension/trade/TradeProvider/v1/context.jsonld",
@@ -50,7 +50,7 @@
             },
             "providerLocations": [
               {
-                "id": "FC-DOMINOS-SUDIRMAN-001",
+                "id": "FC-NUSANTARA-HOME-SUDIRMAN-001",
                 "geo": {
                   "type": "Point",
                   "coordinates": [
@@ -84,11 +84,11 @@
               }
             ],
             "providerCategories": [
-              "TRC-food-bev"
+              "TRC-home-garden"
             ],
             "serviceabilityByCategory": [
               {
-                "categoryId": "TRC-food-bev",
+                "categoryId": "TRC-home-garden",
                 "administrativeArea": {
                   "addressCountry": "ID",
                   "provinsiCode": "BPS-31",
@@ -104,7 +104,7 @@
             },
             "invoicing": {
               "model": "CENTRAL",
-              "entityId": "PROV-DOMINOS-SUDIRMAN-001"
+              "entityId": "PROV-NUSANTARA-HOME-SUDIRMAN-001"
             },
             "verification": {
               "status": "APPROVED",
@@ -125,22 +125,22 @@
         },
         "resources": [
           {
-            "id": "PIZZA-PEPPERONI-LARGE",
+            "id": "MUG-CERAMIC-300ML",
             "descriptor": {
-              "name": "Pepperoni Pizza Large",
-              "shortDesc": "Large pepperoni pizza with mozzarella and tomato sauce.",
-              "longDesc": "A large hand-tossed pizza topped with pepperoni, mozzarella cheese, and tomato sauce.",
+              "name": "Ceramic Mug 300 ml",
+              "shortDesc": "Boxed 300 ml ceramic mug.",
+              "longDesc": "A ceramic mug for daily use.",
               "mediaFile": [
                 {
                   "mimeType": "image/jpeg",
-                  "uri": "https://cdn.dominos-sudirman.id/pizza-pepperoni-large.jpg"
+                  "uri": "https://cdn.example.invalid/ceramic-mug-300ml.jpg"
                 }
               ]
             },
             "resourceAttributes": {
               "@context": "https://schema.ion.id/release2/schema/extension/trade/TradeResource/v1/context.jsonld",
               "@type": "ion:IONTradeResource",
-              "crc": "TRC-food-bev",
+              "crc": "TRC-home-kitchen",
               "ageRestricted": false,
               "availability": {
                 "status": "IN_STOCK",
@@ -148,9 +148,9 @@
                 "backorderAllowed": false
               },
               "identity": {
-                "brand": "Domino's",
+                "brand": "Nusantara Home",
                 "originCountry": "IDN",
-                "sku": "PIZZA-PEPPERONI-LARGE"
+                "sku": "MUG-CERAMIC-300ML"
               },
               "packagedGoodsDeclaration": {
                 "netQuantity": {
@@ -159,19 +159,20 @@
                 },
                 "manufacturerOrPacker": {
                   "type": "MANUFACTURER",
-                  "name": "Domino's Pizza Sudirman",
+                  "name": "Nusantara Home Sudirman",
                   "address": "Jl. Jend. Sudirman, Jakarta Selatan"
                 },
-                "commonOrGenericName": "Pepperoni pizza"
-              }
+                "commonOrGenericName": "Ceramic mug"
+              },
+              "resourceStructure": "PLAIN"
             }
           }
         ],
         "offers": [
           {
-            "id": "OFFER-PIZZA-001",
+            "id": "OFFER-MUG-001",
             "resourceIds": [
-              "PIZZA-PEPPERONI-LARGE"
+              "MUG-CERAMIC-300ML"
             ],
             "offerAttributes": {
               "@context": "https://schema.ion.id/release2/schema/extension/trade/TradeOffer/v1/context.jsonld",
@@ -223,62 +224,8 @@
               },
               "contactDetailsConsumerCare": {
                 "name": "Customer Service",
-                "email": "cs@dominos-sudirman.id",
+                "email": "cs@example.invalid",
                 "phone": "+6221-5555-1234"
-              },
-              "customization": {
-                "groups": [
-                  {
-                    "code": "CG-CRUST",
-                    "name": "Pizza Crust",
-                    "selection": "SINGLE_REQUIRED",
-                    "options": [
-                      {
-                        "code": "OPT-THIN",
-                        "name": "Thin Crust",
-                        "priceDelta": {
-                          "type": "FIXED",
-                          "value": 0
-                        },
-                        "available": true
-                      },
-                      {
-                        "code": "OPT-PAN",
-                        "name": "Pan Crust",
-                        "priceDelta": {
-                          "type": "FIXED",
-                          "value": 5000
-                        },
-                        "available": true
-                      }
-                    ]
-                  },
-                  {
-                    "code": "CG-SAUCE",
-                    "name": "Sauce",
-                    "selection": "SINGLE_REQUIRED",
-                    "options": [
-                      {
-                        "code": "OPT-TOMATO",
-                        "name": "Tomato Sauce",
-                        "priceDelta": {
-                          "type": "FIXED",
-                          "value": 0
-                        },
-                        "available": true
-                      },
-                      {
-                        "code": "OPT-BBQ",
-                        "name": "BBQ Sauce",
-                        "priceDelta": {
-                          "type": "FIXED",
-                          "value": 3000
-                        },
-                        "available": true
-                      }
-                    ]
-                  }
-                ]
               },
               "displayLanguage": [
                 "id"
@@ -286,7 +233,7 @@
             },
             "considerations": [
               {
-                "id": "CONSID-OFFER-PIZZA-001",
+                "id": "CONSID-OFFER-MUG-001",
                 "considerationAttributes": {
                   "@context": "https://schema.ion.id/release2/schema/extension/trade/TradeConsideration/v1/context.jsonld",
                   "@type": "ion:IONTradeConsideration",

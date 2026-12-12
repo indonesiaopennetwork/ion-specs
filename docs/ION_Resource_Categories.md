@@ -26,7 +26,8 @@
 |---|---|---|---|---|
 | Fashion & Accessories | `TRC-fashion` | Apparel & Accessories | ACTIVE | Clothing, footwear, bags, jewellery, watches, eyewear, and all wearable accessories. Includes menswear, womenswear, childrenswear, traditional dress (batik, kebaya), sportswear, and fashion accessories. |
 | Electronics & Gadgets | `TRC-electronics` | Electronics · Cameras & Optics | ACTIVE | Consumer electronics, mobile phones, laptops, tablets, cameras, audio equipment, gaming devices, wearables, smart home devices, and electronic accessories. Cameras & Optics sit as a sub-category here — not a separate top-level — reflecting how Indonesian sellers actually classify on Tokopedia and Shopee. |
-| Food, Beverages & Tobacco | `TRC-food-bev` | Food, Beverages & Tobacco | ACTIVE | Packaged food, beverages (non-alcoholic and alcoholic), snacks, condiments, coffee, tea, cooking ingredients, tobacco products. Fresh produce is included but carries additional freshness attributes. Tobacco and alcohol require specific regulatory declarations. **Does not cover restaurant meals or food delivery — those are Hospitality (`HSC-restaurant-ordering`).** |
+| Food, Beverages & Tobacco | `TRC-food-bev` | Food, Beverages & Tobacco | ACTIVE | Packaged food, beverages (non-alcoholic and alcoholic), snacks, condiments, coffee, tea, cooking ingredients, tobacco products. Fresh produce is included but carries additional freshness attributes. Tobacco and alcohol require specific regulatory declarations. **Does not cover prepared restaurant meals — those use Trade (`TRC-restaurant-ordering`) in R2.** |
+| Prepared Restaurant Food | `TRC-restaurant-ordering` | Prepared food ordering | R2 | Prepared meals for delivery or self pickup, including cloud kitchens. |
 | Health & Beauty | `TRC-health-beauty` | Health & Beauty | ACTIVE | Skincare, haircare, cosmetics, personal care, OTC vitamins and supplements, consumer-grade medical devices, wellness products, hygiene items. Prescription medicines sit under Pharmacy & Health Retail (TRD-04) and carry stricter attribute requirements. |
 | Home & Garden | `TRC-home-garden` | Home & Garden | ACTIVE | Household appliances, kitchen equipment, home décor, lighting, garden tools and supplies, cleaning products, storage and organisation, bedding and bath. |
 | Furniture | `TRC-furniture` | Furniture | ACTIVE | Indoor and outdoor furniture — sofas, beds, tables, chairs, wardrobes, shelving — flat-pack and assembled. Kept separate from Home & Garden because of different logistics (oversized/freight), different attributes (dimensions, material, assembly required), and different regulatory treatment (SNI for certain items). |
@@ -56,7 +57,7 @@ GPC has no meaningful L0 for Hospitality. ION defines independently.
 |---|---|---|---|---|
 | Accommodation | `HSC-accommodation` | — | ACTIVE | Hotel rooms, villas, homestays, guesthouses, serviced apartments, glamping. Resource is a bookable unit with check-in/check-out datetime. |
 | Restaurant & Dining | `HSC-restaurant` | — | ACTIVE | Table reservations at restaurants and dining venues. Resource is a time-slot at a specific table or area. |
-| Restaurant & Food Ordering | `HSC-restaurant-ordering` | — | ACTIVE | Restaurant meals and beverages ordered for delivery or self-pickup — GoFood, GrabFood, Tokopedia Food, and any ION-connected food delivery platform. Resource is a prepared food item made after order placement. Covers online food ordering end-to-end. **Not for packaged food products — those are Trade (`TRC-food-bev`).** |
+| Restaurant & Food Ordering (legacy classification; migrate to Trade) | `HSC-restaurant-ordering` | — | LEGACY FOR R2 | Restaurant meals and beverages ordered for delivery or self-pickup — GoFood, GrabFood, Tokopedia Food, and any ION-connected food delivery platform. Resource is a prepared food item made after order placement. Covers online food ordering end-to-end. **Not for packaged food products — those are Trade (`TRC-food-bev`).** |
 | Events & Experiences | `HSC-events` | — | ACTIVE | Tours, activities, attractions, entertainment, wellness experiences, MICE bookings. Resource is a participation slot with defined start time and participant count. |
 | Recreation & Wellness | `HSC-wellness` | — | ACTIVE | Gym, spa, salon, fitness classes, pool access, wellness services. Resource is a time-bounded slot or session. |
 
@@ -150,3 +151,8 @@ GPC vocabulary inspired the naming where applicable. ION governance controls the
 
 *Working draft — for ION Council and SWG review.*
 *Total: 19 Trade + 5 Hospitality + 5 Logistics + 4 Mobility + 5 Finance + 8 Services = 46 Resource Categories across 6 sectors.*
+
+
+### R2 prepared food classification
+
+`TRC-restaurant-ordering` identifies prepared food orders under Trade. `HSC-restaurant-ordering` is legacy guidance and must not be used for new R2 OFD orders. Table reservations remain Hospitality. CRC is broad classification, not product taxonomy; registry enforcement is not introduced by this draft.
