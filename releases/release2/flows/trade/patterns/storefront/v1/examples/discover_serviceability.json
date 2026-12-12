@@ -25,7 +25,7 @@
     "intent": {
       "filters": {
         "type": "jsonpath",
-        "expression": "$[?(@.provider.providerAttributes.serviceabilityByCategory[?(@.categoryId == \"TRC-food-bev\" && @.administrativeArea.postalCodes[?(@ == \"12190\")])])]"
+        "expression": "$[?(@.provider.providerAttributes.serviceabilityByCategory[?(@.categoryId == \"TRC-home-garden\" && @.administrativeArea.postalCodes[?(@ == \"12190\")])])]"
       }
     }
   }
