@@ -2,6 +2,7 @@
   "@context": "https://schema.ion.id/release2/schema/extension/trade/TradePerformance/v1/context.jsonld",
   "@type": "ion:IONTradePerformance",
   "performanceMode": "DELIVERY",
+  "serviceLevel": "EXPRESS",
   "supportedPerformanceModes": ["DELIVERY"],
   "sla": {
     "min": "PT30M",
@@ -23,10 +24,6 @@
   "trackingUrl": "https://gojek.com/track/2026-001234567",
   "estimatedDeliveryTime": "2026-04-19T12:45:00+07:00",
   "deliveryOtp": "482930",
-  "promisedWindow": {
-    "startAt": "2026-04-19T12:30:00+07:00",
-    "endAt": "2026-04-19T13:00:00+07:00"
-  },
   "stops": [
     {
       "id": "STOP-DELIVERY-001",
@@ -43,7 +40,5 @@
         "phone": "+6281234567890"
       }
     }
-  ],
-  "fulfillmentType": "INSTANT",
-  "shippingProviderType": "THIRD_PARTY_ON_NETWORK"
+  ]
 }

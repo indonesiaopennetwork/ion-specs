@@ -6,6 +6,7 @@
     "sent_by": "BPP",
     "received_by": "ION Catalog Service",
     "schemaPacks": [
+      "schema/common/AdministrativeArea/v1",
       "schema/common/BusinessRegistration/v1",
       "schema/common/IdentifiableLocation/v1",
       "schema/extension/trade/TradeProvider/v1",
@@ -82,7 +83,20 @@
               }
             ],
             "providerCategories": [
-              "RESTAURANT"
+              "TRC-food-bev"
+            ],
+            "serviceabilityByCategory": [
+              {
+                "categoryId": "TRC-food-bev",
+                "administrativeArea": {
+                  "addressCountry": "ID",
+                  "provinsiCode": "BPS-31",
+                  "kabupatenCode": "3171",
+                  "postalCodes": [
+                    "12190"
+                  ]
+                }
+              }
             ],
             "businessRegistration": {
               "nib": "1234567890123"
@@ -125,7 +139,7 @@
             "resourceAttributes": {
               "@context": "https://schema.ion.id/release2/schema/extension/trade/TradeResource/v1/context.jsonld",
               "@type": "ion:IONTradeResource",
-              "crc": "TRC-food-beverage",
+              "crc": "TRC-food-bev",
               "resourceStructure": "COMPOSED",
               "resourceTangibility": "PHYSICAL",
               "ageRestricted": false,

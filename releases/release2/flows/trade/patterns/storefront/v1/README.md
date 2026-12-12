@@ -134,5 +134,47 @@ Storefront payload carries its relevant localized descriptors and regulatory
 properties through Beckn descriptors and TradeResource rather than separate
 attribute blocks.
 
+## Focused examples
+
+The coupon scenario is intentionally limited to the messages needed to explain
+the concept:
+
+- [`catalog_publish_coupon.json`](examples/catalog_publish_coupon.json) publishes
+  coupon code `HEMAT20` as a `VOUCHER` offer with its eligibility and discount
+  mechanics.
+- [`on_select_coupon.json`](examples/on_select_coupon.json) shows the coupon
+  applied to a qualifying order through a `DISCOUNT` breakup line and
+  `appliedVouchers` attribution.
+
+The bundle scenario is likewise limited to two messages:
+
+- [`catalog_publish_bundle.json`](examples/catalog_publish_bundle.json)
+  publishes a `BUNDLE` offer whose `resourceIds` match its component resources
+  and whose inherited `price` is the total bundle price.
+- [`on_select_bundle.json`](examples/on_select_bundle.json) retains both bundle
+  components and their quantities in the commitment while quoting one bundle
+  price for the order.
+
+The self-pickup scenario uses only the steps where pickup capabilities are
+advertised, selected, or confirmed:
+
+- [`on_select_self_pickup.json`](examples/on_select_self_pickup.json) confirms
+  the supported modes, available pickup location and preparation SLA; it does
+  not select a mode, and its quote has no `DELIVERY_CHARGE` breakup line.
+- [`init_self_pickup.json`](examples/init_self_pickup.json) shows the BAP choosing
+  `SELF_PICKUP` and the provider location through `fulfillingLocationId`, without
+  sending delivery-route stops.
+- [`on_confirm_self_pickup.json`](examples/on_confirm_self_pickup.json) issues
+  the `selfPickupCode` presented at the pickup counter and intentionally carries
+  neither `deliveryOtp` nor delivery-route stops.
+
+The delivery-speed scenario needs only the quote that advertises the choices:
+
+- [`on_select_delivery_speed.json`](examples/on_select_delivery_speed.json)
+  returns `STANDARD` and `EXPRESS` performances offering DELIVERY for the same
+  commitment and quoted price. Their unique Performance ids, service levels,
+  and SLAs identify mutually exclusive options; the BAP returns the chosen
+  Performance id with `performanceMode: DELIVERY` in `init`.
+
 Use [`pattern.yaml`](pattern.yaml) as the per-step requirements reference. The
 `examples/` directory contains the Release 2 example messages.

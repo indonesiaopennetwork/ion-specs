@@ -1,0 +1,95 @@
+{
+  "_meta": {
+    "description": "Storefront on_select — seller quotes the selected shampoo-and-conditioner bundle as one IDR 150,000 offer while retaining both component resources in the commitment.",
+    "pattern": "storefront",
+    "step": "on_select",
+    "sent_by": "BPP",
+    "received_by": "BAP",
+    "becknAction": "OnSelectAction",
+    "schemaPacks": [
+      "schema/extension/trade/TradeConsideration/v1"
+    ]
+  },
+  "context": {
+    "action": "on_select",
+    "version": "2.0.0",
+    "bapId": "buyerapp.ion.id",
+    "bapUri": "https://buyerapp.ion.id/beckn",
+    "bppId": "sellerapp.ion.id",
+    "bppUri": "https://sellerapp.ion.id/beckn",
+    "networkId": "ion.id",
+    "transactionId": "92461767-3ac7-4479-88c3-164958eb6788",
+    "messageId": "msg-on-select-bundle-001",
+    "timestamp": "2026-12-10T12:05:00.000+07:00",
+    "ttl": "PT30S"
+  },
+  "message": {
+    "contract": {
+      "status": {
+        "code": "DRAFT"
+      },
+      "commitments": [
+        {
+          "id": "LINE-HAIR-CARE-BUNDLE-001",
+          "status": {
+            "descriptor": {
+              "code": "DRAFT"
+            }
+          },
+          "resources": [
+            {
+              "resource": {
+                "id": "RESOURCE-SHAMPOO-500ML"
+              },
+              "quantity": {
+                "unitQuantity": 1,
+                "unitCode": "EA"
+              }
+            },
+            {
+              "resource": {
+                "id": "RESOURCE-CONDITIONER-500ML"
+              },
+              "quantity": {
+                "unitQuantity": 1,
+                "unitCode": "EA"
+              }
+            }
+          ],
+          "offer": {
+            "id": "OFFER-HAIR-CARE-BUNDLE",
+            "resourceIds": [
+              "RESOURCE-SHAMPOO-500ML",
+              "RESOURCE-CONDITIONER-500ML"
+            ],
+            "provider": {
+              "id": "PROVIDER-PERSONAL-CARE"
+            }
+          }
+        }
+      ],
+      "consideration": [
+        {
+          "id": "CONSIDERATION-HAIR-CARE-BUNDLE-001",
+          "status": {
+            "code": "QUOTED"
+          },
+          "considerationAttributes": {
+            "@context": "https://schema.ion.id/release2/schema/extension/trade/TradeConsideration/v1/context.jsonld",
+            "@type": "ion:IONTradeConsideration",
+            "currency": "IDR",
+            "totalAmount": 150000,
+            "breakup": [
+              {
+                "type": "BASE_PRICE",
+                "title": "Shampoo and Conditioner Bundle",
+                "commitmentId": "LINE-HAIR-CARE-BUNDLE-001",
+                "amount": 150000
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

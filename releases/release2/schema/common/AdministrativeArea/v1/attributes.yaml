@@ -1,0 +1,58 @@
+openapi: 3.1.1
+info:
+  title: ION Administrative Area (v1)
+  description: >
+    Reusable Indonesian administrative and postal area for catalogue
+    serviceability, discovery, taxation, and other rules that apply to an area
+    rather than to a household or delivery endpoint.
+  version: 1.0.0
+  license:
+    name: Apache-2.0
+    url: https://www.apache.org/licenses/LICENSE-2.0
+  contact:
+    name: ION Network
+    url: https://schema.ion.id
+
+components:
+  schemas:
+    AdministrativeArea:
+      type: object
+      title: AdministrativeArea
+      description: >
+        An Indonesian administrative or postal area expressed with canonical
+        country, BPS, and postal identifiers. It intentionally excludes street,
+        building, RT/RW, receiver, and delivery-instruction fields because it
+        describes a service area rather than a particular address. Fields in
+        one object are cumulative constraints; a destination must match every
+        field that is present. Values inside postalCodes are alternatives.
+      additionalProperties: false
+      required: [addressCountry]
+      x-jsonld:
+        '@context': https://schema.ion.id/release2/schema/common/AdministrativeArea/v1/context.jsonld
+        '@type': ion:AdministrativeArea
+      x-beckn-attaches-to: (reusable shape — embedded by ION attribute packs that require administrative-area matching)
+      properties:
+        addressCountry:
+          type: string
+          const: ID
+          description: ISO 3166-1 alpha-2 country code. AdministrativeArea v1 is limited to Indonesia.
+          example: ID
+        provinsiCode:
+          $ref: https://schema.ion.id/release2/schema/common/Address/v1/attributes.yaml#/components/schemas/IONAddress/properties/provinsiCode
+          description: Canonical BPS province code, including the BPS- prefix.
+        kabupatenCode:
+          $ref: https://schema.ion.id/release2/schema/common/Address/v1/attributes.yaml#/components/schemas/IONAddress/properties/kabupatenCode
+          description: Canonical four-digit BPS kabupaten or kota code.
+        postalCodes:
+          type: array
+          minItems: 1
+          uniqueItems: true
+          description: >
+            Indonesian five-digit postal codes included in the area. A
+            destination matches this property when its postal code equals any
+            member. Other properties on the same object must also match.
+          items:
+            $ref: https://schema.ion.id/release2/schema/common/Address/v1/attributes.yaml#/components/schemas/IONAddress/properties/postalCode
+          example:
+            - '12180'
+            - '12190'

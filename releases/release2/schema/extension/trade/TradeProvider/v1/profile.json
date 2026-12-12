@@ -20,6 +20,15 @@
       },
       {
         "path": "$.operationalStatus.status"
+      },
+      {
+        "path": "$.serviceabilityByCategory[*].administrativeArea.provinsiCode"
+      },
+      {
+        "path": "$.serviceabilityByCategory[*].administrativeArea.kabupatenCode"
+      },
+      {
+        "path": "$.serviceabilityByCategory[*].administrativeArea.postalCodes[*]"
       }
     ],
     "filterable": [
@@ -28,6 +37,15 @@
       },
       {
         "path": "$.operationalStatus.status"
+      },
+      {
+        "path": "$.serviceabilityByCategory[*].administrativeArea.provinsiCode"
+      },
+      {
+        "path": "$.serviceabilityByCategory[*].administrativeArea.kabupatenCode"
+      },
+      {
+        "path": "$.serviceabilityByCategory[*].administrativeArea.postalCodes[*]"
       }
     ],
     "sortable": []

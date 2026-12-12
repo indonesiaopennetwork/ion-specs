@@ -11,12 +11,9 @@ See `attributes.yaml` for complete field definitions.
 
 ## Participant extension
 
-`participantExtension` is one optional nested Beckn `Attributes` object for
-Network Participant-defined provider data. It has its own required `@context`
-and `@type`; its remaining properties are governed by that NP context rather
-than the ION Trade Provider vocabulary. ONIX does not validate those remaining
-properties unless validation for the declared NP context and type is configured
-explicitly.
+`participantExtension` is one optional opaque key-value object for Network
+Participant-defined provider data. Keys are strings, values may be any JSON
+value, and the ION schema does not constrain or interpret the entries.
 
 ## Implementation guidance
 
@@ -35,6 +32,16 @@ from Trade flow material included in the release.
   locations while retaining the Beckn `Location` geo and address shape. These
   identifiers are the reference targets for performance
   `fulfillingLocationId` values and location-scoped provider rules.
+- `serviceabilityByCategory[]` accepts the existing `geo` representation, the
+  common `AdministrativeArea/v1` representation, or both. Existing geo-only
+  payloads remain valid. An omitted `locationId` makes the rule provider-wide;
+  the fulfilling location is selected during contracting. When both area forms
+  are present, the destination must match both.
+- `providerCategories[]` and `serviceabilityByCategory[].categoryId` use the
+  same open `TRC-*` identifier space as `TradeResource.crc`. The suggested
+  values are informative because Release 2 does not yet publish a normative CRC
+  registry. Legacy provider-category slugs remain schema-valid strings but are
+  noncanonical for new Release 2 catalogues.
 - `businessRegistration` composes `IONBusinessRegistration`; the actual `nib`
   replaces the former registration boolean.
 - `trustMarks[]` contains signed or verifiable Beckn Documents instead of a

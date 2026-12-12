@@ -4,8 +4,7 @@ All schema contracts and their vendored schema dependencies are contained below
 this directory:
 
 - `common/` contains the Trade-required common packs, the reusable
-  `IdentifiableLocation`, the common `IONParticipant`, the nested
-  `ParticipantExtension` boundary, the Settlement pack
+  `IdentifiableLocation`, the common `IONParticipant`, the Settlement pack
   (`IONSettlementReconciliation`) used by reconciliation, and the Grievance
   pack (`IONGrievance`) used by `/support` and `/on_support`.
 - `extension/trade/` contains the ten Release 2 Trade packs, including

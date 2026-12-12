@@ -1,0 +1,98 @@
+{
+  "_meta": {
+    "description": "Storefront on_select — seller applies coupon HEMAT20 to a qualifying IDR 100,000 order and quotes the IDR 20,000 discount.",
+    "pattern": "storefront",
+    "step": "on_select",
+    "sent_by": "BPP",
+    "received_by": "BAP",
+    "becknAction": "OnSelectAction",
+    "schemaPacks": [
+      "schema/extension/trade/TradeConsideration/v1"
+    ]
+  },
+  "context": {
+    "action": "on_select",
+    "version": "2.0.0",
+    "bapId": "buyerapp.ion.id",
+    "bapUri": "https://buyerapp.ion.id/beckn",
+    "bppId": "sellerapp.ion.id",
+    "bppUri": "https://sellerapp.ion.id/beckn",
+    "networkId": "ion.id",
+    "transactionId": "f4a80f21-5954-4830-bb45-a16ff0b89aa5",
+    "messageId": "msg-on-select-coupon-001",
+    "timestamp": "2026-12-10T11:05:00.000+07:00",
+    "ttl": "PT30S"
+  },
+  "message": {
+    "contract": {
+      "status": {
+        "code": "DRAFT"
+      },
+      "commitments": [
+        {
+          "id": "LINE-BEDDING-001",
+          "status": {
+            "descriptor": {
+              "code": "DRAFT"
+            }
+          },
+          "resources": [
+            {
+              "resource": {
+                "id": "RESOURCE-BEDDING-SET"
+              },
+              "quantity": {
+                "unitQuantity": 1,
+                "unitCode": "EA"
+              }
+            }
+          ],
+          "offer": {
+            "id": "OFFER-BEDDING-HEMAT20",
+            "resourceIds": [
+              "RESOURCE-BEDDING-SET"
+            ],
+            "provider": {
+              "id": "PROVIDER-HOME-ESSENTIALS"
+            }
+          }
+        }
+      ],
+      "consideration": [
+        {
+          "id": "CONSIDERATION-BEDDING-001",
+          "status": {
+            "code": "QUOTED"
+          },
+          "considerationAttributes": {
+            "@context": "https://schema.ion.id/release2/schema/extension/trade/TradeConsideration/v1/context.jsonld",
+            "@type": "ion:IONTradeConsideration",
+            "currency": "IDR",
+            "totalAmount": 80000,
+            "breakup": [
+              {
+                "type": "BASE_PRICE",
+                "title": "Cotton Bedding Set",
+                "commitmentId": "LINE-BEDDING-001",
+                "resourceId": "RESOURCE-BEDDING-SET",
+                "amount": 100000
+              },
+              {
+                "type": "DISCOUNT",
+                "title": "Coupon HEMAT20",
+                "amount": -20000
+              }
+            ],
+            "appliedVouchers": [
+              {
+                "code": "HEMAT20",
+                "discountAmount": 20000,
+                "type": "SELLER_VOUCHER"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

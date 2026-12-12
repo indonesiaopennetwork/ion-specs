@@ -1,8 +1,8 @@
 # trade/performance/v1
 
-Fulfilment execution attributes — selected origin, mode, shipment identifier,
-assigned agent, return QC details, SLA breaches, verification outcome, and
-package facts.
+Fulfilment execution attributes — selected origin, mode, service level,
+shipment identifier, assigned agent, return QC details, SLA breaches,
+verification outcome, and package facts.
 
 ## Attaches to
 `beckn:Performance.performanceAttributes`
@@ -19,6 +19,20 @@ package facts.
 `fulfillingLocationId` identifies the Provider operating location selected for
 this Performance. It is performance-level because one Contract may be fulfilled
 through multiple execution units and locations.
+
+## Service levels
+
+`serviceLevel` identifies the delivery-speed or scheduling class of a
+Performance. It uses the same enum as LogisticsOffer's ServiceDefinition:
+`ECONOMY`, `STANDARD`, `EXPRESS`, `SAME_DAY`, `NEXT_DAY`, and `SCHEDULED`.
+
+When `on_select` returns multiple performances offering DELIVERY with the same
+`commitmentIds`, they are mutually exclusive fulfilment options. Each option has
+a unique Performance `id`, a `serviceLevel`, and its applicable `sla`; its
+`supportedPerformanceModes` identifies DELIVERY without prematurely selecting
+the mode. The BAP selects an option in `init` by returning that Performance `id`
+with `performanceMode: DELIVERY`. From `init` onward, the array contains
+selected executable performances rather than the unselected alternatives.
 
 ## State machine reference
 States are defined in `releases/release2/schema/extension/trade/TradePerformanceStates/v1/states.yaml`.
@@ -76,3 +90,4 @@ error codes included in this release.
 |---|---|---|
 | v1 | 2026-06-02 | Initial release |
 | v1 | 2026-11-16 | Added the required name and phone structure for `stops[].contact` |
+| v1 | 2026-12-10 | Added aligned delivery service levels and option-selection semantics |

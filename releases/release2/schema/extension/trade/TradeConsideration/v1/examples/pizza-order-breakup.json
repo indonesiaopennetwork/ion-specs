@@ -1,8 +1,8 @@
 {
   "@context": "https://schema.ion.id/release2/schema/extension/trade/TradeConsideration/v1/context.jsonld",
   "@type": "ion:IONTradeConsideration",
-  "_comment": "Example: Full price breakup for a pizza order",
-  "totalAmount": 168180,
+  "_comment": "Example: Full price breakup for a pizza order, including a packaging material fee",
+  "totalAmount": 173180,
   "currency": "IDR",
   "breakup": [
     {
@@ -19,6 +19,11 @@
       "type": "DELIVERY_CHARGE",
       "title": "Biaya Pengiriman",
       "amount": 15000
+    },
+    {
+      "type": "PACKING_CHARGE",
+      "title": "Biaya Kemasan",
+      "amount": 5000
     },
     {
       "type": "DISCOUNT",

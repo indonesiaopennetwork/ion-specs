@@ -7,6 +7,50 @@ require "tmpdir"
 require_relative "../sync_schema_pack_jsonld"
 
 class SyncSchemaPackJsonldTest < Minitest::Test
+  def test_ignores_jsonld_keywords_declared_as_schema_properties
+    Dir.mktmpdir do |directory|
+      File.write(
+        File.join(directory, "attributes.yaml"),
+        <<~YAML
+          components:
+            schemas:
+              ParticipantExtension:
+                type: object
+                properties:
+                  '@context':
+                    type: string
+                  '@type':
+                    type: string
+        YAML
+      )
+      File.write(
+        File.join(directory, "context.jsonld"),
+        JSON.pretty_generate(
+          "@context" => {
+            "ion" => "https://schema.ion.id/example#",
+            "ParticipantExtension" => "ion:ParticipantExtension"
+          }
+        )
+      )
+      File.write(
+        File.join(directory, "vocab.jsonld"),
+        JSON.pretty_generate(
+          "@graph" => [
+            { "@id" => "ion:ParticipantExtension", "@type" => "rdfs:Class" }
+          ]
+        )
+      )
+
+      outputs = IonSchemaPackJSONLD.synchronize(directory).to_h
+      context = JSON.parse(outputs.fetch(File.join(directory, "context.jsonld"))).fetch("@context")
+      graph = JSON.parse(outputs.fetch(File.join(directory, "vocab.jsonld"))).fetch("@graph")
+
+      refute context.key?("@context")
+      refute context.key?("@type")
+      refute graph.any? { |node| ["ion:@context", "ion:@type"].include?(node["@id"]) }
+    end
+  end
+
   def test_preserves_external_property_iri_without_adding_ion_duplicate
     Dir.mktmpdir do |directory|
       File.write(

@@ -93,7 +93,7 @@ phases:
             and optionally one negative DISCOUNT, all in price.currency, whose
             values sum exactly to price.value
         schemaPacks:
-          common: [BusinessRegistration/v1, Address/v1]
+          common: [AdministrativeArea/v1, BusinessRegistration/v1, Address/v1]
           trade: [TradeProvider/v1, TradeResource/v1, TradeOffer/v1, TradeConsideration/v1]
 
       - step: on_discover
@@ -110,7 +110,7 @@ phases:
         from: BAP
         to: BPP
         direction: request
-        description: BAP sends selected items with quantities and performance preference.
+        description: BAP sends selected items with quantities.
         requiredFields:
           - context.transactionId
           - context.messageId
@@ -128,7 +128,6 @@ phases:
           - message.contract.commitments[].resources[].quantity.unitQuantity
           - message.contract.commitments[].resources[].quantity.unitCode
           - message.contract.commitments[].offer.id
-          - message.contract.performance[].performanceAttributes.performanceMode
         conditionalFields:
           - field: message.contract.commitments[].commitmentAttributes.selectedCustomizations
             condition: required for COMPOSED and WITH_EXTRAS resources
@@ -137,13 +136,16 @@ phases:
         from: BPP
         to: BAP
         direction: callback
-        description: BPP validates availability, computes quote, returns supported modes and SLA.
+        description: >-
+          BPP validates availability, computes the quote, and returns supported
+          modes and SLA. Multiple performances offering DELIVERY with the same
+          commitmentIds are mutually exclusive delivery-speed options; each has
+          a unique id, serviceLevel, and SLA for selection by id in init.
         requiredFields:
           - message.contract.commitments[].offer.provider.id
           - message.contract.commitments[].id
           - message.contract.consideration[].considerationAttributes.breakup[]
           - message.contract.consideration[].considerationAttributes.totalAmount
-          - message.contract.performance[].performanceAttributes.performanceMode
           - message.contract.performance[].performanceAttributes.supportedPerformanceModes
           - message.contract.performance[].performanceAttributes.sla
         conditionalFields:
@@ -153,6 +155,8 @@ phases:
             condition: if the offers carry a buyer finder fee (the order's total over the offers ordered)
           - field: message.contract.performance[].performanceAttributes.handling[]
             condition: required for cold-chain or fragile items
+          - field: message.contract.performance[].performanceAttributes.serviceLevel
+            condition: required when multiple performances offering DELIVERY are returned as selectable delivery-speed options
         schemaPacks:
           trade: [TradeConsideration/v1, TradePerformance/v1]
           common: [Tax/v1]
@@ -162,7 +166,10 @@ phases:
         to: BPP
         direction: request
         description: >-
-          BAP provides delivery address, payment method, and performance mode.
+          BAP chooses one of the supported performance modes and, when quoted,
+          one of the alternative delivery-speed Performance ids; provides a
+          delivery address when that mode is DELIVERY; and selects the payment
+          method.
           The settlement carries the order's IONPayment declaration with the
           quoted amount and the buyer's selected payment method.
         requiredFields:
@@ -174,10 +181,6 @@ phases:
           - message.contract.participants[participantAttributes.role=BUYER].participantAttributes.billingAddress
           - message.contract.performance[].id
           - message.contract.performance[].performanceAttributes.performanceMode
-          - message.contract.performance[].performanceAttributes.stops[].location.address
-          - message.contract.performance[].performanceAttributes.stops[].location.geo
-          - message.contract.performance[].performanceAttributes.stops[].location.address.postalCode
-          - message.contract.performance[].performanceAttributes.stops[].location.ionAddressAttributes.provinsiCode
           - message.contract.settlements[].settlementAttributes.method
           - message.contract.settlements[].settlementAttributes.paymentRail
           - message.contract.settlements[].settlementAttributes.collectedBy
@@ -185,6 +188,18 @@ phases:
           - message.contract.settlements[].settlementAttributes.currency
           - message.contract.settlements[].settlementAttributes.amount
         conditionalFields:
+          - field: message.contract.performance[].performanceAttributes.fulfillingLocationId
+            condition: required when performanceMode=SELF_PICKUP
+          - field: message.contract.performance[].performanceAttributes.serviceLevel
+            condition: required when selecting a quoted delivery-speed option; must match the selected on_select Performance id
+          - field: message.contract.performance[].performanceAttributes.stops[].location.address
+            condition: required for the delivery destination when performanceMode=DELIVERY
+          - field: message.contract.performance[].performanceAttributes.stops[].location.geo
+            condition: required for the delivery destination when performanceMode=DELIVERY
+          - field: message.contract.performance[].performanceAttributes.stops[].location.address.postalCode
+            condition: required for the delivery destination when performanceMode=DELIVERY
+          - field: message.contract.performance[].performanceAttributes.stops[].location.ionAddressAttributes.provinsiCode
+            condition: required for the delivery destination when performanceMode=DELIVERY
           - field: message.contract.settlements[].settlementAttributes.settlementAccounts[holderRole=BAP]
             condition: if the offers carry a commission (the PJP pays it into this account)
           - field: message.contract.settlements[].settlementAttributes.settlementAccounts[holderRole=BAP].allocatedAmount

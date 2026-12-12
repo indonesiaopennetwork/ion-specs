@@ -1,0 +1,90 @@
+require "json"
+require "minitest/autorun"
+require "yaml"
+
+class AdministrativeAreaTest < Minitest::Test
+  ROOT = File.expand_path("../../..", __dir__)
+  ADMIN_ATTRIBUTES = File.join(
+    ROOT,
+    "releases/release2/schema/common/AdministrativeArea/v1/attributes.yaml"
+  )
+  PROVIDER_ATTRIBUTES = File.join(
+    ROOT,
+    "releases/release2/schema/extension/trade/TradeProvider/v1/attributes.yaml"
+  )
+  PROVIDER_EXAMPLE = File.join(
+    ROOT,
+    "releases/release2/schema/extension/trade/TradeProvider/v1/examples/merchant-provider.json"
+  )
+  STOREFRONT_EXAMPLES = File.join(
+    ROOT,
+    "releases/release2/flows/trade/patterns/storefront/v1/examples"
+  )
+
+  GEO_REF = "https://schema.ion.id/release2/schema/vendored/beckn/schemas/GeoJSONGeometry/2.0/attributes.yaml#/components/schemas/GeoJSONGeometry"
+  ADMIN_REF = "https://schema.ion.id/release2/schema/common/AdministrativeArea/v1/attributes.yaml#/components/schemas/AdministrativeArea"
+
+  def test_administrative_area_reuses_canonical_address_properties
+    area = YAML.safe_load(File.read(ADMIN_ATTRIBUTES)).dig(
+      "components", "schemas", "AdministrativeArea"
+    )
+
+    assert_equal ["addressCountry"], area.fetch("required")
+    assert_equal "ID", area.dig("properties", "addressCountry", "const")
+    assert_match %r{/Address/v1/attributes\.yaml#.+/provinsiCode\z},
+                 area.dig("properties", "provinsiCode", "$ref")
+    assert_match %r{/Address/v1/attributes\.yaml#.+/kabupatenCode\z},
+                 area.dig("properties", "kabupatenCode", "$ref")
+    assert_equal true, area.dig("properties", "postalCodes", "uniqueItems")
+  end
+
+  def test_serviceability_accepts_geo_or_administrative_area
+    serviceability = YAML.safe_load(File.read(PROVIDER_ATTRIBUTES)).dig(
+      "components", "schemas", "IONTradeProvider", "properties",
+      "serviceabilityByCategory", "items"
+    )
+
+    required_alternatives = serviceability.fetch("anyOf").map { |entry| entry.fetch("required") }
+    assert_includes required_alternatives, ["geo"]
+    assert_includes required_alternatives, ["administrativeArea"]
+    assert_equal GEO_REF, serviceability.dig("properties", "geo", "$ref")
+    assert_equal ADMIN_REF,
+                 serviceability.dig("properties", "administrativeArea", "allOf", 0, "$ref")
+    refute_includes serviceability.fetch("properties").fetch("locationId"), "required"
+  end
+
+  def test_provider_example_keeps_geo_only_and_adds_provider_wide_administrative_area
+    entries = JSON.parse(File.read(PROVIDER_EXAMPLE)).fetch("serviceabilityByCategory")
+    geo_entry = entries.find { |entry| entry.key?("geo") }
+    administrative_entry = entries.find { |entry| entry.key?("administrativeArea") }
+
+    refute_nil geo_entry
+    assert_equal "FC-PROVIDER-001", geo_entry.fetch("locationId")
+    refute_nil administrative_entry
+    refute administrative_entry.key?("locationId")
+    assert_equal "ID", administrative_entry.dig("administrativeArea", "addressCountry")
+  end
+
+  def test_storefront_discover_filters_crc_serviceability_by_postal_code
+    discover = JSON.parse(
+      File.read(File.join(STOREFRONT_EXAMPLES, "discover_serviceability.json"))
+    )
+    expression = discover.dig("message", "intent", "filters", "expression")
+
+    assert_equal "jsonpath", discover.dig("message", "intent", "filters", "type")
+    assert_includes expression, '@.categoryId == "TRC-food-bev"'
+    assert_includes expression, '@.administrativeArea.postalCodes'
+    assert_includes expression, '@ == "12190"'
+
+    %w[catalog_publish.json on_discover.json].each do |name|
+      catalog = JSON.parse(File.read(File.join(STOREFRONT_EXAMPLES, name)))
+                    .dig("message", "catalogs", 0)
+      serviceability = catalog.dig(
+        "provider", "providerAttributes", "serviceabilityByCategory", 0
+      )
+
+      assert_equal "TRC-food-bev", serviceability.fetch("categoryId"), name
+      assert_includes serviceability.dig("administrativeArea", "postalCodes"), "12190", name
+    end
+  end
+end

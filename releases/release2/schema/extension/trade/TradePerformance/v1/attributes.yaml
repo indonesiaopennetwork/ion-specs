@@ -1,9 +1,9 @@
 openapi: 3.1.1
 info:
   title: ION Trade Performance Extension (v1)
-  description: 'Trade sector performance and fulfilment attributes. Covers the selected execution mode, carrier
-    tracking reference, assigned agent extensions, return QC details, SLA breaches, verification outcomes, and
-    package facts. Attaches to: beckn:Performance.performanceAttributes
+  description: 'Trade sector performance and fulfilment attributes. Covers the selected execution mode and service
+    level, carrier tracking reference, assigned agent extensions, return QC details, SLA breaches, verification
+    outcomes, and package facts. Attaches to: beckn:Performance.performanceAttributes
 
     '
   version: 1.0.0
@@ -94,6 +94,23 @@ components:
             performed service; DINE_IN is consumption on premises; and CURBSIDE
             is collection at a designated vehicle pickup point.
           example: DELIVERY
+        serviceLevel:
+          type: string
+          enum:
+          - ECONOMY
+          - STANDARD
+          - EXPRESS
+          - SAME_DAY
+          - NEXT_DAY
+          - SCHEDULED
+          description: >
+            Machine-readable delivery-speed or scheduling class for this
+            Performance. Values align with LogisticsOffer ServiceDefinition's
+            serviceLevel enum. When on_select returns multiple performances
+            offering DELIVERY for the same commitments, serviceLevel and sla
+            distinguish the mutually exclusive options; the BAP selects one by
+            returning its Performance id and performanceMode DELIVERY in init.
+          example: EXPRESS
         trackingNumber:
           type: string
           description: >

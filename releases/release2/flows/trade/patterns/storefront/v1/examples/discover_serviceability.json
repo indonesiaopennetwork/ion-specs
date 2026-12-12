@@ -1,0 +1,32 @@
+{
+  "_meta": {
+    "description": "Storefront discover — BAP checks whether the food-and-beverage CRC is serviceable to postal code 12190.",
+    "pattern": "storefront",
+    "step": "discover",
+    "sent_by": "BAP",
+    "received_by": "ION Discovery Service",
+    "becknAction": "DiscoverAction",
+    "schemaPacks": []
+  },
+  "context": {
+    "action": "discover",
+    "version": "2.0.0",
+    "bapId": "buyerapp.ion.id",
+    "bapUri": "https://buyerapp.ion.id/beckn",
+    "bppId": "discovery.ion.id",
+    "bppUri": "https://discovery.ion.id/beckn",
+    "networkId": "ion.id",
+    "transactionId": "6fa45610-9be1-41fb-b160-7bdcf6b831ef",
+    "messageId": "3b7192db-c4cd-414a-8545-35c56a260f4c",
+    "timestamp": "2026-12-10T10:00:00.000+07:00",
+    "ttl": "PT30S"
+  },
+  "message": {
+    "intent": {
+      "filters": {
+        "type": "jsonpath",
+        "expression": "$[?(@.provider.providerAttributes.serviceabilityByCategory[?(@.categoryId == \"TRC-food-bev\" && @.administrativeArea.postalCodes[?(@ == \"12190\")])])]"
+      }
+    }
+  }
+}

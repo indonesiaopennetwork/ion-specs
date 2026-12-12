@@ -2,20 +2,9 @@
   "@context": "https://schema.ion.id/release2/schema/extension/trade/TradeResource/v1/context.jsonld",
   "@type": "ion:IONTradeResource",
   "_comment": "Example: Samsung Galaxy S25 — VARIANT resource (TRC-electronics)",
-  "quantity": {
-    "value": 1,
-    "unit": "piece"
-  },
   "resourceStructure": "VARIANT",
   "resourceTangibility": "PHYSICAL",
-  "logisticsServiceType": "DOMESTIC_SURFACE",
   "ageRestricted": false,
-  "countryOfOrigin": "KOR",
-  "images": [
-    "https://cdn.samsung.com/id/s25-black-front.jpg",
-    "https://cdn.samsung.com/id/s25-black-back.jpg",
-    "https://cdn.samsung.com/id/s25-black-side.jpg"
-  ],
   "variantFamilyId": "SAMSUNG-GALAXY-S25",
   "isDefaultVariant": true,
   "variantGroups": [
@@ -109,12 +98,15 @@
     "brand": "Samsung",
     "model": "Galaxy S25",
     "modelYear": 2025,
+    "originCountry": "KOR",
     "sku": "SAM-S25-8-256-BLK"
   },
-  "productCode": {
-    "type": "GTIN",
-    "value": "8806095548227"
-  },
+  "productCodes": [
+    {
+      "type": "GTIN",
+      "value": "8806095548227"
+    }
+  ],
   "physical": {
     "dimensions": {
       "unit": "CM",
@@ -130,17 +122,20 @@
       "unitCode": "GRM"
     }
   },
-  "packaged": {
+  "packagedGoodsDeclaration": {
     "netQuantity": {
-      "value": 1,
-      "unit": "PIECE"
+      "unitQuantity": 1,
+      "unitCode": "PIECE"
     },
     "manufacturerOrPacker": {
       "type": "MANUFACTURER",
       "name": "Samsung Electronics Co., Ltd.",
       "address": "129, Samsung-ro, Yeongtong-gu, Suwon-si, Gyeonggi-do, Korea"
     },
-    "monthYearOfManufacture": "12/2024",
+    "manufacturePackingImportDate": {
+      "month": 12,
+      "year": 2024
+    },
     "commonOrGenericName": "Smartphone"
   },
   "regulatory": {
@@ -210,9 +205,6 @@
     "terms": "Garansi resmi Samsung Indonesia 1 tahun untuk kerusakan komponen."
   },
   "participantExtension": {
-    "@context": "https://sellerapp.example/context/resource/v1",
-    "@type": "SellerResourceExtension",
     "warehouseBin": "A-17"
-  },
-  "itemRating": 4.8
+  }
 }

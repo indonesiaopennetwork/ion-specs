@@ -1,0 +1,95 @@
+{
+  "_meta": {
+    "description": "Storefront catalog_publish — seller publishes a hair-care bundle containing one shampoo and one conditioner for a single IDR 150,000 bundle price.",
+    "pattern": "storefront",
+    "step": "publish_catalog",
+    "sent_by": "BPP",
+    "received_by": "ION Catalog Service",
+    "schemaPacks": [
+      "schema/extension/trade/TradeOffer/v1"
+    ]
+  },
+  "context": {
+    "action": "catalog/publish",
+    "version": "2.0.0",
+    "bppId": "sellerapp.ion.id",
+    "bppUri": "https://sellerapp.ion.id/beckn",
+    "networkId": "ion.id",
+    "transactionId": "37bb289a-a4ee-4555-828f-4692de58f9c7",
+    "messageId": "msg-catalog-bundle-001",
+    "timestamp": "2026-12-10T12:00:00.000+07:00",
+    "ttl": "PT30S"
+  },
+  "message": {
+    "catalogs": [
+      {
+        "id": "CATALOG-HAIR-CARE",
+        "descriptor": {
+          "name": "Hair Care Catalog"
+        },
+        "provider": {
+          "id": "PROVIDER-PERSONAL-CARE",
+          "descriptor": {
+            "name": "Cantik Sehari-hari"
+          }
+        },
+        "resources": [
+          {
+            "id": "RESOURCE-SHAMPOO-500ML",
+            "descriptor": {
+              "name": "Moisturizing Shampoo 500 ml"
+            }
+          },
+          {
+            "id": "RESOURCE-CONDITIONER-500ML",
+            "descriptor": {
+              "name": "Moisturizing Conditioner 500 ml"
+            }
+          }
+        ],
+        "offers": [
+          {
+            "id": "OFFER-HAIR-CARE-BUNDLE",
+            "descriptor": {
+              "name": "Shampoo and Conditioner Bundle"
+            },
+            "resourceIds": [
+              "RESOURCE-SHAMPOO-500ML",
+              "RESOURCE-CONDITIONER-500ML"
+            ],
+            "offerAttributes": {
+              "@context": "https://schema.ion.id/release2/schema/extension/trade/TradeOffer/v1/context.jsonld",
+              "@type": "ion:IONTradeOffer",
+              "offerType": "BUNDLE",
+              "price": {
+                "currency": "IDR",
+                "value": 150000,
+                "components": [
+                  {
+                    "type": "UNIT",
+                    "currency": "IDR",
+                    "value": 150000
+                  }
+                ]
+              },
+              "mechanics": {
+                "bundle": {
+                  "components": [
+                    {
+                      "resourceId": "RESOURCE-SHAMPOO-500ML",
+                      "quantity": 1
+                    },
+                    {
+                      "resourceId": "RESOURCE-CONDITIONER-500ML",
+                      "quantity": 1
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
