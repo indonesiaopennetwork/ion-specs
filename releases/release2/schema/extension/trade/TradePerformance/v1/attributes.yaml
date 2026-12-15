@@ -89,9 +89,8 @@ components:
                 type: string
                 description: Resource ID within commitment.
               quantity:
-                type: number
+                $ref: https://schema.ion.id/release2/schema/vendored/beckn/schemas/Quantity/2.0/attributes.yaml#/components/schemas/Quantity
                 description: Allocated quantity in original commitment unit.
-                exclusiveMinimum: 0
         relatedPerformanceId:
           type: string
           description: Original forward performance ID for a linked return, replacement or RTO.
