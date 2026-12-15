@@ -9,9 +9,9 @@
     "trade",
     "logistics"
   ],
-  "count": 45,
+  "count": 49,
   "bySector": {
-    "trade": 15,
+    "trade": 19,
     "logistics": 30
   },
   "errors": [
@@ -341,6 +341,106 @@
       "flow_ref": "flows/trade/patterns/online-food-delivery/v1",
       "resolution": {
         "en": "Recompute the quoted item amount from the selected Offer price and every selected option's fixed or percentage priceDelta, applying the selected quantity and the network's applicable rounding rules."
+      },
+      "legacy_code": null,
+      "sector": "trade"
+    },
+    {
+      "code": "ION-A3009",
+      "protocol_code": "BIZ_FULFILLMENT_UNAVAILABLE",
+      "http_status": 409,
+      "category": "transaction",
+      "title": {
+        "id": "Gerai tutup",
+        "en": "Outlet closed"
+      },
+      "description": {
+        "en": "The selected provider or outlet is not accepting orders because its operational status, operating hours, or an applicable closure marks it as closed."
+      },
+      "affected_field": "message.contract.commitments[].offer.provider.id|message.catalogs[].provider.providerAttributes.operationalStatus.status|message.catalogs[].provider.providerAttributes.operatingHours[]|message.catalogs[].provider.providerAttributes.closures[]",
+      "affected_apis": [
+        "select",
+        "init"
+      ],
+      "schema_ref": "schema/extension/trade/TradeProvider/v1",
+      "flow_ref": "flows/trade/patterns/online-food-delivery/v1",
+      "resolution": {
+        "en": "Ask the buyer to choose an open outlet or retry after the applicable operationalStatus.until, operating window, or closure has ended."
+      },
+      "legacy_code": null,
+      "sector": "trade"
+    },
+    {
+      "code": "ION-A3010",
+      "protocol_code": "BIZ_QUANTITY_UNAVAILABLE",
+      "http_status": 409,
+      "category": "transaction",
+      "title": {
+        "id": "Item habis",
+        "en": "Item sold out"
+      },
+      "description": {
+        "en": "A selected Resource is no longer available at the fulfilling outlet or cannot satisfy the requested quantity."
+      },
+      "affected_field": "message.contract.commitments[].resources[].resource.id|message.catalogs[].resources[].resourceAttributes.availability.status|message.catalogs[].resources[].resourceAttributes.locationAvailability[].status",
+      "affected_apis": [
+        "select",
+        "init"
+      ],
+      "schema_ref": "schema/extension/trade/TradeResource/v1",
+      "flow_ref": "flows/trade/patterns/online-food-delivery/v1",
+      "resolution": {
+        "en": "Refresh the outlet menu and ask the buyer to remove the unavailable item, reduce its quantity, or explicitly accept an available substitute."
+      },
+      "legacy_code": null,
+      "sector": "trade"
+    },
+    {
+      "code": "ION-A3011",
+      "protocol_code": "BIZ_QUANTITY_UNAVAILABLE",
+      "http_status": 409,
+      "category": "transaction",
+      "title": {
+        "id": "Opsi customisasi tidak tersedia",
+        "en": "Customisation option unavailable"
+      },
+      "description": {
+        "en": "A selected customization option exists in the Offer but is currently unavailable, either generally or at the fulfilling outlet."
+      },
+      "affected_field": "message.contract.commitments[].commitmentAttributes.selectedCustomizations[].optionId|message.catalogs[].offers[].offerAttributes.customization.groups[].options[].available|message.catalogs[].offers[].offerAttributes.modifierAvailability[].available",
+      "affected_apis": [
+        "select",
+        "init"
+      ],
+      "schema_ref": "schema/extension/trade/TradeOffer/v1",
+      "flow_ref": "flows/trade/patterns/online-food-delivery/v1",
+      "resolution": {
+        "en": "Refresh the selected Offer and ask the buyer to choose an option whose published and outlet-specific availability permit selection."
+      },
+      "legacy_code": null,
+      "sector": "trade"
+    },
+    {
+      "code": "ION-A3012",
+      "protocol_code": "POL_GEO_RESTRICTED",
+      "http_status": 409,
+      "category": "transaction",
+      "title": {
+        "id": "Alamat di luar area layanan",
+        "en": "Outside service area"
+      },
+      "description": {
+        "en": "The requested delivery destination is outside the applicable service area for the selected provider, outlet, or Resource category."
+      },
+      "affected_field": "message.contract.performance[].performanceAttributes.stops[].location|message.catalogs[].provider.providerAttributes.serviceabilityByCategory[]",
+      "affected_apis": [
+        "select",
+        "init"
+      ],
+      "schema_ref": "schema/extension/trade/TradeProvider/v1",
+      "flow_ref": "flows/trade/patterns/online-food-delivery/v1",
+      "resolution": {
+        "en": "Ask the buyer to provide a destination inside the applicable service area, choose self pickup when offered, or select a provider that serves the destination."
       },
       "legacy_code": null,
       "sector": "trade"

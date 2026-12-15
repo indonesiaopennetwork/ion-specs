@@ -337,6 +337,48 @@
       "@type": "rdf:Property",
       "rdfs:label": "estimatedDeliveryDuration",
       "rdfs:comment": "OFD only: estimated transport duration after kitchen handover; not total time from order acceptance."
+    },
+    {
+      "@id": "ion:delayEvents",
+      "@type": "rdf:Property",
+      "rdfs:label": "delayEvents",
+      "rdfs:comment": "Material estimate delays reported for this Performance. Routine estimate recalculation does not create an event. Each event is retained in later full snapshots so its stable id can be used to suppress duplicate buyer notifications. A delay event does not change the Performance state, constitute buyer consent, or itself change payment state."
+    },
+    {
+      "@id": "ion:reason",
+      "@type": "rdf:Property",
+      "rdfs:label": "reason",
+      "rdfs:comment": "Primary operational reason for the material delay."
+    },
+    {
+      "@id": "ion:occurredAt",
+      "@type": "rdf:Property",
+      "rdfs:label": "occurredAt",
+      "rdfs:comment": "Time at which the provider identified and reported the material delay."
+    },
+    {
+      "@id": "ion:affectedEstimate",
+      "@type": "rdf:Property",
+      "rdfs:label": "affectedEstimate",
+      "rdfs:comment": "The completion estimate revised by this event."
+    },
+    {
+      "@id": "ion:previousEstimate",
+      "@type": "rdf:Property",
+      "rdfs:label": "previousEstimate",
+      "rdfs:comment": "Absolute completion estimate communicated immediately before this event."
+    },
+    {
+      "@id": "ion:newEstimate",
+      "@type": "rdf:Property",
+      "rdfs:label": "newEstimate",
+      "rdfs:comment": "Revised absolute completion estimate after this event."
+    },
+    {
+      "@id": "ion:buyerActionRequired",
+      "@type": "rdf:Property",
+      "rdfs:label": "buyerActionRequired",
+      "rdfs:comment": "Whether the buyer must respond to the delay. When true, the buyer responds separately through /update or /cancel; this event is not itself an update request, cancellation request, or consent record."
     }
   ]
 }

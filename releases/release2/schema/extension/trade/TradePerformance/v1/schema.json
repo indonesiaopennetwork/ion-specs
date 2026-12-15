@@ -101,6 +101,70 @@
           "description": "OFD only: estimated duration until ready for handover.",
           "format": "duration"
         },
+        "delayEvents": {
+          "type": "array",
+          "minItems": 1,
+          "description": "Material estimate delays reported for this Performance. Routine estimate recalculation does not create an event. Each event is retained in later full snapshots so its stable id can be used to suppress duplicate buyer notifications. A delay event does not change the Performance state, constitute buyer consent, or itself change payment state.\n",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "reason",
+              "occurredAt",
+              "affectedEstimate",
+              "previousEstimate",
+              "newEstimate",
+              "buyerActionRequired"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Stable provider-issued identifier for this delay occurrence."
+              },
+              "reason": {
+                "type": "string",
+                "description": "Primary operational reason for the material delay.",
+                "enum": [
+                  "KITCHEN_CAPACITY",
+                  "INGREDIENT_UNAVAILABLE",
+                  "EQUIPMENT_ISSUE",
+                  "COURIER_DELAY",
+                  "WEATHER",
+                  "OTHER"
+                ]
+              },
+              "occurredAt": {
+                "type": "string",
+                "format": "date-time",
+                "description": "Time at which the provider identified and reported the material delay."
+              },
+              "affectedEstimate": {
+                "type": "string",
+                "description": "The completion estimate revised by this event.",
+                "enum": [
+                  "PREPARATION_READY",
+                  "DELIVERY"
+                ]
+              },
+              "previousEstimate": {
+                "type": "string",
+                "format": "date-time",
+                "description": "Absolute completion estimate communicated immediately before this event."
+              },
+              "newEstimate": {
+                "type": "string",
+                "format": "date-time",
+                "description": "Revised absolute completion estimate after this event."
+              },
+              "buyerActionRequired": {
+                "type": "boolean",
+                "description": "Whether the buyer must respond to the delay. When true, the buyer responds separately through /update or /cancel; this event is not itself an update request, cancellation request, or consent record.\n"
+              }
+            }
+          }
+        },
         "deliveryInstructions": {
           "type": "string",
           "description": "Accepted fulfilment-specific delivery instructions."

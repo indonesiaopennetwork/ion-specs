@@ -296,13 +296,18 @@ phases:
       to: BAP
       direction: unsolicited
       description: Kitchen starts preparation; policy-defined cancellation terms apply.
+      conditionalFields:
+      - field: message.contract.performance[].performanceAttributes.delayEvents[]
+        condition: when a material preparation-ready or delivery estimate delay is reported
     - step: on_status
       trigger: READY
       from: BPP
       to: BAP
       direction: callback
       description: Kitchen has completed preparation and food is ready for handover or pickup.
-      conditionalFields: []
+      conditionalFields:
+      - field: message.contract.performance[].performanceAttributes.delayEvents[]
+        condition: when a material delivery estimate delay is reported
     - step: on_status
       trigger: DISPATCHED
       from: BPP
@@ -319,13 +324,17 @@ phases:
         condition: when tracking is available
       - field: message.contract.performance[].performanceAttributes.trackingUrl
         condition: when tracking is available
+      - field: message.contract.performance[].performanceAttributes.delayEvents[]
+        condition: when a material delivery estimate delay is reported
     - step: on_status
       trigger: OUT_FOR_DELIVERY
       from: BPP
       to: BAP
       direction: callback
       description: Additional update correlated to the status request.
-      conditionalFields: []
+      conditionalFields:
+      - field: message.contract.performance[].performanceAttributes.delayEvents[]
+        condition: when a material delivery estimate delay is reported
     - step: on_status
       trigger: DELIVERED
       from: BPP

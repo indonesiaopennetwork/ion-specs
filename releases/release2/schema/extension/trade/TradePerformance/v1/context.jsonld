@@ -93,6 +93,22 @@
     "commitmentId": "ion:commitmentId",
     "resourceId": "ion:resourceId",
     "quantity": "ion:quantity",
-    "estimatedDeliveryDuration": "ion:estimatedDeliveryDuration"
+    "estimatedDeliveryDuration": "ion:estimatedDeliveryDuration",
+    "delayEvents": "ion:delayEvents",
+    "reason": "ion:reason",
+    "occurredAt": {
+      "@id": "ion:occurredAt",
+      "@type": "xsd:dateTime"
+    },
+    "affectedEstimate": "ion:affectedEstimate",
+    "previousEstimate": {
+      "@id": "ion:previousEstimate",
+      "@type": "xsd:dateTime"
+    },
+    "newEstimate": {
+      "@id": "ion:newEstimate",
+      "@type": "xsd:dateTime"
+    },
+    "buyerActionRequired": "ion:buyerActionRequired"
   }
 }

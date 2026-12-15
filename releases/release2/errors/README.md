@@ -1,6 +1,6 @@
 # Release 2 errors
 
-Release 2 includes 14 Trade errors whose referenced schemas and flows are present
+Release 2 includes 19 Trade errors whose referenced schemas and flows are present
 in the release and whose policy references resolve against the shared root
 [policy registry](../../../policies/registry.json). It also includes 30
 individually reviewed Logistics errors whose schema pointers, callbacks, and
@@ -9,6 +9,12 @@ flow or policy targets are connected to migrated Release 2 artifacts.
 [`trade.yaml`](trade.yaml) and [`logistics.yaml`](logistics.yaml) are the
 authoritative sector sources. [`registry.json`](registry.json) is their combined,
 deterministic release-local index.
+
+When a Trade error is returned through a Beckn `AsyncError`, its
+`protocol_code` is the canonical top-level `error.code`. The corresponding
+`ION-Axxxx` identifier may be carried as `error.details.cause.code` to preserve
+the sector-specific reason while keeping the wire-level code conformant to the
+closed Beckn error-code enum.
 
 Seven other working Trade errors were deliberately omitted because they refer to
 the excluded `live-commerce`, `digital-goods`, or `returns` flows. They can be

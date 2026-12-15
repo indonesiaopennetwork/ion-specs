@@ -16,6 +16,14 @@ Declared capability is in `resource.installation` (does it need installation? do
 carries transient position information in `Tracking.trackingAttributes`; live GPS
 is not stored in `Performance.performanceAttributes`.
 
+## Material delays
+
+`delayEvents[]` preserves material estimate revisions in the full Performance
+snapshot while the Performance remains in its current execution state. A delay
+event is informational: it does not mutate payment state or imply consent. When
+`buyerActionRequired` is true, the buyer responds separately through `/update`
+or `/cancel`.
+
 ## Stop contacts
 
 Each entry in `stops` may carry a `contact` for the person at that pickup,

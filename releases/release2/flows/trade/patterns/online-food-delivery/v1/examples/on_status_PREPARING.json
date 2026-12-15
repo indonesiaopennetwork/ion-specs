@@ -2,7 +2,7 @@
   "_meta": {
     "description": "OFD kitchen state PREPARING",
     "pattern": "online-food-delivery",
-    "step": "on_status[DISPATCHED]",
+    "step": "on_status[PREPARING]",
     "sent_by": "BPP",
     "received_by": "BAP",
     "schemaPacks": [
@@ -322,7 +322,18 @@
             "packageCount": 1,
             "trackingNumber": "JNE-2026041900001234",
             "trackingUrl": "https://track.jne.co.id/JNE-2026041900001234",
-            "estimatedDeliveryTime": "2026-09-19T11:15:00.000+07:00",
+            "estimatedDeliveryTime": "2026-09-19T11:30:00.000+07:00",
+            "delayEvents": [
+              {
+                "id": "DELAY-KITCHEN-001",
+                "reason": "KITCHEN_CAPACITY",
+                "occurredAt": "2026-09-19T10:45:00.000+07:00",
+                "affectedEstimate": "DELIVERY",
+                "previousEstimate": "2026-09-19T11:15:00.000+07:00",
+                "newEstimate": "2026-09-19T11:30:00.000+07:00",
+                "buyerActionRequired": false
+              }
+            ],
             "agent": {
               "name": "Budi Santoso",
               "phone": "+62812-0000-1234"

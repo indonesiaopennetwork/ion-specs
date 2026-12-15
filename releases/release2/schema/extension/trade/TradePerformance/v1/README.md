@@ -1,8 +1,8 @@
 # trade/performance/v1
 
 Fulfilment execution attributes — selected origin, mode, service level,
-shipment identifier, assigned agent, return QC details, SLA breaches,
-verification outcome, and package facts.
+shipment identifier, material delay events, assigned agent, return QC details,
+SLA breaches, verification outcome, and package facts.
 
 ## Attaches to
 `beckn:Performance.performanceAttributes`
@@ -43,6 +43,20 @@ SLA `unitBasis` options:
 - `ORDER_CONFIRMATION` — countdown from when buyer confirms
 - `SHIPMENT` — countdown from when package is dispatched
 - `PAYMENT_RECEIPT` — countdown from payment confirmation
+
+## Material delays
+
+`delayEvents[]` records a material revision to a preparation-ready or delivery
+estimate without changing the current Performance state. Routine ETA
+recalculation updates the current estimate without creating an event. Later full
+Performance snapshots retain earlier events, and each event has a stable `id` so
+receivers can suppress duplicate notifications.
+
+`newEstimate` is the revised absolute completion time for the estimate named by
+`affectedEstimate`. When `affectedEstimate` is `DELIVERY`, it agrees with the
+current `estimatedDeliveryTime`. An event does not by itself change payment
+state or record buyer consent. If `buyerActionRequired` is true, the buyer sends
+a separate `/update` or `/cancel` request.
 
 ## Installation scheduling
 `resource.installation` declares capability (does it need installation? does seller provide it?).
@@ -91,3 +105,4 @@ error codes included in this release.
 | v1 | 2026-06-02 | Initial release |
 | v1 | 2026-11-16 | Added the required name and phone structure for `stops[].contact` |
 | v1 | 2026-12-10 | Added aligned delivery service levels and option-selection semantics |
+| v1 | 2026-12-16 | Added auditable material delay events without introducing a DELAYED state |
