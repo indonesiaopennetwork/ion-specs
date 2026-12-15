@@ -9,9 +9,9 @@
     "trade",
     "logistics"
   ],
-  "count": 44,
+  "count": 45,
   "bySector": {
-    "trade": 14,
+    "trade": 15,
     "logistics": 30
   },
   "errors": [
@@ -190,16 +190,16 @@
         "en": "Mandatory customisation group selection missing"
       },
       "description": {
-        "en": "A COMPOSED resource has one or more groups with selectionType=SINGLE_REQUIRED. The select payload is missing a selection for at least one mandatory group."
+        "en": "A selected Offer has one or more customization.groups entries with selection=SINGLE_REQUIRED, but the select payload is missing a selection for at least one mandatory group."
       },
       "affected_field": "message.contract.commitments[].commitmentAttributes.selectedCustomizations",
       "affected_apis": [
         "select"
       ],
-      "schema_ref": "schema/extension/trade/TradeResource/v1",
-      "flow_ref": "flows/trade/patterns/storefront/v1",
+      "schema_ref": "schema/extension/trade/TradeOffer/v1",
+      "flow_ref": "flows/trade/patterns/online-food-delivery/v1",
       "resolution": {
-        "en": "Ensure your UI enforces SINGLE_REQUIRED groups before allowing /select. Check all customisationGroups where selectionType=SINGLE_REQUIRED and add the missing groupId and optionId."
+        "en": "Ensure the buyer UI enforces every Offer customization group whose selection is SINGLE_REQUIRED before allowing /select, and add the missing groupId and optionId to selectedCustomizations."
       },
       "legacy_code": "ION-3002",
       "sector": "trade"
@@ -213,16 +213,16 @@
         "en": "Invalid customisation option ID"
       },
       "description": {
-        "en": "A customisation optionId sent in /select does not exist in the catalog for the referenced groupId."
+        "en": "A customization optionId sent in /select does not exist in the selected Offer's customization.groups entry identified by groupId."
       },
       "affected_field": "message.contract.commitments[].commitmentAttributes.selectedCustomizations[].optionId",
       "affected_apis": [
         "select"
       ],
-      "schema_ref": "schema/extension/trade/TradeResource/v1",
-      "flow_ref": "flows/trade/patterns/storefront/v1",
+      "schema_ref": "schema/extension/trade/TradeOffer/v1",
+      "flow_ref": "flows/trade/patterns/online-food-delivery/v1",
       "resolution": {
-        "en": "Only send optionIds returned in the customisationGroups of the on_discover catalog. Do not fabricate or guess option IDs."
+        "en": "Only send groupId and optionId combinations published in the selected Offer's customization.groups in the current catalog. Do not fabricate or guess option IDs."
       },
       "legacy_code": "ION-3003",
       "sector": "trade"
@@ -320,6 +320,29 @@
         "en": "Select the Resource ID of a published SKU in the variant family. Buyer applications should present combinations without a Resource as unavailable."
       },
       "legacy_code": "ION-3020",
+      "sector": "trade"
+    },
+    {
+      "code": "ION-A3008",
+      "http_status": 409,
+      "category": "transaction",
+      "title": {
+        "id": "Harga customisasi tidak sesuai dengan penawaran",
+        "en": "Customisation price does not match quote"
+      },
+      "description": {
+        "en": "The quoted item amount does not reflect the priceDelta values published by the selected Offer for the options recorded in selectedCustomizations."
+      },
+      "affected_field": "message.contract.consideration[].considerationAttributes.breakup[]|message.contract.commitments[].commitmentAttributes.selectedCustomizations",
+      "affected_apis": [
+        "on_select"
+      ],
+      "schema_ref": "schema/extension/trade/TradeOffer/v1",
+      "flow_ref": "flows/trade/patterns/online-food-delivery/v1",
+      "resolution": {
+        "en": "Recompute the quoted item amount from the selected Offer price and every selected option's fixed or percentage priceDelta, applying the selected quantity and the network's applicable rounding rules."
+      },
+      "legacy_code": null,
       "sector": "trade"
     },
     {
