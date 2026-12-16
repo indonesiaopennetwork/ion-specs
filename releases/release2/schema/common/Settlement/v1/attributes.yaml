@@ -157,8 +157,9 @@ components:
         orderAmount:
           allOf:
           - $ref: '#/components/schemas/ReconAmount'
-          description: 'Gross amount the buyer paid for this settlement, corresponding to IONPayment.amount in the
-            transaction. When a contract has several settlements, each covers its own part.
+          description: 'Network order payment amount for this settlement, corresponding to IONPayment.amount in
+            the transaction. It excludes every BAP-owned IONPayment.customerCharges entry. When a contract has
+            several settlements, each covers its own part.
 
             '
         commission:

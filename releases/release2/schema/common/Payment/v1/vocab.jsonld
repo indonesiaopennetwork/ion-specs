@@ -763,6 +763,90 @@
       "@type": "rdf:Property",
       "rdfs:label": "authorizedAt",
       "rdfs:comment": "authorizedAt property."
+    },
+    {
+      "@id": "ion:customerCharges",
+      "@type": "rdf:Property",
+      "rdfs:label": "customerCharges",
+      "rdfs:comment": "BAP-owned charges disclosed to and collected from the customer independently of the seller's network consideration. This field is relevant only when the corresponding Trade contract has contractAttributes.commercialModel set to COST_PLUS and MUST be absent for ALL_INCLUSIVE or an omitted commercialModel. These charges are excluded from IONPayment.amount, TradeConsideration.totalAmount and breakup, settlementAccounts allocations, refunds of network order value, and IONSettlementReconciliation. The BAP remains responsible for applicable disclosure, invoicing, tax and refund obligations."
+    },
+    {
+      "@id": "ion:chargeType",
+      "@type": "rdf:Property",
+      "rdfs:label": "chargeType",
+      "rdfs:comment": "Machine-readable classification of the independently charged BAP amount."
+    },
+    {
+      "@id": "ion:tax",
+      "@type": "rdf:Property",
+      "rdfs:label": "tax",
+      "rdfs:comment": "Optional tax amount and classification applicable to this BAP-owned customer charge."
+    },
+    {
+      "@id": "ion:disclosure",
+      "@type": "rdf:Property",
+      "rdfs:label": "disclosure",
+      "rdfs:comment": "Customer-facing disclosure presented separately from the seller's network quote and invoice."
+    },
+    {
+      "@id": "ion:collector",
+      "@type": "rdf:Property",
+      "rdfs:label": "collector",
+      "rdfs:comment": "The BAP independently collects this charge; it is not collected for or owed to the BPP."
+    },
+    {
+      "@id": "ion:refundPolicy",
+      "@type": "rdf:Property",
+      "rdfs:label": "refundPolicy",
+      "rdfs:comment": "BAP-owned refund treatment for the charge, independent of refunding network order value."
+    },
+    {
+      "@id": "ion:excludedFromNetworkOrderValue",
+      "@type": "rdf:Property",
+      "rdfs:label": "excludedFromNetworkOrderValue",
+      "rdfs:comment": "Always true. The charge MUST NOT enter TradeConsideration total or breakup, IONPayment.amount, settlementAccounts allocations, buyer finder fee, network-value refunds, or reconciliation."
+    },
+    {
+      "@id": "ion:detail",
+      "@type": "rdf:Property",
+      "rdfs:label": "detail",
+      "rdfs:comment": "detail property."
+    },
+    {
+      "@id": "ion:label",
+      "@type": "rdf:Property",
+      "rdfs:label": "label",
+      "rdfs:comment": "Short customer-facing name for the charge."
+    },
+    {
+      "@id": "ion:description",
+      "@type": "rdf:Property",
+      "rdfs:label": "description",
+      "rdfs:comment": "Optional explanation of why the BAP charges this amount."
+    },
+    {
+      "@id": "ion:disclosedBeforePayment",
+      "@type": "rdf:Property",
+      "rdfs:label": "disclosedBeforePayment",
+      "rdfs:comment": "Confirms that the charge was disclosed before the customer authorised payment."
+    },
+    {
+      "@id": "ion:refundable",
+      "@type": "rdf:Property",
+      "rdfs:label": "refundable",
+      "rdfs:comment": "Whether this customer charge can be refunded."
+    },
+    {
+      "@id": "ion:policyRef",
+      "@type": "rdf:Property",
+      "rdfs:label": "policyRef",
+      "rdfs:comment": "Optional stable reference to the BAP's disclosed refund policy for this charge."
+    },
+    {
+      "@id": "ion:BAPCustomerCharge",
+      "@type": "rdfs:Class",
+      "rdfs:label": "BAP Customer Charge",
+      "rdfs:comment": "One customer-facing fee or markup owned by the BAP under an explicitly permitted COST_PLUS Trade contract. It is linked to the BAP's customer payment but is not seller revenue, network order value, buyer finder fee, or a BAP/BPP settlement entitlement. The mandatory excludedFromNetworkOrderValue value prevents this charge from being included in seller consideration or network settlement arithmetic."
     }
   ]
 }

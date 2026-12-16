@@ -2,6 +2,18 @@ version: 1.0.0
 scope: Trade R2 optional common branches; mutually supported at integration; not universal Storefront requirements
 contractPath: message.contract
 branches:
+  cost-plus-customer-charge:
+    requirementIds:
+    - C33
+    initiator: BAP
+    initialAction: init
+    contractMutation: null
+    protocolPhases: []
+    rule: IONPayment.customerCharges first appears authoritatively in the BAP's init, only when contractAttributes.commercialModel
+      is COST_PLUS, after the BPP's on_select network quote and customer disclosure. It must be absent for ALL_INCLUSIVE
+      or an omitted model. The BPP preserves it in on_init without accepting liability for it. Every entry is BAP-owned,
+      has excludedFromNetworkOrderValue true, and is excluded from Offer and Contract consideration breakup, IONPayment.amount,
+      settlementAccounts, network-value refunds, and reconciliation.
   quantity-reduction:
     requirementIds:
     - C21

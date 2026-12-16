@@ -150,8 +150,10 @@ them stay valid; new settlement objects omit them.
 
 Settlement accounts and payment-identifying fields reuse the
 [`IONPayment`](../../Payment/v1/README.md) definitions and JSON-LD IRIs.
-`orderAmount` is the reconciliation gross amount corresponding to the
-transaction's `IONPayment.amount`.
+`orderAmount` is the reconciliation network order amount corresponding to the
+transaction's `IONPayment.amount`. It excludes BAP-owned
+`IONPayment.customerCharges[]`, which are available only for `COST_PLUS` Trade
+contracts and never participate in BAP/BPP reconciliation.
 
 ## Examples
 
@@ -168,6 +170,7 @@ transaction's `IONPayment.amount`.
 | v1 | 2026-10-14 | Initial release: `IONSettlementReconciliation` attribute pack, used by the `/reconcile` and `/on_reconcile` endpoints in `core/api/v2.0.0/ion-additional.yaml` |
 | v1 | 2026-10-19 | Settlement terms moved to the offer: `settlementBasis` and `settlementWindow` to `IONTradeOffer.policies.settlement`, the finder fee to `IONTradeConsideration.buyerFinderFee` on each offer's consideration (the order's total in `buyerFinderFee.feeAmount` on the contract's). `finderFee`, `settlementBasis`, `settlementWindow` and `FinderFee` removed from this pack |
 | v1 | 2026-10-19 | Agreement per settlement. Added `orderDate`, `recoveryAmount`, `breakup`, `collections`, `settlementObligations`, `relatedSettlementId` and `adjustmentType`; `Dispute` gains `field` and `referenceId`, and its codes became an enum separating pending from disputed |
+| v1 | 2026-12-16 | Clarified that `orderAmount` excludes COST_PLUS BAP-owned `IONPayment.customerCharges[]` |
 | v1 | 2026-12-02 | Restricted `IONSettlementReconciliation` usage to `/reconcile` and `/on_reconcile`; transaction messages use `IONPayment` |
 
 
