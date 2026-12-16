@@ -51,3 +51,22 @@ disables the ordinary physical-return flow while preserving support-based
 partial/full refund, replacement, and redelivery remedies. A physical return
 requires a different registered prepared-food policy that explicitly permits
 it; none is included by this profile.
+
+## Grievance categories
+
+OFD implementations should use these category codes where applicable:
+
+- `MISSING_ITEM` — an ordered item was not handed over.
+- `WRONG_ITEM` — a different item was handed over.
+- `INCORRECT_CUSTOMIZATION` — the item does not match its selected options.
+- `DAMAGED_FOOD` — food or its packaging was physically damaged.
+- `QUALITY_ISSUE` — a non-safety preparation, temperature, taste, or quality complaint.
+- `UNSAFE_FOOD` — suspected contamination, allergen, spoilage, or other safety issue.
+- `SHORT_QUANTITY` — fewer ordered units were handed over.
+- `LATE_DELIVERY` — delivery occurred outside the committed or current window.
+
+This is a recommended interoperable vocabulary, not a closed enum. The common
+`IONGrievance.category` remains extensible, and implementations may use another
+stable `SCREAMING_SNAKE_CASE` code when none of these accurately describes the
+complaint. Affected commitments, performances, and quantities continue to use
+the common `AffectedLine` structure without an OFD-specific duplicate.

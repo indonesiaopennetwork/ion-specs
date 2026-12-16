@@ -456,7 +456,13 @@ phases:
       from: BAP
       to: BPP
       direction: request
-      description: The BAP opens a buyer grievance about the order.
+      description: >
+        The BAP opens a buyer grievance about the order. Recommended OFD
+        category codes are MISSING_ITEM, WRONG_ITEM,
+        INCORRECT_CUSTOMIZATION, DAMAGED_FOOD, QUALITY_ISSUE, UNSAFE_FOOD,
+        SHORT_QUANTITY and LATE_DELIVERY. These codes are an interoperable
+        vocabulary, not a closed enum; use another stable
+        SCREAMING_SNAKE_CASE code when none describes the complaint.
       requiredFields:
       - message.support.orderId
       - message.support.supportAttributes.grievanceId
