@@ -336,6 +336,26 @@ phases:
       - field: message.contract.performance[].performanceAttributes.delayEvents[]
         condition: when a material delivery estimate delay is reported
     - step: on_status
+      trigger: DELIVERY_ATTEMPT_FAILED
+      from: BPP
+      to: BAP
+      direction: unsolicited
+      description: A temporary delivery handover failure is reported with its verification outcome and scheduled next action.
+      requiredFields:
+      - message.contract.performance[].status.descriptor.code
+      - message.contract.performance[].performanceAttributes.handoverAttempts[]
+      - message.contract.performance[].performanceAttributes.handoverAttempts[].reattemptAt
+    - step: on_status
+      trigger: DELIVERY_FAILED
+      from: BPP
+      to: BAP
+      direction: unsolicited
+      description: Final delivery failure; the latest handover attempt links the policy-governed refund, replacement, or RTO effect.
+      requiredFields:
+      - message.contract.performance[].status.descriptor.code
+      - message.contract.performance[].performanceAttributes.handoverAttempts[]
+      - message.contract.performance[].performanceAttributes.handoverAttempts[].financialEffect
+    - step: on_status
       trigger: DELIVERED
       from: BPP
       to: BAP
@@ -354,6 +374,26 @@ phases:
       to: BAP
       direction: unsolicited
       description: Customer collects prepared food; verification where agreed.
+    - step: on_status
+      trigger: PICKUP_ATTEMPT_FAILED
+      from: BPP
+      to: BAP
+      direction: unsolicited
+      description: A temporary self-pickup handover failure is reported without exposing the pickup credential.
+      requiredFields:
+      - message.contract.performance[].status.descriptor.code
+      - message.contract.performance[].performanceAttributes.handoverAttempts[]
+      - message.contract.performance[].performanceAttributes.handoverAttempts[].reattemptAt
+    - step: on_status
+      trigger: PICKUP_FAILED
+      from: BPP
+      to: BAP
+      direction: unsolicited
+      description: Final self-pickup failure, including pickup-window expiry; the attempt links its financial resolution.
+      requiredFields:
+      - message.contract.performance[].status.descriptor.code
+      - message.contract.performance[].performanceAttributes.handoverAttempts[]
+      - message.contract.performance[].performanceAttributes.handoverAttempts[].financialEffect
   phase4:
     name: Settlement reconciliation
     communication: Either participant initiates. BAP always sends reconcile; BPP always sends on_reconcile. PROPOSE,

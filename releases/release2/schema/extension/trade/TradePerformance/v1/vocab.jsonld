@@ -379,6 +379,114 @@
       "@type": "rdf:Property",
       "rdfs:label": "buyerActionRequired",
       "rdfs:comment": "Whether the buyer must respond to the delay. When true, the buyer responds separately through /update or /cancel; this event is not itself an update request, cancellation request, or consent record."
+    },
+    {
+      "@id": "ion:channel",
+      "@type": "rdf:Property",
+      "rdfs:label": "channel",
+      "rdfs:comment": "Handover channel used for this attempt."
+    },
+    {
+      "@id": "ion:attemptNumber",
+      "@type": "rdf:Property",
+      "rdfs:label": "attemptNumber",
+      "rdfs:comment": "Monotonically increasing attempt number within the Performance."
+    },
+    {
+      "@id": "ion:attemptedAt",
+      "@type": "rdf:Property",
+      "rdfs:label": "attemptedAt",
+      "rdfs:comment": "Time at which the handover was attempted."
+    },
+    {
+      "@id": "ion:outcome",
+      "@type": "rdf:Property",
+      "rdfs:label": "outcome",
+      "rdfs:comment": "Result of this handover attempt."
+    },
+    {
+      "@id": "ion:verificationResult",
+      "@type": "rdf:Property",
+      "rdfs:label": "verificationResult",
+      "rdfs:comment": "Outcome of the verification required for this handover."
+    },
+    {
+      "@id": "ion:reasonCode",
+      "@type": "rdf:Property",
+      "rdfs:label": "reasonCode",
+      "rdfs:comment": "Stable operational reason for a failed or expired attempt."
+    },
+    {
+      "@id": "ion:nextAction",
+      "@type": "rdf:Property",
+      "rdfs:label": "nextAction",
+      "rdfs:comment": "Operational or buyer-facing action following this attempt."
+    },
+    {
+      "@id": "ion:reattemptAt",
+      "@type": "rdf:Property",
+      "rdfs:label": "reattemptAt",
+      "rdfs:comment": "Scheduled time of the next attempt or rescheduled handover."
+    },
+    {
+      "@id": "ion:locationId",
+      "@type": "rdf:Property",
+      "rdfs:label": "locationId",
+      "rdfs:comment": "Stop or provider location at which the attempt occurred."
+    },
+    {
+      "@id": "ion:proofReference",
+      "@type": "rdf:Property",
+      "rdfs:label": "proofReference",
+      "rdfs:comment": "Identifier of retained proof or verification evidence; never a usable credential."
+    },
+    {
+      "@id": "ion:financialEffect",
+      "@type": "rdf:Property",
+      "rdfs:label": "financialEffect",
+      "rdfs:comment": "References the consideration, refund, replacement, or RTO artifact that represents the financial or fulfilment consequence. Amounts remain in their owning consideration or payment object and are not duplicated here."
+    },
+    {
+      "@id": "ion:status",
+      "@type": "rdf:Property",
+      "rdfs:label": "status",
+      "rdfs:comment": "status property."
+    },
+    {
+      "@id": "ion:policyRef",
+      "@type": "rdf:Property",
+      "rdfs:label": "policyRef",
+      "rdfs:comment": "Registered policy governing this effect."
+    },
+    {
+      "@id": "ion:considerationId",
+      "@type": "rdf:Property",
+      "rdfs:label": "considerationId",
+      "rdfs:comment": "considerationId property."
+    },
+    {
+      "@id": "ion:settlementId",
+      "@type": "rdf:Property",
+      "rdfs:label": "settlementId",
+      "rdfs:comment": "settlementId property."
+    },
+    {
+      "@id": "ion:refundEventId",
+      "@type": "rdf:Property",
+      "rdfs:label": "refundEventId",
+      "rdfs:comment": "refundEventId property."
+    },
+    {
+      "@id": "ion:handoverAttempts",
+      "@type": "rdf:Property",
+      "rdfs:label": "handoverAttempts",
+      "rdfs:comment": "Auditable delivery and consumer-pickup attempts for this Performance. A temporary failure records the next action and reattempt time without itself changing payment state. A final failure links any fee, refund, replacement, or RTO through financialEffect rather than duplicating its amount. Later full snapshots retain earlier attempts."
+    },
+    {
+      "@id": "ion:HandoverAttempt",
+      "@type": "rdfs:Class",
+      "rdfs:label": "HandoverAttempt",
+      "rdfs:comment": "One delivery or consumer-pickup handover attempt. The shape aligns with LogisticsPerformance.DeliveryAttempt while adding the Trade channel, verification outcome, next action, and references to any resulting financial resolution. Retain attempts in later full Performance snapshots and keep id stable so receivers can suppress duplicates. Never place a usable OTP, pickup code, identity number, or other secret in this object."
     }
   ]
 }

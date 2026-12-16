@@ -1,0 +1,39 @@
+{
+  "@context": "https://schema.ion.id/release2/schema/extension/trade/TradePerformance/v1/context.jsonld",
+  "@type": "ion:IONTradePerformance",
+  "performanceMode": "DELIVERY",
+  "supportedPerformanceModes": [
+    "DELIVERY"
+  ],
+  "fulfillingLocationId": "FC-DOMINOS-SUDIRMAN-001",
+  "handoverAttempts": [
+    {
+      "id": "HANDOVER-DELIVERY-001",
+      "channel": "DELIVERY",
+      "attemptNumber": 1,
+      "attemptedAt": "2026-09-19T11:10:00.000+07:00",
+      "outcome": "FAILED",
+      "verificationResult": "FAILED",
+      "reasonCode": "INVALID_OTP",
+      "nextAction": "REATTEMPT",
+      "reattemptAt": "2026-09-19T11:25:00.000+07:00",
+      "proofReference": "PROOF-OTP-VERIFICATION-FAILED-001"
+    },
+    {
+      "id": "HANDOVER-DELIVERY-002",
+      "channel": "DELIVERY",
+      "attemptNumber": 2,
+      "attemptedAt": "2026-09-19T11:30:00.000+07:00",
+      "outcome": "FAILED",
+      "verificationResult": "NOT_VERIFIED",
+      "reasonCode": "RECIPIENT_UNAVAILABLE",
+      "nextAction": "REFUND",
+      "financialEffect": {
+        "type": "REFUND",
+        "status": "INITIATED",
+        "settlementId": "SETTLEMENT-001",
+        "refundEventId": "REFUND-EVT-DELIVERY-001"
+      }
+    }
+  ]
+}

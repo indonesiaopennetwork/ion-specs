@@ -138,6 +138,29 @@ class ValidateTradeConnectionsTest < Minitest::Test
     end
   end
 
+  def test_ofd_handover_matrix_links_failures_and_refund_events
+    Dir.mktmpdir do |root|
+      build_release(root)
+      write_ofd_cancellation_matrix(root)
+      write_ofd_handover_matrix(root)
+
+      output, status = Open3.capture2e("ruby", SCRIPT, root)
+      assert status.success?, output
+    end
+  end
+
+  def test_ofd_temporary_handover_requires_reattempt_time
+    Dir.mktmpdir do |root|
+      build_release(root)
+      write_ofd_cancellation_matrix(root)
+      write_ofd_handover_matrix(root, missing_reattempt_at: true)
+
+      output, status = Open3.capture2e("ruby", SCRIPT, root)
+      refute status.success?
+      assert_includes output, "DELIVERY_ATTEMPT_FAILED must identify REATTEMPT or RESCHEDULE and reattemptAt"
+    end
+  end
+
   private
 
   def build_release(root)
@@ -278,6 +301,78 @@ class ValidateTradeConnectionsTest < Minitest::Test
                  end
       File.write(File.join(directory, "cancel_#{name}.json"), JSON.pretty_generate(request))
       File.write(File.join(directory, "on_cancel_#{name}.json"), JSON.pretty_generate(response))
+    end
+  end
+
+  def write_ofd_handover_matrix(root, missing_reattempt_at: false)
+    directory = File.join(root, "flows/trade/patterns/online-food-delivery/v1/examples")
+    FileUtils.mkdir_p(directory)
+    cases = [
+      ["DELIVERY_ATTEMPT_FAILED", "DELIVERY", true],
+      ["DELIVERY_FAILED", "DELIVERY", false],
+      ["PICKUP_ATTEMPT_FAILED", "SELF_PICKUP", true],
+      ["PICKUP_FAILED", "SELF_PICKUP", false]
+    ]
+    cases.each do |state, channel, temporary|
+      attempt = {
+        "id" => "#{state}-1",
+        "channel" => channel,
+        "attemptNumber" => 1,
+        "attemptedAt" => "2026-12-16T10:00:00Z",
+        "outcome" => temporary ? "FAILED" : (channel == "SELF_PICKUP" ? "EXPIRED" : "FAILED"),
+        "verificationResult" => "FAILED",
+        "reasonCode" => channel == "SELF_PICKUP" ? "PICKUP_WINDOW_EXPIRED" : "RECIPIENT_UNAVAILABLE",
+        "nextAction" => temporary ? "REATTEMPT" : "REFUND"
+      }
+      unless !temporary || (missing_reattempt_at && state == "DELIVERY_ATTEMPT_FAILED")
+        attempt["reattemptAt"] = "2026-12-16T10:30:00Z"
+      end
+      settlements = []
+      unless temporary
+        refund_event_id = "REFUND-#{state}"
+        attempt["financialEffect"] = {
+          "type" => "REFUND",
+          "status" => "INITIATED",
+          "settlementId" => "SETTLEMENT-1",
+          "refundEventId" => refund_event_id
+        }
+        settlements << {
+          "id" => "SETTLEMENT-1",
+          "settlementAttributes" => {
+            "@type" => "ion:IONPayment",
+            "amount" => 100,
+            "settlementAccounts" => [
+              { "holderRole" => "BAP", "allocationFor" => "BAP", "allocatedAmount" => 0 },
+              { "holderRole" => "BPP", "allocationFor" => "BPP", "allocatedAmount" => 100 }
+            ],
+            "refundEvents" => [
+              {
+                "id" => refund_event_id,
+                "amount" => 100,
+                "currency" => "IDR",
+                "reason" => "DELIVERY_FAILED",
+                "status" => "INITIATED"
+              }
+            ]
+          }
+        }
+      end
+      document = {
+        "context" => { "action" => "on_status", "messageId" => state },
+        "message" => {
+          "contract" => {
+            "performance" => [
+              {
+                "id" => "PERF-1",
+                "status" => { "code" => state },
+                "performanceAttributes" => { "handoverAttempts" => [attempt] }
+              }
+            ],
+            "settlements" => settlements
+          }
+        }
+      }
+      File.write(File.join(directory, "on_status_#{state}.json"), JSON.pretty_generate(document))
     end
   end
 end

@@ -357,6 +357,89 @@ if ofd_examples_root.directory?
   end
 end
 
+if ofd_examples_root.directory?
+  handover_state_channels = {
+    "DELIVERY_ATTEMPT_FAILED" => "DELIVERY",
+    "DELIVERY_FAILED" => "DELIVERY",
+    "PICKUP_ATTEMPT_FAILED" => "SELF_PICKUP",
+    "PICKUP_FAILED" => "SELF_PICKUP"
+  }
+  temporary_handover_states = %w[DELIVERY_ATTEMPT_FAILED PICKUP_ATTEMPT_FAILED]
+  final_handover_states = %w[DELIVERY_FAILED PICKUP_FAILED]
+  handover_documents = flow_documents.select do |path, document|
+    next false unless path.start_with?(ofd_examples_root.to_s) && document.is_a?(Hash)
+    Array(document.dig("message", "contract", "performance")).any? do |performance|
+      handover_state_channels.key?(performance.dig("status", "code"))
+    end
+  end
+  pattern_requires_handover = flow_documents.any? do |path, document|
+    path == ofd_examples_root.parent.join("pattern.yaml").to_s && document.to_s.include?("handoverAttempts")
+  end
+
+  if pattern_requires_handover || !handover_documents.empty?
+    observed_handover_states = []
+    handover_documents.each do |path, document|
+      contract = document.dig("message", "contract") || {}
+      Array(contract["performance"]).each do |performance|
+        state = performance.dig("status", "code")
+        next unless handover_state_channels.key?(state)
+
+        observed_handover_states << state
+        attributes = performance["performanceAttributes"] || {}
+        attempts = Array(attributes["handoverAttempts"])
+        if attempts.empty?
+          errors << "#{relative.call(path)}: #{state} must carry handoverAttempts"
+          next
+        end
+        if attributes.key?("deliveryOtp") || attributes.key?("pickupCode")
+          errors << "#{relative.call(path)}: handover failure snapshots must not expose a usable OTP or pickup code"
+        end
+        ids = attempts.map { |attempt| attempt["id"] }
+        numbers = attempts.map { |attempt| attempt["attemptNumber"] }
+        if ids.any?(&:nil?) || ids.uniq.length != ids.length
+          errors << "#{relative.call(path)}: handover attempt ids must be present and unique"
+        end
+        unless numbers == (1..attempts.length).to_a
+          errors << "#{relative.call(path)}: handover attempt numbers must be contiguous from 1"
+        end
+        latest = attempts.last
+        expected_channel = handover_state_channels.fetch(state)
+        if latest["channel"] != expected_channel
+          errors << "#{relative.call(path)}: #{state} latest handover channel must be #{expected_channel}"
+        end
+        if temporary_handover_states.include?(state)
+          unless %w[REATTEMPT RESCHEDULE].include?(latest["nextAction"]) && latest["reattemptAt"]
+            errors << "#{relative.call(path)}: #{state} must identify REATTEMPT or RESCHEDULE and reattemptAt"
+          end
+          next
+        end
+
+        effect = latest["financialEffect"]
+        unless final_handover_states.include?(state) && effect.is_a?(Hash) && effect["type"] != "NONE"
+          errors << "#{relative.call(path)}: #{state} must link a non-NONE financial or fulfilment effect"
+          next
+        end
+        next unless effect["type"] == "REFUND"
+
+        settlement = Array(contract["settlements"]).find { |entry| entry["id"] == effect["settlementId"] }
+        refund_event = Array(settlement&.dig("settlementAttributes", "refundEvents")).find do |entry|
+          entry["id"] == effect["refundEventId"]
+        end
+        unless refund_event
+          errors << "#{relative.call(path)}: REFUND financialEffect must resolve settlementId and refundEventId"
+          next
+        end
+        if effect["status"] != refund_event["status"]
+          errors << "#{relative.call(path)}: handover financialEffect status must match the linked refund event"
+        end
+      end
+    end
+    handover_state_channels.each_key do |state|
+      errors << "OFD handover fixtures do not cover #{state}" unless observed_handover_states.include?(state)
+    end
+  end
+end
+
 trade_errors_path = release_root.join("errors/trade.yaml")
 trade_errors = load_document.call(trade_errors_path.to_s)
 trade_errors = [] unless trade_errors.is_a?(Array)

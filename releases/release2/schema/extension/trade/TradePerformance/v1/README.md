@@ -1,8 +1,8 @@
 # trade/performance/v1
 
 Fulfilment execution attributes — selected origin, mode, service level,
-shipment identifier, material delay events, assigned agent, return QC details,
-SLA breaches, verification outcome, and package facts.
+shipment identifier, material delay events, handover attempts, assigned agent,
+return QC details, SLA breaches, verification outcome, and package facts.
 
 ## Attaches to
 `beckn:Performance.performanceAttributes`
@@ -58,6 +58,21 @@ current `estimatedDeliveryTime`. An event does not by itself change payment
 state or record buyer consent. If `buyerActionRequired` is true, the buyer sends
 a separate `/update` or `/cancel` request.
 
+## Handover attempts
+
+`handoverAttempts[]` is the retained audit trail for delivery and consumer
+pickup handovers. Its core numbering, timestamp, outcome, reason, deadline, and
+proof-reference semantics align with LogisticsPerformance `DeliveryAttempt`.
+Trade adds the handover channel, verification result, explicit next action, and
+references to the resulting financial or fulfilment artifact.
+
+Failed and expired attempts require `reasonCode`. `REATTEMPT` and `RESCHEDULE`
+require `reattemptAt`. A final attempt uses `financialEffect` to link a fee,
+refund event, replacement, or RTO without copying its amount. A usable OTP,
+pickup code, identity number, or other credential is never carried in an
+attempt; implementations record only the verification result and an optional
+`proofReference`.
+
 ## Installation scheduling
 `resource.installation` declares capability (does it need installation? does seller provide it?).
 `performance.installationScheduling` carries the transaction-time appointment (scheduledDate, notes).
@@ -106,3 +121,4 @@ error codes included in this release.
 | v1 | 2026-11-16 | Added the required name and phone structure for `stops[].contact` |
 | v1 | 2026-12-10 | Added aligned delivery service levels and option-selection semantics |
 | v1 | 2026-12-16 | Added auditable material delay events without introducing a DELAYED state |
+| v1 | 2026-12-16 | Added delivery and self-pickup handover attempts with linked resolution artifacts |

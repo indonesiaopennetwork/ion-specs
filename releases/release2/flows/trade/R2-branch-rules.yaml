@@ -109,8 +109,10 @@ branches:
     initialAction: on_status
     changeType: null
     approvalStates: []
-    rule: Use DELIVERY_ATTEMPT_FAILED then reattempt or DELIVERY_FAILED; final failure may create linked RTO performance
-      via on_update. Charges/refund by reason and policy.
+    rule: Use DELIVERY_ATTEMPT_FAILED then reattempt or DELIVERY_FAILED. Record every delivery or self-pickup handover
+      in TradePerformance.handoverAttempts with its channel, verification result, stable reason, next action and time.
+      Final failure links its policy-governed fee, refund, replacement or RTO artifact through financialEffect; it
+      may create a linked RTO performance via on_update. Never echo a usable OTP or pickup code.
   cancellation:
     requirementIds:
     - C24

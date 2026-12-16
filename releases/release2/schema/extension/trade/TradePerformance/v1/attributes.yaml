@@ -2,8 +2,8 @@ openapi: 3.1.1
 info:
   title: ION Trade Performance Extension (v1)
   description: 'Trade sector performance and fulfilment attributes. Covers the selected execution mode and service
-    level, carrier tracking reference, assigned agent extensions, material delay events, return QC details, SLA
-    breaches, verification outcomes, and package facts. Attaches to: beckn:Performance.performanceAttributes
+    level, carrier tracking reference, assigned agent extensions, material delay events, handover attempts, return
+    QC details, SLA breaches, verification outcomes, and package facts. Attaches to: beckn:Performance.performanceAttributes
 
     '
   version: 1.0.0
@@ -15,6 +15,182 @@ info:
     url: https://schema.ion.id
 components:
   schemas:
+    HandoverAttempt:
+      type: object
+      title: HandoverAttempt
+      description: >
+        One delivery or consumer-pickup handover attempt. The shape aligns with
+        LogisticsPerformance.DeliveryAttempt while adding the Trade channel,
+        verification outcome, next action, and references to any resulting
+        financial resolution. Retain attempts in later full Performance
+        snapshots and keep id stable so receivers can suppress duplicates.
+        Never place a usable OTP, pickup code, identity number, or other secret
+        in this object.
+      additionalProperties: false
+      required:
+      - id
+      - channel
+      - attemptNumber
+      - attemptedAt
+      - outcome
+      - verificationResult
+      - nextAction
+      properties:
+        id:
+          type: string
+          minLength: 1
+          description: Stable provider-issued identifier for this attempt.
+        channel:
+          type: string
+          enum:
+          - DELIVERY
+          - SELF_PICKUP
+          description: Handover channel used for this attempt.
+        attemptNumber:
+          type: integer
+          minimum: 1
+          description: Monotonically increasing attempt number within the Performance.
+        attemptedAt:
+          type: string
+          format: date-time
+          description: Time at which the handover was attempted.
+        outcome:
+          type: string
+          enum:
+          - DELIVERED
+          - PICKED_UP
+          - FAILED
+          - RESCHEDULED
+          - RETURN_INITIATED
+          - EXPIRED
+          description: Result of this handover attempt.
+        verificationResult:
+          type: string
+          enum:
+          - NOT_REQUIRED
+          - NOT_VERIFIED
+          - VERIFIED
+          - FAILED
+          description: Outcome of the verification required for this handover.
+        reasonCode:
+          type: string
+          enum:
+          - RECIPIENT_UNAVAILABLE
+          - BUYER_UNAVAILABLE
+          - INVALID_OTP
+          - VERIFICATION_FAILED
+          - BUYER_REFUSED
+          - ADDRESS_INACCESSIBLE
+          - PICKUP_LOCATION_CLOSED
+          - ORDER_NOT_READY
+          - PICKUP_WINDOW_EXPIRED
+          - WEATHER
+          - OTHER
+          description: Stable operational reason for a failed or expired attempt.
+        nextAction:
+          type: string
+          enum:
+          - NONE
+          - REATTEMPT
+          - RESCHEDULE
+          - RTO
+          - REFUND
+          - REPLACEMENT
+          - CONTACT_SUPPORT
+          description: Operational or buyer-facing action following this attempt.
+        reattemptAt:
+          type: string
+          format: date-time
+          description: Scheduled time of the next attempt or rescheduled handover.
+        locationId:
+          type: string
+          description: Stop or provider location at which the attempt occurred.
+        proofReference:
+          type: string
+          description: Identifier of retained proof or verification evidence; never a usable credential.
+        financialEffect:
+          type: object
+          additionalProperties: false
+          description: >
+            References the consideration, refund, replacement, or RTO artifact
+            that represents the financial or fulfilment consequence. Amounts
+            remain in their owning consideration or payment object and are not
+            duplicated here.
+          required:
+          - type
+          - status
+          properties:
+            type:
+              type: string
+              enum:
+              - NONE
+              - FEE
+              - REFUND
+              - REPLACEMENT
+              - RTO
+            status:
+              type: string
+              enum:
+              - EXPECTED
+              - INITIATED
+              - COMPLETED
+              - FAILED
+            policyRef:
+              type: string
+              format: uri
+              description: Registered policy governing this effect.
+            considerationId:
+              type: string
+            settlementId:
+              type: string
+            refundEventId:
+              type: string
+            relatedPerformanceId:
+              type: string
+          allOf:
+          - if:
+              properties:
+                type:
+                  enum:
+                  - FEE
+                  - REFUND
+                  - REPLACEMENT
+                  - RTO
+              required:
+              - type
+            then:
+              anyOf:
+              - required:
+                - considerationId
+              - required:
+                - settlementId
+              - required:
+                - refundEventId
+              - required:
+                - relatedPerformanceId
+      allOf:
+      - if:
+          properties:
+            outcome:
+              enum:
+              - FAILED
+              - EXPIRED
+          required:
+          - outcome
+        then:
+          required:
+          - reasonCode
+      - if:
+          properties:
+            nextAction:
+              enum:
+              - REATTEMPT
+              - RESCHEDULE
+          required:
+          - nextAction
+        then:
+          required:
+          - reattemptAt
     IONTradePerformance:
       type: object
       title: IONTradePerformance
@@ -157,6 +333,17 @@ components:
                   Whether the buyer must respond to the delay. When true, the buyer
                   responds separately through /update or /cancel; this event is not
                   itself an update request, cancellation request, or consent record.
+        handoverAttempts:
+          type: array
+          minItems: 1
+          description: >
+            Auditable delivery and consumer-pickup attempts for this Performance.
+            A temporary failure records the next action and reattempt time without
+            itself changing payment state. A final failure links any fee, refund,
+            replacement, or RTO through financialEffect rather than duplicating
+            its amount. Later full snapshots retain earlier attempts.
+          items:
+            $ref: '#/components/schemas/HandoverAttempt'
         deliveryInstructions:
           type: string
           description: Accepted fulfilment-specific delivery instructions.

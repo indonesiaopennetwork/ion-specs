@@ -29,3 +29,17 @@ charges no `CANCELLATION_FEE`, refunds the full IDR 98,790 through
 PREPARING preview and READY committing request demonstrate rejection without a
 replacement contract snapshot. See the `cancel*_PLANNED.json`,
 `cancel_preview_PREPARING.json`, and `cancel_READY.json` example pairs.
+
+## Failed handover
+
+`performanceAttributes.handoverAttempts[]` records both delivery and consumer
+pickup attempts. Every entry identifies its channel, attempt number and time,
+verification result, stable reason, and next action. A temporary failure uses
+`DELIVERY_ATTEMPT_FAILED` or `PICKUP_ATTEMPT_FAILED` and provides `reattemptAt`.
+A final failure uses `DELIVERY_FAILED` or `PICKUP_FAILED`; pickup-window expiry
+is `PICKUP_FAILED` with reason `PICKUP_WINDOW_EXPIRED`, not a separate state.
+
+The attempt never contains a usable OTP or pickup code. It may name retained
+proof through `proofReference`. A final attempt links its policy-governed fee,
+refund, replacement, or RTO through `financialEffect`; the amount remains in
+the referenced consideration, payment refund event, or linked Performance.

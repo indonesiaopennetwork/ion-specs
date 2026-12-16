@@ -97,8 +97,19 @@ stateMachines:
         description: Order ready at counter, consumer can collect
       - code: PICKED_UP
         description: Consumer collected the order. Contract COMPLETE.
+      - code: PICKUP_ATTEMPT_FAILED
+        description: Temporary consumer-pickup handover failure; another attempt may follow.
+      - code: PICKUP_FAILED
+        description: Final consumer-pickup failure, including expiry of the pickup window; resolution follows policy.
       - code: CANCELLED
         description: Order cancelled
+    transitions:
+      - from: PACKED
+        to: [READY_FOR_PICKUP, CANCELLED]
+      - from: READY_FOR_PICKUP
+        to: [PICKED_UP, PICKUP_ATTEMPT_FAILED, PICKUP_FAILED, CANCELLED]
+      - from: PICKUP_ATTEMPT_FAILED
+        to: [READY_FOR_PICKUP, PICKED_UP, PICKUP_FAILED, CANCELLED]
 
   return:
     description: Return flow — initiated post-delivery
@@ -219,6 +230,10 @@ stateMachines:
         description: Delivery completed.
       - code: PICKED_UP
         description: Customer collected order.
+      - code: PICKUP_ATTEMPT_FAILED
+        description: Temporary consumer-pickup handover failure; another attempt may follow.
+      - code: PICKUP_FAILED
+        description: Final consumer-pickup failure, including expiry of the pickup window; resolution follows policy.
       - code: CANCELLED
         description: Cancelled subject to policy.
       - code: DELIVERY_ATTEMPT_FAILED
@@ -231,7 +246,9 @@ stateMachines:
       - from: PREPARING
         to: [READY, CANCELLED]
       - from: READY
-        to: [DISPATCHED, PICKED_UP, CANCELLED]
+        to: [DISPATCHED, PICKED_UP, PICKUP_ATTEMPT_FAILED, PICKUP_FAILED, CANCELLED]
+      - from: PICKUP_ATTEMPT_FAILED
+        to: [READY, PICKED_UP, PICKUP_FAILED]
       - from: DISPATCHED
         to: [OUT_FOR_DELIVERY, DELIVERY_FAILED]
       - from: OUT_FOR_DELIVERY

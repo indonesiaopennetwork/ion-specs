@@ -24,6 +24,15 @@ event is informational: it does not mutate payment state or imply consent. When
 `buyerActionRequired` is true, the buyer responds separately through `/update`
 or `/cancel`.
 
+## Handover attempts
+
+Delivery and self-pickup handovers are recorded in `handoverAttempts[]`. Failed
+attempts carry a stable reason and next action; a reattempt or reschedule also
+carries `reattemptAt`. Final failures reference the governing policy and the
+consideration, refund event, replacement, or RTO that represents the effect.
+Only the verification result or a retained proof reference is recorded—never a
+usable OTP or pickup code.
+
 ## Stop contacts
 
 Each entry in `stops` may carry a `contact` for the person at that pickup,
