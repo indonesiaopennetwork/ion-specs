@@ -167,6 +167,13 @@ Which fields within this pack are mandatory depends on the CRC (Catalogue Resour
 These category examples are informative only. Release 2 does not publish an
 `x-ion-crc-rules` registry.
 
+Additional focused object examples:
+
+- [`examples/electronics-variant.json`](examples/electronics-variant.json) — an
+  electronics SKU-family variant with discovery and location-availability data.
+- [`examples/prepared-food-resource.json`](examples/prepared-food-resource.json)
+  — a prepared-food resource with menu choices and preparation declarations.
+
 ## Required for catalogue indexing
 
 > **Silent non-indexing warning.** minimalForDiscovery includes `resourceStructure`, `resourceTangibility`, `images`, `availability`, `ageRestricted`, `countryOfOrigin` — missing any of these causes the resource to be accepted but not indexed for discovery.

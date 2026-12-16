@@ -13,11 +13,18 @@ for f in r.glob('schema/**/schema.json'):
 def validator(pack):
  d=json.loads((p/pack/'v1/schema.json').read_text());return Draft202012Validator(d,registry=reg,format_checker=FormatChecker())
 errors=[];count=0
-for f in sorted((r/'flows/trade/examples/r2-candidate').glob('*.json')):
+for f in sorted(p.glob('*/v1/examples/*.json')):
  d=json.loads(f.read_text())
- for i,fr in enumerate(d['fragments']):
-  count+=1; es=list(validator(fr['pack']).iter_errors(fr['data']));errors += [(f.name,i,fr['pack'],list(e.absolute_path),e.message) for e in es]
-print('New focused extension fragments:',count,'errors:',len(errors))
+ comment=d.get('_comment','')
+ if not comment.startswith('Source metadata:'):
+  continue
+ pack=f.parents[2].name
+ count+=1; es=list(validator(pack).iter_errors(d));errors += [(f.name,pack,list(e.absolute_path),e.message) for e in es]
+ assert d.get('@context'),f'{f}: migrated object example has no @context'
+ assert d.get('@type'),f'{f}: migrated object example has no @type'
+ assert f'pack={pack}' in comment,f'{f}: _comment does not preserve pack metadata'
+print('Focused extension object examples:',count,'errors:',len(errors))
+assert count == 16,count
 for e in errors:print(e)
 # Check graph references for all defined transitions.
 state=yaml.safe_load((p/'TradePerformanceStates/v1/states.yaml').read_text());trans=0

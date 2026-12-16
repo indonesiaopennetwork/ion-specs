@@ -109,6 +109,19 @@ requirements:
 This is not a normative Release 2 requirement. Per-step requirements must come
 from Trade flow material included in the release.
 
+## Examples
+
+- [`examples/standard-delivery-performance.json`](examples/standard-delivery-performance.json)
+  — the selected paid standard-delivery option.
+- [`examples/free-delivery-performance.json`](examples/free-delivery-performance.json)
+  — a second fulfilment allocation with no additional delivery charge.
+- [`examples/food-delivery-performance.json`](examples/food-delivery-performance.json)
+  — prepared-food preparation and delivery estimates.
+- [`examples/rto-performance.json`](examples/rto-performance.json) — an RTO
+  execution leg linked to its original Performance.
+- [`examples/failed-handover.json`](examples/failed-handover.json) — an audited
+  failed handover attempt and its next action.
+
 ## Per-step required fields
 
 The Release 2 [Storefront pattern](../../../../../flows/trade/patterns/storefront/v1/pattern.yaml)

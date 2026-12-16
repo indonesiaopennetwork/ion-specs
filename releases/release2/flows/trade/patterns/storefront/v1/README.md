@@ -164,6 +164,15 @@ The delivery-speed scenario needs only the quote that advertises the choices:
   and SLAs identify mutually exclusive options; the BAP returns the chosen
   Performance id with `performanceMode: DELIVERY` in `init`.
 
+The post-confirmation examples are complete wire-message sequences derived from
+the Storefront baseline:
+
+- [`examples/return/`](examples/return/README.md) contains the BAP-originated
+  preview, accepted return, committed Contract, and later completed refund.
+- [`examples/substitution/`](examples/substitution/README.md) contains the
+  BPP-originated substitution preview, explicit BAP acceptance, and committed
+  Contract.
+
 Use [`pattern.yaml`](pattern.yaml) as the per-step requirements reference. The
 `examples/` directory contains the Release 2 example messages.
 

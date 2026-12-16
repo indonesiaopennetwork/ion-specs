@@ -171,6 +171,8 @@ this policy.
 - [`examples/promotion-cashback.json`](examples/promotion-cashback.json) — marketplace-funded wallet cashback.
 - [`examples/promotion-voucher.json`](examples/promotion-voucher.json) — activation code and basket threshold.
 - [`examples/promotion-free-delivery.json`](examples/promotion-free-delivery.json) — basket threshold and delivery-subsidy cap.
+- [`examples/cost-plus-delivery-offer.json`](examples/cost-plus-delivery-offer.json) — COST_PLUS permission with seller-defined delivery choices.
+- [`examples/food-delivery-offer.json`](examples/food-delivery-offer.json) — prepared-food customization, pickup, and delivery terms.
 
 ## Implementation guidance
 

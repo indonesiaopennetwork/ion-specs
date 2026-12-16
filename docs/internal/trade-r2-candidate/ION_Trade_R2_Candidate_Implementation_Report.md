@@ -67,9 +67,13 @@ Every listed field is optional at the root; nested structured entries have requi
 | Modify | `releases/release2/schema/extension/trade/TradeResource/v1/schema.json` |
 | Modify | `releases/release2/schema/extension/trade/TradeResource/v1/vocab.jsonld` |
 | Add | `releases/release2/flows/trade/R2-lifecycle-rules.md` |
-| Add | `releases/release2/flows/trade/examples/r2-candidate/changes-and-reverse.json` |
-| Add | `releases/release2/flows/trade/examples/r2-candidate/commercial-and-fulfilment.json` |
-| Add | `releases/release2/flows/trade/examples/r2-candidate/food-delivery.json` |
+| Add | `releases/release2/schema/extension/trade/TradeProvider/v1/examples/{dark-store-provider,cloud-kitchen-provider}.json` |
+| Add | `releases/release2/schema/extension/trade/TradeResource/v1/examples/{electronics-variant,prepared-food-resource}.json` |
+| Add | `releases/release2/schema/extension/trade/TradeOffer/v1/examples/{cost-plus-delivery-offer,food-delivery-offer}.json` |
+| Add | `releases/release2/schema/extension/trade/TradeContract/v1/examples/{cost-plus-contract,exchange-child-contract}.json` |
+| Add | `releases/release2/schema/extension/trade/TradeCommitment/v1/examples/{promotion-allocation,food-customisation-commitment}.json` |
+| Add | `releases/release2/schema/extension/trade/TradePerformance/v1/examples/{standard-delivery-performance,free-delivery-performance,food-delivery-performance,rto-performance}.json` |
+| Add | `releases/release2/schema/extension/trade/TradeConsideration/v1/examples/{cost-plus-network-consideration,additional-charges-breakup}.json` |
 | Add | `releases/release2/flows/trade/patterns/online-food-delivery/v1/README.md` |
 | Add | `releases/release2/flows/trade/patterns/online-food-delivery/v1/pattern.yaml` |
 | Add | `releases/release2/flows/trade/patterns/online-food-delivery/v1/profile.json` |

@@ -1,0 +1,241 @@
+{
+  "_comment": "Source metadata: releases/release2/flows/trade/examples/r2-candidate/commercial-and-fulfilment.json fragment 2/8; pack=TradeResource. Focused extension fragments: cost-plus, seller-defined delivery, dark-store availability, optional reservation, promotion allocation and two performances. Illustrative IDs; not an end-to-end transaction. Original fragment note: Example: Samsung Galaxy S25 — VARIANT resource (TRC-electronics)",
+  "@context": "https://schema.ion.id/release2/schema/extension/trade/TradeResource/v1/context.jsonld",
+  "@type": "ion:IONTradeResource",
+  "quantity": {
+    "value": 1,
+    "unit": "piece"
+  },
+  "resourceStructure": "VARIANT",
+  "resourceTangibility": "PHYSICAL",
+  "logisticsServiceType": "DOMESTIC_SURFACE",
+  "ageRestricted": false,
+  "countryOfOrigin": "KOR",
+  "images": [
+    "https://cdn.samsung.com/id/s25-black-front.jpg",
+    "https://cdn.samsung.com/id/s25-black-back.jpg",
+    "https://cdn.samsung.com/id/s25-black-side.jpg"
+  ],
+  "variantFamilyId": "SAMSUNG-GALAXY-S25",
+  "isDefaultVariant": true,
+  "variantGroups": [
+    {
+      "id": "color",
+      "name": {
+        "id": "Warna",
+        "en": "Color"
+      }
+    },
+    {
+      "id": "storage",
+      "name": {
+        "id": "Penyimpanan",
+        "en": "Storage"
+      }
+    },
+    {
+      "id": "ram",
+      "name": {
+        "id": "Memori",
+        "en": "Memory"
+      }
+    }
+  ],
+  "variantValues": [
+    {
+      "option": "color",
+      "code": "phantom-black",
+      "value": {
+        "id": "Hitam Phantom",
+        "en": "Phantom Black"
+      }
+    },
+    {
+      "option": "storage",
+      "code": "256gb",
+      "value": {
+        "id": "256 GB",
+        "en": "256 GB"
+      }
+    },
+    {
+      "option": "ram",
+      "code": "8gb",
+      "value": {
+        "id": "8 GB",
+        "en": "8 GB"
+      }
+    }
+  ],
+  "availability": {
+    "status": "IN_STOCK",
+    "maxOrderQty": 2,
+    "backorderAllowed": false
+  },
+  "discoveryHints": {
+    "searchKeywords": {
+      "id": [
+        "ponsel android",
+        "ponsel 5G"
+      ],
+      "en": [
+        "Android phone",
+        "5G smartphone"
+      ]
+    },
+    "filters": [
+      {
+        "code": "brand",
+        "label": {
+          "id": "Merek",
+          "en": "Brand"
+        },
+        "values": [
+          "Samsung"
+        ],
+        "path": "/identity/brand"
+      },
+      {
+        "code": "operatingSystem",
+        "label": {
+          "id": "Sistem operasi",
+          "en": "Operating system"
+        },
+        "values": [
+          "ANDROID"
+        ],
+        "path": "/electronics/osType"
+      }
+    ],
+    "relatedProducts": [
+      {
+        "relation": "ACCESSORY",
+        "resourceId": "SAMSUNG-GALAXY-S25-CASE-BLACK"
+      }
+    ],
+    "tags": [
+      {
+        "tagRef": "ion://policy/tag.best-seller",
+        "validFrom": "2026-12-01T00:00:00+07:00",
+        "validUntil": "2026-12-30T23:59:59+07:00"
+      }
+    ]
+  },
+  "identity": {
+    "brand": "Samsung",
+    "model": "Galaxy S25",
+    "modelYear": 2025,
+    "sku": "SAM-S25-8-256-BLK"
+  },
+  "productCode": {
+    "type": "GTIN",
+    "value": "8806095548227"
+  },
+  "physical": {
+    "dimensions": {
+      "unit": "CM",
+      "length": 14.62,
+      "breadth": 7.07,
+      "height": 0.75
+    },
+    "appearance": {
+      "color": "Phantom Black"
+    },
+    "weight": {
+      "unitQuantity": 162.0,
+      "unitCode": "GRM"
+    }
+  },
+  "packaged": {
+    "netQuantity": {
+      "value": 1,
+      "unit": "PIECE"
+    },
+    "manufacturerOrPacker": {
+      "type": "MANUFACTURER",
+      "name": "Samsung Electronics Co., Ltd.",
+      "address": "129, Samsung-ro, Yeongtong-gu, Suwon-si, Gyeonggi-do, Korea"
+    },
+    "monthYearOfManufacture": "12/2024",
+    "commonOrGenericName": "Smartphone"
+  },
+  "regulatory": {
+    "registrations": [
+      {
+        "scheme": "SNI",
+        "id": "SNI-2024-EL-001234",
+        "role": "BRAND_OWNER",
+        "validUntil": "2026-12-31"
+      }
+    ]
+  },
+  "credentials": [
+    {
+      "type": "SNI",
+      "uri": "https://registry.bsn.go.id/sni/2024-EL-001234",
+      "issuer": "BSN",
+      "validTo": "2026-12-31"
+    }
+  ],
+  "electronics": {
+    "osType": "ANDROID",
+    "connectivity": [
+      "WIFI",
+      "BLUETOOTH",
+      "NFC",
+      "USB_C",
+      "SUB6_5G"
+    ],
+    "voltage": {
+      "minQuantity": 100,
+      "maxQuantity": 240,
+      "unitText": "V"
+    },
+    "energyRating": 4,
+    "deviceType": "SMARTPHONE",
+    "modelNumber": "SM-A556E",
+    "processor": "Exynos 1480",
+    "ram": {
+      "unitQuantity": 8,
+      "unitText": "GB"
+    },
+    "storage": {
+      "unitQuantity": 256,
+      "unitText": "GB"
+    },
+    "screenSizeInch": 6.6,
+    "displayType": "Super AMOLED",
+    "batteryCapacity": {
+      "unitQuantity": 5000,
+      "unitText": "mAh"
+    },
+    "powerSource": "RECHARGEABLE_BATTERY",
+    "ipRating": "IP67",
+    "warrantyType": "OFFICIAL",
+    "sdppiCertificate": "87654/SDPPI/2024",
+    "tkdnPercentage": 35,
+    "inTheBox": [
+      "Kabel USB-C",
+      "Ejector pin",
+      "Buku panduan"
+    ]
+  },
+  "warranty": {
+    "duration": "P1Y",
+    "type": "MANUFACTURER",
+    "terms": "Garansi resmi Samsung Indonesia 1 tahun untuk kerusakan komponen."
+  },
+  "participantExtension": {
+    "@context": "https://sellerapp.example/context/resource/v1",
+    "@type": "SellerResourceExtension",
+    "warehouseBin": "A-17"
+  },
+  "itemRating": 4.8,
+  "locationAvailability": [
+    {
+      "locationId": "FC-PROVIDER-001",
+      "status": "IN_STOCK",
+      "maxOrderQty": 5
+    }
+  ]
+}

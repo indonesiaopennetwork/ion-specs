@@ -1,0 +1,72 @@
+{
+  "_comment": "Source metadata: releases/release2/flows/trade/examples/r2-candidate/commercial-and-fulfilment.json fragment 3/8; pack=TradeOffer. Focused extension fragments: cost-plus, seller-defined delivery, dark-store availability, optional reservation, promotion allocation and two performances. Illustrative IDs; not an end-to-end transaction. Original fragment note: Example: Electronics offer — manufacturer warranty 1 year, COD unavailable",
+  "@context": "https://schema.ion.id/release2/schema/extension/trade/TradeOffer/v1/context.jsonld",
+  "@type": "ion:IONTradeOffer",
+  "timeToShip": "P1D",
+  "proofOfDeliveryType": "OTP",
+  "contactDetailsConsumerCare": {
+    "name": "Samsung Care Indonesia",
+    "email": "support@samsung.co.id",
+    "phone": "0800-112-8888"
+  },
+  "displayLanguage": [
+    "id",
+    "en"
+  ],
+  "policies": {
+    "returns": {
+      "allowed": true,
+      "method": "SELLER_PICKUP",
+      "evidenceRequirement": "VIDEO_UNBOXING_REQUIRED",
+      "evidenceMinPhotos": 3,
+      "policyRef": "ion://policy/return.electronics.14d-unopened-or-defective-sellerpays"
+    },
+    "cancellation": {
+      "allowedReasons": [
+        "CHANGE_OF_MIND",
+        "WRONG_ITEM_ORDERED",
+        "FOUND_BETTER_PRICE"
+      ],
+      "policyRef": "ion://policy/cancel.prepacked.free"
+    },
+    "warranty": {
+      "policyRef": "ion://policy/warranty.manufacturer.1y-distance-service"
+    },
+    "dispute": {
+      "policyRef": "ion://policy/dispute.consumer.bpsk"
+    },
+    "grievanceSla": {
+      "policyRef": "ion://policy/grievance-sla.consumer.standard"
+    },
+    "paymentTerms": {
+      "policyRef": "ion://policy/payment-terms.upfront.full"
+    },
+    "settlement": {
+      "settlementBasis": "AFTER_RETURN_WINDOW",
+      "settlementWindow": "P2D"
+    }
+  },
+  "paymentConstraints": {
+    "codAvailable": false
+  },
+  "participantExtension": {
+    "@context": "https://sellerapp.example/context/offer/v1",
+    "@type": "SellerOfferExtension",
+    "channelCode": "MOBILE_APP"
+  },
+  "commercialModel": "COST_PLUS",
+  "deliveryOptions": [
+    {
+      "id": "STD",
+      "name": "Regular",
+      "charge": 5000,
+      "estimatedDuration": "P1D"
+    },
+    {
+      "id": "FAST",
+      "name": "Express",
+      "charge": 15000,
+      "estimatedDuration": "PT2H"
+    }
+  ]
+}

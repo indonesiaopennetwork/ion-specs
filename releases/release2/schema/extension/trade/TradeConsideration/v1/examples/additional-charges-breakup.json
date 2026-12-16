@@ -1,0 +1,39 @@
+{
+  "_comment": "Source metadata: releases/release2/flows/trade/examples/r2-candidate/changes-and-reverse.json fragment 3/3; pack=TradeConsideration. Independent extension fragments for reverse performance linkage, exchange contract linkage and optional charge details. Complete quantity, substitution and return mutations are demonstrated with full Contract payloads in the lifecycle and Storefront update examples.",
+  "@context": "https://schema.ion.id/release2/schema/extension/trade/TradeConsideration/v1/context.jsonld",
+  "@type": "ion:IONTradeConsideration",
+  "totalAmount": 115000,
+  "currency": "IDR",
+  "breakup": [
+    {
+      "type": "BASE_PRICE",
+      "title": "Items",
+      "amount": 100000
+    },
+    {
+      "type": "DELIVERY_CHARGE",
+      "title": "Delivery",
+      "amount": 5000
+    },
+    {
+      "type": "OTHER",
+      "title": "Surge",
+      "amount": 7000
+    },
+    {
+      "type": "OTHER",
+      "title": "Tip",
+      "amount": 3000
+    }
+  ],
+  "additionalChargeDetails": [
+    {
+      "breakupIndex": 2,
+      "chargeType": "SURGE"
+    },
+    {
+      "breakupIndex": 3,
+      "chargeType": "TIP"
+    }
+  ]
+}

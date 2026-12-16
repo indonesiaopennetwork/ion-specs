@@ -58,4 +58,14 @@ Other root variants remain non-normative until they are reviewed individually.
 
 [R2 common lifecycle rules](R2-lifecycle-rules.md) define the agreed new business behaviours and explicitly identify wire-level gates.
 
-Review [common lifecycle rules](R2-lifecycle-rules.md), [branch rules](R2-branch-rules.yaml), [CRC guidance](CRC-R2.md) and [supplementary examples](examples/r2-lifecycle/README.md).
+Review [common lifecycle rules](R2-lifecycle-rules.md), [branch rules](R2-branch-rules.yaml),
+[CRC guidance](CRC-R2.md), the Storefront
+[return](patterns/storefront/v1/examples/return/README.md) and
+[substitution](patterns/storefront/v1/examples/substitution/README.md) message
+sequences, and the non-wire
+[branch-rule fixtures](../../../../tools/trade/fixtures/README.md).
+
+Individual attribute-object examples live beside their owning schema packs in
+`schema/extension/trade/*/v1/examples/`; complete wire messages live beside the
+pattern or variant that owns the flow. Core reconciliation messages remain with
+the core API that defines `/reconcile` and `/on_reconcile`.
