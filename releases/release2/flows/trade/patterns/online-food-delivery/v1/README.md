@@ -43,3 +43,11 @@ The attempt never contains a usable OTP or pickup code. It may name retained
 proof through `proofReference`. A final attempt links its policy-governed fee,
 refund, replacement, or RTO through `financialEffect`; the amount remains in
 the referenced consideration, payment refund event, or linked Performance.
+
+## Prepared-food returns
+
+Prepared-food offers use `ion://policy/return.prepared-food.none`. The policy
+disables the ordinary physical-return flow while preserving support-based
+partial/full refund, replacement, and redelivery remedies. A physical return
+requires a different registered prepared-food policy that explicitly permits
+it; none is included by this profile.

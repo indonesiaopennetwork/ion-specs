@@ -105,6 +105,7 @@ ION uses IRI-encoded policy identifiers for canonical terms:
 - `ion://policy/return.15d.sellerpays` — 15-day return, seller pays
 - `ion://policy/return.7d.buyerpays` — 7-day return, buyer ships back
 - `ion://policy/return.standard.none` — no returns
+- `ion://policy/return.prepared-food.none` — no routine physical return for prepared food; remedies use support
 
 ### Cancellation policies
 - `ion://policy/cancel.prepacked.free` — free cancellation before packed

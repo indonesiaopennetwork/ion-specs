@@ -5,7 +5,7 @@
     "TAXONOMY": "ion://policy/taxonomy/{taxonomy-version}"
   },
   "version": "2.0.0",
-  "totalPolicies": 101,
+  "totalPolicies": 102,
   "byCategory": {
     "CANCELLATION": 14,
     "DISPUTE": 5,
@@ -17,7 +17,7 @@
     "PAYMENT_TERMS": 8,
     "PENALTY": 20,
     "RE_ATTEMPT": 3,
-    "RETURN": 15,
+    "RETURN": 16,
     "RTS_HANDOFF": 2,
     "SETTLEMENT": 4,
     "SLA": 1,
@@ -29,7 +29,7 @@
   "bySector": {
     "cross-sector": 47,
     "logistics": 22,
-    "trade": 32
+    "trade": 33
   },
   "policies": [
     {
@@ -2205,6 +2205,39 @@
       "deprecatedAt": null,
       "sector": "trade",
       "docPath": "policies/return/v1/pharmacy-nonreturnable.yaml"
+    },
+    {
+      "iri": "ion://policy/return.prepared-food.none",
+      "category": "RETURN",
+      "subCategory": null,
+      "version": "1.0.0",
+      "status": "draft",
+      "versionEffectiveFrom": null,
+      "displayText": {
+        "id": "Tidak ada pengembalian fisik rutin untuk makanan siap saji",
+        "en": "No routine physical return for prepared food"
+      },
+      "applicableCategories": [
+
+      ],
+      "applicableResourceTypes": [
+        "PLAIN",
+        "VARIANT",
+        "WITH_EXTRAS",
+        "COMPOSED",
+        "BUNDLE"
+      ],
+      "regulatoryBasis": [
+        "UU 8/1999 tentang Perlindungan Konsumen Pasal 19",
+        "Permendag 50/2020 tentang Ketentuan Perizinan Usaha Perdagangan Melalui Sistem Elektronik"
+      ],
+      "supersededBy": null,
+      "deprecatedAt": null,
+      "sector": "trade",
+      "docPath": "policies/return/v1/prepared-food-none.yaml",
+      "applicableCrcs": [
+        "TRC-restaurant-ordering"
+      ]
     },
     {
       "iri": "ion://policy/return.standard.14d-sellerpays",

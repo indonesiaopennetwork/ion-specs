@@ -584,6 +584,14 @@ policyRequirements:
       every later state are rejected with POL_CANCELLATION_NOT_ALLOWED. A
       context.try=true preview uses the same eligibility and fee/refund
       arithmetic as the committing cancel and changes no persisted state.
+  returns:
+    policyRef: ion://policy/return.prepared-food.none
+    note: >
+      Prepared-food offers do not use the ordinary physical-return flow.
+      Missing, incorrect, damaged, unsafe or unsatisfactory food is handled
+      through support/on_support with an agreed refund, replacement or
+      redelivery. A physical return requires a different registered
+      prepared-food policy that explicitly permits it.
 variantWindows:
   during-transaction:
     earliest: select
