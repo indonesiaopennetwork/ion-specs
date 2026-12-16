@@ -1,0 +1,42 @@
+{
+  "context": {
+    "action": "on_cancel",
+    "version": "2.0.0",
+    "bapId": "buyerapp.ion.id",
+    "bapUri": "https://buyerapp.ion.id/beckn",
+    "bppId": "sellerapp.ion.id",
+    "bppUri": "https://sellerapp.ion.id/beckn",
+    "networkId": "ion.id",
+    "transactionId": "9fdb667c-76c6-456a-9742-ba9caa5eb765",
+    "messageId": "ofd-cancel-ready-001",
+    "timestamp": "2026-09-19T10:56:01.000+07:00",
+    "ttl": "PT30S"
+  },
+  "error": {
+    "code": "POL_CANCELLATION_NOT_ALLOWED",
+    "message": "The cancellation window of ion://policy/cancel.mto.nofee-before-prepare closed at PREPARING; the order is READY.",
+    "details": {
+      "path": "$.message.contract.id"
+    }
+  },
+  "_meta": {
+    "description": "OFD cancellation rejected because the related performance is READY.",
+    "pattern": "online-food-delivery",
+    "step": "on_cancel_READY_rejected",
+    "sent_by": "BPP",
+    "received_by": "BAP",
+    "becknAction": "OnCancelAction",
+    "schemaPacks": [
+      "schema/common/Address/v1",
+      "schema/common/IdentifiableLocation/v1",
+      "schema/extension/trade/TradeParticipant/v1",
+      "schema/extension/trade/TradeProvider/v1",
+      "schema/extension/trade/TradePerformance/v1",
+      "schema/extension/trade/TradeContract/v1",
+      "schema/extension/trade/TradeConsideration/v1",
+      "schema/extension/trade/TradeCommitment/v1",
+      "schema/extension/trade/TradeOffer/v1",
+      "schema/common/Payment/v1"
+    ]
+  }
+}

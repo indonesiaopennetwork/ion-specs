@@ -106,6 +106,38 @@ class ValidateTradeConnectionsTest < Minitest::Test
     end
   end
 
+  def test_ofd_cancellation_matrix_resolves_policy_and_state_boundary
+    Dir.mktmpdir do |root|
+      build_release(root)
+      write_ofd_cancellation_matrix(root)
+
+      output, status = Open3.capture2e("ruby", SCRIPT, root)
+      assert status.success?, output
+    end
+  end
+
+  def test_ofd_cancellation_rejects_success_at_preparing
+    Dir.mktmpdir do |root|
+      build_release(root)
+      write_ofd_cancellation_matrix(root, preparing_allowed: true)
+
+      output, status = Open3.capture2e("ruby", SCRIPT, root)
+      refute status.success?
+      assert_includes output, "PREPARING must reject cancellation with POL_CANCELLATION_NOT_ALLOWED and no contract body"
+    end
+  end
+
+  def test_ofd_cancellation_rejects_refund_that_disagrees_with_policy_fee
+    Dir.mktmpdir do |root|
+      build_release(root)
+      write_ofd_cancellation_matrix(root, incorrect_refund: true)
+
+      output, status = Open3.capture2e("ruby", SCRIPT, root)
+      refute status.success?
+      assert_includes output, "refund.refundAmount must equal payment amount minus cancellation fee"
+    end
+  end
+
   private
 
   def build_release(root)
@@ -158,5 +190,94 @@ class ValidateTradeConnectionsTest < Minitest::Test
       "message" => { "contract" => contract }
     }
     File.write(File.join(directory, "#{action}.json"), JSON.pretty_generate(example))
+  end
+
+  def write_ofd_cancellation_matrix(root, preparing_allowed: false, incorrect_refund: false)
+    directory = File.join(root, "flows/trade/patterns/online-food-delivery/v1/examples")
+    FileUtils.mkdir_p(directory)
+    cases = [
+      ["planned-preview", "PLANNED", true, true],
+      ["planned-commit", "PLANNED", false, true],
+      ["preparing-preview", "PREPARING", true, preparing_allowed],
+      ["ready-commit", "READY", false, false]
+    ]
+    cases.each do |name, state, preview, allowed|
+      context = {
+        "action" => "cancel",
+        "transactionId" => "ofd-cancel-test",
+        "messageId" => name
+      }
+      context["try"] = true if preview
+      contract = {
+        "id" => "ORDER-1",
+        "commitments" => [
+          {
+            "id" => "L01",
+            "offer" => {
+              "offerAttributes" => {
+                "policies" => {
+                  "cancellation" => {
+                    "policyRef" => "ion://policy/cancel.mto.nofee-before-prepare"
+                  }
+                }
+              }
+            }
+          }
+        ],
+        "performance" => [
+          {
+            "id" => "PERF-1",
+            "commitmentIds" => ["L01"],
+            "status" => { "code" => state }
+          }
+        ],
+        "contractAttributes" => {
+          "cancellation" => {
+            "reason" => { "code" => "CHANGE_OF_MIND" }
+          }
+        }
+      }
+      request = { "context" => context, "message" => { "contract" => contract } }
+      response_context = context.merge("action" => "on_cancel")
+      refund_amount = incorrect_refund && name == "planned-preview" ? 90 : 100
+      bpp_allocation = 100 - refund_amount
+      response = if allowed
+                   {
+                     "context" => response_context,
+                     "message" => {
+                       "contract" => {
+                         "status" => { "code" => "CANCELLED" },
+                         "consideration" => [
+                           { "considerationAttributes" => { "breakup" => [] } }
+                         ],
+                         "settlements" => [
+                           {
+                             "settlementAttributes" => {
+                               "@type" => "ion:IONPayment",
+                               "status" => "REFUNDED",
+                               "amount" => 100,
+                               "refund" => {
+                                 "refundAmount" => refund_amount,
+                                 "refundMethod" => "REFUND_TO_ORIGINAL"
+                               },
+                               "settlementAccounts" => [
+                                 { "holderRole" => "BAP", "allocationFor" => "BAP", "allocatedAmount" => 0 },
+                                 { "holderRole" => "BPP", "allocationFor" => "BPP", "allocatedAmount" => bpp_allocation }
+                               ]
+                             }
+                           }
+                         ]
+                       }
+                     }
+                   }
+                 else
+                   {
+                     "context" => response_context,
+                     "error" => { "code" => "POL_CANCELLATION_NOT_ALLOWED", "message" => "window closed" }
+                   }
+                 end
+      File.write(File.join(directory, "cancel_#{name}.json"), JSON.pretty_generate(request))
+      File.write(File.join(directory, "on_cancel_#{name}.json"), JSON.pretty_generate(response))
+    end
   end
 end

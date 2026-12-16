@@ -11,3 +11,21 @@ Material preparation or delivery delays are appended to
 changing the current Performance state. The event itself does not change payment
 state or record consent. If `buyerActionRequired` is true, the buyer responds
 separately through `/update` or `/cancel`.
+
+## Cancellation around preparation
+
+Each cancelled commitment is evaluated against the cancellation policy of its
+offer and the current state of the Performance that names the commitment. For
+`ion://policy/cancel.mto.nofee-before-prepare`, the first `PREPARING` state
+closes the window inclusively. A cancellation is therefore allowed in
+`PLANNED`, and rejected with `POL_CANCELLATION_NOT_ALLOWED` in `PREPARING`,
+`READY`, and later states.
+
+A `/cancel` preview and `/on_cancel` response with `context.try: true` use the
+same eligibility and arithmetic as a committing cancellation but persist
+nothing. The reference order is already paid: a cancellation in `PLANNED`
+charges no `CANCELLATION_FEE`, refunds the full IDR 98,790 through
+`IONPayment.refund`, and leaves both BAP and BPP allocations at zero. The
+PREPARING preview and READY committing request demonstrate rejection without a
+replacement contract snapshot. See the `cancel*_PLANNED.json`,
+`cancel_preview_PREPARING.json`, and `cancel_READY.json` example pairs.

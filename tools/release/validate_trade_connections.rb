@@ -154,6 +154,7 @@ end
 
 policy_files = Dir[repository_root.join("policies/**/v1/**/*.yaml").to_s].reject { |path| File.basename(path) == "_schema.yaml" }.sort
 source_iris = []
+source_policies = {}
 policy_files.each do |path|
   YAML.load_stream(File.read(path).delete_prefix("\uFEFF")).compact.each do |document|
     unless document.is_a?(Hash) && document["iri"]
@@ -161,6 +162,7 @@ policy_files.each do |path|
       next
     end
     source_iris << document["iri"]
+    source_policies[document["iri"]] ||= document
     errors << "#{repository_relative.call(path)}: missing displayText.id" unless document.dig("displayText", "id")
   end
 rescue Psych::SyntaxError => e
@@ -223,6 +225,136 @@ end
 flow_documents.each { |path, document| walk.call(document, path) if document }
 active_policy_refs.each do |path, iri|
   errors << "#{relative.call(path)}: policy reference is not registered: #{iri}" unless registry_iris.include?(iri)
+end
+
+ofd_examples_root = release_root.join("flows/trade/patterns/online-food-delivery/v1/examples")
+if ofd_examples_root.directory?
+  ofd_cancel_documents = flow_documents.select do |path, document|
+    path.start_with?(ofd_examples_root.to_s) && document.is_a?(Hash) &&
+      %w[cancel on_cancel].include?(document.dig("context", "action"))
+  end
+  message_key = lambda do |document|
+    context = document.fetch("context", {})
+    [context["transactionId"], context["messageId"]]
+  end
+  responses = ofd_cancel_documents.each_with_object({}) do |(path, document), index|
+    index[message_key.call(document)] = [path, document] if document.dig("context", "action") == "on_cancel"
+  end
+  observed_states = []
+  planned_outcomes = {}
+  state_order = %w[PLANNED PREPARING READY DISPATCHED OUT_FOR_DELIVERY DELIVERED]
+
+  ofd_cancel_documents.each do |request_path, request|
+    next unless request.dig("context", "action") == "cancel"
+
+    response_entry = responses[message_key.call(request)]
+    unless response_entry
+      errors << "#{relative.call(request_path)}: OFD cancellation example has no matching on_cancel response"
+      next
+    end
+    response_path, response = response_entry
+    if request.dig("context", "try") != response.dig("context", "try")
+      errors << "#{relative.call(response_path)}: context.try must match its OFD cancel request"
+    end
+
+    contract = request.dig("message", "contract")
+    unless contract.is_a?(Hash)
+      errors << "#{relative.call(request_path)}: OFD cancel request must carry the current contract snapshot"
+      next
+    end
+    commitments = Array(contract["commitments"])
+    performances = Array(contract["performance"])
+    states_for_request = []
+    policies_for_request = []
+    commitments.each do |commitment|
+      commitment_id = commitment["id"]
+      performance = performances.find { |entry| Array(entry["commitmentIds"]).include?(commitment_id) }
+      unless performance
+        errors << "#{relative.call(request_path)}: commitment #{commitment_id.inspect} has no related Performance"
+        next
+      end
+      state = performance.dig("status", "code") || performance.dig("status", "descriptor", "code")
+      states_for_request << state
+      policy_ref = commitment.dig("offer", "offerAttributes", "policies", "cancellation", "policyRef")
+      policy = source_policies[policy_ref]
+      unless policy
+        errors << "#{relative.call(request_path)}: cancellation policy does not resolve: #{policy_ref.inspect}"
+        next
+      end
+      policies_for_request << policy
+    end
+    states_for_request.compact!
+    states_for_request.uniq!
+    if states_for_request.length != 1
+      errors << "#{relative.call(request_path)}: OFD cancellation fixture must have one current related Performance state"
+      next
+    end
+    state = states_for_request.first
+    observed_states << state
+    close_states = policies_for_request.map { |policy| policy["cancellationWindowCloses"] }.compact.uniq
+    if close_states.length != 1 || !state_order.include?(state) || !state_order.include?(close_states.first)
+      errors << "#{relative.call(request_path)}: cannot evaluate OFD cancellation state #{state.inspect} against #{close_states.inspect}"
+      next
+    end
+    eligible = state_order.index(state) < state_order.index(close_states.first)
+    response_contract = response.dig("message", "contract")
+
+    unless eligible
+      unless response_contract.nil? && response.dig("error", "code") == "POL_CANCELLATION_NOT_ALLOWED"
+        errors << "#{relative.call(response_path)}: #{state} must reject cancellation with " \
+                  "POL_CANCELLATION_NOT_ALLOWED and no contract body"
+      end
+      next
+    end
+
+    unless response_contract.is_a?(Hash) && response["error"].nil?
+      errors << "#{relative.call(response_path)}: #{state} cancellation must return the projected or committed contract"
+      next
+    end
+    cancellation_fees = Array(response_contract["consideration"]).flat_map do |consideration|
+      Array(consideration.dig("considerationAttributes", "breakup"))
+    end.select { |entry| entry["type"] == "CANCELLATION_FEE" }.sum { |entry| entry["amount"].to_f }
+    policy_fees = policies_for_request.map { |policy| policy["cancellationFee"] }.compact
+    expected_fee = policy_fees.sum do |fee|
+      fee["type"] == "NONE" ? 0 : fee["value"].to_f
+    end
+    if (cancellation_fees - expected_fee).abs > 0.005
+      errors << "#{relative.call(response_path)}: CANCELLATION_FEE total #{cancellation_fees} " \
+                "does not match resolved policy fee #{expected_fee}"
+    end
+    payments = Array(response_contract["settlements"]).map do |settlement|
+      attributes = settlement["settlementAttributes"]
+      attributes if attributes.is_a?(Hash) && attributes["@type"] == "ion:IONPayment"
+    end.compact
+    if payments.length != 1
+      errors << "#{relative.call(response_path)}: OFD cancellation outcome must carry one IONPayment"
+      next
+    end
+    payment = payments.first
+    amount = payment["amount"]
+    refund = payment.dig("refund", "refundAmount")
+    unless amount.is_a?(Numeric) && refund.is_a?(Numeric) && (refund - (amount - expected_fee)).abs <= 0.005
+      errors << "#{relative.call(response_path)}: refund.refundAmount must equal payment amount minus cancellation fee"
+    end
+    if payment["status"] != "REFUNDED"
+      errors << "#{relative.call(response_path)}: captured OFD payment must be REFUNDED after full cancellation"
+    end
+    allocated = Array(payment["settlementAccounts"]).select { |entry| %w[BAP BPP].include?(entry["allocationFor"]) }
+    unless allocated.length >= 2 && allocated.all? { |entry| entry["allocatedAmount"] == 0 }
+      errors << "#{relative.call(response_path)}: free full OFD cancellation must leave BAP and BPP allocations at zero"
+    end
+    outcome = [amount, refund, cancellation_fees, allocated.map { |entry| [entry["allocationFor"], entry["allocatedAmount"]] }.sort]
+    planned_outcomes[request.dig("context", "try") == true ? :preview : :commit] = outcome if state == "PLANNED"
+  end
+
+  %w[PLANNED PREPARING READY].each do |state|
+    errors << "OFD cancellation fixtures do not cover #{state}" unless observed_states.include?(state)
+  end
+  if planned_outcomes.keys.sort == %i[commit preview] && planned_outcomes[:preview] != planned_outcomes[:commit]
+    errors << "OFD PLANNED cancellation preview and commit use different fee/refund arithmetic"
+  elsif planned_outcomes.keys.sort != %i[commit preview]
+    errors << "OFD cancellation fixtures must include both PLANNED preview and commit outcomes"
+  end
 end
 
 trade_errors_path = release_root.join("errors/trade.yaml")

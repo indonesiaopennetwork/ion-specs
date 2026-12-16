@@ -532,6 +532,18 @@ phases:
       schemaPacks:
         common:
         - Grievance/v1
+policyRequirements:
+  cancellation:
+    policyRef: ion://policy/cancel.mto.nofee-before-prepare
+    windowClose: "on_status[PREPARING]"
+    note: >
+      Resolve the cancellation policy of every cancelled commitment's offer and
+      evaluate it against the current state of the Performance whose
+      commitmentIds contains that commitment. PREPARING closes this policy's
+      cancellation window inclusively: PLANNED is eligible, while PREPARING and
+      every later state are rejected with POL_CANCELLATION_NOT_ALLOWED. A
+      context.try=true preview uses the same eligibility and fee/refund
+      arithmetic as the committing cancel and changes no persisted state.
 variantWindows:
   during-transaction:
     earliest: select
