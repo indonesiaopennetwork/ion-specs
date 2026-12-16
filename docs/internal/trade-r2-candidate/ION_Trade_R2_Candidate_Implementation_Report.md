@@ -7,7 +7,7 @@
 | Attribute pack | Added optional root properties |
 |---|---|
 | TradeOffer | `commercialModel`, `deliveryOptions` |
-| TradeContract | `commercialModel`, `partialFulfilmentAccepted`, `inventoryReservationExpiresAt`, `changeRequest` |
+| TradeContract | `commercialModel`, `partialFulfilmentAccepted`, `inventoryReservationExpiresAt` |
 | TradeCommitment | `promotionAllocations`, `substitutionForCommitmentId` |
 | TradePerformance | `logisticsArrangedBy`, `deliveryOptionId`, `commitmentAllocations`, `relatedPerformanceId`, `estimatedPreparationTime`, `deliveryInstructions`, `deliveryCharge` |
 | TradeProvider | `locationRoles` |
@@ -144,15 +144,15 @@ This table tracks all 50 IDs. “Existing / regression pending” means prior so
 | C17 | Partial implementation | Common rules and relevant extension changes; integrated validation pending. |
 | C18 | Partial implementation | Shipment allocations and charges; full split fulfilment test pending |
 | C19 | Partial implementation | Same-SKU allocation fragments; conservation runtime tests pending |
-| C20 | Partial implementation | Delivery instructions and negotiated change fields; address requote test pending |
-| C21 | Partial implementation | ChangeRequest and promotion rules; complete quantity update flow pending |
+| C20 | Partial implementation | Delivery instructions and full-contract preview/commit protocol; address requote test pending |
+| C21 | Partial implementation | Full-contract update protocol and promotion rules; complete quantity update flow pending |
 | C22 | Partial implementation | Partial fulfilment preference and restricted scope rules; full QC/OFD test pending |
 | C23 | Partial implementation | Failure/reattempt and RTO states; full journey pending |
 | C24 | Existing / regression pending | Existing constructs retained; verify integrated flow. |
 | C25 | Existing / regression pending | Existing constructs retained; verify integrated flow. |
 | C26 | Existing / regression pending | Existing constructs retained; verify integrated flow. |
 | C27 | Partial implementation | Refund rules documented; complete execution tests pending |
-| C28 | Partial implementation | Reverse link, states and lifecycle rules; full update/return sequence pending |
+| C28 | Partial implementation | Reverse link, states and full update/return sequence added; runtime validation pending |
 | C29 | Partial implementation | Linked replacement/exchange rules and attributes; full transaction sequence pending |
 | C30 | Existing / regression pending | Existing constructs retained; verify integrated flow. |
 | C31 | Existing / regression pending | Existing constructs retained; verify integrated flow. |

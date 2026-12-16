@@ -1,23 +1,6 @@
 {
-  "description": "Independent extension fragments for a proposed quantity reduction, reverse performance link, exchange contract link and optional charge details. Not a complete update/on_update lifecycle.",
+  "description": "Independent extension fragments for reverse performance linkage, exchange contract linkage and optional charge details. Complete quantity, substitution and return mutations are demonstrated with full Contract payloads in the lifecycle and Storefront update examples.",
   "fragments": [
-    {
-      "pack": "TradeContract",
-      "data": {
-        "@context": "https://schema.ion.id/release2/schema/extension/trade/TradeContract/v1/context.jsonld",
-        "@type": "ion:IONTradeContract",
-        "changeRequest": {
-          "id": "CHG-01",
-          "type": "QUANTITY_REDUCTION",
-          "initiatedBy": "BAP",
-          "status": "PROPOSED",
-          "commitmentIds": [
-            "L01"
-          ],
-          "reason": "Buyer reduces quantity"
-        }
-      }
-    },
     {
       "pack": "TradePerformance",
       "data": {

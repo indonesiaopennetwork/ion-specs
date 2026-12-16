@@ -28,7 +28,7 @@ for name,m in state['stateMachines'].items():
   trans+=len(t['to'])
 print('State transitions with valid endpoints:',trans)
 # Targeted invalid cases must be rejected by JSON Schema.
-negative=[('TradeOffer',{'commercialModel':'HYBRID'}),('TradePerformance',{'commitmentAllocations':[{'commitmentId':'L','resourceId':'R','quantity':0}]}),('TradeContract',{'changeRequest':{'id':'C','type':'QUANTITY_REDUCTION','initiatedBy':'BAP'}}),('TradeResource',{'locationAvailability':[{'locationId':'L','status':'UNKNOWN'}]})]
+negative=[('TradeOffer',{'commercialModel':'HYBRID'}),('TradePerformance',{'commitmentAllocations':[{'commitmentId':'L','resourceId':'R','quantity':0}]}),('TradeContract',{'partialFulfilmentAccepted':'yes'}),('TradeResource',{'locationAvailability':[{'locationId':'L','status':'UNKNOWN'}]})]
 for pack,d in negative:
  assert not validator(pack).is_valid(d),(pack,d)
 print('Focused negative schema checks:',len(negative),'passed')
