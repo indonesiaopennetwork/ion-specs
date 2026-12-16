@@ -2,6 +2,13 @@
 
 Fulfilment tracking attributes. What the BAP receives at each state transition.
 
+## Performance purpose
+
+`performancePurpose` identifies whether a Performance is the ordinary `FORWARD`
+leg or a `RETURN`, `REPLACEMENT`, or `RTO` leg. It is optional; an omitted value
+means `FORWARD`. Reverse and remedial legs also use `relatedPerformanceId` to
+identify the forward Performance from which they originate.
+
 ## What gets added per state
 - PACKED: nothing new (just state code)
 - DISPATCHED: `trackingNumber`, `trackingUrl`, `estimatedDeliveryTime`, and `agent`

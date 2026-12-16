@@ -10,7 +10,7 @@ info:
     \ variants, discovery hints, name, shortDesc, menuCategory,\n   preparationTime, food, preparation, fashion,\
     \ electronics, beauty, agritech,\n   pharmacy, installation, usage, warranty; plus Indonesia-specific fields:\n\
     \   crc, regulatory, regionOfOrigin, digital, and dataResidency. Indonesia-specific\n   fields are identified\
-    \ by x-attr-ion-layer: ion.\n\nAvailability model: stock count is NEVER transmitted. Only availability signal.\n"
+    \ by x-attr-ion-layer: ion.\n\nCatalogue model: stock count is NEVER transmitted. Catalogue publication and discovery carry indicative serviceability signals; the discovery context.timestamp timestamps that view, and current availability is revalidated during on_select and on_init.\n"
   version: 1.0.0
   license:
     name: Apache-2.0
@@ -84,7 +84,12 @@ components:
         locationAvailability:
           type: array
           minItems: 1
-          description: Optional location-specific availability; more specific than resource-level status.
+          description: >
+            Optional location-specific catalogue serviceability signal; more
+            specific than resource-level status, but not a current inventory
+            assertion. In discovery, the response context.timestamp timestamps
+            this returned view. The BPP revalidates current availability during
+            on_select and on_init.
           items:
             type: object
             additionalProperties: false
@@ -923,8 +928,10 @@ components:
           additionalProperties: false
           required:
           - status
-          description: 'The resource''s availability signal. A stock count is never transmitted: the BPP keeps its
-            inventory to itself and publishes one of these statuses (see README, Availability model).
+          description: 'The resource''s indicative catalogue serviceability signal. A stock count is never transmitted:
+            the BPP keeps its inventory to itself. In discovery, the response context.timestamp timestamps the returned
+            view; it is not a promise of current inventory. The BPP revalidates availability during on_select and
+            on_init (see README, Availability model).
 
             '
           properties:

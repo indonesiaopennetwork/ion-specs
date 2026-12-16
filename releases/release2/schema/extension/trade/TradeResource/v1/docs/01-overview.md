@@ -2,8 +2,15 @@
 
 Complete physical product attributes for all Trade sector categories. The most complex pack in ION — covers every product type from nasi goreng to smartphones to fresh mangoes.
 
-## Availability signal (never stock count)
-BPP manages actual inventory internally. What ION transmits is a signal only: `IN_STOCK`, `LOW_STOCK`, `OUT_OF_STOCK`, `PREORDER`, `DISCONTINUED`. BAPs must never request or display actual stock numbers.
+## Catalogue serviceability signal (never stock count)
+
+BPP manages actual inventory internally. Catalogue publication and discovery
+transmit an indicative serviceability signal only: `IN_STOCK`, `LOW_STOCK`,
+`OUT_OF_STOCK`, `PREORDER`, or `DISCONTINUED`. The discovery callback's
+`context.timestamp` timestamps that returned view; there is no separate
+availability-freshness property. The BPP checks current availability while
+producing `/on_select` and checks again while producing `/on_init`. BAPs must not
+request or display actual stock numbers or treat discovery as an inventory hold.
 
 ## Resource types
 Four structural types control how the product is presented and ordered:

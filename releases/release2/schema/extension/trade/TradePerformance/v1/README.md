@@ -1,11 +1,21 @@
 # trade/performance/v1
 
 Fulfilment execution attributes — selected origin, mode, service level,
-shipment identifier, material delay events, handover attempts, assigned agent,
-return QC details, SLA breaches, verification outcome, and package facts.
+execution-leg purpose, shipment identifier, material delay events, handover
+attempts, assigned agent, return QC details, SLA breaches, verification outcome,
+and package facts.
 
 ## Attaches to
 `beckn:Performance.performanceAttributes`
+
+## Performance purpose
+
+`performancePurpose` distinguishes the ordinary forward leg from reverse and
+remedial legs. Its values are `FORWARD`, `RETURN`, `REPLACEMENT`, and `RTO`.
+The field is optional: omission is exactly equivalent to `FORWARD`, preserving
+existing Release 2 payloads. A return, replacement, or RTO Performance supplies
+the corresponding purpose and uses `relatedPerformanceId` to identify its
+original forward Performance.
 
 ## Performance modes
 | Mode | Description |
@@ -122,3 +132,4 @@ error codes included in this release.
 | v1 | 2026-12-10 | Added aligned delivery service levels and option-selection semantics |
 | v1 | 2026-12-16 | Added auditable material delay events without introducing a DELAYED state |
 | v1 | 2026-12-16 | Added delivery and self-pickup handover attempts with linked resolution artifacts |
+| v1 | 2026-12-16 | Added optional execution-leg purpose; omission remains equivalent to a forward Performance |

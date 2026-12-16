@@ -289,6 +289,17 @@
         }
       ],
       "properties": {
+        "performancePurpose": {
+          "type": "string",
+          "description": "Business purpose of this execution leg. Omission is equivalent to FORWARD for backward compatibility. RETURN, REPLACEMENT, and RTO identify reverse or remedial legs and should be used together with relatedPerformanceId to identify the original forward Performance.\n",
+          "enum": [
+            "FORWARD",
+            "RETURN",
+            "REPLACEMENT",
+            "RTO"
+          ],
+          "default": "FORWARD"
+        },
         "logisticsArrangedBy": {
           "type": "string",
           "description": "Party arranging logistics; omission retains existing seller-arranged behaviour.",

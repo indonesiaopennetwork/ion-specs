@@ -487,6 +487,12 @@
       "@type": "rdfs:Class",
       "rdfs:label": "HandoverAttempt",
       "rdfs:comment": "One delivery or consumer-pickup handover attempt. The shape aligns with LogisticsPerformance.DeliveryAttempt while adding the Trade channel, verification outcome, next action, and references to any resulting financial resolution. Retain attempts in later full Performance snapshots and keep id stable so receivers can suppress duplicates. Never place a usable OTP, pickup code, identity number, or other secret in this object."
+    },
+    {
+      "@id": "ion:performancePurpose",
+      "@type": "rdf:Property",
+      "rdfs:label": "performancePurpose",
+      "rdfs:comment": "Business purpose of this execution leg. Omission is equivalent to FORWARD for backward compatibility. RETURN, REPLACEMENT, and RTO identify reverse or remedial legs and should be used together with relatedPerformanceId to identify the original forward Performance."
     }
   ]
 }
