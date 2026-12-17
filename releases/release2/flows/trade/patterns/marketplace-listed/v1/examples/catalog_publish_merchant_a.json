@@ -1,0 +1,257 @@
+{
+  "_meta": {
+    "description": "Illustrative same-BPP provider-specific catalog/publish; independent provider contract.",
+    "pattern": "marketplace-listed",
+    "step": "publish_catalog",
+    "sent_by": "BPP",
+    "received_by": "ION Catalog Service",
+    "schemaPacks": [
+      "schema/common/BusinessRegistration/v1",
+      "schema/common/IdentifiableLocation/v1",
+      "schema/extension/trade/TradeProvider/v1",
+      "schema/extension/trade/TradeResource/v1",
+      "schema/extension/trade/TradeOffer/v1"
+    ]
+  },
+  "context": {
+    "action": "catalog/publish",
+    "version": "2.0.0",
+    "bapId": "buyerapp.ion.id",
+    "bapUri": "https://buyerapp.ion.id/beckn",
+    "bppId": "sellerapp.ion.id",
+    "bppUri": "https://sellerapp.ion.id/beckn",
+    "networkId": "ion.id",
+    "transactionId": "bc2f602f-b8ca-5e4b-9dee-3cd63c6e523e",
+    "messageId": "3873d296-9351-56ca-9434-52ca369f190f",
+    "timestamp": "2026-09-19T09:00:00.000+07:00",
+    "ttl": "PT30S"
+  },
+  "message": {
+    "catalogs": [
+      {
+        "id": "CAT-MERCHANT-A",
+        "bppId": "sellerapp.ion.id",
+        "bppUri": "https://sellerapp.ion.id/beckn",
+        "descriptor": {
+          "name": "Merchant A Catalog"
+        },
+        "provider": {
+          "id": "PROV-MERCHANT-A",
+          "descriptor": {
+            "name": "Merchant A"
+          },
+          "providerAttributes": {
+            "@context": "https://schema.ion.id/release2/schema/extension/trade/TradeProvider/v1/context.jsonld",
+            "@type": "ion:IONTradeProvider",
+            "operationalStatus": {
+              "status": "OPEN"
+            },
+            "providerLocations": [
+              {
+                "id": "FC-MERCHANT-A",
+                "geo": {
+                  "type": "Point",
+                  "coordinates": [
+                    106.8111,
+                    -6.2604
+                  ]
+                },
+                "address": {
+                  "streetAddress": "Jl. Jend. Sudirman",
+                  "addressLocality": "Jakarta Selatan",
+                  "addressRegion": "DKI Jakarta",
+                  "postalCode": "12190",
+                  "addressCountry": "ID"
+                }
+              }
+            ],
+            "operatingHours": [
+              {
+                "type": "ORDER",
+                "dayFrom": 1,
+                "dayTo": 6,
+                "startTime": "08:00:00+07:00",
+                "endTime": "21:00:00+07:00"
+              },
+              {
+                "type": "ORDER",
+                "dayFrom": 7,
+                "dayTo": 7,
+                "startTime": "09:00:00+07:00",
+                "endTime": "18:00:00+07:00"
+              }
+            ],
+            "providerCategories": [
+              "HOMEWARE_RETAIL"
+            ],
+            "businessRegistration": {
+              "nib": "1234567890123"
+            },
+            "invoicing": {
+              "model": "CENTRAL",
+              "entityId": "PROV-MERCHANT-A"
+            },
+            "verification": {
+              "status": "APPROVED",
+              "level": "STANDARD"
+            }
+          },
+          "availableAt": [
+            {
+              "geo": {
+                "type": "Point",
+                "coordinates": [
+                  106.8111,
+                  -6.2604
+                ]
+              }
+            }
+          ]
+        },
+        "resources": [
+          {
+            "id": "MUG-CERAMIC-300ML",
+            "descriptor": {
+              "name": "Ceramic Mug 300 ml",
+              "shortDesc": "Boxed 300 ml ceramic mug.",
+              "longDesc": "A ceramic mug for daily use.",
+              "mediaFile": [
+                {
+                  "mimeType": "image/jpeg",
+                  "uri": "https://cdn.example.invalid/ceramic-mug-300ml.jpg"
+                }
+              ]
+            },
+            "resourceAttributes": {
+              "@context": "https://schema.ion.id/release2/schema/extension/trade/TradeResource/v1/context.jsonld",
+              "@type": "ion:IONTradeResource",
+              "crc": "TRC-home-garden",
+              "resourceStructure": "PLAIN",
+              "resourceTangibility": "PHYSICAL",
+              "ageRestricted": false,
+              "availability": {
+                "status": "IN_STOCK",
+                "maxOrderQty": 10,
+                "backorderAllowed": false
+              },
+              "identity": {
+                "brand": "Nusantara Home",
+                "originCountry": "IDN",
+                "sku": "MUG-CERAMIC-300ML"
+              },
+              "packagedGoodsDeclaration": {
+                "netQuantity": {
+                  "unitQuantity": 1,
+                  "unitCode": "PIECE"
+                },
+                "manufacturerOrPacker": {
+                  "type": "MANUFACTURER",
+                  "name": "Merchant A",
+                  "address": "Jl. Jend. Sudirman, Jakarta Selatan"
+                },
+                "commonOrGenericName": "Ceramic mug"
+              }
+            }
+          }
+        ],
+        "offers": [
+          {
+            "id": "OFFER-MUG-001",
+            "resourceIds": [
+              "MUG-CERAMIC-300ML"
+            ],
+            "offerAttributes": {
+              "@context": "https://schema.ion.id/release2/schema/extension/trade/TradeOffer/v1/context.jsonld",
+              "@type": "ion:IONTradeOffer",
+              "price": {
+                "currency": "IDR",
+                "value": 89000,
+                "components": [
+                  {
+                    "type": "UNIT",
+                    "currency": "IDR",
+                    "value": 99000
+                  },
+                  {
+                    "type": "DISCOUNT",
+                    "currency": "IDR",
+                    "value": -10000
+                  }
+                ]
+              },
+              "policies": {
+                "returns": {
+                  "allowed": false,
+                  "policyRef": "ion://policy/return.standard.none"
+                },
+                "cancellation": {
+                  "policyRef": "ion://policy/cancel.prepacked.free"
+                },
+                "warranty": {
+                  "policyRef": "ion://policy/warranty.standard.none"
+                },
+                "dispute": {
+                  "policyRef": "ion://policy/dispute.consumer.bpsk"
+                },
+                "grievanceSla": {
+                  "policyRef": "ion://policy/grievance-sla.consumer.standard"
+                },
+                "paymentTerms": {
+                  "policyRef": "ion://policy/payment-terms.upfront.full"
+                },
+                "settlement": {
+                  "settlementBasis": "AFTER_DELIVERY",
+                  "settlementWindow": "P1D"
+                }
+              },
+              "timeToShip": "PT30M",
+              "paymentConstraints": {
+                "codAvailable": true
+              },
+              "contactDetailsConsumerCare": {
+                "name": "Customer Service",
+                "email": "cs@example.invalid",
+                "phone": "+6221-5555-1234"
+              },
+              "displayLanguage": [
+                "id"
+              ]
+            },
+            "considerations": [
+              {
+                "id": "CONSID-OFFER-MUG-001",
+                "considerationAttributes": {
+                  "@context": "https://schema.ion.id/release2/schema/extension/trade/TradeConsideration/v1/context.jsonld",
+                  "@type": "ion:IONTradeConsideration",
+                  "currency": "IDR",
+                  "totalAmount": 89000,
+                  "breakup": [
+                    {
+                      "title": "Harga",
+                      "amount": 89000,
+                      "type": "BASE_PRICE"
+                    }
+                  ],
+                  "buyerFinderFee": {
+                    "feeType": "PERCENT",
+                    "feeValue": 3,
+                    "appliesTo": "ITEM_TOTAL"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "publishDirectives": [
+      {
+        "catalogId": "CAT-MERCHANT-A",
+        "visibleTo": [
+          "ion.id/testnet"
+        ],
+        "catalogType": "REGULAR"
+      }
+    ]
+  }
+}
