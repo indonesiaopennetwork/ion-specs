@@ -6,7 +6,7 @@
     "AdministrativeArea": {
       "type": "object",
       "title": "AdministrativeArea",
-      "description": "An Indonesian administrative or postal area expressed with canonical country, BPS, and postal identifiers. It intentionally excludes street, building, RT/RW, receiver, and delivery-instruction fields because it describes a service area rather than a particular address. Fields in one object are cumulative constraints; a destination must match every field that is present. Values inside postalCodes are alternatives.\n",
+      "description": "An Indonesian administrative or postal area expressed with canonical country, BPS, and postal identifiers. It intentionally excludes street, building, RT/RW, receiver, and delivery-instruction fields because it describes a service area rather than a particular address. Fields in one object are cumulative constraints; a destination must match every field that is present. Values inside postalCodes are alternatives. This reusable shape is embedded by ION attribute packs that require administrative-area matching.\n",
       "additionalProperties": false,
       "required": [
         "addressCountry"
@@ -15,7 +15,7 @@
         "@context": "https://schema.ion.id/release2/schema/common/AdministrativeArea/v1/context.jsonld",
         "@type": "ion:AdministrativeArea"
       },
-      "x-beckn-attaches-to": "(reusable shape — embedded by ION attribute packs that require administrative-area matching)",
+      "x-ion-compatibility-surface": "component-only",
       "properties": {
         "addressCountry": {
           "type": "string",

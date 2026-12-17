@@ -72,6 +72,23 @@ x-beckn-attaches-to: BecknObject.attributesSlot
 - `Support.channels[*]` (array slot — use @type discriminator)
 - `Support.supportAttributes` (ION-maintained `ion-beckn.yaml`; proposed to Beckn in PR #204; see `common/Grievance/v1`)
 
+`x-beckn-attaches-to` is machine-readable compatibility metadata. Its value must
+identify an exact Beckn attachment path; explanatory prose belongs in the schema
+description.
+
+Reusable nested objects that are independently versioned but do not attach to a
+single Beckn attribute slot must instead declare:
+
+```yaml
+x-ion-compatibility-surface: component-only
+```
+
+Compatibility tooling must still compare such schemas as standalone components,
+but must not synthesize a parent attachment comparison for them. This marker may
+also accompany an exact `x-beckn-attaches-to` path when the object is documented
+at that location but is intentionally governed only by component compatibility.
+Do not use it to suppress an unresolved direct attachment.
+
 ### allOf with Beckn Attributes base (required)
 ```yaml
 allOf:
