@@ -38,6 +38,27 @@ components:
       allOf:
         - $ref: https://schema.ion.id/release2/schema/vendored/beckn/schemas/RetailConsideration/2.1/attributes.yaml#/components/schemas/RetailConsideration
       properties:
+        additionalChargeDetails:
+          type: array
+          minItems: 1
+          description: Optional classification of OTHER breakup entries; never a second charge.
+          items:
+            type: object
+            additionalProperties: false
+            required:
+            - breakupIndex
+            - chargeType
+            properties:
+              breakupIndex:
+                type: integer
+                minimum: 0
+                description: Zero-based index of the corresponding existing breakup entry.
+              chargeType:
+                type: string
+                description: Subtype of OTHER; amount remains on breakup entry.
+                enum:
+                - SURGE
+                - TIP
         breakup:
           x-attr-ion-layer: ion
           type: array

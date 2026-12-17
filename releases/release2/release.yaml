@@ -6,13 +6,13 @@ publishedAt: null
 publicBaseUrl: https://schema.ion.id/release2/
 sourceBranch: main
 contentStatus:
-  ionApi: validated
-  common: validated
-  trade: validated
+  ionApi: validation-pending
+  common: validation-pending
+  trade: validation-pending
   logistics: validated
   hospitality: excluded
   finance: excluded
-  flows: validated
+  flows: validation-pending
   errors: validated
   rules: validation-pending
 dependencyStatus: complete
@@ -433,7 +433,7 @@ maintainedArtifacts:
   upstreamCommit: a22300aa83796cb8dfc2b63cd9dd0e36a7f4d3a1
   upstreamUrl: https://raw.githubusercontent.com/beckn/protocol-specifications-v2/a22300aa83796cb8dfc2b63cd9dd0e36a7f4d3a1/api/v2.0.0/beckn.yaml
   upstreamSha256: 5afc7586ef1fbc378ea6abb139292dbe85750e4c5ea1a2fd410a40479aadc0f0
-  releasedSha256: f9c7e8155356732e19a9ebc7b7ae90e400cf9e46ed7c7d43c270fbd2fb4fa449
+  releasedSha256: 9d7bb5112589ba6eb94b1c8a4cf062c52e5a1be631c5c765479642a2f0501790
   license: CC-BY-NC-SA-4.0
   transformations:
   - Corrected DiscoverAction.matchType.default to the declared ANY enum value.
@@ -455,8 +455,7 @@ implementationGuidance:
       primaryProfile: ion-trade-pattern-storefront-v1
       notes:
       - Storefront is the recommended starting point for Release 2 implementations.
-      - Other Trade patterns are validated reference profiles with narrower implementation
-        coverage.
+      - Other Trade patterns are reference profiles with narrower implementation coverage.
     logistics:
       maturity: preview
       productionRecommended: false

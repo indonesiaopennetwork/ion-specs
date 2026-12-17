@@ -803,26 +803,28 @@ paths:
   /update:
     post:
       summary: CN requests a mutation to an active contract
-      description: "The CN requests the PN to mutate an active contract, which may\
-        \ involve changes to committed resources, quantities, billing details, performance\
-        \ preferences, or payment arrangements.\n\nAdditional preconditions: A /confirm\
-        \ request MUST have completed and the CN MUST hold a confirmed Contract with\
-        \ a valid id before this endpoint may be called.\n\nThe message MUST contain\
-        \ an UpdateAction with the Contract object reflecting the desired mutation.\
-        \ When context.try is set to true, the CN is requesting a preview of the\
-        \ updated terms without committing state; the PN MUST respond via /on_update\
-        \ with recalculated terms but MUST NOT change any persistent state. When context.try\
-        \ is false (the default), the CN MUST include context.requestDigest containing\
-        \ the digest of the on_update preview response it received; if context.requestDigest\
-        \ is absent or does not match, the PN MUST return a NackBadRequest. The PN\
-        \ MUST apply the change and respond with the confirmed updated contract.\n\nCallback relationship:\
+      description: "The CN requests the PN to preview or commit a mutation to an active\
+        \ contract. The mutation may change committed resources, quantities, billing\
+        \ details, performance preferences, or payment arrangements.\n\nAdditional\
+        \ preconditions: A /confirm request MUST have completed and the CN MUST hold\
+        \ a confirmed Contract with a valid id before this endpoint may be called.\n\n\
+        The message MUST contain an UpdateAction whose Contract is the complete desired\
+        \ post-mutation contract, not a patch.\
+        \ When context.try is true, the PN MUST calculate the resulting terms and\
+        \ return them through /on_update with context.try true, without changing persistent\
+        \ state. When context.try is false, the CN is explicitly accepting and committing\
+        \ a previously previewed contract. The CN MUST include context.requestDigest\
+        \ containing the BLAKE2b-512 digest of the exact raw /on_update preview body\
+        \ it accepts. This rule applies whether the preview was requested by the CN\
+        \ through /update or originated by the PN through a proactive /on_update.\
+        \ If the digest is absent, stale, or does not match the previewed contract,\
+        \ the PN MUST return NackBadRequest and MUST NOT mutate state.\n\nCallback relationship:\
         \ After processing the update request, the PN MUST send an /on_update callback\
-        \ to the CN. When context.try was true, the callback carries updated terms\
-        \ without state change. When context.try was false, the callback carries the\
-        \ confirmed updated contract. The PN MAY also send unsolicited /on_update\
-        \ callbacks for PN-initiated contract mutations. The CN MUST correlate\
-        \ solicited callbacks using the messageId from Context.\n\nResponse codes:\
-        \ Ack, AckNoCallback, NackBadRequest, NackUnauthorized, ServerError."
+        \ using the same messageId. A preview callback carries the calculated full\
+        \ contract with context.try true. A commit callback carries the confirmed full\
+        \ contract with context.try false. An HTTP ACK acknowledges transport only\
+        \ and never constitutes acceptance of a preview.\n\nResponse codes: Ack, AckNoCallback,\
+        \ NackBadRequest, NackUnauthorized, ServerError."
       operationId: update
       tags:
       - Fulfillment
@@ -867,23 +869,26 @@ paths:
   /on_update:
     post:
       summary: PN returns the updated contract
-      description: "The PN calls this endpoint on the CN, delivering the updated\
-        \ contract state. When responding to a preview request (context.try was true),\
-        \ the PN returns recalculated terms without having changed any state. When\
-        \ responding to a committed update (context.try was false) or sending a proactive\
-        \ PN-initiated mutation, the PN returns the confirmed updated contract.\n\
-        \nAdditional preconditions: Either an /update request MUST have been sent by\
-        \ the CN and accepted (200 Ack) by the PN, or the PN is sending a proactive\
-        \ update for a PN-initiated contract mutation on an already-confirmed\
-        \ contract.\n\nFor a successful outcome, the message MUST contain an OnUpdateAction with the Contract\
-        \ object. The context.try field echoes the value from the originating /update\
-        \ request to allow the CN to interpret whether this is a preview or a committed\
-        \ change. For a failed outcome, the error field MUST contain an AsyncError.\n\nCallback\
-        \ relationship: This endpoint is triggered by the PN either\
-        \ in response to an /update request or proactively for PN-initiated mutations.\
-        \ The CN MUST use the messageId in Context to correlate solicited callbacks\
-        \ and MUST handle unsolicited callbacks by updating the locally held contract\
-        \ state.\n\nResponse codes: Ack, NackBadRequest, NackUnauthorized, ServerError."
+      description: "The PN calls this endpoint on the CN with a complete updated\
+        \ Contract. It is used both as the callback to /update and as the first leg\
+        \ of a PN-originated contract mutation. The Contract MUST describe the complete\
+        \ proposed or committed post-mutation state, not a patch.\n\nFor a solicited\
+        \ preview, the PN echoes context.try true and returns\
+        \ recalculated terms without changing persistent state. For a solicited commit,\
+        \ the PN echoes context.try false and returns the confirmed updated contract\
+        \ using the messageId from the committing /update request.\n\nTo originate a\
+        \ mutation, the PN sends a proactive /on_update with context.try true, a fresh\
+        \ messageId, and the proposed full contract. Because no CN request triggered\
+        \ this message, the PN uses the ordinary PN-initiated callback signature.\
+        \ The CN accepts the proposal only by sending /update with context.try false,\
+        \ the accepted full contract, and context.requestDigest over the exact raw\
+        \ preview body. The PN then commits the mutation and sends the final /on_update\
+        \ with context.try false as a solicited callback to that /update. If the CN\
+        \ does not send the committing /update, the PN MUST NOT apply the proposed\
+        \ mutation. The synchronous ACK to the proactive preview is authenticated\
+        \ receipt only and is not business consent.\n\nFor a failed solicited outcome,\
+        \ the error field MUST contain an AsyncError.\n\nResponse codes: Ack, NackBadRequest,\
+        \ NackUnauthorized, ServerError."
       operationId: onUpdate
       tags:
       - Fulfillment
@@ -2095,12 +2100,15 @@ components:
         \ `(expires)`, the BLAKE2b-512 body digest, and `request-signature` — the\
         \ raw Base64 signature value from the triggering CN request's `Authorization`\
         \ header. This chain proves the callback is a genuine response to the CN's\
-        \ original request.\n\nEndpoints that also accept PN-initiated callbacks\
-        \ (no preceding CN request) use `AuthorizationHeader` with the standard\
-        \ Signature for those messages.\n\nSee `#/components/schemas/CallbackSignature`\
-        \ for the wire format and signing string construction."
+        \ original request. Endpoints that also accept PN-initiated callbacks with\
+        \ no preceding CN request accept the standard three-line Signature instead.\
+        \ The presence of `request-signature` in the signed headers distinguishes\
+        \ the two forms.\n\nSee `#/components/schemas/CallbackSignature` and `#/components/schemas/Signature`\
+        \ for their wire formats and signing-string construction."
       schema:
-        $ref: '#/components/schemas/CallbackSignature'
+        oneOf:
+        - $ref: '#/components/schemas/CallbackSignature'
+        - $ref: '#/components/schemas/Signature'
   headers:
     AckSignatureHeader:
       description: "Beckn HTTP Ack Signature response header transmitted on every\
@@ -2535,17 +2543,17 @@ components:
 
     OnUpdateAction:
       title: On Update Action
-      description: "The real-world act by which the PN delivers the outcome of a\
-        \ contract mutation to the CN, either returning recalculated terms without\
-        \ state change (preview mode) or confirming the committed updated contract\
-        \ state, which may also be sent proactively for PN-initiated mutations.\n\
-        \nThis schema appears in the performance phase of the value-exchange lifecycle.\
-        \ The PN produces it as the message payload of an /on_update callback; the\
-        \ CN consumes it to update the locally held contract state or to present\
-        \ revised terms to the consumer before committing.\n\nRelationship: Composes\
-        \ the Contract schema as its primary carrier. The Contract reflects the updated\
-        \ state including any changes to commitments, consideration amounts, or performance\
-        \ details."
+      description: "The real-world act by which the PN delivers a complete proposed\
+        \ or committed contract mutation to the CN. With context.try true it is a\
+        \ non-persistent preview, including when the PN originates the change. With\
+        \ context.try false it is the confirmed contract committed after an explicit\
+        \ CN /update acceptance.\n\nThis schema appears in the performance phase of\
+        \ the value-exchange lifecycle. The PN produces it as the message payload\
+        \ of /on_update; the CN consumes it to present revised terms or replace its\
+        \ locally held contract snapshot.\n\nRelationship: Composes the Contract schema as\
+        \ its primary carrier. The Contract is the complete post-mutation state, not\
+        \ a patch, and directly carries changes to commitments, consideration amounts,\
+        \ performance details, and settlements."
       additionalProperties: false
       properties:
         contract:
@@ -2670,8 +2678,8 @@ components:
         \ it to compute revised terms (when context.try is true) or to apply and confirm\
         \ the mutation (when context.try is false).\n\nRelationship: Composes the\
         \ Contract schema as its primary carrier. The Contract MUST include the id\
-        \ of the active contract being mutated and MUST reflect the desired post-mutation\
-        \ state of the relevant fields."
+        \ of the active contract being mutated and MUST contain the complete desired\
+        \ post-mutation state rather than a patch."
       additionalProperties: false
       properties:
         contract:
@@ -3044,12 +3052,15 @@ components:
             on message direction.
           type: string
         try:
-          description: 'A boolean flag set by the CN to activate the two-phase preview
-            pattern: when true, the PN MUST compute and return the outcome of the
-            requested action without persisting any state change; when false (the default),
-            the PN MUST execute and commit the action. Applicable to the `update` and
-            `cancel` actions only. For all other actions, sending actors MUST NOT set
-            this flag; receiving actors MUST ignore it if present.'
+          description: 'A boolean flag selecting preview or commit in a two-phase
+            mutation. For `update` and `cancel`, the CN sets it and the corresponding
+            `on_update` or `on_cancel` callback echoes it. A PN may also originate
+            an `on_update` preview with `try: true`; the CN accepts only by sending
+            `update` with `try: false` and the preview digest, after which the PN returns
+            the committed contract through `on_update` with `try: false`. When true,
+            no persistent state or external side effect may change. When false, the
+            accepted action is committed. An ACK never changes preview into consent.
+            Sending actors MUST NOT set this field on unrelated actions.'
           type: boolean
         ttl:
           description: The duration, expressed in ISO 8601 duration format, after
@@ -3496,18 +3507,17 @@ components:
 
     RequestDigest:
       title: Request Payload Digest
-      description: "A cryptographic binding that ties an asynchronous callback to\
-        \ the specific inbound request that triggered it, establishing bilateral non-repudiation\
-        \ for the asynchronous leg of a Beckn interaction.\n\nRequestDigest appears\
-        \ in the Context of callback requests across all phases of the value-exchange\
-        \ lifecycle. The implementing actor (PN or CN) produces it by hashing the\
-        \ original inbound request body and including that hash in the callback Context;\
-        \ the receiving actor verifies it to confirm that the callback corresponds\
-        \ to the claimed original request.\n\nVerification requires two steps: recomputing\
-        \ the BLAKE2b-512 digest of the original request body and comparing it to\
-        \ the digest field, then confirming that the messageId matches the messageId\
-        \ from the original request Context.\n\nRelationship: Composed within the\
-        \ Context schema via the requestDigest property."
+      description: "A BLAKE2b-512 binding to the exact raw JSON body of another\
+        \ protocol message. In a normal solicited callback it identifies the inbound\
+        \ request that triggered the callback. In an `update` commit it identifies\
+        \ the exact `on_update` preview body whose full Contract the CN accepts, including\
+        \ a proactive PN-originated preview.\n\nThe producer MUST hash the received raw UTF-8\
+        \ body bytes without parsing, normalization, or reserialization. The verifier\
+        \ MUST compare the digest with retained raw bytes and, for a solicited callback,\
+        \ also confirm that context.messageId matches the originating request. For\
+        \ a commit following a proactive preview, transactionId and Contract.id identify\
+        \ the transaction while the digest identifies the accepted preview bytes.\n\n\
+        Relationship: Composed within the Context schema via the requestDigest property."
       type: object
       required:
       - digest

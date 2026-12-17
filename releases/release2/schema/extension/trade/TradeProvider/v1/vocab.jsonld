@@ -264,6 +264,24 @@
       "@type": "rdf:Property",
       "rdfs:label": "administrativeArea",
       "rdfs:comment": "Administrative or postal service area. When locationId is absent, this area applies provider-wide."
+    },
+    {
+      "@id": "ion:locationRoles",
+      "@type": "rdf:Property",
+      "rdfs:label": "locationRoles",
+      "rdfs:comment": "Optional location classification; no additional participant role."
+    },
+    {
+      "@id": "ion:role",
+      "@type": "rdf:Property",
+      "rdfs:label": "role",
+      "rdfs:comment": "Location function."
+    },
+    {
+      "@id": "ion:customerPickupAvailable",
+      "@type": "rdf:Property",
+      "rdfs:label": "customerPickupAvailable",
+      "rdfs:comment": "Whether customer pickup is offered at this location."
     }
   ]
 }

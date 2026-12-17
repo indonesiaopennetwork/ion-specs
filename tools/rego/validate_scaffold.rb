@@ -64,8 +64,12 @@ module IonRegoScaffold
       out.puts "Rego smoke evaluation passed: #{Pathname.new(fixture).relative_path_from(root)}"
     end
 
-    flow_examples = Dir.glob(root.join("flows/**/examples/*.json").to_s).sort
-    flow_examples.each do |example|
+    release_examples = Dir.glob(root.join("flows/**/examples/*.json").to_s)
+    companion_examples = Dir.glob(
+      repository_root.join("examples", root.basename, "**/*.json").to_s
+    )
+    reference_examples = (release_examples + companion_examples).uniq.sort
+    reference_examples.each do |example|
       actual, evaluation_error = evaluate(opa, rules_root, example)
       if evaluation_error
         err.puts "Rego reference-flow evaluation failed for #{example}: #{evaluation_error}"
@@ -76,7 +80,7 @@ module IonRegoScaffold
         return false
       end
     end
-    out.puts "Rego reference-flow regression passed: #{flow_examples.length} examples"
+    out.puts "Rego reference-flow regression passed: #{reference_examples.length} examples"
 
     out.puts "Release 2 Rego scaffold validation passed: #{root}"
     true

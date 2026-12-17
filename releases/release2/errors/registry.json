@@ -9,9 +9,9 @@
     "trade",
     "logistics"
   ],
-  "count": 44,
+  "count": 49,
   "bySector": {
-    "trade": 14,
+    "trade": 19,
     "logistics": 30
   },
   "errors": [
@@ -190,16 +190,16 @@
         "en": "Mandatory customisation group selection missing"
       },
       "description": {
-        "en": "A COMPOSED resource has one or more groups with selectionType=SINGLE_REQUIRED. The select payload is missing a selection for at least one mandatory group."
+        "en": "A selected Offer has one or more customization.groups entries with selection=SINGLE_REQUIRED, but the select payload is missing a selection for at least one mandatory group."
       },
       "affected_field": "message.contract.commitments[].commitmentAttributes.selectedCustomizations",
       "affected_apis": [
         "select"
       ],
-      "schema_ref": "schema/extension/trade/TradeResource/v1",
-      "flow_ref": "flows/trade/patterns/storefront/v1",
+      "schema_ref": "schema/extension/trade/TradeOffer/v1",
+      "flow_ref": "flows/trade/patterns/online-food-delivery/v1",
       "resolution": {
-        "en": "Ensure your UI enforces SINGLE_REQUIRED groups before allowing /select. Check all customisationGroups where selectionType=SINGLE_REQUIRED and add the missing groupId and optionId."
+        "en": "Ensure the buyer UI enforces every Offer customization group whose selection is SINGLE_REQUIRED before allowing /select, and add the missing groupId and optionId to selectedCustomizations."
       },
       "legacy_code": "ION-3002",
       "sector": "trade"
@@ -213,16 +213,16 @@
         "en": "Invalid customisation option ID"
       },
       "description": {
-        "en": "A customisation optionId sent in /select does not exist in the catalog for the referenced groupId."
+        "en": "A customization optionId sent in /select does not exist in the selected Offer's customization.groups entry identified by groupId."
       },
       "affected_field": "message.contract.commitments[].commitmentAttributes.selectedCustomizations[].optionId",
       "affected_apis": [
         "select"
       ],
-      "schema_ref": "schema/extension/trade/TradeResource/v1",
-      "flow_ref": "flows/trade/patterns/storefront/v1",
+      "schema_ref": "schema/extension/trade/TradeOffer/v1",
+      "flow_ref": "flows/trade/patterns/online-food-delivery/v1",
       "resolution": {
-        "en": "Only send optionIds returned in the customisationGroups of the on_discover catalog. Do not fabricate or guess option IDs."
+        "en": "Only send groupId and optionId combinations published in the selected Offer's customization.groups in the current catalog. Do not fabricate or guess option IDs."
       },
       "legacy_code": "ION-3003",
       "sector": "trade"
@@ -320,6 +320,129 @@
         "en": "Select the Resource ID of a published SKU in the variant family. Buyer applications should present combinations without a Resource as unavailable."
       },
       "legacy_code": "ION-3020",
+      "sector": "trade"
+    },
+    {
+      "code": "ION-A3008",
+      "http_status": 409,
+      "category": "transaction",
+      "title": {
+        "id": "Harga customisasi tidak sesuai dengan penawaran",
+        "en": "Customisation price does not match quote"
+      },
+      "description": {
+        "en": "The quoted item amount does not reflect the priceDelta values published by the selected Offer for the options recorded in selectedCustomizations."
+      },
+      "affected_field": "message.contract.consideration[].considerationAttributes.breakup[]|message.contract.commitments[].commitmentAttributes.selectedCustomizations",
+      "affected_apis": [
+        "on_select"
+      ],
+      "schema_ref": "schema/extension/trade/TradeOffer/v1",
+      "flow_ref": "flows/trade/patterns/online-food-delivery/v1",
+      "resolution": {
+        "en": "Recompute the quoted item amount from the selected Offer price and every selected option's fixed or percentage priceDelta, applying the selected quantity and the network's applicable rounding rules."
+      },
+      "legacy_code": null,
+      "sector": "trade"
+    },
+    {
+      "code": "ION-A3009",
+      "protocol_code": "BIZ_FULFILLMENT_UNAVAILABLE",
+      "http_status": 409,
+      "category": "transaction",
+      "title": {
+        "id": "Gerai tutup",
+        "en": "Outlet closed"
+      },
+      "description": {
+        "en": "The selected provider or outlet is not accepting orders because its operational status, operating hours, or an applicable closure marks it as closed."
+      },
+      "affected_field": "message.contract.commitments[].offer.provider.id|message.catalogs[].provider.providerAttributes.operationalStatus.status|message.catalogs[].provider.providerAttributes.operatingHours[]|message.catalogs[].provider.providerAttributes.closures[]",
+      "affected_apis": [
+        "select",
+        "init"
+      ],
+      "schema_ref": "schema/extension/trade/TradeProvider/v1",
+      "flow_ref": "flows/trade/patterns/online-food-delivery/v1",
+      "resolution": {
+        "en": "Ask the buyer to choose an open outlet or retry after the applicable operationalStatus.until, operating window, or closure has ended."
+      },
+      "legacy_code": null,
+      "sector": "trade"
+    },
+    {
+      "code": "ION-A3010",
+      "protocol_code": "BIZ_QUANTITY_UNAVAILABLE",
+      "http_status": 409,
+      "category": "transaction",
+      "title": {
+        "id": "Item habis",
+        "en": "Item sold out"
+      },
+      "description": {
+        "en": "A selected Resource is no longer available at the fulfilling outlet or cannot satisfy the requested quantity."
+      },
+      "affected_field": "message.contract.commitments[].resources[].resource.id|message.catalogs[].resources[].resourceAttributes.availability.status|message.catalogs[].resources[].resourceAttributes.locationAvailability[].status",
+      "affected_apis": [
+        "select",
+        "init"
+      ],
+      "schema_ref": "schema/extension/trade/TradeResource/v1",
+      "flow_ref": "flows/trade/patterns/online-food-delivery/v1",
+      "resolution": {
+        "en": "Refresh the outlet menu and ask the buyer to remove the unavailable item, reduce its quantity, or explicitly accept an available substitute."
+      },
+      "legacy_code": null,
+      "sector": "trade"
+    },
+    {
+      "code": "ION-A3011",
+      "protocol_code": "BIZ_QUANTITY_UNAVAILABLE",
+      "http_status": 409,
+      "category": "transaction",
+      "title": {
+        "id": "Opsi customisasi tidak tersedia",
+        "en": "Customisation option unavailable"
+      },
+      "description": {
+        "en": "A selected customization option exists in the Offer but is currently unavailable, either generally or at the fulfilling outlet."
+      },
+      "affected_field": "message.contract.commitments[].commitmentAttributes.selectedCustomizations[].optionId|message.catalogs[].offers[].offerAttributes.customization.groups[].options[].available|message.catalogs[].offers[].offerAttributes.modifierAvailability[].available",
+      "affected_apis": [
+        "select",
+        "init"
+      ],
+      "schema_ref": "schema/extension/trade/TradeOffer/v1",
+      "flow_ref": "flows/trade/patterns/online-food-delivery/v1",
+      "resolution": {
+        "en": "Refresh the selected Offer and ask the buyer to choose an option whose published and outlet-specific availability permit selection."
+      },
+      "legacy_code": null,
+      "sector": "trade"
+    },
+    {
+      "code": "ION-A3012",
+      "protocol_code": "POL_GEO_RESTRICTED",
+      "http_status": 409,
+      "category": "transaction",
+      "title": {
+        "id": "Alamat di luar area layanan",
+        "en": "Outside service area"
+      },
+      "description": {
+        "en": "The requested delivery destination is outside the applicable service area for the selected provider, outlet, or Resource category."
+      },
+      "affected_field": "message.contract.performance[].performanceAttributes.stops[].location|message.catalogs[].provider.providerAttributes.serviceabilityByCategory[]",
+      "affected_apis": [
+        "select",
+        "init"
+      ],
+      "schema_ref": "schema/extension/trade/TradeProvider/v1",
+      "flow_ref": "flows/trade/patterns/online-food-delivery/v1",
+      "resolution": {
+        "en": "Ask the buyer to provide a destination inside the applicable service area, choose self pickup when offered, or select a provider that serves the destination."
+      },
+      "legacy_code": null,
       "sector": "trade"
     },
     {

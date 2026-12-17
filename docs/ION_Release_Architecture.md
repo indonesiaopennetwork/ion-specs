@@ -72,12 +72,12 @@ A release contains all normative artifacts needed to understand and validate tha
 version of ION, together with its vendored dependencies. Placement is determined
 by whether an artifact defines or explains the behavior of a particular release.
 
-The following artifacts are release-specific and MUST be stored within each
-release:
+The following normative artifacts are release-specific and MUST be stored
+within each release:
 
 - schemas and vendored schema dependencies;
 - error definitions and generated error registries;
-- transaction flows and their release-specific examples;
+- transaction-flow definitions, profiles, requirements, and normative fixtures;
 - executable business rules, runtime data, generated registries, tests,
   bundles, and publication metadata when the manifest uses schema v2;
 - implementation-facing documentation that describes the release's wire format,
@@ -87,6 +87,8 @@ The following repository-level material remains outside `releases/`:
 
 - release creation, validation, generation, and maintenance tools;
 - shared policy definitions and the generated policy registry;
+- mutable complete action-payload examples under `examples/releaseN/` that
+  declare which frozen release contract they target;
 - repository governance and contribution instructions;
 - architecture decisions and schema authoring guidance for future work;
 - working notes, review responses, migration plans, and unresolved observations;
@@ -107,6 +109,12 @@ docs/
 policies/
   <versioned policy terms>
   registry.json
+
+examples/
+  releaseN/
+    README.md
+    core/api/<version>/
+    flows/<sector>/
 
 tools/
   <release-aware repository tooling>
@@ -156,6 +164,27 @@ releases/
 from existing pack names to public `SchemaName` directories MUST be established as
 part of the pre-release cleanup. Once published, directory names are part of the
 public API and cannot be renamed within that release.
+
+### Companion action examples
+
+Object-level examples are part of their owning schema pack and retain that
+release's lifecycle. Complete action payloads have a different maintenance
+need: integrations benefit from adding scenarios and correcting illustrative
+data without changing the frozen schema, flow, or API contract.
+
+Starting with Release 2, complete action examples selected for independent
+maintenance live under `examples/releaseN/`. The `releaseN` segment identifies
+the immutable contract against which the examples MUST validate. These files
+are non-normative companion material: they are not included in the release
+manifest's artifact checksums and MAY change after publication. Such changes
+MUST NOT redefine protocol requirements, weaken validation, or imply a contract
+change. Normative behavior remains in the release's schemas, API contracts,
+flow definitions, profiles, rules, and errors.
+
+Each companion release directory MUST provide an index that links back to the
+target release and explains its mutable status. Repository validation MUST keep
+the payloads parseable and aligned with the referenced release. Release 1 is
+unchanged; examples already published within its release tree remain immutable.
 
 Release 1's active Beckn protocol contract is the ION-maintained
 `schema/core/api/v2.0.0/ion-beckn.yaml`. It began as a byte-identical copy of the

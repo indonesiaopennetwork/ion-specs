@@ -108,6 +108,8 @@ rate; this example illustrates arithmetic and is not tax advice.
 - [`examples/offer-buyer-finder-fee.json`](examples/offer-buyer-finder-fee.json) — an offer's price consideration with its buyer finder fee terms (3% of the item value).
 - [`examples/contract-buyer-finder-fee.json`](examples/contract-buyer-finder-fee.json) — a contract's price consideration with the order's total buyer finder fee.
 - [`examples/offer-delivery-fee.json`](examples/offer-delivery-fee.json) — an offer's price consideration with the seller's delivery charge per order.
+- [`examples/additional-charges-breakup.json`](examples/additional-charges-breakup.json) — surge and tip classifications attached to existing OTHER breakup entries.
+- [`examples/cost-plus-network-consideration.json`](examples/cost-plus-network-consideration.json) — seller/network value for a COST_PLUS order, excluding the BAP customer charge.
 - [`TradeOffer complete price example`](../../TradeOffer/v1/docs/examples/catalog-publish-price-tax-discount.json) — a focused `catalog/publish` message whose complete Offer connects tax-inclusive list and selling prices to this breakup.
 
 ## Per-step required fields

@@ -788,6 +788,60 @@
       "@type": "rdfs:Class",
       "rdfs:label": "PromotionMechanics",
       "rdfs:comment": "PromotionMechanics class."
+    },
+    {
+      "@id": "ion:commercialModel",
+      "@type": "rdf:Property",
+      "rdfs:label": "commercialModel",
+      "rdfs:comment": "Seller-permitted commercial model. Omitted means ALL_INCLUSIVE. COST_PLUS excludes buyer markup from the network price and does not carry a buyer finder fee."
+    },
+    {
+      "@id": "ion:deliveryOptions",
+      "@type": "rdf:Property",
+      "rdfs:label": "deliveryOptions",
+      "rdfs:comment": "Optional seller-defined alternatives; only the selected option enters the quote."
+    },
+    {
+      "@id": "ion:id",
+      "@type": "rdf:Property",
+      "rdfs:label": "id",
+      "rdfs:comment": "Seller-defined delivery option identifier."
+    },
+    {
+      "@id": "ion:charge",
+      "@type": "rdf:Property",
+      "rdfs:label": "charge",
+      "rdfs:comment": "Tax-inclusive charge in offer currency."
+    },
+    {
+      "@id": "ion:estimatedDuration",
+      "@type": "rdf:Property",
+      "rdfs:label": "estimatedDuration",
+      "rdfs:comment": "Expected fulfilment duration."
+    },
+    {
+      "@id": "ion:modifierAvailability",
+      "@type": "rdf:Property",
+      "rdfs:label": "modifierAvailability",
+      "rdfs:comment": "OFD only: outlet-specific availability override for existing customisation group/option. Absent means published option availability applies."
+    },
+    {
+      "@id": "ion:locationId",
+      "@type": "rdf:Property",
+      "rdfs:label": "locationId",
+      "rdfs:comment": "locationId property."
+    },
+    {
+      "@id": "ion:groupId",
+      "@type": "rdf:Property",
+      "rdfs:label": "groupId",
+      "rdfs:comment": "groupId property."
+    },
+    {
+      "@id": "ion:optionId",
+      "@type": "rdf:Property",
+      "rdfs:label": "optionId",
+      "rdfs:comment": "optionId property."
     }
   ]
 }

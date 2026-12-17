@@ -1,0 +1,125 @@
+{
+  "context": {
+    "action": "reconcile",
+    "version": "2.0.0",
+    "bapId": "buyerapp.ion.id",
+    "bapUri": "https://buyerapp.ion.id/beckn",
+    "bppId": "sellerapp.ion.id",
+    "bppUri": "https://sellerapp.ion.id/beckn",
+    "senderId": "buyerapp.ion.id",
+    "receiverId": "sellerapp.ion.id",
+    "networkId": "ion.id",
+    "transactionId": "bac953e4-5424-544e-9fd6-51c8600350b0",
+    "messageId": "b1bb9e52-3efa-5249-b126-e08cee89c6f6",
+    "timestamp": "2026-09-20T17:02:00+07:00",
+    "ttl": "PT30S"
+  },
+  "message": {
+    "settlementDate": "2026-09-20",
+    "contracts": [
+      {
+        "id": "4f9c2b7e-1a3d-4e5f-8b6a-9c0d1e2f3a4b",
+        "commitments": [
+          {
+            "id": "L01",
+            "status": {
+              "descriptor": {
+                "code": "CLOSED"
+              }
+            },
+            "resources": [
+              {
+                "resource": {
+                  "id": "MUG-CERAMIC-300ML"
+                },
+                "quantity": {
+                  "unitQuantity": 1,
+                  "unitCode": "EA"
+                }
+              }
+            ],
+            "offer": {
+              "id": "OFFER-MUG-001",
+              "resourceIds": [
+                "MUG-CERAMIC-300ML"
+              ]
+            }
+          }
+        ],
+        "settlements": [
+          {
+            "id": "PAY-2026-00012345",
+            "considerationId": "CONSID-ORD-2026-00012345",
+            "settlementAttributes": {
+              "@context": "https://schema.ion.id/release2/schema/common/Settlement/v1/context.jsonld",
+              "@type": "ion:IONSettlementReconciliation",
+              "collectedBy": "BAP",
+              "currency": "IDR",
+              "orderDate": "2026-09-19",
+              "orderAmount": {
+                "value": 98790
+              },
+              "commission": {
+                "value": 2670
+              },
+              "withholdingAmount": {
+                "value": 0
+              },
+              "refundAmount": {
+                "value": 0
+              },
+              "netPayable": {
+                "value": 96120
+              },
+              "settlementAccounts": [
+                {
+                  "holderRole": "BAP",
+                  "allocationFor": "BAP",
+                  "allocatedAmount": 2670,
+                  "bankCode": "MANDIRI",
+                  "accountNumber": "1370098765432",
+                  "accountName": "PT Buyer App Indonesia"
+                },
+                {
+                  "holderRole": "BPP",
+                  "allocationFor": "BPP",
+                  "allocatedAmount": 96120,
+                  "bankCode": "BCA",
+                  "accountNumber": "8730012345",
+                  "accountName": "PT Seller App Indonesia"
+                }
+              ],
+              "dueDate": "2026-09-20",
+              "accord": true
+            }
+          }
+        ]
+      }
+    ],
+    "settlementSummary": {
+      "bapId": "buyerapp.ion.id",
+      "bppId": "sellerapp.ion.id",
+      "currency": "IDR",
+      "settlementDate": "2026-09-20",
+      "contractCount": 1,
+      "settlementCount": 1,
+      "totalOrderAmount": 98790,
+      "totalCommission": 2670,
+      "totalWithholding": 0,
+      "totalRefund": 0,
+      "totalNetPayable": 96120,
+      "agreedCount": 1,
+      "disputedCount": 0,
+      "pendingCount": 0,
+      "totalAgreedCommission": 2670,
+      "totalUnreconciledCommission": 0,
+      "totalAgreedNetPayable": 96120,
+      "totalUnreconciledNetPayable": 0
+    },
+    "phase": "FINAL",
+    "initiatedBy": "BAP",
+    "reconciliationStatus": "AGREED",
+    "orderDate": "2026-09-19",
+    "inReplyToMessageId": "539e190d-90b9-54a6-9dda-bc281ba48ed8"
+  }
+}

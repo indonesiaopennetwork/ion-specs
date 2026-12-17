@@ -53,7 +53,11 @@ stateMachines:
       - code: OUT_FOR_DELIVERY
         description: Package on last-mile delivery vehicle, will arrive today
       - code: DELIVERED
-        description: Package delivered to buyer. Contract moves to COMPLETE.
+        description: Package delivered to buyer. Complete the contract only when all applicable performances and commitments have terminal outcomes.
+      - code: DELIVERY_ATTEMPT_FAILED
+        description: Temporary delivery failure; reattempt may follow.
+      - code: DELIVERY_FAILED
+        description: Final delivery failure; linked RTO may follow.
       - code: CANCELLED
         description: Order cancelled before delivery
     transitions:
@@ -64,7 +68,9 @@ stateMachines:
       - from: DISPATCHED
         to: [OUT_FOR_DELIVERY, CANCELLED]
       - from: OUT_FOR_DELIVERY
-        to: [DELIVERED]
+        to: [DELIVERED, DELIVERY_ATTEMPT_FAILED, DELIVERY_FAILED]
+      - from: DELIVERY_ATTEMPT_FAILED
+        to: [OUT_FOR_DELIVERY, DELIVERY_FAILED]
 
   mto:
     description: Make-to-order — custom bakery, meal kits, tailoring, custom furniture
@@ -91,8 +97,19 @@ stateMachines:
         description: Order ready at counter, consumer can collect
       - code: PICKED_UP
         description: Consumer collected the order. Contract COMPLETE.
+      - code: PICKUP_ATTEMPT_FAILED
+        description: Temporary consumer-pickup handover failure; another attempt may follow.
+      - code: PICKUP_FAILED
+        description: Final consumer-pickup failure, including expiry of the pickup window; resolution follows policy.
       - code: CANCELLED
         description: Order cancelled
+    transitions:
+      - from: PACKED
+        to: [READY_FOR_PICKUP, CANCELLED]
+      - from: READY_FOR_PICKUP
+        to: [PICKED_UP, PICKUP_ATTEMPT_FAILED, PICKUP_FAILED, CANCELLED]
+      - from: PICKUP_ATTEMPT_FAILED
+        to: [READY_FOR_PICKUP, PICKED_UP, PICKUP_FAILED, CANCELLED]
 
   return:
     description: Return flow — initiated post-delivery
@@ -108,7 +125,24 @@ stateMachines:
       - code: RETURN_DELIVERED
         description: Return item delivered back to seller
       - code: RETURN_REJECTED
-        description: Seller rejected the return request
+        description: Seller rejected the return request or inspection.
+      - code: RETURN_INSPECTING
+        description: Optional inspection after receipt.
+      - code: RETURN_ACCEPTED
+        description: Return accepted; financial outcome follows policy.
+    transitions:
+      - from: RETURN_INITIATED
+        to: [RETURN_APPROVED, RETURN_REJECTED]
+      - from: RETURN_APPROVED
+        to: [RETURN_AGENT_ASSIGNED, RETURN_DELIVERED, RETURN_REJECTED]
+      - from: RETURN_AGENT_ASSIGNED
+        to: [RETURN_PICKED, RETURN_REJECTED]
+      - from: RETURN_PICKED
+        to: [RETURN_DELIVERED]
+      - from: RETURN_DELIVERED
+        to: [RETURN_INSPECTING, RETURN_ACCEPTED, RETURN_REJECTED]
+      - from: RETURN_INSPECTING
+        to: [RETURN_ACCEPTED, RETURN_REJECTED]
 
   replacement:
     description: Replacement flow — seller sends replacement instead of refund
@@ -117,6 +151,9 @@ stateMachines:
         description: Replacement item dispatched to buyer
       - code: REPLACEMENT_DELIVERED
         description: Replacement delivered to buyer. Original return complete.
+    transitions:
+      - from: REPLACEMENT_DISPATCHED
+        to: [REPLACEMENT_DELIVERED]
 
   rto:
     description: Return to origin — delivery failed
@@ -126,9 +163,14 @@ stateMachines:
       - code: RTO_IN_TRANSIT
         description: Package in transit back to seller
       - code: RTO_DELIVERED
-        description: Package returned to seller. Refund triggered if prepaid.
+        description: Package returned to seller. Refund timing follows the applicable policy.
       - code: RTO_DISPOSED
-        description: Package disposed at seller decision, not returned
+        description: Package disposed according to applicable policy, not returned.
+    transitions:
+      - from: RTO_INITIATED
+        to: [RTO_IN_TRANSIT, RTO_DISPOSED]
+      - from: RTO_IN_TRANSIT
+        to: [RTO_DELIVERED, RTO_DISPOSED]
 
 
   digital:
@@ -160,7 +202,7 @@ stateMachines:
       - code: EXCHANGE_VARIANT_AGENT_ASSIGNED
         description: Agent dispatched with replacement
       - code: EXCHANGE_VARIANT_COMPLETED
-        description: Swap completed at door. Contract stays in DELIVERED state with new item
+        description: Swap completed at door. Original commercial transaction is retained; the linked exchange order records the new item.
       - code: EXCHANGE_VARIANT_FAILED
         description: Swap failed at door (e.g. buyer not home). Falls back to standard return
     transitions:
@@ -170,3 +212,46 @@ stateMachines:
         to: [EXCHANGE_VARIANT_AGENT_ASSIGNED]
       - from: EXCHANGE_VARIANT_AGENT_ASSIGNED
         to: [EXCHANGE_VARIANT_COMPLETED, EXCHANGE_VARIANT_FAILED]
+
+  online_food_delivery:
+    description: Prepared food fulfilment, including restaurants and cloud kitchens.
+    states:
+      - code: PLANNED
+        description: Accepted order awaiting preparation.
+      - code: PREPARING
+        description: Kitchen preparing order.
+      - code: READY
+        description: Ready for handover.
+      - code: DISPATCHED
+        description: Handed to delivery agent.
+      - code: OUT_FOR_DELIVERY
+        description: In last-mile delivery.
+      - code: DELIVERED
+        description: Delivery completed.
+      - code: PICKED_UP
+        description: Customer collected order.
+      - code: PICKUP_ATTEMPT_FAILED
+        description: Temporary consumer-pickup handover failure; another attempt may follow.
+      - code: PICKUP_FAILED
+        description: Final consumer-pickup failure, including expiry of the pickup window; resolution follows policy.
+      - code: CANCELLED
+        description: Cancelled subject to policy.
+      - code: DELIVERY_ATTEMPT_FAILED
+        description: Temporary delivery failure.
+      - code: DELIVERY_FAILED
+        description: Final delivery failure.
+    transitions:
+      - from: PLANNED
+        to: [PREPARING, CANCELLED]
+      - from: PREPARING
+        to: [READY, CANCELLED]
+      - from: READY
+        to: [DISPATCHED, PICKED_UP, PICKUP_ATTEMPT_FAILED, PICKUP_FAILED, CANCELLED]
+      - from: PICKUP_ATTEMPT_FAILED
+        to: [READY, PICKED_UP, PICKUP_FAILED]
+      - from: DISPATCHED
+        to: [OUT_FOR_DELIVERY, DELIVERY_FAILED]
+      - from: OUT_FOR_DELIVERY
+        to: [DELIVERED, DELIVERY_ATTEMPT_FAILED, DELIVERY_FAILED]
+      - from: DELIVERY_ATTEMPT_FAILED
+        to: [OUT_FOR_DELIVERY, DELIVERY_FAILED]

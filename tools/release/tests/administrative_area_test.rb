@@ -18,7 +18,7 @@ class AdministrativeAreaTest < Minitest::Test
   )
   STOREFRONT_EXAMPLES = File.join(
     ROOT,
-    "releases/release2/flows/trade/patterns/storefront/v1/examples"
+    "examples/release2/flows/trade/patterns/storefront/v1"
   )
 
   GEO_REF = "https://schema.ion.id/release2/schema/vendored/beckn/schemas/GeoJSONGeometry/2.0/attributes.yaml#/components/schemas/GeoJSONGeometry"
@@ -72,7 +72,7 @@ class AdministrativeAreaTest < Minitest::Test
     expression = discover.dig("message", "intent", "filters", "expression")
 
     assert_equal "jsonpath", discover.dig("message", "intent", "filters", "type")
-    assert_includes expression, '@.categoryId == "TRC-food-bev"'
+    assert_includes expression, '@.categoryId == "TRC-home-garden"'
     assert_includes expression, '@.administrativeArea.postalCodes'
     assert_includes expression, '@ == "12190"'
 
@@ -83,7 +83,7 @@ class AdministrativeAreaTest < Minitest::Test
         "provider", "providerAttributes", "serviceabilityByCategory", 0
       )
 
-      assert_equal "TRC-food-bev", serviceability.fetch("categoryId"), name
+      assert_equal "TRC-home-garden", serviceability.fetch("categoryId"), name
       assert_includes serviceability.dig("administrativeArea", "postalCodes"), "12190", name
     end
   end

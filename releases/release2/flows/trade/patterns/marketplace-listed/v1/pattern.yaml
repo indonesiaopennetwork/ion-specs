@@ -12,7 +12,7 @@ description: >
   A third-party marketplace is the buyer-facing BAP and routes a transaction to
   the selected independent seller BPP. The seller owns inventory and physical
   fulfilment. The marketplace may collect payment and disclose its transaction
-  commission as a PLATFORM_FEE consideration line.
+  commission through buyerFinderFee for ALL_INCLUSIVE; COST_PLUS markup stays outside the network quote.
 
 applicableCategories: [all]
 
@@ -95,14 +95,14 @@ phases:
         from: SELLER_BPP
         to: MARKETPLACE_BAP
         direction: callback
-        description: Seller returns the quote, including any disclosed marketplace fee.
+        description: Seller returns the network quote and applicable buyer finder fee.
         requiredFields:
           - message.contract.consideration[].considerationAttributes.breakup[]
           - message.contract.consideration[].considerationAttributes.totalAmount
           - message.contract.performance[].performanceAttributes.sla
         conditionalFields:
-          - field: message.contract.consideration[].considerationAttributes.breakup[type=PLATFORM_FEE]
-            condition: present when the marketplace charges a transaction-level platform fee
+          - field: message.contract.consideration[].considerationAttributes.buyerFinderFee
+            condition: present when ALL_INCLUSIVE commercial terms include an inter-participant buyer finder fee
         schemaPacks:
           common: [Tax/v1]
           trade: [TradeConsideration/v1, TradePerformance/v1]

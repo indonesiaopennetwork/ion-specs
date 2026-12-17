@@ -204,6 +204,24 @@
       "@type": "rdf:Property",
       "rdfs:label": "buyerBusinessRegistration",
       "rdfs:comment": "Verified Indonesian business registration of the buying organisation."
+    },
+    {
+      "@id": "ion:commercialModel",
+      "@type": "rdf:Property",
+      "rdfs:label": "commercialModel",
+      "rdfs:comment": "Seller-permitted commercial model. Omitted means ALL_INCLUSIVE. COST_PLUS excludes buyer markup from the network price and does not carry a buyer finder fee."
+    },
+    {
+      "@id": "ion:partialFulfilmentAccepted",
+      "@type": "rdf:Property",
+      "rdfs:label": "partialFulfilmentAccepted",
+      "rdfs:comment": "Buyer preference agreed by seller; unilateral short supply only in Quick Commerce and Online Food Delivery."
+    },
+    {
+      "@id": "ion:inventoryReservationExpiresAt",
+      "@type": "rdf:Property",
+      "rdfs:label": "inventoryReservationExpiresAt",
+      "rdfs:comment": "Expiry of optional seller inventory hold; not a payment or order confirmation."
     }
   ]
 }

@@ -2,16 +2,17 @@
 
 Physical product attributes for all Trade sector categories.
 
-> **Sector boundary:** This pack covers packaged, stocked physical products.
-> Restaurant meals and prepared-to-order food delivery belong to Hospitality,
-> which is not included in Release 2.
+> **Sector boundary:** This pack covers physical products, including prepared food for the OFD profile.
+> Restaurant meals and prepared-to-order food delivery belong to the Trade Online Food Delivery profile,
+> which is included as a draft reference profile in Release 2.
 
 ## Attaches to
 `beckn:Resource.resourceAttributes`
 
-## Availability model
-**Stock count is NEVER transmitted over the network.**
-Publish availability signal only:
+## Catalogue serviceability and transaction-time availability
+
+**Stock count is NEVER transmitted over the network.** Catalogue publication
+and discovery carry indicative serviceability signals only:
 - `IN_STOCK` — adequate quantity
 - `LOW_STOCK` — limited, BAP may show urgency
 - `OUT_OF_STOCK` — not available
@@ -21,6 +22,14 @@ Publish availability signal only:
 It is `availability.status`, required whenever `availability` is present,
 with the optional `maxOrderQty`, `backorderAllowed` and `substitutionAllowed`.
 `availability` accepts no other fields, so a stock count cannot be published.
+
+These catalogue fields are not a fresh inventory assertion and therefore do not
+carry a separate `asOf` property. For a discovery result, the callback's
+`context.timestamp` is the timestamp of the returned catalogue view. Before
+pricing or accepting the transaction, the BPP revalidates current availability
+and communicates the result in `/on_select`, then revalidates it again when
+finalizing the order in `/on_init`. Consumers must not treat an earlier catalogue
+or discovery status as a reservation or guarantee of supply.
 
 ## Resource types
 
@@ -157,6 +166,13 @@ Which fields within this pack are mandatory depends on the CRC (Catalogue Resour
 
 These category examples are informative only. Release 2 does not publish an
 `x-ion-crc-rules` registry.
+
+Additional focused object examples:
+
+- [`examples/electronics-variant.json`](examples/electronics-variant.json) — an
+  electronics SKU-family variant with discovery and location-availability data.
+- [`examples/prepared-food-resource.json`](examples/prepared-food-resource.json)
+  — a prepared-food resource with menu choices and preparation declarations.
 
 ## Required for catalogue indexing
 

@@ -77,6 +77,24 @@
               "amount"
             ]
           }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "AUTHORIZED"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "required": [
+              "authorization",
+              "amount"
+            ]
+          }
         }
       ],
       "title": "Payment Declaration",
@@ -133,12 +151,13 @@
             "PAID",
             "FAILED",
             "REFUNDED",
-            "PARTIALLY_REFUNDED"
+            "PARTIALLY_REFUNDED",
+            "AUTHORIZED"
           ]
         },
         "amount": {
           "type": "number",
-          "description": "Gross payment amount in IDR: the quoted amount while PENDING, the amount paid once PAID. It stays the amount paid after refunds; refund.refundAmount carries what has been returned. In reconciliation it is IONSettlementReconciliation.orderAmount.value.\n",
+          "description": "Network order payment amount in IDR: the quoted network amount while PENDING, the network amount paid once PAID. It excludes every BAP-owned customerCharges entry. It stays the network amount paid after refunds; refund.refundAmount carries what has been returned from network order value. In reconciliation it is IONSettlementReconciliation.orderAmount.value.\n",
           "x-ion-condition": "Required when status is PAID, REFUNDED or PARTIALLY_REFUNDED"
         },
         "currency": {
@@ -243,15 +262,191 @@
         "processingFee": {
           "$ref": "#/$defs/ProcessingFee"
         },
+        "customerCharges": {
+          "type": "array",
+          "minItems": 1,
+          "description": "BAP-owned charges disclosed to and collected from the customer independently of the seller's network consideration. This field is relevant only when the corresponding Trade contract has contractAttributes.commercialModel set to COST_PLUS and MUST be absent for ALL_INCLUSIVE or an omitted commercialModel. These charges are excluded from IONPayment.amount, TradeConsideration.totalAmount and breakup, settlementAccounts allocations, refunds of network order value, and IONSettlementReconciliation. The BAP remains responsible for applicable disclosure, invoicing, tax and refund obligations.\n",
+          "items": {
+            "$ref": "#/$defs/BAPCustomerCharge"
+          }
+        },
         "settlementAccounts": {
           "type": "array",
-          "description": "Bank accounts that receive this contract's settlement payout. The BAP declares its account in init with allocationFor BAP and the commission as allocatedAmount; the BPP declares its account in on_init with allocationFor BPP and the remainder as allocatedAmount, and echoes the BAP's. The BPP may add the accounts of sellers, logistics providers and other recipients it splits its share among. From on_init on, the allocations and the refund account for the whole payment: the BAP allocation, plus the allocations with allocationFor BPP, plus refund.refundAmount (0 when there is no refund) equals amount. Reconciliation passes the accounts to SEAM, which verifies them before any payout; there the BAP's allocatedAmount corresponds to commission and the BPP-side allocations add up to netPayable.\n",
+          "description": "Bank accounts that receive this contract's settlement payout. The BAP declares its account in init with allocationFor BAP and the commission as allocatedAmount; the BPP declares its account in on_init with allocationFor BPP and the remainder as allocatedAmount, and echoes the BAP's. The BPP may add the accounts of sellers, logistics providers and other recipients it splits its share among. From on_init on, the allocations and the refund account for the network order payment: the BAP allocation, plus the allocations with allocationFor BPP, plus refund.refundAmount (0 when there is no refund) equals amount. BAP-owned customerCharges are outside this equation. Reconciliation passes the accounts to SEAM, which verifies them before any payout; there the BAP's allocatedAmount corresponds to commission and the BPP-side allocations add up to netPayable.\n",
           "items": {
             "$ref": "#/$defs/SettlementAccount"
+          }
+        },
+        "refundEvents": {
+          "type": "array",
+          "description": "Optional individual network-value refund events. Cumulative refund.refundAmount counts COMPLETED events only; never include independent BAP discounts or markup.",
+          "items": {
+            "$ref": "#/$defs/RefundEvent"
+          }
+        },
+        "authorization": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "Optional verified payment authorisation (not capture). Release on definite rejection; capture only once.",
+          "required": [
+            "reference",
+            "authorizedAt",
+            "amount"
+          ],
+          "properties": {
+            "reference": {
+              "type": "string",
+              "minLength": 1
+            },
+            "authorizedAt": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "expiresAt": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "amount": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            }
           }
         }
       },
       "x-ion-closed-extensions": false
+    },
+    "BAPCustomerCharge": {
+      "type": "object",
+      "title": "BAP Customer Charge",
+      "description": "One customer-facing fee or markup owned by the BAP under an explicitly permitted COST_PLUS Trade contract. It is linked to the BAP's customer payment but is not seller revenue, network order value, buyer finder fee, or a BAP/BPP settlement entitlement. The mandatory excludedFromNetworkOrderValue value prevents this charge from being included in seller consideration or network settlement arithmetic.\n",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "chargeType",
+        "amount",
+        "currency",
+        "disclosure",
+        "collector",
+        "paymentReference",
+        "refundPolicy",
+        "excludedFromNetworkOrderValue"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "description": "BAP-assigned stable identifier for this customer charge within the contract."
+        },
+        "chargeType": {
+          "type": "string",
+          "enum": [
+            "BUYER_APP_FEE",
+            "MARKUP",
+            "OTHER"
+          ],
+          "description": "Machine-readable classification of the independently charged BAP amount."
+        },
+        "amount": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "Total customer charge, including tax when tax.detail.included is true, in the stated currency."
+        },
+        "currency": {
+          "type": "string",
+          "const": "IDR",
+          "default": "IDR",
+          "description": "Currency of the customer charge; Release 2 payments use IDR."
+        },
+        "tax": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "amount",
+            "detail"
+          ],
+          "description": "Optional tax amount and classification applicable to this BAP-owned customer charge.",
+          "properties": {
+            "amount": {
+              "type": "number",
+              "minimum": 0,
+              "description": "Tax amount included in or added to the customer charge, as stated by detail.included."
+            },
+            "detail": {
+              "$ref": "https://schema.ion.id/release2/schema/common/Tax/v1/attributes.yaml#/components/schemas/IONTaxDetail"
+            }
+          }
+        },
+        "disclosure": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "label",
+            "disclosedBeforePayment"
+          ],
+          "description": "Customer-facing disclosure presented separately from the seller's network quote and invoice.",
+          "properties": {
+            "label": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Short customer-facing name for the charge."
+            },
+            "description": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Optional explanation of why the BAP charges this amount."
+            },
+            "disclosedBeforePayment": {
+              "type": "boolean",
+              "const": true,
+              "description": "Confirms that the charge was disclosed before the customer authorised payment."
+            }
+          }
+        },
+        "collector": {
+          "type": "string",
+          "const": "BAP",
+          "description": "The BAP independently collects this charge; it is not collected for or owed to the BPP."
+        },
+        "paymentReference": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Reference linking the charge to the BAP-customer payment or collection record."
+        },
+        "invoiceReference": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Optional BAP-issued invoice or receipt reference for the charge; never a seller invoice reference."
+        },
+        "refundPolicy": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "refundable"
+          ],
+          "description": "BAP-owned refund treatment for the charge, independent of refunding network order value.",
+          "properties": {
+            "refundable": {
+              "type": "boolean",
+              "description": "Whether this customer charge can be refunded."
+            },
+            "policyRef": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Optional stable reference to the BAP's disclosed refund policy for this charge."
+            },
+            "description": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Optional customer-facing summary of the charge refund treatment."
+            }
+          }
+        },
+        "excludedFromNetworkOrderValue": {
+          "type": "boolean",
+          "const": true,
+          "description": "Always true. The charge MUST NOT enter TradeConsideration total or breakup, IONPayment.amount, settlementAccounts allocations, buyer finder fee, network-value refunds, or reconciliation."
+        }
+      }
     },
     "QRIS": {
       "type": "object",
@@ -853,6 +1048,82 @@
           }
         }
       }
+    },
+    "RefundEvent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "amount",
+        "currency",
+        "reason",
+        "status"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "amount": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "currency": {
+          "type": "string",
+          "enum": [
+            "IDR"
+          ]
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "REQUESTED",
+            "INITIATED",
+            "COMPLETED",
+            "FAILED"
+          ]
+        },
+        "commitmentId": {
+          "type": "string"
+        },
+        "resourceId": {
+          "type": "string"
+        },
+        "quantity": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "paymentReference": {
+          "type": "string"
+        },
+        "executionReference": {
+          "type": "string"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "COMPLETED"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "executionReference"
+            ]
+          }
+        }
+      ]
     }
   }
 }

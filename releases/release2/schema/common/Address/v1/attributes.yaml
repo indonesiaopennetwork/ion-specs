@@ -23,14 +23,15 @@ components:
       description: >
         Complete Indonesian postal address combining the standard Beckn Address
         wire fields with Indonesian administrative subdivisions and delivery
-        details.
+        details. This reusable shape is embedded by participant, provider,
+        performance, and other attribute packs that require a complete
+        Indonesian address.
       additionalProperties: true
       x-jsonld:
         '@context': 'https://schema.ion.id/release2/schema/common/Address/v1/context.jsonld'
         '@type': ion:IONAddress
       x-ion-data-residency: ID  # RT/RW and building sub-fields can identify a household
-      x-beckn-attaches-to: (reusable shape — embedded by participant, provider,
-        performance, and other attribute packs that require a complete Indonesian address)
+      x-ion-compatibility-surface: component-only
       properties:
         addressCountry:
           $ref: https://schema.ion.id/release2/schema/vendored/beckn/schemas/Address/2.0/attributes.yaml#/components/schemas/Address/properties/addressCountry

@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "domain": "trade",
   "name": "ION Trade Performance Extension (v1)",
-  "description": "Fulfilment execution \u2014 origin location, selected mode, service level, tracking, agent, return QC, SLA breaches, verification, and package facts.",
+  "description": "Fulfilment execution \u2014 purpose, origin location, selected mode, service level, tracking, material delay events, handover attempts, agent, return QC, SLA breaches, verification, and package facts.",
   "packSchema": "./schema.json",
   "jsonldContext": "./context.jsonld",
   "attachmentPoints": {
@@ -17,6 +17,9 @@
   "indexing": {
     "indexable": [
       {
+        "path": "$.performancePurpose"
+      },
+      {
         "path": "$.performanceMode"
       },
       {
@@ -27,6 +30,9 @@
       }
     ],
     "filterable": [
+      {
+        "path": "$.performancePurpose"
+      },
       {
         "path": "$.performanceMode"
       },

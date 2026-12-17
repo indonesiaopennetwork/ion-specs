@@ -105,6 +105,7 @@ ION uses IRI-encoded policy identifiers for canonical terms:
 - `ion://policy/return.15d.sellerpays` — 15-day return, seller pays
 - `ion://policy/return.7d.buyerpays` — 7-day return, buyer ships back
 - `ion://policy/return.standard.none` — no returns
+- `ion://policy/return.prepared-food.none` — no routine physical return for prepared food; remedies use support
 
 ### Cancellation policies
 - `ion://policy/cancel.prepacked.free` — free cancellation before packed
@@ -170,6 +171,8 @@ this policy.
 - [`examples/promotion-cashback.json`](examples/promotion-cashback.json) — marketplace-funded wallet cashback.
 - [`examples/promotion-voucher.json`](examples/promotion-voucher.json) — activation code and basket threshold.
 - [`examples/promotion-free-delivery.json`](examples/promotion-free-delivery.json) — basket threshold and delivery-subsidy cap.
+- [`examples/cost-plus-delivery-offer.json`](examples/cost-plus-delivery-offer.json) — COST_PLUS permission with seller-defined delivery choices.
+- [`examples/food-delivery-offer.json`](examples/food-delivery-offer.json) — prepared-food customization, pickup, and delivery terms.
 
 ## Implementation guidance
 

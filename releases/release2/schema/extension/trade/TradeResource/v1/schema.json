@@ -79,10 +79,45 @@
         }
       ],
       "properties": {
+        "locationAvailability": {
+          "type": "array",
+          "minItems": 1,
+          "description": "Optional location-specific catalogue serviceability signal; more specific than resource-level status, but not a current inventory assertion. In discovery, the response context.timestamp timestamps this returned view. The BPP revalidates current availability during on_select and on_init.\n",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "locationId",
+              "status"
+            ],
+            "properties": {
+              "locationId": {
+                "type": "string",
+                "description": "Existing provider location ID."
+              },
+              "status": {
+                "type": "string",
+                "description": "Availability signal, not stock count.",
+                "enum": [
+                  "IN_STOCK",
+                  "LOW_STOCK",
+                  "OUT_OF_STOCK",
+                  "PREORDER",
+                  "DISCONTINUED"
+                ]
+              },
+              "maxOrderQty": {
+                "type": "integer",
+                "minimum": 1
+              }
+            }
+          }
+        },
         "participantExtension": {
           "type": "object",
           "additionalProperties": true,
-          "description": "Optional opaque key-value object for Network Participant-defined resource data. Keys are strings and values may be any JSON value. This schema does not constrain or interpret the entries.\n"
+          "description": "Optional opaque key-value object for Network Participant-defined resource data. Keys are strings and values may be any JSON value. This schema does not constrain or interpret the entries.\n'\n",
+          "x-ion-onix-validation": "configured-only"
         },
         "resourceStructure": {
           "type": "string",
@@ -252,7 +287,7 @@
           "x-ion-condition": "Required for food, beverage and made-to-order items"
         },
         "food": {
-          "description": "Packaged food product attributes for filtering and regulatory compliance. Use for FMCG packaged food, grocery products, bottled beverages, packaged meal kits, snacks, and confectionery sold from warehouse stock. Do not use for restaurant or cloud kitchen menu items — those use MenuItem in the Hospitality sector (hospitality/menu-item/v1). Detailed nutritional information and ingredient lists belong in Descriptor.longDesc for agent readability.\n",
+          "description": "Packaged food product attributes for filtering and regulatory compliance. Use for FMCG packaged food, grocery products, bottled beverages, packaged meal kits, snacks, and confectionery sold from warehouse stock. Prepared restaurant and cloud-kitchen menu items use this Trade resource model under the Online Food Delivery profile. Detailed nutritional information and ingredient lists belong in Descriptor.longDesc for agent readability.\n",
           "allOf": [
             {
               "$ref": "https://schema.ion.id/release2/schema/vendored/beckn/schemas/RetailResource/2.1/attributes.yaml#/components/schemas/RetailResource/properties/food"
@@ -1036,7 +1071,7 @@
           "required": [
             "status"
           ],
-          "description": "The resource's availability signal. A stock count is never transmitted: the BPP keeps its inventory to itself and publishes one of these statuses (see README, Availability model).\n",
+          "description": "The resource's indicative catalogue serviceability signal. A stock count is never transmitted: the BPP keeps its inventory to itself. In discovery, the response context.timestamp timestamps the returned view; it is not a promise of current inventory. The BPP revalidates availability during on_select and on_init (see README, Availability model).\n",
           "properties": {
             "status": {
               "type": "string",
@@ -1060,7 +1095,7 @@
             },
             "substitutionAllowed": {
               "type": "boolean",
-              "description": "The seller may substitute an equivalent item if this one runs out."
+              "description": "The seller may propose an equivalent item if this one runs out; explicit buyer consent is required before substitution."
             }
           },
           "example": {
@@ -1072,7 +1107,7 @@
         "crc": {
           "type": "string",
           "x-attr-ion-layer": "ion",
-          "description": "ION Catalogue Resource Category code classifying this resource within the ION item taxonomy and signaling how a CN may present and discover the resource. Release 2 does not publish a normative CRC registry; values such as TRC-fashion and TRC-electronics are informative examples for future registry work.\n",
+          "description": "Broad ION Catalogue Resource Category. Optional for legacy Storefront. For new R2 prepared food offers use TRC-restaurant-ordering; packaged food uses TRC-food-bev. External detailed taxonomy remains categorisation. See flows/trade/CRC-R2.md; routing deployment validation is separate.",
           "example": "TRC-fashion",
           "x-ion-enforcement": "optional"
         },

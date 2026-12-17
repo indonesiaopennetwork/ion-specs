@@ -51,6 +51,13 @@ from Trade flow material included in the release.
 - `categoryLicenses[]` records category scope, licence identifiers, validity,
   issuer, and typed documentary evidence.
 
+## Examples
+
+- [`examples/dark-store-provider.json`](examples/dark-store-provider.json) — a
+  provider with a dark-store fulfilment location and category availability.
+- [`examples/cloud-kitchen-provider.json`](examples/cloud-kitchen-provider.json)
+  — a prepared-food provider operating a cloud-kitchen location.
+
 ## Per-step required fields
 
 The Release 2 [Storefront pattern](../../../../../flows/trade/patterns/storefront/v1/pattern.yaml)

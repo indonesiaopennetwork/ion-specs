@@ -22,13 +22,14 @@ components:
       description: >
         Beckn Location wire shape with a stable local identifier. The identifier
         is used by sibling or related objects that cannot safely address an
-        element by array position or geometry equality.
+        element by array position or geometry equality. This reusable shape is
+        embedded by ION attribute packs that require stable location references.
       additionalProperties: true
       required: [id, geo]
       x-jsonld:
         '@context': https://schema.ion.id/release2/schema/common/IdentifiableLocation/v1/context.jsonld
         '@type': ion:IdentifiableLocation
-      x-beckn-attaches-to: (reusable shape — embedded by ION attribute packs that require stable location references)
+      x-ion-compatibility-surface: component-only
       properties:
         id:
           type: string

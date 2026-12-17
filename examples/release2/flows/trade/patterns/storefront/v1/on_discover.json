@@ -1,0 +1,262 @@
+{
+  "_meta": {
+    "description": "Storefront on_discover — ION Discovery Service returns the matching Nusantara Home Sudirman catalog.",
+    "pattern": "storefront",
+    "step": "on_discover",
+    "sent_by": "ION Discovery Service",
+    "received_by": "BAP",
+    "becknAction": "OnDiscoverAction",
+    "schemaPacks": [
+      "schema/common/AdministrativeArea/v1",
+      "schema/common/BusinessRegistration/v1",
+      "schema/common/IdentifiableLocation/v1",
+      "schema/extension/trade/TradeProvider/v1",
+      "schema/extension/trade/TradeResource/v1",
+      "schema/extension/trade/TradeOffer/v1"
+    ]
+  },
+  "context": {
+    "action": "on_discover",
+    "version": "2.0.0",
+    "bapId": "buyerapp.ion.id",
+    "bapUri": "https://buyerapp.ion.id/beckn",
+    "bppId": "discovery.ion.id",
+    "bppUri": "https://discovery.ion.id/beckn",
+    "networkId": "ion.id",
+    "transactionId": "9fdb667c-76c6-456a-9742-ba9caa5eb765",
+    "messageId": "a31ea9d8-e7dc-46ac-a032-b8aa5aefad5f",
+    "timestamp": "2026-09-19T09:56:05.000+07:00",
+    "ttl": "PT30S"
+  },
+  "message": {
+    "catalogs": [
+      {
+        "id": "CAT-NUSANTARA-HOME-SUDIRMAN-001",
+        "bppId": "sellerapp.ion.id",
+        "bppUri": "https://sellerapp.ion.id/beckn",
+        "descriptor": {
+          "name": "Nusantara Home Sudirman Catalog"
+        },
+        "provider": {
+          "id": "PROV-NUSANTARA-HOME-SUDIRMAN-001",
+          "descriptor": {
+            "name": "Nusantara Home Sudirman"
+          },
+          "providerAttributes": {
+            "@context": "https://schema.ion.id/release2/schema/extension/trade/TradeProvider/v1/context.jsonld",
+            "@type": "ion:IONTradeProvider",
+            "operationalStatus": {
+              "status": "OPEN"
+            },
+            "providerLocations": [
+              {
+                "id": "FC-NUSANTARA-HOME-SUDIRMAN-001",
+                "geo": {
+                  "type": "Point",
+                  "coordinates": [
+                    106.8111,
+                    -6.2604
+                  ]
+                },
+                "address": {
+                  "streetAddress": "Jl. Jend. Sudirman",
+                  "addressLocality": "Jakarta Selatan",
+                  "addressRegion": "DKI Jakarta",
+                  "postalCode": "12190",
+                  "addressCountry": "ID"
+                }
+              }
+            ],
+            "operatingHours": [
+              {
+                "type": "ORDER",
+                "dayFrom": 1,
+                "dayTo": 6,
+                "startTime": "08:00:00+07:00",
+                "endTime": "21:00:00+07:00"
+              },
+              {
+                "type": "ORDER",
+                "dayFrom": 7,
+                "dayTo": 7,
+                "startTime": "09:00:00+07:00",
+                "endTime": "18:00:00+07:00"
+              }
+            ],
+            "providerCategories": [
+              "TRC-home-garden"
+            ],
+            "serviceabilityByCategory": [
+              {
+                "categoryId": "TRC-home-garden",
+                "administrativeArea": {
+                  "addressCountry": "ID",
+                  "provinsiCode": "BPS-31",
+                  "kabupatenCode": "3171",
+                  "postalCodes": [
+                    "12190"
+                  ]
+                }
+              }
+            ],
+            "businessRegistration": {
+              "nib": "1234567890123"
+            },
+            "invoicing": {
+              "model": "CENTRAL",
+              "entityId": "PROV-NUSANTARA-HOME-SUDIRMAN-001"
+            },
+            "verification": {
+              "status": "APPROVED",
+              "level": "STANDARD"
+            }
+          },
+          "availableAt": [
+            {
+              "geo": {
+                "type": "Point",
+                "coordinates": [
+                  106.8111,
+                  -6.2604
+                ]
+              }
+            }
+          ]
+        },
+        "resources": [
+          {
+            "id": "MUG-CERAMIC-300ML",
+            "descriptor": {
+              "name": "Ceramic Mug 300 ml",
+              "shortDesc": "Boxed 300 ml ceramic mug.",
+              "longDesc": "A ceramic mug for daily use.",
+              "mediaFile": [
+                {
+                  "mimeType": "image/jpeg",
+                  "uri": "https://cdn.example.invalid/ceramic-mug-300ml.jpg"
+                }
+              ]
+            },
+            "resourceAttributes": {
+              "@context": "https://schema.ion.id/release2/schema/extension/trade/TradeResource/v1/context.jsonld",
+              "@type": "ion:IONTradeResource",
+              "crc": "TRC-home-garden",
+              "ageRestricted": false,
+              "availability": {
+                "status": "IN_STOCK",
+                "maxOrderQty": 10,
+                "backorderAllowed": false
+              },
+              "identity": {
+                "brand": "Nusantara Home",
+                "originCountry": "IDN",
+                "sku": "MUG-CERAMIC-300ML"
+              },
+              "packagedGoodsDeclaration": {
+                "netQuantity": {
+                  "unitQuantity": 1,
+                  "unitCode": "PIECE"
+                },
+                "manufacturerOrPacker": {
+                  "type": "MANUFACTURER",
+                  "name": "Nusantara Home Sudirman",
+                  "address": "Jl. Jend. Sudirman, Jakarta Selatan"
+                },
+                "commonOrGenericName": "Ceramic mug"
+              },
+              "resourceStructure": "PLAIN"
+            }
+          }
+        ],
+        "offers": [
+          {
+            "id": "OFFER-MUG-001",
+            "resourceIds": [
+              "MUG-CERAMIC-300ML"
+            ],
+            "offerAttributes": {
+              "@context": "https://schema.ion.id/release2/schema/extension/trade/TradeOffer/v1/context.jsonld",
+              "@type": "ion:IONTradeOffer",
+              "price": {
+                "currency": "IDR",
+                "value": 89000,
+                "components": [
+                  {
+                    "type": "UNIT",
+                    "currency": "IDR",
+                    "value": 99000
+                  },
+                  {
+                    "type": "DISCOUNT",
+                    "currency": "IDR",
+                    "value": -10000
+                  }
+                ]
+              },
+              "policies": {
+                "returns": {
+                  "allowed": false,
+                  "policyRef": "ion://policy/return.standard.7d-sellerpays"
+                },
+                "cancellation": {
+                  "policyRef": "ion://policy/cancel.prepacked.free"
+                },
+                "warranty": {
+                  "policyRef": "ion://policy/warranty.standard.none"
+                },
+                "dispute": {
+                  "policyRef": "ion://policy/dispute.consumer.bpsk"
+                },
+                "grievanceSla": {
+                  "policyRef": "ion://policy/grievance-sla.consumer.standard"
+                },
+                "paymentTerms": {
+                  "policyRef": "ion://policy/payment-terms.upfront.full"
+                },
+                "settlement": {
+                  "settlementBasis": "AFTER_DELIVERY",
+                  "settlementWindow": "P1D"
+                }
+              },
+              "timeToShip": "PT30M",
+              "paymentConstraints": {
+                "codAvailable": true
+              },
+              "contactDetailsConsumerCare": {
+                "name": "Customer Service",
+                "email": "cs@example.invalid",
+                "phone": "+6221-5555-1234"
+              },
+              "displayLanguage": [
+                "id"
+              ]
+            },
+            "considerations": [
+              {
+                "id": "CONSID-OFFER-MUG-001",
+                "considerationAttributes": {
+                  "@context": "https://schema.ion.id/release2/schema/extension/trade/TradeConsideration/v1/context.jsonld",
+                  "@type": "ion:IONTradeConsideration",
+                  "currency": "IDR",
+                  "totalAmount": 89000,
+                  "breakup": [
+                    {
+                      "title": "Harga",
+                      "amount": 89000,
+                      "type": "BASE_PRICE"
+                    }
+                  ],
+                  "buyerFinderFee": {
+                    "feeType": "PERCENT",
+                    "feeValue": 3,
+                    "appliesTo": "ITEM_TOTAL"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

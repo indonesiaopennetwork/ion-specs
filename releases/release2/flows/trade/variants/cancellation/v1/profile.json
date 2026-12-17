@@ -17,7 +17,9 @@
     "digital-goods",
     "business-procurement",
     "marketplace-inhouse",
-    "marketplace-listed"
+    "marketplace-listed",
+    "quick-commerce",
+    "online-food-delivery"
   ],
   "includedSubBranches": [
     "preview",
@@ -32,11 +34,20 @@
     "forced-cancellation"
   ],
   "schemaPacksRequired": {
-    "common": ["Payment/v1"],
-    "trade": ["TradeContract/v1", "TradeCommitment/v1", "TradeConsideration/v1", "TradePerformance/v1"]
+    "common": [
+      "Payment/v1"
+    ],
+    "trade": [
+      "TradeContract/v1",
+      "TradeCommitment/v1",
+      "TradeConsideration/v1",
+      "TradePerformance/v1"
+    ]
   },
   "policyRequirements": {
-    "requiredCategories": ["CANCELLATION"],
+    "requiredCategories": [
+      "CANCELLATION"
+    ],
     "enforcedBy": "BPP",
     "enforcementPoint": "cancel",
     "note": "Each cancelled commitment is evaluated against the policyRef of its offer's policies.cancellation; a seller cancellation without cause against that policy's sellerPenaltyOnCancelWithoutCause."

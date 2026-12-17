@@ -205,7 +205,7 @@
               "$ref": "#/$defs/ReconAmount"
             }
           ],
-          "description": "Gross amount the buyer paid for this settlement, corresponding to IONPayment.amount in the transaction. When a contract has several settlements, each covers its own part.\n"
+          "description": "Network order payment amount for this settlement, corresponding to IONPayment.amount in the transaction. It excludes every BAP-owned IONPayment.customerCharges entry. When a contract has several settlements, each covers its own part.\n"
         },
         "commission": {
           "allOf": [
@@ -291,7 +291,7 @@
         },
         "accord": {
           "type": "boolean",
-          "description": "Set only in /on_reconcile, on every settlement. true — the counterparty agrees with the entitlements it received (commission and netPayable and the amounts that make them up); false — it disagrees (dispute code, diffValue) or the settlement is not ready (a pending dispute code). Agreement is per settlement: an agreed settlement stays agreed whatever happens to the others. It covers the BAP's and the BPP's entitlements, not the BPP's split among its recipients, and it does not by itself release any payout.\n"
+          "description": "Required in RESPOND and FINAL on either action; absent in PROPOSE. True matches the preceding proposal figures but does not establish final agreement until initiator FINAL. False requires dispute; a final settlement is immutable. Agreement covers network entitlements, not internal BPP allocation."
         },
         "dueDate": {
           "type": "string",
@@ -307,7 +307,7 @@
     "ReconAmount": {
       "type": "object",
       "title": "ReconAmount",
-      "description": "One settlement component. In /on_reconcile, diffValue is the counterparty's value minus the value in the /reconcile being answered; it is present only when the two differ.\n",
+      "description": "Amount with optional difference in a RESPOND message on either role endpoint.",
       "additionalProperties": false,
       "required": [
         "value"

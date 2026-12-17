@@ -31,6 +31,7 @@ The exception is tracked in the ION spec issue register.
 ## Changelog
 
 - v1 — Initial release, 2026-06-02. State machine for ION trade performance lifecycle.
+- v1 — 2026-12-16. Added temporary and final consumer-pickup failure transitions for self-pickup and online food delivery.
 
 ## Attaches to
 
@@ -44,6 +45,8 @@ Not applicable — this pack defines states, not attributes.
 
 [Release 2 Trade flows](../../../../../flows/trade/README.md) — used by
 Storefront v1, Made-to-Order v1, and Live Commerce v1.
+Online Food Delivery uses the delivery and consumer-pickup failure transitions
+with `TradePerformance.handoverAttempts[]`.
 
 ## Common rejection reasons
 

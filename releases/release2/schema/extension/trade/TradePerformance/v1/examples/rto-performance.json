@@ -1,0 +1,21 @@
+{
+  "_comment": "Source metadata: releases/release2/flows/trade/examples/r2-candidate/changes-and-reverse.json fragment 1/3; pack=TradePerformance. Independent extension fragments for reverse performance linkage, exchange contract linkage and optional charge details. Complete quantity, substitution and return mutations are demonstrated with full Contract payloads in the lifecycle and Storefront update examples.",
+  "@context": "https://schema.ion.id/release2/schema/extension/trade/TradePerformance/v1/context.jsonld",
+  "@type": "ion:IONTradePerformance",
+  "performancePurpose": "RETURN",
+  "performanceMode": "DELIVERY",
+  "relatedPerformanceId": "PERF-001",
+  "commitmentAllocations": [
+    {
+      "commitmentId": "L01",
+      "resourceId": "SKU-01",
+      "quantity": {
+        "unitQuantity": 1,
+        "unitCode": "EA"
+      }
+    }
+  ],
+  "supportedPerformanceModes": [
+    "DELIVERY"
+  ]
+}
