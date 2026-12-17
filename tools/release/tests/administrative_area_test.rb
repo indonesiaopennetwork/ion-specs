@@ -18,7 +18,7 @@ class AdministrativeAreaTest < Minitest::Test
   )
   STOREFRONT_EXAMPLES = File.join(
     ROOT,
-    "releases/release2/flows/trade/patterns/storefront/v1/examples"
+    "examples/release2/flows/trade/patterns/storefront/v1"
   )
 
   GEO_REF = "https://schema.ion.id/release2/schema/vendored/beckn/schemas/GeoJSONGeometry/2.0/attributes.yaml#/components/schemas/GeoJSONGeometry"

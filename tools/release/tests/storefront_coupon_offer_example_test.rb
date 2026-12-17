@@ -5,7 +5,7 @@ class StorefrontCouponOfferExampleTest < Minitest::Test
   ROOT = File.expand_path("../../..", __dir__)
   EXAMPLES = File.join(
     ROOT,
-    "releases/release2/flows/trade/patterns/storefront/v1/examples"
+    "examples/release2/flows/trade/patterns/storefront/v1"
   )
 
   def setup

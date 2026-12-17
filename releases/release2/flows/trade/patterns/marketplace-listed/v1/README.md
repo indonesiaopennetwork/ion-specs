@@ -9,6 +9,10 @@ The common reconciliation lifecycle applies; see the R2 lifecycle rules. The com
 See [`pattern.yaml`](pattern.yaml) and
 [`docs/01-happy-path.md`](docs/01-happy-path.md).
 
+Complete action payloads are maintained in the mutable companion
+[`marketplace-listed/v1/`](../../../../../../../examples/release2/flows/trade/patterns/marketplace-listed/v1/)
+directory.
+
 
 
 R2 commercial rule: one provider per network contract; a unified cart may fan out to separate orders. Buyer finder fee is the inter-participant commission in ALL_INCLUSIVE. COST_PLUS markup is excluded from the network order and seller invoice. Internal marketplace allocations remain outside network reconciliation.

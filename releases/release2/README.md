@@ -77,6 +77,11 @@ Marketplace In-house, and Marketplace Listed. It also includes the
 During-Transaction and Cancellation v1 variant families. Each flow declares
 the schema packs, state machines, and policies it requires.
 
+Mutable complete Trade pattern and variant action payloads are maintained in the
+repository-level [`examples/release2/`](../../examples/release2/README.md)
+companion tree. The frozen pattern definitions and profiles remain in this
+release, while object-level examples remain beside their owning schema packs.
+
 Versioned external product taxonomies approved for optional Trade Resource
 `categorisation[]` entries are governed by the repository-level
 [shared policy registry](../../policies/README.md). Release 2 derives the

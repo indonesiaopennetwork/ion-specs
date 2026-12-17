@@ -8,6 +8,10 @@ class UpdateContractHandshakeTest < Minitest::Test
   def setup
     @repository_root = File.expand_path("../../..", __dir__)
     @release = File.join(@repository_root, "releases/release2")
+    @examples = File.join(
+      @repository_root,
+      "examples/release2/flows/trade/patterns/storefront/v1"
+    )
     @core = load_yaml("schema/core/api/v2.0.0/ion-beckn.yaml")
   end
 
@@ -41,7 +45,7 @@ class UpdateContractHandshakeTest < Minitest::Test
   end
 
   def test_bpp_originated_substitution_uses_full_contract_preview_and_commit
-    messages = load_sequence("flows/trade/patterns/storefront/v1/examples/substitution")
+    messages = load_sequence("substitution")
 
     assert_equal [["on_update", true], ["update", false], ["on_update", false]],
       messages.map { |entry| [entry.dig("context", "action"), entry.dig("context", "try")] }
@@ -52,7 +56,7 @@ class UpdateContractHandshakeTest < Minitest::Test
   end
 
   def test_bap_originated_return_uses_preview_commit_and_later_state_update
-    messages = load_sequence("flows/trade/patterns/storefront/v1/examples/return")
+    messages = load_sequence("return")
 
     assert_equal(
       [["update", true], ["on_update", true], ["update", false], ["on_update", false], ["on_update", false]],
@@ -76,7 +80,7 @@ class UpdateContractHandshakeTest < Minitest::Test
   end
 
   def load_sequence(path)
-    Dir[File.join(@release, path, "*.json")].sort.map do |file|
+    Dir[File.join(@examples, path, "*.json")].sort.map do |file|
       JSON.parse(File.read(file))
     end
   end

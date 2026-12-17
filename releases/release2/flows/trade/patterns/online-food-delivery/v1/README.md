@@ -6,6 +6,10 @@ Reference profile. Reuse Storefront shared actions and applicable policies. See 
 
 See [common lifecycle rules](../../../R2-lifecycle-rules.md) and [common branches](../../../R2-branch-rules.yaml) for optional post-confirmation workflows.
 
+Complete action payloads are maintained in the mutable companion
+[`online-food-delivery/v1/`](../../../../../../../examples/release2/flows/trade/patterns/online-food-delivery/v1/)
+directory.
+
 Material preparation or delivery delays are appended to
 `performanceAttributes.delayEvents[]` in the full `/on_status` snapshot without
 changing the current Performance state. The event itself does not change payment
@@ -28,7 +32,8 @@ charges no `CANCELLATION_FEE`, refunds the full IDR 98,790 through
 `IONPayment.refund`, and leaves both BAP and BPP allocations at zero. The
 PREPARING preview and READY committing request demonstrate rejection without a
 replacement contract snapshot. See the `cancel*_PLANNED.json`,
-`cancel_preview_PREPARING.json`, and `cancel_READY.json` example pairs.
+`cancel_preview_PREPARING.json`, and `cancel_READY.json` example pairs in that
+companion directory.
 
 ## Failed handover
 

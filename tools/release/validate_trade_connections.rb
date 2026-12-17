@@ -30,13 +30,24 @@ rescue JSON::ParserError, Psych::SyntaxError => e
   nil
 end
 
-relative = ->(path) { Pathname.new(path).relative_path_from(release_root).to_s }
 repository_relative = ->(path) { Pathname.new(path).relative_path_from(repository_root).to_s }
+relative = lambda do |path|
+  pathname = Pathname.new(path)
+  if pathname.to_s.start_with?("#{release_root}/")
+    pathname.relative_path_from(release_root).to_s
+  else
+    repository_relative.call(pathname)
+  end
+end
 manifest = load_document.call(release_root.join("release.yaml").to_s) || {}
 public_base_url = manifest["publicBaseUrl"].to_s
 policy_public_base_url = "https://schema.ion.id/policies/"
 
-flow_files = Dir[release_root.join("flows/trade/**/*.{yaml,yml,json}").to_s].sort
+companion_flows_root = repository_root.join("examples", release_root.basename, "flows/trade")
+flow_files = (
+  Dir[release_root.join("flows/trade/**/*.{yaml,yml,json}").to_s] +
+  Dir[companion_flows_root.join("**/*.{yaml,yml,json}").to_s]
+).uniq.sort
 flow_documents = flow_files.to_h { |path| [path, load_document.call(path)] }
 
 flow_documents.each do |path, document|
@@ -54,6 +65,21 @@ flow_documents.each do |path, document|
   end
   unless document["implementationMaturity"] == expected_maturity
     errors << "#{relative.call(path)}: implementationMaturity must be #{expected_maturity}"
+  end
+
+  if document["examples"].is_a?(Hash)
+    document["examples"].each_value do |references|
+      Array(references).each do |reference|
+        next unless reference.is_a?(String)
+
+        target = if reference.start_with?("examples/")
+                   repository_root.join(reference)
+                 else
+                   Pathname.new(File.expand_path(reference, File.dirname(path)))
+                 end
+        errors << "#{relative.call(path)}: example target does not exist: #{reference}" unless target.file?
+      end
+    end
   end
 end
 
@@ -227,7 +253,10 @@ active_policy_refs.each do |path, iri|
   errors << "#{relative.call(path)}: policy reference is not registered: #{iri}" unless registry_iris.include?(iri)
 end
 
-ofd_examples_root = release_root.join("flows/trade/patterns/online-food-delivery/v1/examples")
+ofd_examples_root = companion_flows_root.join("patterns/online-food-delivery/v1")
+unless ofd_examples_root.directory?
+  ofd_examples_root = release_root.join("flows/trade/patterns/online-food-delivery/v1/examples")
+end
 if ofd_examples_root.directory?
   ofd_cancel_documents = flow_documents.select do |path, document|
     path.start_with?(ofd_examples_root.to_s) && document.is_a?(Hash) &&
@@ -373,7 +402,8 @@ if ofd_examples_root.directory?
     end
   end
   pattern_requires_handover = flow_documents.any? do |path, document|
-    path == ofd_examples_root.parent.join("pattern.yaml").to_s && document.to_s.include?("handoverAttempts")
+    path == release_root.join("flows/trade/patterns/online-food-delivery/v1/pattern.yaml").to_s &&
+      document.to_s.include?("handoverAttempts")
   end
 
   if pattern_requires_handover || !handover_documents.empty?

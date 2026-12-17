@@ -24,6 +24,7 @@ class TradeExampleOrganizationTest < Minitest::Test
   def setup
     @root = Pathname.new(__dir__).join("../../..").expand_path
     @release = @root.join("releases/release2")
+    @examples = @root.join("examples/release2/flows/trade/patterns/storefront/v1")
   end
 
   def test_migrated_objects_live_with_their_schema_pack_and_preserve_metadata
@@ -48,7 +49,7 @@ class TradeExampleOrganizationTest < Minitest::Test
     expected_counts = { "return" => 5, "substitution" => 3 }
 
     expected_counts.each do |sequence, expected_count|
-      files = Dir[@release.join("flows/trade/patterns/storefront/v1/examples", sequence, "*.json")].sort
+      files = Dir[@examples.join(sequence, "*.json")].sort
       assert_equal expected_count, files.length, sequence
 
       files.each do |file|
@@ -73,5 +74,6 @@ class TradeExampleOrganizationTest < Minitest::Test
   def test_old_mixed_example_directories_are_absent
     refute @release.join("flows/trade/examples/r2-candidate").exist?
     refute @release.join("flows/trade/examples/r2-lifecycle").exist?
+    refute @release.join("flows/trade/patterns/storefront/v1/examples").exist?
   end
 end

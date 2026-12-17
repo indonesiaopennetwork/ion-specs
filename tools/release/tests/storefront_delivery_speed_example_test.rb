@@ -6,7 +6,7 @@ class StorefrontDeliverySpeedExampleTest < Minitest::Test
   ROOT = File.expand_path("../../..", __dir__)
   EXAMPLE = File.join(
     ROOT,
-    "releases/release2/flows/trade/patterns/storefront/v1/examples/on_select_delivery_speed.json"
+    "examples/release2/flows/trade/patterns/storefront/v1/on_select_delivery_speed.json"
   )
   TRADE_SCHEMA = File.join(
     ROOT,

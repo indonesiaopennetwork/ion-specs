@@ -161,6 +161,26 @@ class ValidateTradeConnectionsTest < Minitest::Test
     end
   end
 
+  def test_variant_example_references_must_resolve
+    Dir.mktmpdir do |root|
+      build_release(root)
+      directory = File.join(root, "flows/trade/variants/sample/v1")
+      FileUtils.mkdir_p(directory)
+      variant = {
+        "patternName" => "sample",
+        "status" => "ready",
+        "implementationRole" => "reference",
+        "implementationMaturity" => "reference",
+        "examples" => { "sample" => ["examples/release2/missing.json"] }
+      }
+      File.write(File.join(directory, "variant.yaml"), variant.to_yaml)
+
+      output, status = Open3.capture2e("ruby", SCRIPT, root)
+      refute status.success?
+      assert_includes output, "example target does not exist: examples/release2/missing.json"
+    end
+  end
+
   private
 
   def build_release(root)

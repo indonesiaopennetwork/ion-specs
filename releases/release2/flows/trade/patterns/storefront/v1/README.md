@@ -74,12 +74,12 @@ a partial refund and the buyer accepts it.
 
 | Step | Sender | Example | Carries |
 |---|---|---|---|
-| `support` | BAP | [`support_OPENED.json`](examples/support_OPENED.json) | Grievance `GRV-2026-00004400`, category `DAMAGED_ITEM`, against the seller, on line `L01` |
-| `on_support` | BPP | [`on_support_ACKNOWLEDGED.json`](examples/on_support_ACKNOWLEDGED.json) | Acknowledgement; the callback repeats the request's `messageId` |
-| `on_support` | BPP | [`on_support_RESOLUTION_PROPOSED.json`](examples/on_support_RESOLUTION_PROPOSED.json) | Version 1: refund 30000 on `L01`, borne by the BPP, `EXPLICIT_AGREEMENT` |
-| `support` | BAP | [`support_RESOLUTION_DECIDED.json`](examples/support_RESOLUTION_DECIDED.json) | Version 1 `ACCEPTED` as a whole |
-| `on_support` | BPP | [`on_support_ACTION_COMPLETED.json`](examples/on_support_ACTION_COMPLETED.json) | Refund executed on settlement `PAY-RFD-2026-00004400`, with its reference |
-| `on_support` | BPP | [`on_support_RESOLVED.json`](examples/on_support_RESOLVED.json) | Grievance `RESOLVED` with the full record |
+| `support` | BAP | [`support_OPENED.json`](../../../../../../../examples/release2/flows/trade/patterns/storefront/v1/support_OPENED.json) | Grievance `GRV-2026-00004400`, category `DAMAGED_ITEM`, against the seller, on line `L01` |
+| `on_support` | BPP | [`on_support_ACKNOWLEDGED.json`](../../../../../../../examples/release2/flows/trade/patterns/storefront/v1/on_support_ACKNOWLEDGED.json) | Acknowledgement; the callback repeats the request's `messageId` |
+| `on_support` | BPP | [`on_support_RESOLUTION_PROPOSED.json`](../../../../../../../examples/release2/flows/trade/patterns/storefront/v1/on_support_RESOLUTION_PROPOSED.json) | Version 1: refund 30000 on `L01`, borne by the BPP, `EXPLICIT_AGREEMENT` |
+| `support` | BAP | [`support_RESOLUTION_DECIDED.json`](../../../../../../../examples/release2/flows/trade/patterns/storefront/v1/support_RESOLUTION_DECIDED.json) | Version 1 `ACCEPTED` as a whole |
+| `on_support` | BPP | [`on_support_ACTION_COMPLETED.json`](../../../../../../../examples/release2/flows/trade/patterns/storefront/v1/on_support_ACTION_COMPLETED.json) | Refund executed on settlement `PAY-RFD-2026-00004400`, with its reference |
+| `on_support` | BPP | [`on_support_RESOLVED.json`](../../../../../../../examples/release2/flows/trade/patterns/storefront/v1/on_support_RESOLVED.json) | Grievance `RESOLVED` with the full record |
 
 With no objection within the objection period of
 `ion://policy/grievance-sla.consumer.standard`, both participants treat the
@@ -127,38 +127,38 @@ attribute blocks.
 The coupon scenario is intentionally limited to the messages needed to explain
 the concept:
 
-- [`catalog_publish_coupon.json`](examples/catalog_publish_coupon.json) publishes
+- [`catalog_publish_coupon.json`](../../../../../../../examples/release2/flows/trade/patterns/storefront/v1/catalog_publish_coupon.json) publishes
   coupon code `HEMAT20` as a `VOUCHER` offer with its eligibility and discount
   mechanics.
-- [`on_select_coupon.json`](examples/on_select_coupon.json) shows the coupon
+- [`on_select_coupon.json`](../../../../../../../examples/release2/flows/trade/patterns/storefront/v1/on_select_coupon.json) shows the coupon
   applied to a qualifying order through a `DISCOUNT` breakup line and
   `appliedVouchers` attribution.
 
 The bundle scenario is likewise limited to two messages:
 
-- [`catalog_publish_bundle.json`](examples/catalog_publish_bundle.json)
+- [`catalog_publish_bundle.json`](../../../../../../../examples/release2/flows/trade/patterns/storefront/v1/catalog_publish_bundle.json)
   publishes a `BUNDLE` offer whose `resourceIds` match its component resources
   and whose inherited `price` is the total bundle price.
-- [`on_select_bundle.json`](examples/on_select_bundle.json) retains both bundle
+- [`on_select_bundle.json`](../../../../../../../examples/release2/flows/trade/patterns/storefront/v1/on_select_bundle.json) retains both bundle
   components and their quantities in the commitment while quoting one bundle
   price for the order.
 
 The self-pickup scenario uses only the steps where pickup capabilities are
 advertised, selected, or confirmed:
 
-- [`on_select_self_pickup.json`](examples/on_select_self_pickup.json) confirms
+- [`on_select_self_pickup.json`](../../../../../../../examples/release2/flows/trade/patterns/storefront/v1/on_select_self_pickup.json) confirms
   the supported modes, available pickup location and preparation SLA; it does
   not select a mode, and its quote has no `DELIVERY_CHARGE` breakup line.
-- [`init_self_pickup.json`](examples/init_self_pickup.json) shows the BAP choosing
+- [`init_self_pickup.json`](../../../../../../../examples/release2/flows/trade/patterns/storefront/v1/init_self_pickup.json) shows the BAP choosing
   `SELF_PICKUP` and the provider location through `fulfillingLocationId`, without
   sending delivery-route stops.
-- [`on_confirm_self_pickup.json`](examples/on_confirm_self_pickup.json) issues
+- [`on_confirm_self_pickup.json`](../../../../../../../examples/release2/flows/trade/patterns/storefront/v1/on_confirm_self_pickup.json) issues
   the `selfPickupCode` presented at the pickup counter and intentionally carries
   neither `deliveryOtp` nor delivery-route stops.
 
 The delivery-speed scenario needs only the quote that advertises the choices:
 
-- [`on_select_delivery_speed.json`](examples/on_select_delivery_speed.json)
+- [`on_select_delivery_speed.json`](../../../../../../../examples/release2/flows/trade/patterns/storefront/v1/on_select_delivery_speed.json)
   returns `STANDARD` and `EXPRESS` performances offering DELIVERY for the same
   commitment and quoted price. Their unique Performance ids, service levels,
   and SLAs identify mutually exclusive options; the BAP returns the chosen
@@ -167,13 +167,15 @@ The delivery-speed scenario needs only the quote that advertises the choices:
 The post-confirmation examples are complete wire-message sequences derived from
 the Storefront baseline:
 
-- [`examples/return/`](examples/return/README.md) contains the BAP-originated
+- [`return/`](../../../../../../../examples/release2/flows/trade/patterns/storefront/v1/return/README.md) contains the BAP-originated
   preview, accepted return, committed Contract, and later completed refund.
-- [`examples/substitution/`](examples/substitution/README.md) contains the
+- [`substitution/`](../../../../../../../examples/release2/flows/trade/patterns/storefront/v1/substitution/README.md) contains the
   BPP-originated substitution preview, explicit BAP acceptance, and committed
   Contract.
 
 Use [`pattern.yaml`](pattern.yaml) as the per-step requirements reference. The
-`examples/` directory contains the Release 2 example messages.
+mutable companion tree contains the Release 2 example messages. These examples
+may evolve after publication while continuing to target the frozen Release 2
+contracts.
 
 See [common lifecycle rules](../../../R2-lifecycle-rules.md) and [common branches](../../../R2-branch-rules.yaml) for optional post-confirmation workflows.
