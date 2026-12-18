@@ -46,11 +46,7 @@ error_root = manifest.fetch("schemaVersion", 1) >= 2 ? repository_root : release
 flow_root = manifest.fetch("schemaVersion", 1) >= 2 ? repository_root : release_root
 flow_public_base_url = "https://schema.ion.id/flows/"
 
-companion_flows_root = repository_root.join("examples", release_root.basename, "flows/trade")
-flow_files = (
-  Dir[flow_root.join("flows/trade/**/*.{yaml,yml,json}").to_s] +
-  Dir[companion_flows_root.join("**/*.{yaml,yml,json}").to_s]
-).uniq.sort
+flow_files = Dir[flow_root.join("flows/trade/**/*.{yaml,yml,json}").to_s].sort
 flow_documents = flow_files.to_h { |path| [path, load_document.call(path)] }
 
 flow_documents.each do |path, document|
@@ -75,7 +71,7 @@ flow_documents.each do |path, document|
       Array(references).each do |reference|
         next unless reference.is_a?(String)
 
-        target = if reference.start_with?("examples/")
+        target = if reference.start_with?("flows/")
                    repository_root.join(reference)
                  else
                    Pathname.new(File.expand_path(reference, File.dirname(path)))
@@ -256,10 +252,7 @@ active_policy_refs.each do |path, iri|
   errors << "#{relative.call(path)}: policy reference is not registered: #{iri}" unless registry_iris.include?(iri)
 end
 
-ofd_examples_root = companion_flows_root.join("patterns/online-food-delivery/v1")
-unless ofd_examples_root.directory?
-  ofd_examples_root = flow_root.join("flows/trade/patterns/online-food-delivery/v1/examples")
-end
+ofd_examples_root = flow_root.join("flows/trade/patterns/online-food-delivery/v1/examples")
 if ofd_examples_root.directory?
   ofd_cancel_documents = flow_documents.select do |path, document|
     path.start_with?(ofd_examples_root.to_s) && document.is_a?(Hash) &&

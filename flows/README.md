@@ -11,11 +11,16 @@ registry. Flow definitions identify the schema packs and policies needed for
 validation; the repository release gate validates the current flows against the
 active draft release.
 
+Complete action and response payloads are stored with their owning flow in its
+`vN/examples/` directory. Examples use the latest applicable schema version, or
+the last version in which they changed, and are not divided by integer release.
+Core API examples without an owning sector flow live under [`core/`](core/).
+
 Current flow documents are published below `https://schema.ion.id/flows/`.
 Consumers that need the exact flows used when an integer release was published
 must use the matching annotated Git tag, such as `release1` or `release2`. The
-tag snapshots the entire repository, including root flows, policies, errors,
-examples, tooling, and the immutable release directory.
+tag snapshots the entire repository, including root flows and their examples,
+policies, errors, tooling, and the immutable release directory.
 
 Manifest schema v1 releases may contain historical release-local flow copies.
 Those published directories remain immutable. Manifest schema v2 releases must

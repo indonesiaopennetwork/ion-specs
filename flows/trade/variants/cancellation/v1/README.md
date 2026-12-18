@@ -13,9 +13,8 @@ item is returned, not cancelled.
 | `seller-initiated` | proactive `on_update` | The seller cancels, for example when it cannot supply the order |
 
 See [`variant.yaml`](variant.yaml) for the required fields and rules of each
-sub-branch, and the mutable companion
-[`cancellation/v1/`](../../../../../examples/release2/flows/trade/variants/cancellation/v1/)
-directory for the messages.
+sub-branch, and the colocated [`examples/`](examples/) directory for the
+messages.
 
 ## API sequence
 
@@ -123,18 +122,18 @@ The examples cancel one order, `ORD-2026-00020001`, while it is `PACKED`:
 | Example | Fee | Payment refund | BAP allocation | BPP allocation |
 |---|---|---|---|---|
 | Before cancellation | | 0 | 6000 | 226000 |
-| [Full cancellation](../../../../../examples/release2/flows/trade/variants/cancellation/v1/on_cancel.json) (reason `CHANGE_OF_MIND`) | 16650 (10% of L01's 166500 with tax) | 215350 | 0 | 16650 |
-| [Partial: L02](../../../../../examples/release2/flows/trade/variants/cancellation/v1/on_cancel_partial.json) (reason `ITEM_NO_LONGER_NEEDED`) | 0 | 55500 | 4500 | 172000 |
-| [Seller cancels](../../../../../examples/release2/flows/trade/variants/cancellation/v1/on_update_seller_cancellation.json) (reason `ITEM_OUT_OF_STOCK`) | 0 | 232000 | 0 | 0 |
+| [Full cancellation](../../../../../flows/trade/variants/cancellation/v1/examples/on_cancel.json) (reason `CHANGE_OF_MIND`) | 16650 (10% of L01's 166500 with tax) | 215350 | 0 | 16650 |
+| [Partial: L02](../../../../../flows/trade/variants/cancellation/v1/examples/on_cancel_partial.json) (reason `ITEM_NO_LONGER_NEEDED`) | 0 | 55500 | 4500 | 172000 |
+| [Seller cancels](../../../../../flows/trade/variants/cancellation/v1/examples/on_update_seller_cancellation.json) (reason `ITEM_OUT_OF_STOCK`) | 0 | 232000 | 0 | 0 |
 
 The transaction examples carry the original `amount`, the applicable
 `refund.refundAmount`, and the BAP/BPP account allocations. These values add
 back to the original amount. The later reconciliation snapshot confirms the
 same entitlements. The full and seller cancellations happen on 20 April, so
 reconciliation derives a `dueDate` of 2026-04-21.
-The [preview](../../../../../examples/release2/flows/trade/variants/cancellation/v1/on_cancel_preview.json) of the full
+The [preview](../../../../../flows/trade/variants/cancellation/v1/examples/on_cancel_preview.json) of the full
 cancellation returns the same figures with `context.try: true`. The
-[rejected](../../../../../examples/release2/flows/trade/variants/cancellation/v1/on_cancel_rejected.json) example answers the same
+[rejected](../../../../../flows/trade/variants/cancellation/v1/examples/on_cancel_rejected.json) example answers the same
 cancel sent after the order was `DISPATCHED`.
 
 ## Excluded

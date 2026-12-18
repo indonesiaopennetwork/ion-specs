@@ -10,7 +10,7 @@ class ProviderCrcAlignmentTest < Minitest::Test
   )
   EXAMPLE_ROOT = File.join(
     ROOT,
-    "examples/release2/flows/trade/patterns/storefront/v1"
+    "flows/trade/patterns/storefront/v1/examples"
   )
 
   def test_provider_category_suggestions_use_the_resource_crc_namespace

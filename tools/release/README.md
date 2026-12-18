@@ -99,9 +99,8 @@ permanent integer releases. It is not copied into individual release bundles.
 - `validate_release_tag.rb` verifies the post-merge annotated `releaseN` tag,
   its expected publication commit, and the tagged immutable release directory.
 - `validate_release.rb` is the complete local and CI entry point.
-  Its Rego scaffold regression evaluates both shared root flow examples and
-  mutable `examples/releaseN/` companion payloads against the targeted release
-  rules.
+  Its Rego scaffold regression evaluates shared root flow examples against the
+  targeted release rules.
 - `create_release.rb` safely copies a published release into the next integer
   draft, rewrites the release namespace, and clears publication-only metadata.
   It is dry-run-only unless `--write` is supplied.

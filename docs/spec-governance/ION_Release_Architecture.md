@@ -91,9 +91,8 @@ The following repository-level material remains outside `releases/`:
 - release creation, validation, generation, and maintenance tools;
 - shared policy definitions and the generated policy registry;
 - shared error definitions and the generated error registry;
-- shared flow definitions, profiles, requirements, and normative fixtures;
-- mutable complete action-payload examples under `examples/releaseN/` that
-  declare which frozen release contract they target;
+- shared flow definitions, profiles, requirements, normative fixtures, and
+  colocated complete action-payload examples;
 - repository governance and contribution instructions;
 - architecture decisions and schema authoring guidance for future work;
 - working notes, review responses, migration plans, and unresolved observations;
@@ -121,14 +120,9 @@ errors/
   registry.json
 
 flows/
+  core/
   trade/
   logistics/
-
-examples/
-  releaseN/
-    README.md
-    core/api/<version>/
-    flows/<sector>/
 
 tools/
   <release-aware repository tooling>
@@ -177,28 +171,26 @@ from existing pack names to public `SchemaName` directories MUST be established 
 part of the pre-release cleanup. Once published, directory names are part of the
 public API and cannot be renamed within that release.
 
-### Companion action examples
+### Flow action examples
 
 Object-level examples are part of their owning schema pack and retain that
 release's lifecycle. Complete action payloads have a different maintenance
 need: integrations benefit from adding scenarios and correcting illustrative
 data without changing a release's frozen schema or API contract.
 
-Starting with Release 2, complete action examples selected for independent
-maintenance live under `examples/releaseN/`. The `releaseN` segment identifies
-the immutable contract against which the examples MUST validate. These files
-are non-normative companion material: they are not included in the release
-manifest's artifact checksums and MAY change after publication. Such changes
-MUST NOT redefine protocol requirements, weaken validation, or imply a contract
-change. Normative behavior remains in the release's schemas, API contracts, and
-rules, together with the shared flows, error registry, and policy registry those
-artifacts reference. The matching `releaseN` repository tag preserves the exact
-shared artifacts used when that release was published.
+Starting with Release 2, complete action examples live beside their owning
+shared flow under `flows/<sector>/.../vN/examples/`. Core API examples that are
+not owned by a sector flow live under `flows/core/`. Examples use the latest
+applicable schema version, or the last schema version in which that example
+changed, rather than being divided by integer release.
 
-Each companion release directory MUST provide an index that links back to the
-target release and explains its mutable status. Repository validation MUST keep
-the payloads parseable and aligned with the referenced release. Release 1 is
-unchanged; examples already published within its release tree remain immutable.
+These files are non-normative shared material: they are not included in release
+manifest artifact checksums and MAY change after publication. Such changes MUST
+NOT redefine protocol requirements, weaken validation, or imply a contract
+change. Repository validation MUST keep the payloads parseable and aligned with
+the active draft. The matching annotated `releaseN` tag preserves the exact
+flows and examples present when a release was published. Release 1 is unchanged;
+examples already published within its release tree remain immutable.
 
 Release 1's active Beckn protocol contract is the ION-maintained
 `schema/core/api/v2.0.0/ion-beckn.yaml`. It began as a byte-identical copy of the

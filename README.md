@@ -100,12 +100,10 @@ to a wire contract belong in that release's `rules/` area.
 ```text
 policies/                         Shared policy sources and registry
 errors/                           Shared error sources and registry
-flows/                            Shared Trade and Logistics flows
-
-examples/                         Mutable full-action examples targeting releases
-  release2/
-    core/api/v2.0.0/             Core API wire examples
-    flows/trade/                 Trade pattern wire examples
+flows/                            Shared flows and full-action examples
+  core/                           Core API wire examples
+  trade/                          Trade flows and colocated examples
+  logistics/                      Logistics flows and colocated examples
 
 releases/
   release1/                    Published immutable release bundle
@@ -147,11 +145,13 @@ dependency locations.
 Policy documents use their independent root namespace, for example
 `https://schema.ion.id/policies/return/v1/standard-7d-sellerpays.yaml`.
 
-Complete action payloads that need to evolve independently of a published
-contract may live under [`examples/releaseN/`](examples/README.md). The release
-number identifies the frozen contract they target; it does not make the
-companion examples part of that release's immutable artifact inventory.
-Object-level examples remain with their owning schema packs.
+Complete action payloads live with their owning shared flow under
+`flows/<sector>/.../vN/examples/`. Core API payloads that are not owned by a
+sector flow live under [`flows/core/`](flows/core/). These examples use the
+latest applicable schema version, or the last version in which they changed,
+and are not divided by integer release. A release tag preserves the exact
+examples that accompanied a published release. Object-level examples remain
+with their owning schema packs.
 
 ## Documentation
 

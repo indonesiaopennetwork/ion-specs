@@ -122,6 +122,18 @@ class GeneratorTest < Minitest::Test
     end
   end
 
+  def test_discovers_examples_from_the_shared_flows_tree
+    with_repository do |root, _releases|
+      flows = File.join(root, "flows")
+      write_shared_example(flows, name: "select", action: "select")
+
+      examples = IonPostman::Discovery.new(flows).call
+      collection = IonPostman::CollectionBuilder.new(:buyer, examples).call
+
+      item_at(collection, "shared", "trade", "patterns", "storefront", "select")
+    end
+  end
+
   def test_rejects_catalog_publish_without_catalog_objects
     with_repository do |_root, releases|
       path = write_example(releases, release: "release1", name: "publish_catalog", action: "catalog/publish")

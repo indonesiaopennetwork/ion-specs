@@ -60,13 +60,12 @@ Other root variants remain non-normative until they are reviewed individually.
 
 Review [common lifecycle rules](R2-lifecycle-rules.md), [branch rules](R2-branch-rules.yaml),
 [CRC guidance](CRC-R2.md), the Storefront
-[return](../../examples/release2/flows/trade/patterns/storefront/v1/return/README.md) and
-[substitution](../../examples/release2/flows/trade/patterns/storefront/v1/substitution/README.md) message
+[return](../../flows/trade/patterns/storefront/v1/examples/return/README.md) and
+[substitution](../../flows/trade/patterns/storefront/v1/examples/substitution/README.md) message
 sequences, and the non-wire
 [branch-rule fixtures](../../tools/trade/fixtures/README.md).
 
-Individual attribute-object examples live beside their owning schema packs in
-`schema/extension/trade/*/v1/examples/`. Mutable complete pattern and variant wire
-messages live in the repository-level
-[`examples/release2/`](../../examples/release2/README.md) companion tree.
-The normative pattern, profile, and requirements remain in this release.
+Individual attribute-object examples live beside their owning release schema
+packs. Complete pattern and variant wire messages live beside the shared flow
+that owns them in its `vN/examples/` directory. They use the latest applicable
+schema version, or the last version in which they changed.

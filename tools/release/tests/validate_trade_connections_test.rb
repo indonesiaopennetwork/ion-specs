@@ -171,13 +171,13 @@ class ValidateTradeConnectionsTest < Minitest::Test
         "status" => "ready",
         "implementationRole" => "reference",
         "implementationMaturity" => "reference",
-        "examples" => { "sample" => ["examples/release2/missing.json"] }
+        "examples" => { "sample" => ["flows/trade/variants/sample/v1/examples/missing.json"] }
       }
       File.write(File.join(directory, "variant.yaml"), variant.to_yaml)
 
       output, status = Open3.capture2e("ruby", SCRIPT, root)
       refute status.success?
-      assert_includes output, "example target does not exist: examples/release2/missing.json"
+      assert_includes output, "example target does not exist: flows/trade/variants/sample/v1/examples/missing.json"
     end
   end
 

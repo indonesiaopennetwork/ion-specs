@@ -161,7 +161,7 @@ contracts and never participate in BAP/BPP reconciliation.
   — one `IONSettlementReconciliation` bag for a paid QRIS order, with
   `accord: true`.
 - The reconcile message examples are in
-  [`examples/release2/core/api/v2.0.0/reconcilliation/`](../../../../../../examples/release2/core/api/v2.0.0/reconcilliation/README.md).
+  [`flows/core/api/v2.0.0/reconcilliation/`](../../../../../../flows/core/api/v2.0.0/reconcilliation/README.md).
 
 ## Changelog
 

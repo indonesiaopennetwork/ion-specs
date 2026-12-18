@@ -24,7 +24,7 @@ class TradeExampleOrganizationTest < Minitest::Test
   def setup
     @root = Pathname.new(__dir__).join("../../..").expand_path
     @release = @root.join("releases/release2")
-    @examples = @root.join("examples/release2/flows/trade/patterns/storefront/v1")
+    @examples = @root.join("flows/trade/patterns/storefront/v1/examples")
   end
 
   def test_migrated_objects_live_with_their_schema_pack_and_preserve_metadata
@@ -74,6 +74,6 @@ class TradeExampleOrganizationTest < Minitest::Test
   def test_old_mixed_example_directories_are_absent
     refute @release.join("flows/trade/examples/r2-candidate").exist?
     refute @release.join("flows/trade/examples/r2-lifecycle").exist?
-    refute @release.join("flows/trade/patterns/storefront/v1/examples").exist?
+    assert @examples.directory?
   end
 end

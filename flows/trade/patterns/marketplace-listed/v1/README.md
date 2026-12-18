@@ -9,9 +9,8 @@ The common reconciliation lifecycle applies; see the R2 lifecycle rules. The com
 See [`pattern.yaml`](pattern.yaml) and
 [`docs/01-happy-path.md`](docs/01-happy-path.md).
 
-Complete action payloads are maintained in the mutable companion
-[`marketplace-listed/v1/`](../../../../../examples/release2/flows/trade/patterns/marketplace-listed/v1/)
-directory.
+Complete action payloads are maintained in the colocated
+[`examples/`](examples/) directory.
 
 
 

@@ -38,7 +38,7 @@ class CLITest < Minitest::Test
 
     assert_equal 1, status
     assert_empty stdout.string
-    assert_match(/releases directory does not exist/, stderr.string)
+    assert_match(/flow example source directory does not exist/, stderr.string)
     assert_match(/Usage:/, stderr.string)
   end
 

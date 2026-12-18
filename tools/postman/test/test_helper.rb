@@ -53,6 +53,14 @@ module FixtureRepository
     )
   end
 
+  def write_shared_example(flows, sector: "trade", kind: "patterns", flow: "storefront", version: "v1", name:, action:)
+    directory = File.join(flows, sector, kind, flow, version, "examples")
+    FileUtils.mkdir_p(directory)
+    path = File.join(directory, "#{name}.json")
+    File.write(path, JSON.pretty_generate("context" => { "action" => action }, "message" => {}))
+    path
+  end
+
   def item_at(collection, *names)
     names.reduce(collection) do |parent, name|
       parent.fetch("item").find { |item| item.fetch("name") == name } || flunk("missing item #{name}")

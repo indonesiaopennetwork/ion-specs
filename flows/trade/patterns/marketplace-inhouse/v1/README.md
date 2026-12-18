@@ -10,9 +10,8 @@ represented. The common reconciliation lifecycle applies; see the R2 lifecycle r
 See [`pattern.yaml`](pattern.yaml) and
 [`docs/01-happy-path.md`](docs/01-happy-path.md).
 
-Complete action payloads are maintained in the mutable companion
-[`marketplace-inhouse/v1/`](../../../../../examples/release2/flows/trade/patterns/marketplace-inhouse/v1/)
-directory.
+Complete action payloads are maintained in the colocated
+[`examples/`](examples/) directory.
 
 
 

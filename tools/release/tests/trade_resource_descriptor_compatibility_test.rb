@@ -36,7 +36,7 @@ class TradeResourceDescriptorCompatibilityTest < Minitest::Test
   end
 
   def test_variant_flow_example_uses_descriptor_strings_only
-    path = @root.join("examples/release2/flows/trade/patterns/storefront/v1/catalog_publish_VARIANTS.json")
+    path = @root.join("flows/trade/patterns/storefront/v1/examples/catalog_publish_VARIANTS.json")
     example = JSON.parse(path.read)
 
     example.fetch("message").fetch("catalogs").each do |catalog|

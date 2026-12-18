@@ -10,7 +10,7 @@ class UpdateContractHandshakeTest < Minitest::Test
     @release = File.join(@repository_root, "releases/release2")
     @examples = File.join(
       @repository_root,
-      "examples/release2/flows/trade/patterns/storefront/v1"
+      "flows/trade/patterns/storefront/v1/examples"
     )
     @core = load_yaml("schema/core/api/v2.0.0/ion-beckn.yaml")
   end
