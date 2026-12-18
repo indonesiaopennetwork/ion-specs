@@ -7,7 +7,7 @@
 **Audience:** Contributors authoring or reviewing schema packs, flow patterns, policies, or API changes.
 **Relationship to NFH-012:** This document does not replace NFH-012. It translates NFH-012's three design principles into ION-specific terms, adds the ION structural constraints that sit above NFH-012, and gives contributors the decision framework for choices that NFH-012 leaves open.
 
-Read this document before authoring. Read `docs/ION_Schema_Style_Guide.md` for file-format rules.
+Read this document before authoring. Read `docs/spec-governance/ION_Schema_Style_Guide.md` for file-format rules.
 
 ---
 
@@ -366,7 +366,7 @@ For each NFH-012 conformance requirement (CON-012-xx), here is the ION-specific 
 
 | NFH-012 requirement | ION operationalisation |
 |---|---|
-| CON-012-02 — required artifact files | Seven files required per pack. See `docs/ION_Schema_Style_Guide.md` §2. |
+| CON-012-02 — required artifact files | Seven files required per pack. See `docs/spec-governance/ION_Schema_Style_Guide.md` §2. |
 | CON-012-18 — no mandatory fields in schema | Cross-artifact mandatoriness is declared in the applicable flow, profile, or policy artifact. Schema `required:` arrays are only permitted on Action schemas and within sub-object internal constraints. |
 | CON-012-22 — `@context` as single string | The ION network publishes a single composed context document per sector. The wire always carries one URL. Multi-context composition happens in the published document, not in the payload. |
 | CON-012-27 — AI-first design + vocabulary linkages | Every ION-specific class in `vocab.jsonld` must have `rdfs:subClassOf beckn:{parent}` or `skos:broader beckn:{parent}`. beckn-agents skill validation checks this. |

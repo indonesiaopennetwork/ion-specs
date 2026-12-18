@@ -345,7 +345,7 @@ production artifact.
 
 ## Superseded assumptions
 
-`docs/ION_ONIX_Conditional_Policy.md` assumed root policy placement, pack-level
+`docs/temp/ION_ONIX_Conditional_Policy.md` assumed root policy placement, pack-level
 inputs, direct loading of all local files, a public `deny` set, and an older
 error shape. Release 2 retains its useful conditional-rule examples only as
 candidate inputs. Current ONIX behavior and this architecture govern actual

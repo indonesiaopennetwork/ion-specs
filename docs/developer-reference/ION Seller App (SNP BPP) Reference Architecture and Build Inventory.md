@@ -537,9 +537,9 @@ One smaller inconsistency: the journey reconciles a Panadol order "after the ret
 Read for this draft:
 
 - [Release 1 README](https://github.com/indonesiaopennetwork/ion-specs/blob/main/releases/release1/README.md)
-- [Transport and signing guide](https://github.com/indonesiaopennetwork/ion-specs/blob/main/docs/ION_Transport_and_Signing.md)
-- [Entity hierarchy model](https://github.com/indonesiaopennetwork/ion-specs/blob/main/docs/ION_Entity_Hierarchy_Model.md)
-- [Bu Sari complete journey](https://github.com/indonesiaopennetwork/ion-specs/blob/main/docs/ION_Bu_Sari_Complete_Journey.md)
+- [Transport and signing guide](https://github.com/indonesiaopennetwork/ion-specs/blob/main/docs/developer-reference/ION_Transport_and_Signing.md)
+- [Entity hierarchy model](https://github.com/indonesiaopennetwork/ion-specs/blob/main/docs/developer-reference/ION_Entity_Hierarchy_Model.md)
+- [Bu Sari complete journey](https://github.com/indonesiaopennetwork/ion-specs/blob/main/docs/developer-reference/ION_Bu_Sari_Complete_Journey.md)
 - [Release 1 Trade flows README](https://github.com/indonesiaopennetwork/ion-specs/blob/main/releases/release1/flows/trade/README.md) and [Trade error registry](https://github.com/indonesiaopennetwork/ion-specs/blob/main/releases/release1/errors/trade.yaml)
 - [Reference app README and technical artifact](https://github.com/indonesiaopennetwork/reference-app/blob/main/TECHNICAL_ARTIFACT.md)
 - ION Developer Integration Handbook, Draft 1.1

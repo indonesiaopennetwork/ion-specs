@@ -9,17 +9,18 @@ files, in this order:
 
 1. `README.md` for the current release scope, repository layout, and documentation
    entry points.
-2. `docs/ION_Release_Architecture.md` for the governing release and URL decisions.
-3. `docs/ION_Release_Channel_Policy.md` for the publication, stabilization,
+2. `docs/spec-governance/ION_Release_Architecture.md` for the governing release and URL decisions.
+3. `docs/spec-governance/ION_Release_Channel_Policy.md` for the publication, stabilization,
    current, and LTS lifecycle.
 4. `releases/release1/release.yaml` for the machine-readable scope, dependency
    provenance, checksums, and publication state.
 5. `releases/release1/README.md` for the Release 1 contents and validation entry
    points.
-6. `docs/internal/ION_Release1_Migration_Inventory.md` for completed migration work,
+6. `docs/temp/ION_Release1_Migration_Inventory.md` for completed migration work,
    exclusions, and deferred work.
 7. `tools/release/README.md` for release construction and validation tooling.
-8. `docs/ION_Schema_Style_Guide.md` and `docs/ION_Schema_Design_Guide.md` before
+8. `docs/spec-governance/ION_Schema_Style_Guide.md` and
+   `docs/spec-governance/ION_Schema_Design_Guide.md` before
    changing schema packs.
 
 Do not use ignored session notes (`session.md`, `todo.md`, `questions.md`, and

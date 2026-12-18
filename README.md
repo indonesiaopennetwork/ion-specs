@@ -5,8 +5,10 @@
 The ION Network Specification defines the technical contracts for participating
 in the network and is based on Beckn Protocol 2.0.0.
 
+If you are new to the repository, read the [repo structure](./repo-structure.md) to understand the way its structured.
+
 ## Notice
-The vendored beckn.yaml has now been replaced by a ion-beckn.yaml. This requires a config change and ONIX will fail without it. Please refer to this [note for details](./docs/notes/ion-beckn-yaml-vs-beckn-yaml.md).
+The vendored beckn.yaml has now been replaced by a ion-beckn.yaml. This requires a config change and ONIX will fail without it. Please refer to this [note for details](./docs/developer-reference/decision-log/ion-beckn-yaml-vs-beckn-yaml.md).
 
 ## Releases
 
@@ -155,27 +157,27 @@ Object-level examples remain with their owning schema packs.
 
 | Document | What it covers |
 |---|---|
-| [Release Architecture](docs/ION_Release_Architecture.md) | How specifications are packaged into immutable releases, addressed through public URLs, and kept independently verifiable. |
-| [Release Channel Policy](docs/ION_Release_Channel_Policy.md) | How releases enter `next` or the inaugural `current` exception, advance through channels, and receive guaranteed LTS after leaving `current`. |
-| [Entity Hierarchy Model](docs/ION_Entity_Hierarchy_Model.md) | How participants, roles, sectors, and business classifications fit together across ION. |
-| [Resource Categories](docs/ION_Resource_Categories.md) | The draft cross-sector taxonomy and machine-readable codes used to classify products and services. |
-| [Transport and HTTP Signing](docs/ION_Transport_and_Signing.md) | The request/callback model, HTTP signatures, acknowledgements, and transport-level errors. |
-| [Rego Documentation](docs/rego/README.md) | Executable-rule architecture, authoring conventions, and ONIX bundle configuration. |
-| [Bu Sari Joins ION](docs/ION_Bu_Sari_Wizard.md) | A plain-language walkthrough of the network for business owners, product teams, regulators, and other non-protocol readers. |
-| [Bu Sari's Complete ION Journey](docs/ION_Bu_Sari_Complete_Journey.md) | The developer companion, with API calls, JSON payloads, and field-level details for an end-to-end seller journey. |
+| [Release Architecture](docs/spec-governance/ION_Release_Architecture.md) | How specifications are packaged into immutable releases, addressed through public URLs, and kept independently verifiable. |
+| [Release Channel Policy](docs/spec-governance/ION_Release_Channel_Policy.md) | How releases enter `next` or the inaugural `current` exception, advance through channels, and receive guaranteed LTS after leaving `current`. |
+| [Entity Hierarchy Model](docs/developer-reference/ION_Entity_Hierarchy_Model.md) | How participants, roles, sectors, and business classifications fit together across ION. |
+| [Resource Categories](docs/developer-reference/ION_Resource_Categories.md) | The draft cross-sector taxonomy and machine-readable codes used to classify products and services. |
+| [Transport and HTTP Signing](docs/developer-reference/ION_Transport_and_Signing.md) | The request/callback model, HTTP signatures, acknowledgements, and transport-level errors. |
+| [Rego Documentation](docs/OPA/README.md) | Executable-rule architecture, authoring conventions, and ONIX bundle configuration. |
+| [Bu Sari Joins ION](docs/developer-reference/ION_Bu_Sari_Wizard.md) | A plain-language walkthrough of the network for business owners, product teams, regulators, and other non-protocol readers. |
+| [Bu Sari's Complete ION Journey](docs/developer-reference/ION_Bu_Sari_Complete_Journey.md) | The developer companion, with API calls, JSON payloads, and field-level details for an end-to-end seller journey. |
 
 ## Contributing
 
 Read [`CONTRIBUTING.md`](CONTRIBUTING.md), the
-[`ION Schema Style Guide`](docs/ION_Schema_Style_Guide.md), and the
-[`ION Schema Design Guide`](docs/ION_Schema_Design_Guide.md). Treat published
+[`ION Schema Style Guide`](docs/spec-governance/ION_Schema_Style_Guide.md), and the
+[`ION Schema Design Guide`](docs/spec-governance/ION_Schema_Design_Guide.md). Treat published
 schema names, properties, JSON-LD IRIs, policy IRIs, and error codes as public
 interfaces.
 
 Architecture and migration decisions are documented in:
 
-- [`docs/ION_Release_Architecture.md`](docs/ION_Release_Architecture.md)
-- [`docs/internal/ION_Release1_Migration_Inventory.md`](docs/internal/ION_Release1_Migration_Inventory.md)
+- [`docs/spec-governance/ION_Release_Architecture.md`](docs/spec-governance/ION_Release_Architecture.md)
+- [`docs/temp/ION_Release1_Migration_Inventory.md`](docs/temp/ION_Release1_Migration_Inventory.md)
 
 ## License
 

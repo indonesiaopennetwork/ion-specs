@@ -7,7 +7,7 @@
 ## Scope closed
 
 Phase 8 closes the Logistics migration described in
-`docs/internal/ION_Release1_Logistics_Migration_Plan.md`. The validated scope is:
+`docs/temp/ION_Release1_Logistics_Migration_Plan.md`. The validated scope is:
 
 - nine Logistics schema packs and the common `IdentifiableLocation` pack;
 - six Logistics patterns and nine included or scoped variants;

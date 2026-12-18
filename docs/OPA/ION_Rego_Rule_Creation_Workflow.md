@@ -39,7 +39,7 @@ Paths are relative to the repository root.
 | Signed artifact pair | Rebuild and commit both together; never edit manually. | `ion-release2-policy.tar.gz` and `ion-release2-policy-public.pem` |
 
 If the rule changes the authoring, bundle, signing, or ONIX configuration
-contract, also update the relevant document under `docs/rego/`.
+contract, also update the relevant document under `docs/OPA/`.
 
 ## Author workflow
 

@@ -255,7 +255,7 @@ When a rule implements a documented condition:
 - tests show both active and inactive behavior; and
 - the compatibility record states whether JSON Schema also enforces it.
 
-Candidate examples in `docs/ION_ONIX_Conditional_Policy.md` must be rechecked
+Candidate examples in `docs/temp/ION_ONIX_Conditional_Policy.md` must be rechecked
 against the selected release's field names, nesting, scope, and complete-message
 input before reuse. Hospitality examples remain out of scope while Hospitality
 is excluded from the current Release 2 draft.

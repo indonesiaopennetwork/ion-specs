@@ -17,4 +17,4 @@ ONIX operator configuration for ION-authored executable rules.
 Release-specific `rules/README.md` files remain authoritative for the exact
 bundle name, query, verification material, supported rules, and maturity of
 that release. Internal implementation sequencing and tooling work records stay
-under [`../internal/rego/`](../internal/rego/).
+under [`../temp/rego/`](../temp/rego/).

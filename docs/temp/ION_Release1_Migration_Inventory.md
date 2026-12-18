@@ -10,7 +10,7 @@
 
 **Target:** `releases/release1/`
 
-**Related decision:** `docs/ION_Release_Architecture.md`
+**Related decision:** `docs/spec-governance/ION_Release_Architecture.md`
 
 ## Purpose
 
@@ -697,7 +697,7 @@ migration proceeds from the pinned legacy ION Logistics material directly onto
 the Release 1 Beckn Protocol v2 extension points. The incomplete external Beckn
 Logistics domain repository is comparison material, not a Release 1 dependency.
 The execution plan is recorded in
-`docs/internal/ION_Release1_Logistics_Migration_Plan.md`.
+`docs/temp/ION_Release1_Logistics_Migration_Plan.md`.
 
 Phase 4 subsequently completed `LogisticsResource`, `LogisticsProvider`,
 `LogisticsParticipant`, `LogisticsOffer`, `LogisticsCommitment`, and
@@ -717,22 +717,22 @@ legacy Logistics flows. Twenty-two baseline terms were normalized into the root
 registry as drafts, 10 obsolete identifiers were mapped to current terms, and
 27 unsourced or agreement-specific strings were explicitly deferred. The
 detailed disposition is in
-`docs/internal/ION_Release1_Logistics_Policy_Migration_Ledger.md`. Logistics
+`docs/temp/ION_Release1_Logistics_Policy_Migration_Ledger.md`. Logistics
 Phase 6 subsequently migrated all six Logistics patterns and nine included or
 scoped variants after reviewing all fifteen variants. Six variants were
 deferred for named policy or schema blockers. The detailed decisions are in
-`docs/internal/ION_Release1_Logistics_Flow_Migration_Ledger.md`; Logistics
+`docs/temp/ION_Release1_Logistics_Flow_Migration_Ledger.md`; Logistics
 Phase 7 then reviewed all 97 legacy Logistics error codes, migrated 30 connected
 errors under the current `ION-Bxxxx` convention, and deferred 67 with explicit
 reasons. Exact schema pointers, supported callbacks, flow or policy targets, and
 source-map closure are enforced by a dedicated validator. The detailed
 disposition is in
-`docs/internal/ION_Release1_Logistics_Error_Migration_Ledger.md`. Logistics
+`docs/temp/ION_Release1_Logistics_Error_Migration_Ledger.md`. Logistics
 Phase 8 then passed the deep schema-directory check for all nine packs, validated
 all nine examples, reconfirmed source-disposition closure, and passed the
 complete Release 1 gate. `contentStatus.logistics` is now `validated`; Release 1
 remains a draft. The closure evidence is recorded in
-`docs/internal/ION_Release1_Logistics_Validation_Report.md`.
+`docs/temp/ION_Release1_Logistics_Validation_Report.md`.
 
 ### Phase 7 — Update repository-level material
 

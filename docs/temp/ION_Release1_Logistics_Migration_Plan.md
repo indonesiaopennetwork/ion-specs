@@ -8,11 +8,11 @@
 
 **Related decisions:**
 
-- `docs/ION_Release_Architecture.md`
-- `docs/ION_Release_Channel_Policy.md`
-- `docs/ION_Schema_Style_Guide.md`
-- `docs/ION_Schema_Design_Guide.md`
-- `docs/internal/ION_Release1_Migration_Inventory.md`
+- `docs/spec-governance/ION_Release_Architecture.md`
+- `docs/spec-governance/ION_Release_Channel_Policy.md`
+- `docs/spec-governance/ION_Schema_Style_Guide.md`
+- `docs/spec-governance/ION_Schema_Design_Guide.md`
+- `docs/temp/ION_Release1_Migration_Inventory.md`
 
 ## Purpose
 
@@ -126,7 +126,7 @@ set before inclusion.
 
 ### Phase 0 — Establish the work record
 
-1. Add this plan and the `docs/internal/` classification.
+1. Add this plan and the `docs/temp/` classification.
 2. Record the pinned source revisions.
 3. Keep the current Beckn Logistics repository outside the normative dependency
    graph.
@@ -286,7 +286,7 @@ governance lifecycle.
    term.
 
 The Phase 5 outcome and all deferrals are recorded in
-`docs/internal/ION_Release1_Logistics_Policy_Migration_Ledger.md`. Its
+`docs/temp/ION_Release1_Logistics_Policy_Migration_Ledger.md`. Its
 machine-readable companion,
 `tools/policies/logistics-policy-migration-map.yaml`, covers all 59 policy IRI
 strings found in the pinned legacy Logistics flow tree. Phase 6 must use each
@@ -332,7 +332,7 @@ state, or policy is unavailable. Do not represent missing concepts with ad hoc
 tags merely to preserve a legacy example.
 
 The detailed disposition is recorded in
-`docs/internal/ION_Release1_Logistics_Flow_Migration_Ledger.md`. Phase 6 also
+`docs/temp/ION_Release1_Logistics_Flow_Migration_Ledger.md`. Phase 6 also
 moved the standalone performance-state registry from the schema-extension tree
 to `flows/logistics/state-machines/v1/`, because it is shared operational flow
 metadata rather than a message-validation schema.
@@ -342,7 +342,7 @@ metadata rather than a message-validation schema.
 **Status:** Complete — all 97 legacy Logistics error codes were reviewed; 30
 connected errors were migrated under the current `ION-Bxxxx` convention and 67
 were deferred with explicit reasons. The full disposition is recorded in
-`docs/internal/ION_Release1_Logistics_Error_Migration_Ledger.md` and the
+`docs/temp/ION_Release1_Logistics_Error_Migration_Ledger.md` and the
 machine-readable coverage map at
 `tools/release/release1-logistics-error-map.yaml`.
 
@@ -363,7 +363,7 @@ every error-source change.
 **Status:** Complete — all closure criteria passed on 16 October 2026 and
 `contentStatus.logistics` is now `validated`. The command-level evidence and
 input revisions are recorded in
-`docs/internal/ION_Release1_Logistics_Validation_Report.md`. Release 1 remains
+`docs/temp/ION_Release1_Logistics_Validation_Report.md`. Release 1 remains
 `draft`; this status change does not publish or channel the release.
 
 Logistics may change from `review-required` to `validated` only when:

@@ -18,8 +18,8 @@ backed by the relevant validation commands.
 
 ## Schema changes
 
-Follow [`docs/ION_Schema_Style_Guide.md`](docs/ION_Schema_Style_Guide.md) and
-[`docs/ION_Schema_Design_Guide.md`](docs/ION_Schema_Design_Guide.md).
+Follow [`docs/spec-governance/ION_Schema_Style_Guide.md`](docs/spec-governance/ION_Schema_Style_Guide.md) and
+[`docs/spec-governance/ION_Schema_Design_Guide.md`](docs/spec-governance/ION_Schema_Design_Guide.md).
 
 For every changed pack:
 

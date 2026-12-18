@@ -14,7 +14,7 @@
 
 **Decision owners:** ION Council
 
-**Related policy:** `docs/ION_Release_Channel_Policy.md`
+**Related policy:** `docs/spec-governance/ION_Release_Channel_Policy.md`
 
 ## Purpose
 
@@ -225,7 +225,7 @@ mutable deployment aliases. NPs select an integer release explicitly through
 direct ONIX bundle configuration. A network-policy manifest is not part of the
 current publication contract because current ONIX manifest resolution cannot
 represent concurrent adoption of different integer releases under one
-`networkId`; `docs/rego/ION_Rego_Architecture.md` records that decision.
+`networkId`; `docs/OPA/ION_Rego_Architecture.md` records that decision.
 
 For Release 2, the signed bundle and its PEM public key are co-hosted below the
 same `https://schema.ion.id/release2/rules/` origin. This is a documented
@@ -519,7 +519,7 @@ specifications MUST use those explicit URLs rather than channel names.
 
 The complete channel semantics, including discretionary promotion, stabilization,
 replacement of an unpromoted `next`, and overlapping LTS commitments, are defined
-in `docs/ION_Release_Channel_Policy.md`.
+in `docs/spec-governance/ION_Release_Channel_Policy.md`.
 
 ## Validation and enforcement
 
@@ -573,7 +573,7 @@ the authority for the target release architecture.
 ## Migration principles
 
 The migration to `release1` will be performed separately from this decision. It
-is inventoried in `docs/internal/ION_Release1_Migration_Inventory.md` and must follow these
+is inventoried in `docs/temp/ION_Release1_Migration_Inventory.md` and must follow these
 principles:
 
 1. Inventory and classify existing URLs as schema references, context document

@@ -346,7 +346,7 @@ hyperlocal, parcel (reference — all other patterns defined as deltas), freight
 
 #### Entity hierarchy model and worked examples
 
-`docs/ION_Entity_Hierarchy_Model.md` — the onboarding classification system. Defines:
+`docs/developer-reference/ION_Entity_Hierarchy_Model.md` — the onboarding classification system. Defines:
 
 - **Three planes:** Business/Policy Compliance → Catalogue → Protocol/Technical Compliance
 - **6 sectors:** Trade, Hospitality, Logistics, Mobility, Finance, Services
@@ -356,11 +356,11 @@ hyperlocal, parcel (reference — all other patterns defined as deltas), freight
 - **Patterns and variants** by sector — the transaction blueprint library
 - **Path notation:** `sector / category-code / resource-category-code / pattern / variant`
 
-`docs/ION_Resource_Categories.md` — complete CRC reference table. All 46 categories across 6 sectors with description, status, GPC crosswalk, and design notes explaining why categories are merged or kept separate.
+`docs/developer-reference/ION_Resource_Categories.md` — complete CRC reference table. All 46 categories across 6 sectors with description, status, GPC crosswalk, and design notes explaining why categories are merged or kept separate.
 
-`docs/ION_Bu_Sari_Wizard.md` — plain-language walkthrough of a pharmacy seller joining ION. Covers all hierarchy layers (Sector, Segment, CRC, Resource, Pattern, Variant, IGM, Reconciliation) through one seller's journey — the questions she answers, the screens she sees, and what ION derives automatically. Intended for business owners, product managers, regulators, and investors.
+`docs/developer-reference/ION_Bu_Sari_Wizard.md` — plain-language walkthrough of a pharmacy seller joining ION. Covers all hierarchy layers (Sector, Segment, CRC, Resource, Pattern, Variant, IGM, Reconciliation) through one seller's journey — the questions she answers, the screens she sees, and what ION derives automatically. Intended for business owners, product managers, regulators, and investors.
 
-`docs/ION_Bu_Sari_Complete_Journey.md` — technical companion to the Wizard. Full API calls and JSON payloads for all 5 product listings, 3 transaction patterns, the IGM complaint flow, and financial reconciliation. Covers both `TRC-health-beauty` (pharmacy sub-object, delivery-time-kyc variant, subscription) and `TRC-food-bev` (food sub-object, allergens, nutrition facts, BPOM ML) in concrete detail.
+`docs/developer-reference/ION_Bu_Sari_Complete_Journey.md` — technical companion to the Wizard. Full API calls and JSON payloads for all 5 product listings, 3 transaction patterns, the IGM complaint flow, and financial reconciliation. Covers both `TRC-health-beauty` (pharmacy sub-object, delivery-time-kyc variant, subscription) and `TRC-food-bev` (food sub-object, allergens, nutrition facts, BPOM ML) in concrete detail.
 
 #### Repository governance
 
@@ -369,7 +369,7 @@ hyperlocal, parcel (reference — all other patterns defined as deltas), freight
 - `LICENSE.md` — Apache-2.0
 - `CODE_OF_CONDUCT.md` — Contributor Covenant v2.1
 - `CONTRIBUTING.md` — contributor workflow, schema pack conventions, `$ref` discipline, naming rules, validation commands
-- `docs/ION_Schema_Style_Guide.md` — authoritative pack-authoring guide
+- `docs/spec-governance/ION_Schema_Style_Guide.md` — authoritative pack-authoring guide
 
 ---
 

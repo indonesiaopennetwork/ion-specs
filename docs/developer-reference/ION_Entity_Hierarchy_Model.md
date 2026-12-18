@@ -221,7 +221,7 @@ CRCs do **not** drive pattern selection, regulatory enforcement, or logistics ro
 - `INACTIVE` — category recognised, no attribute schema enforcement yet; sellers may use but validation is not applied
 - `GOVERNED` — blocked pending ION Council policy decision; resources cannot be published under this category
 
-**Full CRC reference:** [`docs/ION_Resource_Categories.md`](ION_Resource_Categories.md) — the complete table of all 46 CRCs across 6 sectors, with descriptions, status, GPC crosswalk, and design notes.
+**Full CRC reference:** [`docs/developer-reference/ION_Resource_Categories.md`](ION_Resource_Categories.md) — the complete table of all 46 CRCs across 6 sectors, with descriptions, status, GPC crosswalk, and design notes.
 
 #### How a CRC connects to schema attribute packs
 
@@ -280,7 +280,7 @@ Every Resource has:
 
 The same seller, same store, same sector (`trade / TRD-04`). Two CRCs, two completely different attribute schemas, three different delivery behaviours — all derived from how the seller described each item.
 
-See the complete JSON payloads for all five resources: [`docs/ION_Bu_Sari_Complete_Journey.md`](ION_Bu_Sari_Complete_Journey.md) — Phase 1, Steps 3A through 3E.
+See the complete JSON payloads for all five resources: [`docs/developer-reference/ION_Bu_Sari_Complete_Journey.md`](ION_Bu_Sari_Complete_Journey.md) — Phase 1, Steps 3A through 3E.
 
 
 ---
@@ -398,7 +398,7 @@ New KBLI 2025 codes most relevant to ION's digital-native profiles: `47915` (soc
 >
 > Reference path: `sector / category-code / resource-category-code / pattern / variant`
 >
-> **Example in practice:** [`docs/ION_Bu_Sari_Wizard.md`](ION_Bu_Sari_Wizard.md) shows a TRD-04 pharmacy seller walking through the `storefront` pattern (Panadol, Aqua), the `subscription` pattern (Metformin), and the `delivery-time-kyc` variant — in plain language. [`docs/ION_Bu_Sari_Complete_Journey.md`](ION_Bu_Sari_Complete_Journey.md) shows the full API calls.
+> **Example in practice:** [`docs/developer-reference/ION_Bu_Sari_Wizard.md`](ION_Bu_Sari_Wizard.md) shows a TRD-04 pharmacy seller walking through the `storefront` pattern (Panadol, Aqua), the `subscription` pattern (Metformin), and the `delivery-time-kyc` variant — in plain language. [`docs/developer-reference/ION_Bu_Sari_Complete_Journey.md`](ION_Bu_Sari_Complete_Journey.md) shows the full API calls.
 
 ---
 

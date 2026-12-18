@@ -22,8 +22,8 @@ Every listed field is optional at the root; nested structured entries have requi
 
 | Action | Path |
 |---|---|
-| Modify | `docs/ION_Entity_Hierarchy_Model.md` |
-| Modify | `docs/ION_Resource_Categories.md` |
+| Modify | `docs/developer-reference/ION_Entity_Hierarchy_Model.md` |
+| Modify | `docs/developer-reference/ION_Resource_Categories.md` |
 | Modify | `releases/release2/flows/trade/README.md` |
 | Modify | `releases/release2/flows/trade/patterns/marketplace-inhouse/v1/README.md` |
 | Modify | `releases/release2/flows/trade/patterns/marketplace-inhouse/v1/docs/01-happy-path.md` |

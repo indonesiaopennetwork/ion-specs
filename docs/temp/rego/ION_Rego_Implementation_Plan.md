@@ -12,14 +12,14 @@ remain open
 This document records the delivery shape, completed foundation, and remaining
 release gates for ION-authored Rego rules. It is a design and status record,
 not the rule-authoring procedure. Future rule authors should use the
-[`ION_Rego_Rule_Creation_Workflow.md`](../../rego/ION_Rego_Rule_Creation_Workflow.md)
+[`ION_Rego_Rule_Creation_Workflow.md`](../../OPA/ION_Rego_Rule_Creation_Workflow.md)
 and the candidate ledgers.
 
 The durable public decisions are in:
 
-- [`ION_Rego_Architecture.md`](../../rego/ION_Rego_Architecture.md);
-- [`ION_Rego_Authoring_Guide.md`](../../rego/ION_Rego_Authoring_Guide.md);
-- [`ONIX_Rego_Integration.md`](../../rego/ONIX_Rego_Integration.md); and
+- [`ION_Rego_Architecture.md`](../../OPA/ION_Rego_Architecture.md);
+- [`ION_Rego_Authoring_Guide.md`](../../OPA/ION_Rego_Authoring_Guide.md);
+- [`ONIX_Rego_Integration.md`](../../OPA/ONIX_Rego_Integration.md); and
 - [`ION_Rego_Tooling_Design.md`](ION_Rego_Tooling_Design.md).
 
 ## Delivery model
@@ -101,7 +101,7 @@ The following foundation is complete:
 - ONIX integration is separate from normal spec validation and is available
   locally and through a manual workflow; and
 - author, operator, architecture, tooling, and rule-creation documentation is
-  present under `docs/rego/`.
+  present under `docs/OPA/`.
 
 Session-close validation on 2026-11-26 passed for both releases. The complete
 Release 2 gate passed 155 tool tests with 503 assertions, all 18 Rego tests,

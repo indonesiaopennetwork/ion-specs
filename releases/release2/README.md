@@ -127,7 +127,7 @@ including promotion-mechanics consistency. Its generated registry and canonical 
 freshness-checked; broader sector coverage and publication readiness are later
 phases. The optional direct ONIX integration has been proven against a pinned
 ONIX revision. Operators can follow the
-[`ONIX Rego integration guide`](../../docs/rego/ONIX_Rego_Integration.md) to
+[`ONIX Rego integration guide`](../../docs/OPA/ONIX_Rego_Integration.md) to
 load and test the draft bundle.
 
 Executable rules are release-owned artifacts and are distinct from the shared
@@ -242,7 +242,7 @@ For tooling details, see [`tools/release/README.md`](../../tools/release/README.
 
 ## Release policy
 
-- [Release Architecture](../../docs/ION_Release_Architecture.md) defines the
+- [Release Architecture](../../docs/spec-governance/ION_Release_Architecture.md) defines the
   bundle structure, permanent URL scheme, and immutability rules.
-- [Release Channel Policy](../../docs/ION_Release_Channel_Policy.md) defines
+- [Release Channel Policy](../../docs/spec-governance/ION_Release_Channel_Policy.md) defines
   publication into `next`, stabilization, promotion to `current`, and LTS.

@@ -18,4 +18,4 @@ evaluation and feed normative refinements into Release 2.
   graphs referenced by pattern and variant profiles.
 
 The Phase 6 review and explicit deferrals are recorded in
-[`docs/internal/ION_Release1_Logistics_Flow_Migration_Ledger.md`](../../../../docs/internal/ION_Release1_Logistics_Flow_Migration_Ledger.md).
+[`docs/temp/ION_Release1_Logistics_Flow_Migration_Ledger.md`](../../../../docs/temp/ION_Release1_Logistics_Flow_Migration_Ledger.md).

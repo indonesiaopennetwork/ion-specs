@@ -63,7 +63,7 @@ npwp:
   description: Indonesian Tax Registration Number (NPWP) — 16-digit format...
 ```
 
-**Layer 2 — ONIX policy-as-code.** A dedicated policy document (`docs/ION_ONIX_Conditional_Policy.md`) provides executable Rego rules for every conditional requirement across all sectors. ONIX enforces these at the API boundary. This is the CON-012-18 / CON-012-19 compliant mechanism — the schema documents, the policy layer enforces.
+**Layer 2 — ONIX policy-as-code.** A dedicated policy document (`docs/temp/ION_ONIX_Conditional_Policy.md`) provides executable Rego rules for every conditional requirement across all sectors. ONIX enforces these at the API boundary. This is the CON-012-18 / CON-012-19 compliant mechanism — the schema documents, the policy layer enforces.
 
 **Verification:** 0 schema-level unconditional `required[]` blocks in any pack.
 
@@ -439,7 +439,7 @@ The review identified four patterns as architecturally novel and worth standardi
 
 | Pattern | ION response |
 |---|---|
-| `x-ion-closed-extensions: true/false` | Documented in `docs/ION_Schema_Style_Guide.md` as a normative ION extension pattern governing third-party extension openness |
+| `x-ion-closed-extensions: true/false` | Documented in `docs/spec-governance/ION_Schema_Style_Guide.md` as a normative ION extension pattern governing third-party extension openness |
 | `x-beckn-attaches-to` | Standardised — now present on all 28 packs. Proposed for inclusion in Beckn guide as a vendor extension recommendation |
 | `stateTimingCommitments` SLA array | Retained in `logistics/offer/v1`. Machine-readable per-state dwell time with alert thresholds and cascade effects. Documented as the ION SLA commitment pattern |
 | GLEC sustainability sub-schema | Noted for future extraction as a separate `LogisticsSustainability` pack when CSRD/GLEC framework matures. Retained in `logistics/performance/v1` for current draft |

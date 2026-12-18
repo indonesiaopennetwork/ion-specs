@@ -278,8 +278,8 @@ releases/**/flows/**
 releases/**/errors/**
 tools/rego/**
 tools/release/**
-docs/rego/**
-docs/internal/rego/**
+docs/OPA/**
+docs/temp/rego/**
 ```
 
 Schema, flow, and error changes can invalidate Rego assumptions even when no

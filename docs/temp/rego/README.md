@@ -12,7 +12,7 @@ adding ION-authored Rego business rules to Release 2 and distributing them for
 enforcement by the ONIX OPA Policy Checker plugin.
 
 These documents are internal work records. The durable architecture, authoring,
-and operator guidance has moved to [`../../rego/`](../../rego/). These records
+and operator guidance has moved to [`../../OPA/`](../../OPA/). These records
 do not by themselves make a rule normative or publish Release 2.
 
 ## Documents
@@ -29,19 +29,19 @@ do not by themselves make a rule normative or publish Release 2.
 
 Public documents:
 
-- [`../../rego/ION_Rego_Architecture.md`](../../rego/ION_Rego_Architecture.md)
-- [`../../rego/ION_Rego_Authoring_Guide.md`](../../rego/ION_Rego_Authoring_Guide.md)
-- [`../../rego/ION_Rego_Rule_Creation_Workflow.md`](../../rego/ION_Rego_Rule_Creation_Workflow.md)
-- [`../../rego/ONIX_Rego_Integration.md`](../../rego/ONIX_Rego_Integration.md)
+- [`../../OPA/ION_Rego_Architecture.md`](../../OPA/ION_Rego_Architecture.md)
+- [`../../OPA/ION_Rego_Authoring_Guide.md`](../../OPA/ION_Rego_Authoring_Guide.md)
+- [`../../OPA/ION_Rego_Rule_Creation_Workflow.md`](../../OPA/ION_Rego_Rule_Creation_Workflow.md)
+- [`../../OPA/ONIX_Rego_Integration.md`](../../OPA/ONIX_Rego_Integration.md)
 
 ## Governing inputs
 
 The work is governed by:
 
-- `docs/ION_Release_Architecture.md`;
-- `docs/ION_Release_Channel_Policy.md`;
-- `docs/ION_Schema_Style_Guide.md`;
-- `docs/ION_Schema_Design_Guide.md`;
+- `docs/spec-governance/ION_Release_Architecture.md`;
+- `docs/spec-governance/ION_Release_Channel_Policy.md`;
+- `docs/spec-governance/ION_Schema_Style_Guide.md`;
+- `docs/spec-governance/ION_Schema_Design_Guide.md`;
 - `releases/release2/release.yaml`;
 - `releases/release2/README.md`; and
 - the ONIX OPA Policy Checker documentation at
@@ -49,7 +49,7 @@ The work is governed by:
 
 ## Relationship to the older conditional-policy proposal
 
-`docs/ION_ONIX_Conditional_Policy.md` predates the current ONIX OPA Policy
+`docs/temp/ION_ONIX_Conditional_Policy.md` predates the current ONIX OPA Policy
 Checker contract. Its rule examples and three-case testing principle remain
 useful review inputs, but its proposed root `policies/onix-conditional/` layout,
 pack-fragment input model, `deny` query shape, loading behavior, and error format

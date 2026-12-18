@@ -23,7 +23,7 @@ When using an internal work record:
 
 - [`rego/`](rego/) — Release 2 Rego tooling design and phased implementation
   plan. Durable architecture, authoring, and ONIX integration guidance lives in
-  public [`../rego/`](../rego/).
+  public [`../OPA/`](../OPA/).
 
 - [`ION_Release1_Migration_Inventory.md`](ION_Release1_Migration_Inventory.md) —
   inventory, execution sequence, and results of reorganizing the original Trade

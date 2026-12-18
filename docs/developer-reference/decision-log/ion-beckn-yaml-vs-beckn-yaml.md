@@ -1,7 +1,7 @@
 ## Fork of beckn.yaml within ION specs 
 
 ## Executive Summary
-[ion-beckn.yaml](../../releases/release1/schema/core/api/v2.0.0/ion-beckn.yaml) is a fork of beckn.yaml with changes we need. You need to configure your ONIX configuration to point to this file instead of beckn.yaml. Also a few objects now have an improved structure. Transition your payload to benefit from it. 
+[ion-beckn.yaml](../../../releases/release1/schema/core/api/v2.0.0/ion-beckn.yaml) is a fork of beckn.yaml with changes we need. You need to configure your ONIX configuration to point to this file instead of beckn.yaml. Also a few objects now have an improved structure. Transition your payload to benefit from it. 
 
 ## Introduction
 ION is based on the Beckn protocol, authored and maintained by NFH. Version 2 of Beckn protocol is written such that the core protocol does not require changes and can be extended by Networks (such as ION) through Extension objects. Therefore the core protocol specification (beckn.yaml) does not modifications. However, there are still some gaps in beckn.yaml that needs to be fixed in that file. These have been raised as issues on the [protocol specifications repository](https://github.com/beckn/protocol-specifications-v2/issues). However the process of approval there takes time. So we have decided to copy beckn.yaml into our own repo and have made changes we needed. In a future release, once we see the NFH beckn.yaml being identical to this, we can then decide to use a vendored copy instead of our modified copy. 
