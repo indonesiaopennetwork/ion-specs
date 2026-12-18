@@ -8,8 +8,9 @@ across release upgrades.
 
 The initial root registry was promoted from the Release 2 draft. It contains 19
 Trade errors and 30 individually reviewed Logistics errors. Their
-release-qualified `schema_ref` and `flow_ref` values preserve the Release 2
-artifacts against which those definitions were validated.
+release-qualified `schema_ref` values preserve the Release 2 schema artifacts
+against which those definitions were validated, while `flow_ref` values resolve
+to the canonical shared root flows.
 
 [`trade.yaml`](trade.yaml) and [`logistics.yaml`](logistics.yaml) are the
 authoritative sector sources. [`registry.json`](registry.json) is their combined,

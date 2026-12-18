@@ -24,6 +24,7 @@ module IonRegoScaffold
     return false unless IonRegoToolchain.validate(repository_root: repository_root, opa: opa, out: out, err: err)
 
     rules_root = root.join("rules")
+    flow_root = manifest.fetch("schemaVersion", 1) >= 2 ? repository_root : root
     production_files = Dir.glob(rules_root.join("rego/**/*.rego").to_s).sort
     test_files = Dir.glob(rules_root.join("tests/**/*_test.rego").to_s).sort
     fixtures = Dir.glob(rules_root.join("tests/fixtures/**/*.json").to_s).sort.reject do |path|
@@ -64,7 +65,7 @@ module IonRegoScaffold
       out.puts "Rego smoke evaluation passed: #{Pathname.new(fixture).relative_path_from(root)}"
     end
 
-    release_examples = Dir.glob(root.join("flows/**/examples/*.json").to_s)
+    release_examples = Dir.glob(flow_root.join("flows/**/examples/*.json").to_s)
     companion_examples = Dir.glob(
       repository_root.join("examples", root.basename, "**/*.json").to_s
     )

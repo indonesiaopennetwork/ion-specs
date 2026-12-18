@@ -89,16 +89,18 @@ for evaluation and interoperability testing, not Release 1 production adoption.
 Release 1 excludes Hospitality and Finance. Logistics is
 `validated`: its included schemas, flows, state machines, policy connections,
 errors, and examples have passed the Phase 8 closure gate. The repository does
-not maintain separate editable `schema/`, `flows/`, `errors/`, or executable
-`rules/` trees at its root. Shared policy terms are the exception: their
-canonical sources and generated registry live in root `policies/` and evolve
-independently of integer releases. Executable rules tied to a wire contract
-belong in that release's `rules/` area.
+not maintain separate editable `schema/` or executable `rules/` trees at its
+root. Shared flows, policy terms, and errors are the exceptions: their canonical
+sources and generated registries live in root `flows/`, `policies/`, and
+`errors/` and evolve independently of integer releases. Executable rules tied
+to a wire contract belong in that release's `rules/` area.
 
 ## Repository structure
 
 ```text
 policies/                         Shared policy sources and registry
+errors/                           Shared error sources and registry
+flows/                            Shared Trade and Logistics flows
 
 examples/                         Mutable full-action examples targeting releases
   release2/
@@ -122,8 +124,6 @@ releases/
   release2/                    Active mutable draft for subsequent changes
     release.yaml               Draft scope, provenance, and checksums
     schema/                    Release 2 API, packs, and vendored dependencies
-    flows/                     Release 2 Trade and Logistics flows
-    errors/                    Release 2 error sources and registry
     rules/                     Release 2 executable-rules scaffold
 
 docs/                          Architecture and contributor documentation

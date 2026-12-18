@@ -99,10 +99,10 @@ appear as channels.
 
 The highest active draft is the feature-development release. It may change until
 the Council selects it for publication. Normative release changes include
-schemas, flows, errors, executable rules, vendored dependencies, release-local
+schemas, executable rules, vendored dependencies, release-local
 documentation, generated release registries and bundles, and manifest fields
-that affect the release contract. Shared policy terms evolve under their own
-governance outside this channel lifecycle.
+that affect the release contract. Shared flows, policy terms, and errors evolve
+under their own governance outside this channel lifecycle.
 
 A draft carries no permanence or support guarantee. Validation may pass while a
 release remains a draft, but passing validation does not publish it or assign it
@@ -124,7 +124,8 @@ publication and `next` assignment happen together:
 5. Run the complete publication gate.
 6. Obtain Council approval and merge the publication and channel-state changes
    to `main`.
-7. Create and protect the matching integer release tag.
+7. Create and protect an annotated matching integer release tag at the merged
+   publication commit, then run `validate_release_tag.rb` against that commit.
 8. Enforce immutability for the published release directory.
 9. Create the following integer release as the new mutable draft.
 

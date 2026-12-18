@@ -42,10 +42,13 @@ end
 manifest = load_document.call(release_root.join("release.yaml").to_s) || {}
 public_base_url = manifest["publicBaseUrl"].to_s
 policy_public_base_url = "https://schema.ion.id/policies/"
+error_root = manifest.fetch("schemaVersion", 1) >= 2 ? repository_root : release_root
+flow_root = manifest.fetch("schemaVersion", 1) >= 2 ? repository_root : release_root
+flow_public_base_url = "https://schema.ion.id/flows/"
 
 companion_flows_root = repository_root.join("examples", release_root.basename, "flows/trade")
 flow_files = (
-  Dir[release_root.join("flows/trade/**/*.{yaml,yml,json}").to_s] +
+  Dir[flow_root.join("flows/trade/**/*.{yaml,yml,json}").to_s] +
   Dir[companion_flows_root.join("**/*.{yaml,yml,json}").to_s]
 ).uniq.sort
 flow_documents = flow_files.to_h { |path| [path, load_document.call(path)] }
@@ -255,7 +258,7 @@ end
 
 ofd_examples_root = companion_flows_root.join("patterns/online-food-delivery/v1")
 unless ofd_examples_root.directory?
-  ofd_examples_root = release_root.join("flows/trade/patterns/online-food-delivery/v1/examples")
+  ofd_examples_root = flow_root.join("flows/trade/patterns/online-food-delivery/v1/examples")
 end
 if ofd_examples_root.directory?
   ofd_cancel_documents = flow_documents.select do |path, document|
@@ -402,7 +405,7 @@ if ofd_examples_root.directory?
     end
   end
   pattern_requires_handover = flow_documents.any? do |path, document|
-    path == release_root.join("flows/trade/patterns/online-food-delivery/v1/pattern.yaml").to_s &&
+    path == flow_root.join("flows/trade/patterns/online-food-delivery/v1/pattern.yaml").to_s &&
       document.to_s.include?("handoverAttempts")
   end
 
@@ -470,7 +473,7 @@ if ofd_examples_root.directory?
   end
 end
 
-trade_errors_path = release_root.join("errors/trade.yaml")
+trade_errors_path = error_root.join("errors/trade.yaml")
 trade_errors = load_document.call(trade_errors_path.to_s)
 trade_errors = [] unless trade_errors.is_a?(Array)
 trade_errors.each do |entry|
@@ -479,6 +482,10 @@ trade_errors.each do |entry|
     next unless reference.is_a?(String)
     target = if reference.start_with?(policy_public_base_url)
                repository_root.join(reference.delete_prefix("https://schema.ion.id/").split("#", 2).first)
+             elsif reference.start_with?(flow_public_base_url)
+               repository_root.join(reference.delete_prefix("https://schema.ion.id/").split("#", 2).first)
+             elsif reference.start_with?(public_base_url)
+               release_root.join(reference.delete_prefix(public_base_url).split("#", 2).first)
              elsif reference.match?(%r{\Ahttps?://})
                nil
              else
@@ -491,7 +498,7 @@ trade_errors.each do |entry|
     errors << "#{entry['code']}: #{key} target does not exist: #{reference}" unless target.exist?
   end
 end
-error_registry = load_document.call(release_root.join("errors/registry.json").to_s) || {}
+error_registry = load_document.call(error_root.join("errors/registry.json").to_s) || {}
 registered_trade_errors = Array(error_registry["errors"]).select { |entry| entry["sector"] == "trade" }
 errors << "errors/registry.json does not match errors/trade.yaml" unless registered_trade_errors == trade_errors
 

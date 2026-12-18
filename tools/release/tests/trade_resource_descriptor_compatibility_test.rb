@@ -26,7 +26,7 @@ class TradeResourceDescriptorCompatibilityTest < Minitest::Test
 
   def test_catalog_patterns_require_beckn_descriptor_name
     PATTERNS.each do |pattern|
-      path = @root.join("releases/release2/flows/trade/patterns", pattern, "v1/pattern.yaml")
+      path = @root.join("flows/trade/patterns", pattern, "v1/pattern.yaml")
       source = path.read
 
       assert_includes source, "message.catalogs[].resources[].descriptor.name", pattern

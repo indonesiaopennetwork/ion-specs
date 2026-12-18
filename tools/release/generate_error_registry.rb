@@ -9,8 +9,8 @@ require "yaml"
 module IonReleaseErrorRegistry
   module_function
 
-  def build(release_root)
-    root = Pathname.new(File.expand_path(release_root))
+  def build(repository_or_release_root)
+    root = Pathname.new(File.expand_path(repository_or_release_root))
     [build_error_registry(root)]
   end
 
@@ -44,8 +44,9 @@ module IonReleaseErrorRegistry
     codes.group_by { |code| code }.select { |_, values| values.length > 1 }.each_key do |code|
       errors << "duplicate error code: #{code}"
     end
+    command_argument = root.join("release.yaml").file? ? " releases/#{root.basename}" : ""
     registry = {
-      "_generated" => "Do not edit directly. Run tools/release/generate_error_registry.rb --write releases/#{root.basename}.",
+      "_generated" => "Do not edit directly. Run tools/release/generate_error_registry.rb --write#{command_argument}.",
       "_sources" => sources.values.map(&:first),
       "version" => "2.0.0",
       "sectors" => sources.keys,
@@ -65,9 +66,9 @@ if $PROGRAM_NAME == __FILE__
   OptionParser.new do |parser|
     parser.on("--write", "Write deterministic registry files") { options[:write] = true }
   end.parse!(ARGV)
-  release_root = ARGV.fetch(0, "releases/release1")
+  registry_root = ARGV.fetch(0, ".")
   failures = []
-  IonReleaseErrorRegistry.build(release_root).each do |path, registry, errors|
+  IonReleaseErrorRegistry.build(registry_root).each do |path, registry, errors|
     failures.concat(errors)
     rendered = JSON.pretty_generate(registry) + "\n"
     if options[:write]

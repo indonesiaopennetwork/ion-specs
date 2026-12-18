@@ -13,8 +13,6 @@ module IonReleaseScope
     "logistics" => ["schema/extension/logistics"],
     "hospitality" => ["schema/extension/hospitality"],
     "finance" => ["schema/extension/finance"],
-    "flows" => ["flows/trade", "flows/logistics", "flows/hospitality", "flows/finance"],
-    "errors" => ["errors"],
     "rules" => ["rules"]
   }.freeze
 
@@ -43,11 +41,27 @@ module IonReleaseScope
       errors << "shared policies must not be copied into a release: policies"
     end
 
+    if schema_version >= 2 && root.join("errors").exist?
+      errors << "shared errors must not be copied into a schemaVersion 2 release: errors"
+    end
+
+    if schema_version >= 2 && root.join("flows").exist?
+      errors << "shared flows must not be copied into a schemaVersion 2 release: flows"
+    end
+
     if schema_version == 1 && root.join("rules").exist?
       errors << "rules content requires manifest schemaVersion 2: rules"
     end
 
-    CONTENT_PATHS.each do |area, patterns|
+    content_paths = if schema_version == 1
+                      CONTENT_PATHS.merge(
+                        "flows" => ["flows/trade", "flows/logistics", "flows/hospitality", "flows/finance"],
+                        "errors" => ["errors"]
+                      )
+                    else
+                      CONTENT_PATHS
+                    end
+    content_paths.each do |area, patterns|
       matches = patterns.flat_map { |pattern| matching_paths(root, pattern) }.uniq
       case statuses[area]
       when "excluded"
@@ -60,6 +74,7 @@ module IonReleaseScope
     end
 
     SECTOR_FLOW_PATHS.each do |sector, patterns|
+      next unless schema_version == 1
       next unless statuses[sector] == "excluded"
 
       patterns.flat_map { |pattern| matching_paths(root, pattern) }.uniq.each do |path|

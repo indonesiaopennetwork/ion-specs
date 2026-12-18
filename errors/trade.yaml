@@ -176,7 +176,7 @@
   affected_apis:
   - select
   schema_ref: https://schema.ion.id/release2/schema/extension/trade/TradeOffer/v1
-  flow_ref: https://schema.ion.id/release2/flows/trade/patterns/online-food-delivery/v1
+  flow_ref: https://schema.ion.id/flows/trade/patterns/online-food-delivery/v1
   resolution:
     en: Ensure the buyer UI enforces every Offer customization group whose
       selection is SINGLE_REQUIRED before allowing /select, and add the missing
@@ -196,7 +196,7 @@
   affected_apis:
   - select
   schema_ref: https://schema.ion.id/release2/schema/extension/trade/TradeOffer/v1
-  flow_ref: https://schema.ion.id/release2/flows/trade/patterns/online-food-delivery/v1
+  flow_ref: https://schema.ion.id/flows/trade/patterns/online-food-delivery/v1
   resolution:
     en: Only send groupId and optionId combinations published in the selected
       Offer's customization.groups in the current catalog. Do not fabricate or
@@ -216,7 +216,7 @@
   affected_apis:
   - select
   schema_ref: https://schema.ion.id/release2/schema/extension/trade/TradeOffer/v1
-  flow_ref: https://schema.ion.id/release2/flows/trade/patterns/live-commerce/v1
+  flow_ref: https://schema.ion.id/flows/trade/patterns/live-commerce/v1
   resolution:
     en: Inform the consumer that the offer is sold out and surface a standard offer
       when one is available.
@@ -237,7 +237,7 @@
   - init
   - confirm
   schema_ref: https://schema.ion.id/release2/schema/extension/trade/TradeOffer/v1
-  flow_ref: https://schema.ion.id/release2/flows/trade/patterns/live-commerce/v1
+  flow_ref: https://schema.ion.id/flows/trade/patterns/live-commerce/v1
   resolution:
     en: Inform the consumer that the live offer has ended and redirect to the
       standard catalog.
@@ -259,7 +259,7 @@
   - select
   - init
   schema_ref: https://schema.ion.id/release2/schema/extension/trade/TradeOffer/v1
-  flow_ref: https://schema.ion.id/release2/flows/trade/patterns/storefront/v1
+  flow_ref: https://schema.ion.id/flows/trade/patterns/storefront/v1
   resolution:
     en: Display stacking rule violation to consumer. Offer choice of which voucher
       to keep.
@@ -280,7 +280,7 @@
   affected_apis:
   - select
   schema_ref: https://schema.ion.id/release2/schema/extension/trade/TradeResource/v1
-  flow_ref: https://schema.ion.id/release2/flows/trade/patterns/storefront/v1
+  flow_ref: https://schema.ion.id/flows/trade/patterns/storefront/v1
   resolution:
     en: Select the Resource ID of a published SKU in the variant family. Buyer
       applications should present combinations without a Resource as unavailable.
@@ -299,7 +299,7 @@
   affected_apis:
   - on_select
   schema_ref: https://schema.ion.id/release2/schema/extension/trade/TradeOffer/v1
-  flow_ref: https://schema.ion.id/release2/flows/trade/patterns/online-food-delivery/v1
+  flow_ref: https://schema.ion.id/flows/trade/patterns/online-food-delivery/v1
   resolution:
     en: Recompute the quoted item amount from the selected Offer price and every
       selected option's fixed or percentage priceDelta, applying the selected
@@ -322,7 +322,7 @@
   - select
   - init
   schema_ref: https://schema.ion.id/release2/schema/extension/trade/TradeProvider/v1
-  flow_ref: https://schema.ion.id/release2/flows/trade/patterns/online-food-delivery/v1
+  flow_ref: https://schema.ion.id/flows/trade/patterns/online-food-delivery/v1
   resolution:
     en: Ask the buyer to choose an open outlet or retry after the applicable
       operationalStatus.until, operating window, or closure has ended.
@@ -343,7 +343,7 @@
   - select
   - init
   schema_ref: https://schema.ion.id/release2/schema/extension/trade/TradeResource/v1
-  flow_ref: https://schema.ion.id/release2/flows/trade/patterns/online-food-delivery/v1
+  flow_ref: https://schema.ion.id/flows/trade/patterns/online-food-delivery/v1
   resolution:
     en: Refresh the outlet menu and ask the buyer to remove the unavailable item,
       reduce its quantity, or explicitly accept an available substitute.
@@ -364,7 +364,7 @@
   - select
   - init
   schema_ref: https://schema.ion.id/release2/schema/extension/trade/TradeOffer/v1
-  flow_ref: https://schema.ion.id/release2/flows/trade/patterns/online-food-delivery/v1
+  flow_ref: https://schema.ion.id/flows/trade/patterns/online-food-delivery/v1
   resolution:
     en: Refresh the selected Offer and ask the buyer to choose an option whose
       published and outlet-specific availability permit selection.
@@ -385,7 +385,7 @@
   - select
   - init
   schema_ref: https://schema.ion.id/release2/schema/extension/trade/TradeProvider/v1
-  flow_ref: https://schema.ion.id/release2/flows/trade/patterns/online-food-delivery/v1
+  flow_ref: https://schema.ion.id/flows/trade/patterns/online-food-delivery/v1
   resolution:
     en: Ask the buyer to provide a destination inside the applicable service area,
       choose self pickup when offered, or select a provider that serves the destination.

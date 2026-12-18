@@ -8,7 +8,7 @@ require "yaml"
 module IonArtifactChecksums
   ARTIFACT_ROOTS_BY_SCHEMA_VERSION = {
     1 => %w[schema flows errors].freeze,
-    2 => %w[schema flows errors rules].freeze
+    2 => %w[schema rules].freeze
   }.freeze
   IGNORED_ARTIFACT_BASENAMES = %w[.DS_Store].freeze
 

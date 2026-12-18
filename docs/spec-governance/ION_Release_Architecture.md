@@ -12,6 +12,10 @@
 
 **Executable rules distribution amended:** 2026-11-26
 
+**Shared error registry amended:** 2026-12-18
+
+**Shared flow registry and release-tag snapshot amended:** 2026-12-18
+
 **Decision owners:** ION Council
 
 **Related policy:** `docs/spec-governance/ION_Release_Channel_Policy.md`
@@ -55,9 +59,10 @@ release is published, its files MUST NOT be modified or removed. A correction or
 clarification to a published release MUST be issued in a new release directory.
 
 Manifest schema v1 releases keep three principal specification areas at the
-release root: `schema/`, `flows/`, and `errors/`. Manifest schema v2 adds a
-fourth area, `rules/`, for executable business rules tied to that release's
-wire contract. Schema-owned content is not flattened beside those areas:
+release root: `schema/`, `flows/`, and `errors/`. Manifest schema v2 keeps
+`schema/` and `rules/` in the release, while flows and errors move to
+independently governed shared root trees. Schema-owned content is not
+flattened beside those areas:
 `core/`, `common/`, `extension/`, and `vendored/` all live below the release's
 `schema/` directory.
 
@@ -76,8 +81,6 @@ The following normative artifacts are release-specific and MUST be stored
 within each release:
 
 - schemas and vendored schema dependencies;
-- error definitions and generated error registries;
-- transaction-flow definitions, profiles, requirements, and normative fixtures;
 - executable business rules, runtime data, generated registries, tests,
   bundles, and publication metadata when the manifest uses schema v2;
 - implementation-facing documentation that describes the release's wire format,
@@ -87,6 +90,8 @@ The following repository-level material remains outside `releases/`:
 
 - release creation, validation, generation, and maintenance tools;
 - shared policy definitions and the generated policy registry;
+- shared error definitions and the generated error registry;
+- shared flow definitions, profiles, requirements, and normative fixtures;
 - mutable complete action-payload examples under `examples/releaseN/` that
   declare which frozen release contract they target;
 - repository governance and contribution instructions;
@@ -109,6 +114,15 @@ docs/
 policies/
   <versioned policy terms>
   registry.json
+
+errors/
+  trade.yaml
+  logistics.yaml
+  registry.json
+
+flows/
+  trade/
+  logistics/
 
 examples/
   releaseN/
@@ -153,8 +167,6 @@ releases/
         beckn/
           schemas/<SchemaName>/<upstream-version>/attributes.yaml
 
-    flows/
-    errors/
     rules/                  # Manifest schema v2 and later
     docs/
 ```
@@ -170,7 +182,7 @@ public API and cannot be renamed within that release.
 Object-level examples are part of their owning schema pack and retain that
 release's lifecycle. Complete action payloads have a different maintenance
 need: integrations benefit from adding scenarios and correcting illustrative
-data without changing the frozen schema, flow, or API contract.
+data without changing a release's frozen schema or API contract.
 
 Starting with Release 2, complete action examples selected for independent
 maintenance live under `examples/releaseN/`. The `releaseN` segment identifies
@@ -178,8 +190,10 @@ the immutable contract against which the examples MUST validate. These files
 are non-normative companion material: they are not included in the release
 manifest's artifact checksums and MAY change after publication. Such changes
 MUST NOT redefine protocol requirements, weaken validation, or imply a contract
-change. Normative behavior remains in the release's schemas, API contracts,
-flow definitions, profiles, rules, and errors.
+change. Normative behavior remains in the release's schemas, API contracts, and
+rules, together with the shared flows, error registry, and policy registry those
+artifacts reference. The matching `releaseN` repository tag preserves the exact
+shared artifacts used when that release was published.
 
 Each companion release directory MUST provide an index that links back to the
 target release and explains its mutable status. Repository validation MUST keep
@@ -202,10 +216,22 @@ schema packs remain valid release content independently of the `ionApi` status.
 
 ### Normative registries, flows, and executable rules
 
-Error codes and transaction-flow requirements affect release behavior and
-compatibility. The `errors/` and `flows/` directories therefore belong inside
-each release and MUST remain aligned with the schemas in that release. Generated
-error registries belong alongside their release-local source definitions.
+Transaction flows have an independent, evolving lifecycle. Their one canonical
+editable source tree is root `flows/`, published below
+`https://schema.ion.id/flows/`. New releases normally add flows and MAY modify
+existing flows. A publication MUST create and protect an annotated `releaseN`
+Git tag at the published commit so consumers can retrieve the exact repository,
+including shared flows, policies, and errors, as it existed on the publication
+date.
+
+Error codes have an independent, additive lifecycle. Their one canonical editable source tree is root `errors/`,
+and the generated registry is published at
+`https://schema.ion.id/errors/registry.json`. New codes MAY be added without an
+integer release. Existing codes MUST NOT be removed, reused, or materially
+redefined. When continued use should be discouraged, the entry remains
+available and is marked deprecated with its date and replacement when one
+exists. Release-qualified schema and flow references preserve the contract
+against which an error definition was introduced.
 
 Policy terms have an independent governance and versioning lifecycle. Their one
 canonical editable source tree is root `policies/`; the generated registry is
@@ -213,12 +239,13 @@ published at `https://schema.ion.id/policies/registry.json`. Releases reference
 stable `ion://policy/...` semantic IRIs and MAY link to root policy documents,
 but MUST NOT copy policy sources or registries into a release directory.
 
-There MUST NOT be a second editable copy of release-owned flows, errors, or
-executable rules at the repository root. Work on the next release happens in its
-draft release directory. Published release copies remain unchanged.
+There MUST NOT be a second editable copy of executable rules at the repository
+root. Manifest schema v2 releases MUST NOT copy shared flows, policies, or
+errors into their release directories. Published schema v1 release copies,
+including Release 1 flows and errors, remain unchanged.
 
 Executable rules that evaluate a release's messages have the same integer-release
-lifecycle as schemas, flows, and errors. They live under that release's `rules/`
+lifecycle as schemas. They live under that release's `rules/`
 directory and become immutable with the published release. Production bundles
 and their release-qualified verification material are release artifacts, not
 mutable deployment aliases. NPs select an integer release explicitly through
@@ -435,8 +462,6 @@ contentStatus:
   logistics: review-required
   hospitality: review-required
   finance: review-required
-  flows: review-required
-  errors: review-required
   rules: review-required
 dependencyStatus: incomplete
 dependencies: []
@@ -460,9 +485,11 @@ artifactChecksums: {}
 ```
 
 Manifest schema v1 is retained for Release 1 and recognizes `schema/`, `flows/`,
-and `errors/`. Manifest schema v2 adds the required `contentStatus.rules` area
-and the `rules/` publication inventory. Validators dispatch by manifest schema
-version; adding v2 support does not alter a published v1 release.
+and release-local `errors/`. Manifest schema v2 removes the release-local
+`contentStatus.flows` and `contentStatus.errors` areas and adds the required
+`contentStatus.rules` area and the `rules/` publication inventory. Validators
+dispatch by manifest schema version; the v2 shared-artifact model does not alter
+a published v1 release.
 
 `contentStatus` and `implementationGuidance` answer different questions.
 `validated` means an included area passes the release's structural, reference,
@@ -479,7 +506,8 @@ version control and validation. When a draft is published into a channel,
 `status` is changed to `published`, `publishedAt` is populated,
 the dependency inventory is complete, and checksums are recorded for every
 normative artifact below the roots defined by its manifest schema version. For
-v1 these are `schema/`, `flows/`, and `errors/`; v2 also includes `rules/`. The
+v1 these are `schema/`, `flows/`, and `errors/`; v2 uses `schema/` and `rules/`.
+Shared root flows and errors are outside release artifact checksums. The
 final manifest contract is defined in
 `tools/release/release-manifest.schema.json` and enforced by the release tooling.
 
@@ -493,6 +521,8 @@ final manifest contract is defined in
 4. Regenerate `artifactChecksums`; published status expands the inventory from
    vendored files to every normative artifact.
 5. Publish the release and assign it to a channel in the same reviewed change.
+6. Create and protect the annotated `releaseN` tag at the published commit, then
+   verify that the tag resolves to that commit.
    The inaugural release may enter `current` directly when all channels are
    otherwise empty; later releases enter `next`.
 6. Create a matching protected Git tag, such as `release1`, for provenance.

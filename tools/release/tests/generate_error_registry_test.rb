@@ -6,7 +6,7 @@ require "tmpdir"
 require_relative "../generate_error_registry"
 
 class GenerateErrorRegistryTest < Minitest::Test
-  def test_builds_release_local_error_view
+  def test_builds_shared_error_registry
     Dir.mktmpdir do |root|
       FileUtils.mkdir_p(File.join(root, "errors"))
       File.write(File.join(root, "errors", "trade.yaml"), <<~YAML)
@@ -25,6 +25,7 @@ class GenerateErrorRegistryTest < Minitest::Test
       assert_equal 2, error[1]["count"]
       assert_equal({"trade" => 1, "logistics" => 1}, error[1]["bySector"])
       assert_equal ["ION-A2001", "ION-B5001"], error[1]["errors"].map { |entry| entry["code"] }
+      assert_equal "Do not edit directly. Run tools/release/generate_error_registry.rb --write.", error[1]["_generated"]
     end
   end
 

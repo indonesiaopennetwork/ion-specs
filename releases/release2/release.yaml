@@ -12,8 +12,6 @@ contentStatus:
   logistics: validated
   hospitality: excluded
   finance: excluded
-  flows: validation-pending
-  errors: validated
   rules: validation-pending
 dependencyStatus: complete
 dependencies:
@@ -548,6 +546,13 @@ notes:
 - Logistics Phase 6 added six patterns and nine included or scoped variants. Phase
   7 reviewed all 97 legacy errors, included 30 connected errors under the ION-Bxxxx
   convention, and explicitly deferred 67.
+- The reviewed Trade and Logistics errors were subsequently promoted to the shared
+  root errors registry. Manifest schema v2 no longer owns or checksums a release-local
+  errors directory; Release 2 validation resolves the shared entries to their
+  release-qualified schema targets and canonical shared flow targets.
+- Trade and Logistics flow definitions were promoted to the shared root flows tree.
+  Manifest schema v2 no longer owns or checksums a release-local flows directory;
+  the annotated release tag preserves the repository-wide publication snapshot.
 - Logistics Phase 8 passed the complete schema-directory and example-object validator
   runs, connection checks, source-disposition closure, and the full Release 2 gate.
   Logistics is validated with preview implementation maturity.

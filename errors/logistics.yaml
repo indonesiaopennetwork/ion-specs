@@ -10,7 +10,7 @@
   affected_apis: [on_update]
   schema_ref: https://schema.ion.id/release2/schema/extension/logistics/LogisticsPerformance/v1
   schema_pointer: /components/schemas/LogisticsPerformance/properties/attempts
-  flow_ref: https://schema.ion.id/release2/flows/logistics/variants/delivery-attempts/v1
+  flow_ref: https://schema.ion.id/flows/logistics/variants/delivery-attempts/v1
   resolution: {en: Follow the selected re-attempt policy and record RETURN_INITIATED when return-to-origin begins.}
   legacy_code: ION-LOG-5001
   sector: logistics
@@ -24,7 +24,7 @@
   affected_apis: [on_update]
   schema_ref: https://schema.ion.id/release2/schema/extension/logistics/LogisticsPerformance/v1
   schema_pointer: /components/schemas/DeliveryAttempt/properties/buyerResponseDeadline
-  flow_ref: https://schema.ion.id/release2/flows/logistics/variants/delivery-attempts/v1
+  flow_ref: https://schema.ion.id/flows/logistics/variants/delivery-attempts/v1
   resolution: {en: "Record the attempt outcome and proceed according to the selected re-attempt policy, including return initiation when required."}
   legacy_code: ION-LOG-5004
   sector: logistics
@@ -38,7 +38,7 @@
   affected_apis: [on_cancel]
   schema_ref: https://schema.ion.id/release2/schema/extension/logistics/LogisticsContract/v1
   schema_pointer: /components/schemas/LogisticsContract/properties/cancellation
-  flow_ref: https://schema.ion.id/release2/flows/logistics/variants/cancellation/v1
+  flow_ref: https://schema.ion.id/flows/logistics/variants/cancellation/v1
   resolution: {en: Continue the active Performance or open a supported case when another contractual remedy applies.}
   legacy_code: ION-LOG-5101
   sector: logistics
@@ -52,7 +52,7 @@
   affected_apis: [on_cancel]
   schema_ref: https://schema.ion.id/release2/schema/extension/logistics/LogisticsContract/v1
   schema_pointer: /components/schemas/CancellationRecord/properties/reasonCode
-  flow_ref: https://schema.ion.id/release2/flows/logistics/variants/cancellation/v1
+  flow_ref: https://schema.ion.id/flows/logistics/variants/cancellation/v1
   resolution: {en: Submit a reason code supported by the policy referenced in the cancellation record.}
   legacy_code: ION-LOG-5102
   sector: logistics
@@ -66,7 +66,7 @@
   affected_apis: [on_select, on_init]
   schema_ref: https://schema.ion.id/release2/schema/extension/logistics/LogisticsProvider/v1
   schema_pointer: /components/schemas/LogisticsProvider/properties/serviceCoverage
-  flow_ref: https://schema.ion.id/release2/flows/logistics/patterns/parcel/v1
+  flow_ref: https://schema.ion.id/flows/logistics/patterns/parcel/v1
   resolution: {en: Select a covered pickup location or another provider whose coverage includes the requested origin.}
   legacy_code: ION-LOG-6001
   sector: logistics
@@ -80,7 +80,7 @@
   affected_apis: [on_select, on_init]
   schema_ref: https://schema.ion.id/release2/schema/extension/logistics/LogisticsProvider/v1
   schema_pointer: /components/schemas/LogisticsProvider/properties/serviceCoverage
-  flow_ref: https://schema.ion.id/release2/flows/logistics/patterns/parcel/v1
+  flow_ref: https://schema.ion.id/flows/logistics/patterns/parcel/v1
   resolution: {en: Select a covered destination or another provider whose coverage includes the requested delivery location.}
   legacy_code: ION-LOG-6002
   sector: logistics
@@ -94,7 +94,7 @@
   affected_apis: [on_select]
   schema_ref: https://schema.ion.id/release2/schema/extension/logistics/LogisticsCommitment/v1
   schema_pointer: /components/schemas/LogisticsCommitment/properties/capacityReservation
-  flow_ref: https://schema.ion.id/release2/flows/logistics/patterns/freight/v1
+  flow_ref: https://schema.ion.id/flows/logistics/patterns/freight/v1
   resolution: {en: "Request a different service window, reduce the capacity request, or select another provider."}
   legacy_code: ION-LOG-6003
   sector: logistics
@@ -108,7 +108,7 @@
   affected_apis: [on_init]
   schema_ref: https://schema.ion.id/release2/schema/extension/logistics/LogisticsOffer/v1
   schema_pointer: /components/schemas/NegotiationTerms/properties/quoteValidity
-  flow_ref: https://schema.ion.id/release2/flows/logistics/patterns/parcel/v1
+  flow_ref: https://schema.ion.id/flows/logistics/patterns/parcel/v1
   resolution: {en: Call select again and use the newly returned Offer and Considerations.}
   legacy_code: ION-LOG-6004
   sector: logistics
@@ -122,7 +122,7 @@
   affected_apis: [on_init]
   schema_ref: https://schema.ion.id/release2/schema/extension/logistics/LogisticsOffer/v1
   schema_pointer: /components/schemas/LogisticsOffer/properties/rateCard
-  flow_ref: https://schema.ion.id/release2/flows/logistics/patterns/parcel/v1
+  flow_ref: https://schema.ion.id/flows/logistics/patterns/parcel/v1
   resolution: {en: "Return to select, obtain revised Considerations, and require the buyer to confirm the revised amount."}
   legacy_code: ION-LOG-6005
   sector: logistics
@@ -136,7 +136,7 @@
   affected_apis: [on_select]
   schema_ref: https://schema.ion.id/release2/schema/extension/logistics/LogisticsOffer/v1
   schema_pointer: /components/schemas/WeightTier/properties/maximumWeight
-  flow_ref: https://schema.ion.id/release2/flows/logistics/patterns/parcel/v1
+  flow_ref: https://schema.ion.id/flows/logistics/patterns/parcel/v1
   resolution: {en: "Select an eligible freight service, reduce the package weight, or choose another provider."}
   legacy_code: ION-LOG-6006
   sector: logistics
@@ -150,7 +150,7 @@
   affected_apis: [on_select]
   schema_ref: https://schema.ion.id/release2/schema/extension/logistics/LogisticsProvider/v1
   schema_pointer: /components/schemas/LogisticsCapabilities/properties/dangerousGoods
-  flow_ref: https://schema.ion.id/release2/flows/logistics/patterns/freight/v1
+  flow_ref: https://schema.ion.id/flows/logistics/patterns/freight/v1
   resolution: {en: Select a provider whose declared dangerous-goods classes and credentials cover the cargo.}
   legacy_code: ION-LOG-6008
   sector: logistics
@@ -178,7 +178,7 @@
   affected_apis: [on_select]
   schema_ref: https://schema.ion.id/release2/schema/extension/logistics/LogisticsOffer/v1
   schema_pointer: /components/schemas/LogisticsOffer/properties/maximumDeclaredValue
-  flow_ref: https://schema.ion.id/release2/flows/logistics/patterns/parcel/v1
+  flow_ref: https://schema.ion.id/flows/logistics/patterns/parcel/v1
   resolution: {en: Select a suitable provider or restructure the shipment without understating the cargo value.}
   legacy_code: ION-LOG-6011
   sector: logistics
@@ -192,7 +192,7 @@
   affected_apis: [on_update, on_status]
   schema_ref: https://schema.ion.id/release2/schema/extension/logistics/LogisticsPerformance/v1
   schema_pointer: /components/schemas/LogisticsPerformance/properties/events
-  flow_ref: https://schema.ion.id/release2/flows/logistics/variants/rts-handoff/v1
+  flow_ref: https://schema.ion.id/flows/logistics/variants/rts-handoff/v1
   resolution: {en: "Record the timeout event, verify the receiving provider's availability, and follow the selected RTS handoff policy."}
   legacy_code: ION-LOG-6108
   sector: logistics
@@ -206,7 +206,7 @@
   affected_apis: [on_init, on_confirm, on_update]
   schema_ref: https://schema.ion.id/release2/schema/extension/logistics/LogisticsOffer/v1
   schema_pointer: /components/schemas/LogisticsOffer/properties/cutoffs
-  flow_ref: https://schema.ion.id/release2/flows/logistics/patterns/freight/v1
+  flow_ref: https://schema.ion.id/flows/logistics/patterns/freight/v1
   resolution: {en: "Apply the declared lateAcceptance outcome, such as rejection, next departure, fee, or explicit approval."}
   legacy_code: ION-LOG-6111
   sector: logistics
@@ -220,7 +220,7 @@
   affected_apis: [on_status, on_update]
   schema_ref: https://schema.ion.id/release2/schema/extension/logistics/LogisticsPerformance/v1
   schema_pointer: /components/schemas/SLAExecution/properties/breaches
-  flow_ref: https://schema.ion.id/release2/flows/logistics/patterns/parcel/v1
+  flow_ref: https://schema.ion.id/flows/logistics/patterns/parcel/v1
   resolution: {en: Record a typed SLA breach with evidence and follow the selected service-level policy's supported remedy.}
   legacy_code: ION-LOG-6122
   sector: logistics
@@ -234,7 +234,7 @@
   affected_apis: [on_update]
   schema_ref: https://schema.ion.id/release2/schema/extension/logistics/LogisticsPerformance/v1
   schema_pointer: /components/schemas/LogisticsPerformance/properties/measurements
-  flow_ref: https://schema.ion.id/release2/flows/logistics/variants/weight-dispute/v1
+  flow_ref: https://schema.ion.id/flows/logistics/variants/weight-dispute/v1
   resolution: {en: "Record both measurements and their evidence, then accept, counter, or escalate the Contract case through update/on_update."}
   legacy_code: ION-LOG-6201
   sector: logistics
@@ -248,7 +248,7 @@
   affected_apis: [on_init]
   schema_ref: https://schema.ion.id/release2/schema/extension/logistics/LogisticsResource/v1
   schema_pointer: /components/schemas/CustomsDeclaration/properties/hsCodes
-  flow_ref: https://schema.ion.id/release2/flows/logistics/patterns/cross-border/v1
+  flow_ref: https://schema.ion.id/flows/logistics/patterns/cross-border/v1
   resolution: {en: Correct the declaration using an applicable HS classification before resubmitting init.}
   legacy_code: ION-LOG-6404
   sector: logistics
@@ -262,7 +262,7 @@
   affected_apis: [on_init]
   schema_ref: https://schema.ion.id/release2/schema/extension/logistics/LogisticsContract/v1
   schema_pointer: /components/schemas/IONCustomsCompliance/properties/permits
-  flow_ref: https://schema.ion.id/release2/flows/logistics/patterns/cross-border/v1
+  flow_ref: https://schema.ion.id/flows/logistics/patterns/cross-border/v1
   resolution: {en: Attach the applicable permit identity and secured document reference before resubmitting init.}
   legacy_code: ION-LOG-6405
   sector: logistics
@@ -276,7 +276,7 @@
   affected_apis: [on_select]
   schema_ref: https://schema.ion.id/release2/schema/extension/logistics/LogisticsCommitment/v1
   schema_pointer: /components/schemas/LogisticsCommitment/properties/capacityReservation
-  flow_ref: https://schema.ion.id/release2/flows/logistics/patterns/roro/v1
+  flow_ref: https://schema.ion.id/flows/logistics/patterns/roro/v1
   resolution: {en: Select another declared departure or provider.}
   legacy_code: ION-LOG-6501
   sector: logistics
@@ -290,7 +290,7 @@
   affected_apis: [on_select]
   schema_ref: https://schema.ion.id/release2/schema/extension/logistics/LogisticsOffer/v1
   schema_pointer: /components/schemas/RoRoTerms/properties/acceptedVehicleCategories
-  flow_ref: https://schema.ion.id/release2/flows/logistics/patterns/roro/v1
+  flow_ref: https://schema.ion.id/flows/logistics/patterns/roro/v1
   resolution: {en: Select an Offer that accepts the declared vehicle category.}
   legacy_code: ION-LOG-6502
   sector: logistics
@@ -304,7 +304,7 @@
   affected_apis: [on_status]
   schema_ref: https://schema.ion.id/release2/schema/extension/logistics/LogisticsResource/v1
   schema_pointer: /components/schemas/VehicleCargo/properties/weight
-  flow_ref: https://schema.ion.id/release2/flows/logistics/patterns/roro/v1
+  flow_ref: https://schema.ion.id/flows/logistics/patterns/roro/v1
   resolution: {en: Select a departure with sufficient capacity or cancel according to the selected policy.}
   legacy_code: ION-LOG-6505
   sector: logistics
@@ -318,7 +318,7 @@
   affected_apis: [on_select]
   schema_ref: https://schema.ion.id/release2/schema/extension/logistics/LogisticsProvider/v1
   schema_pointer: /components/schemas/LogisticsHub/properties/capacity
-  flow_ref: https://schema.ion.id/release2/flows/logistics/patterns/warehouse/v1
+  flow_ref: https://schema.ion.id/flows/logistics/patterns/warehouse/v1
   resolution: {en: Reduce the requested capacity or select another declared warehouse location.}
   legacy_code: ION-LOG-6601
   sector: logistics
@@ -332,7 +332,7 @@
   affected_apis: [on_status]
   schema_ref: https://schema.ion.id/release2/schema/extension/logistics/LogisticsPerformance/v1
   schema_pointer: /components/schemas/InventoryReceipt/properties/receivedQuantity
-  flow_ref: https://schema.ion.id/release2/flows/logistics/patterns/warehouse/v1
+  flow_ref: https://schema.ion.id/flows/logistics/patterns/warehouse/v1
   resolution: {en: Record the expected and received quantities and open a supported Contract case when resolution is required.}
   legacy_code: ION-LOG-6602
   sector: logistics
@@ -346,7 +346,7 @@
   affected_apis: [on_init, on_confirm]
   schema_ref: https://schema.ion.id/release2/schema/extension/logistics/LogisticsParticipant/v1
   schema_pointer: /components/schemas/LogisticsParticipant/properties/participantRoles
-  flow_ref: https://schema.ion.id/release2/flows/logistics/patterns/parcel/v1
+  flow_ref: https://schema.ion.id/flows/logistics/patterns/parcel/v1
   resolution: {en: Add the required Participant with a role supported by the applicable pattern and credential requirements.}
   legacy_code: ION-LOG-6801
   sector: logistics
@@ -360,7 +360,7 @@
   affected_apis: [on_init, on_confirm]
   schema_ref: https://schema.ion.id/release2/schema/common/Payment/v1
   schema_pointer: /components/schemas/IONPayment/properties/status
-  flow_ref: https://schema.ion.id/release2/flows/logistics/variants/during-transaction/v1
+  flow_ref: https://schema.ion.id/flows/logistics/variants/during-transaction/v1
   resolution: {en: Mark the payment FAILED and retry with an allowed payment instrument or gateway.}
   legacy_code: ION-LOG-6904
   sector: logistics
@@ -374,7 +374,7 @@
   affected_apis: [on_confirm]
   schema_ref: https://schema.ion.id/release2/schema/common/Payment/v1
   schema_pointer: /components/schemas/IONPayment/properties/status
-  flow_ref: https://schema.ion.id/release2/flows/logistics/variants/during-transaction/v1
+  flow_ref: https://schema.ion.id/flows/logistics/variants/during-transaction/v1
   resolution: {en: "Keep the payment PENDING, query the payment provider out of band, and retry confirm only after obtaining an authoritative result."}
   legacy_code: ION-LOG-6905
   sector: logistics
@@ -388,7 +388,7 @@
   affected_apis: [on_update]
   schema_ref: https://schema.ion.id/release2/schema/extension/logistics/LogisticsPerformance/v1
   schema_pointer: /components/schemas/LogisticsPerformance/properties/alerts
-  flow_ref: https://schema.ion.id/release2/flows/logistics/variants/incident/v1
+  flow_ref: https://schema.ion.id/flows/logistics/variants/incident/v1
   resolution: {en: "Review the linked events and evidence, then record the supported resolution through update/on_update."}
   legacy_code: ION-LOG-7001
   sector: logistics
@@ -402,7 +402,7 @@
   affected_apis: [on_update]
   schema_ref: https://schema.ion.id/release2/schema/extension/logistics/LogisticsContract/v1
   schema_pointer: /components/schemas/LogisticsCase/properties/evidenceDocumentReferences
-  flow_ref: https://schema.ion.id/release2/flows/logistics/variants/incident/v1
+  flow_ref: https://schema.ion.id/flows/logistics/variants/incident/v1
   resolution: {en: Secure the police report as a Contract document and add its reference to the incident case.}
   legacy_code: ION-LOG-7003
   sector: logistics

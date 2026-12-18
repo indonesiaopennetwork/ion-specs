@@ -35,7 +35,7 @@ class CompanionExamplesTest < Minitest::Test
 
   def test_cancellation_variant_references_companion_payloads
     variant_path = @root.join(
-      "releases/release2/flows/trade/variants/cancellation/v1/variant.yaml"
+      "flows/trade/variants/cancellation/v1/variant.yaml"
     )
     variant = YAML.safe_load(variant_path.read, aliases: true)
     references = variant.fetch("examples").values.flatten

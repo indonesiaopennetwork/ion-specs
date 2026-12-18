@@ -63,7 +63,7 @@ See the Release 2 [Trade flows](../../../../flows/trade/README.md) and
 ## Common rejection reasons
 
 Use 2-digit BPS province codes (for example, `31` for DKI Jakarta). See the
-Release 2 [Trade error registry](../../../../errors/README.md) for included errors.
+shared [Trade error registry](../../../../../../errors/README.md) for included errors.
 
 ## Changelog
 

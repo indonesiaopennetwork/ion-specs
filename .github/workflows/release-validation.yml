@@ -4,23 +4,27 @@ on:
   pull_request:
     paths:
       - "releases/**"
+      - "flows/**"
+      - "errors/**"
       - "policies/**"
       - "tools/release/**"
       - "tools/policies/**"
       - "tools/rego/**"
-      - "docs/rego/**"
-      - "docs/internal/rego/**"
+      - "docs/OPA/**"
+      - "docs/temp/rego/**"
       - ".github/workflows/release-validation.yml"
   push:
     branches: [main]
     paths:
       - "releases/**"
+      - "flows/**"
+      - "errors/**"
       - "policies/**"
       - "tools/release/**"
       - "tools/policies/**"
       - "tools/rego/**"
-      - "docs/rego/**"
-      - "docs/internal/rego/**"
+      - "docs/OPA/**"
+      - "docs/temp/rego/**"
       - ".github/workflows/release-validation.yml"
   workflow_dispatch:
     inputs:

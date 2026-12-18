@@ -187,8 +187,8 @@ Paths are relative to repository root. Brace-free lists of companion filenames m
 | F147 | `releases/release2/rules/tests/trade/lifecycle_test.rego` | Add if needed (proposed) | O07 O08 O09 O10 O17 | Test actual new rules; do not pretend stateless rules verify runtime history. |
 | F148 | `releases/release2/rules/rego/ion/release2/trade/financial_integrity.rego` | Add if suitable (proposed) | O03 O04 O11 O12 O13 | Validate payload-local invariants; stateful/cross-message checks belong in test harness, not stateless Rego. |
 | F149 | `releases/release2/rules/tests/trade/financial_integrity_test.rego` | Add if needed (proposed) | O03 O04 O11 O12 O13 | Test actual new rules; do not pretend stateless rules verify runtime history. |
-| F150 | `releases/release2/errors/trade.yaml` | Assess / regenerate | O02 O09 O17 O20 | Add error codes only if needed; rebuild registered policy data/bundle/checksums; signing requires authorised release process. |
-| F151 | `releases/release2/errors/registry.json` | Assess / regenerate | O02 O09 O17 O20 | Add error codes only if needed; rebuild registered policy data/bundle/checksums; signing requires authorised release process. |
+| F150 | `errors/trade.yaml` | Assess / regenerate | O02 O09 O17 O20 | Add shared error codes only if needed; preserve existing codes and deprecate rather than remove them. |
+| F151 | `errors/registry.json` | Assess / regenerate | O02 O09 O17 O20 | Regenerate the shared root registry after reviewing source changes. |
 | F152 | `releases/release2/rules/registry.json` | Assess / regenerate | O02 O09 O17 O20 | Add error codes only if needed; rebuild registered policy data/bundle/checksums; signing requires authorised release process. |
 | F153 | `releases/release2/rules/data/data.json` | Assess / regenerate | O02 O09 O17 O20 | Add error codes only if needed; rebuild registered policy data/bundle/checksums; signing requires authorised release process. |
 | F154 | `releases/release2/rules/bundles/ion-release2-policy.tar.gz` | Assess / regenerate | O02 O09 O17 O20 | Add error codes only if needed; rebuild registered policy data/bundle/checksums; signing requires authorised release process. |

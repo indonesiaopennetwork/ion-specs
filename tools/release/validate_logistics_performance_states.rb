@@ -21,10 +21,11 @@ module IonLogisticsPerformanceStates
 
   module_function
 
-  def validate(registry_path, release_root:)
+  def validate(registry_path, release_root:, flow_root: release_root)
     errors = []
     registry_path = Pathname.new(registry_path)
     release_root = Pathname.new(release_root)
+    flow_root = Pathname.new(flow_root)
     registry = load_yaml(registry_path, errors)
     return errors unless registry.is_a?(Hash)
 
@@ -52,7 +53,7 @@ module IonLogisticsPerformanceStates
     machines.each do |machine_id, machine|
       validate_machine(machine_id, machine, flow_catalog, schemas, errors)
     end
-    validate_flow_documents(release_root, machines, errors)
+    validate_flow_documents(flow_root, machines, errors)
     errors
   end
 
@@ -236,8 +237,11 @@ end
 
 if $PROGRAM_NAME == __FILE__
   release_root = Pathname.new(File.expand_path(ARGV.fetch(0, "releases/release1")))
-  registry_path = release_root.join("flows/logistics/state-machines/v1/states.yaml")
-  errors = IonLogisticsPerformanceStates.validate(registry_path, release_root: release_root)
+  repository_root = Pathname.new(File.expand_path("../..", __dir__))
+  manifest = YAML.safe_load(release_root.join("release.yaml").read, aliases: true)
+  flow_root = manifest.fetch("schemaVersion", 1) >= 2 ? repository_root : release_root
+  registry_path = flow_root.join("flows/logistics/state-machines/v1/states.yaml")
+  errors = IonLogisticsPerformanceStates.validate(registry_path, release_root: release_root, flow_root: flow_root)
   if errors.empty?
     registry = YAML.safe_load(File.read(registry_path), aliases: false)
     state_count = registry.fetch("machines").values.sum { |machine| machine.fetch("states").length }

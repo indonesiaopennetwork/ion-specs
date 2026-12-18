@@ -105,7 +105,7 @@ the standalone schema and included Trade flow material.
 
 ## Common rejection reasons
 
-See the Release 2 [Trade error registry](../../../../errors/README.md) for the error
+See the shared [Trade error registry](../../../../../../errors/README.md) for the error
 codes included in this release.
 
 ## Changelog
