@@ -21,7 +21,7 @@ The vendored beckn.yaml has now been replaced by a ion-beckn.yaml. This requires
 
 ### Release 1 (`current`)
 
-> **Release 1 implementers:** Review the prominent [Release 1 errata](docs/errata/release1_errata.md).
+> **Release 1 implementers:** Review the prominent [Release 1 errata](docs/releases/release1/release1_errata.md).
 
 Release 1 currently contains the standalone Trade schema packs, the common packs
 they require, the settlement reconciliation API, the scoped Storefront,

@@ -6,8 +6,8 @@ This brief note gives a overview of this repository structure. On purpose this d
 ```
 docs                      - Contains documents related to spec and its evolution
   |- developer-reference  - Documents for developers who use the specs to build Apps. 
-  |- errata               - Details on mistakes realised in each release after publish
   |- OPA                  - Documents related to Open Policy Agent (Rego rules)
+  |- releases             - Release specific documents such as changelog, breaking changes, errata etc. 
   |- spec-governance      - Rules that govern spec structure and evolution
   |- temp                 - Temporary files such as AI session handoff, migration progress etc. Mostly internal to spec developers
 errors                    - Describes errors exchanged over network (reffered to in specs)
