@@ -85,7 +85,7 @@ You expose the `/on_*` endpoints above at your `bapUri`. You send requests to `{
 
 ## HTTP signing — how it works
 
-Every request and callback carries an `Authorization` header containing a digital signature. ION uses **Ed25519** with a **BLAKE2b-512** body digest. There are two signature formats depending on the direction.
+Every request and callback carries an `Authorization` header containing a digital signature. ION uses **Ed25519** with a **BLAKE-512** body digest. There are two signature formats depending on the direction.
 
 ### For requests (CN→PN) and PN-initiated callbacks
 
@@ -105,7 +105,7 @@ Authorization: Signature keyId="ion.id/gro.ion/bap-main-key|ed25519",algorithm="
 ```
 (created): 1714000000
 (expires): 1714000600
-digest: BLAKE2b-512=BASE64_BODY_HASH
+digest: BLAKE-512=BASE64_BODY_HASH
 ```
 
 **`keyId` format:** `{namespace}/{registry}/{record}|ed25519`
@@ -114,7 +114,7 @@ digest: BLAKE2b-512=BASE64_BODY_HASH
 
 **`created` and `expires`:** Unix timestamps. `expires` must be ≥ `created`. ION recommends a 10-minute TTL (`expires = created + 600`). Requests with `expires` in the past are rejected with `ION-1001`.
 
-**Body digest:** Hash the raw request body bytes (UTF-8, no normalisation) with BLAKE2b-512. Base64-encode the result. Prefix with `BLAKE2b-512=`.
+**Body digest:** Hash the raw request body bytes (UTF-8, no normalisation) with BLAKE-512. Base64-encode the result. Prefix with `BLAKE-512=`.
 
 ### For PN solicited callbacks (responses to CN requests)
 
@@ -124,7 +124,7 @@ digest: BLAKE2b-512=BASE64_BODY_HASH
 ```
 (created): 1714000050
 (expires): 1714000650
-digest: BLAKE2b-512=BASE64_CALLBACK_BODY_HASH
+digest: BLAKE-512=BASE64_CALLBACK_BODY_HASH
 request-signature: BASE64_RAW_SIGNATURE_FROM_CN_AUTHORIZATION_HEADER
 ```
 
@@ -149,7 +149,7 @@ When you receive a request or callback, verify before processing:
 1. **Parse the `Authorization` header** — extract `keyId`, `created`, `expires`, `signature`.
 2. **Reject expired requests** — if `expires < now`, return NACK `ION-1001`.
 3. **Look up the public key** — resolve `keyId` against the ION network registry at `https://registry.ion.id`. The registry returns the sender's Ed25519 public key.
-4. **Reconstruct the signing string** — compute BLAKE2b-512 of the raw request body; build the three-line (or four-line, for callbacks) signing string.
+4. **Reconstruct the signing string** — compute BLAKE-512 of the raw request body; build the three-line (or four-line, for callbacks) signing string.
 5. **Verify the Ed25519 signature** — verify `signature` against the signing string using the sender's public key.
 6. **If verification fails** — return HTTP 401 with NACK `ION-1002`.
 
@@ -165,7 +165,7 @@ from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 from cryptography.hazmat.primitives import serialization
 
 def blake2b_512_b64(body_bytes: bytes) -> str:
-    """BLAKE2b-512 body digest, base64-encoded."""
+    """BLAKE-512 body digest, base64-encoded."""
     h = hashlib.blake2b(body_bytes, digest_size=64)
     return base64.b64encode(h.digest()).decode()
 
@@ -196,7 +196,7 @@ def sign_request(
     signing_string = (
         f"(created): {created}\n"
         f"(expires): {expires}\n"
-        f"digest: BLAKE2b-512={digest}"
+        f"digest: BLAKE-512={digest}"
     )
     
     signature_bytes = private_key.sign(signing_string.encode('utf-8'))
@@ -240,7 +240,7 @@ def sign_callback(
     signing_string = (
         f"(created): {created}\n"
         f"(expires): {expires}\n"
-        f"digest: BLAKE2b-512={digest}\n"
+        f"digest: BLAKE-512={digest}\n"
         f"request-signature: {cn_raw_sig}"
     )
     
@@ -279,7 +279,7 @@ def verify_inbound(
     signing_lines = [
         f"(created): {created}",
         f"(expires): {expires}",
-        f"digest: BLAKE2b-512={digest}",
+        f"digest: BLAKE-512={digest}",
     ]
     
     if "request-signature" in headers_field:

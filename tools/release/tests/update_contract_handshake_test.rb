@@ -88,7 +88,7 @@ class UpdateContractHandshakeTest < Minitest::Test
   def wire_digest(message)
     bytes = JSON.generate(message)
     digest, error, status = Open3.capture3("openssl", "dgst", "-blake2b512", "-binary", stdin_data: bytes)
-    assert status.success?, "openssl BLAKE2b-512 failed: #{error}"
+    assert status.success?, "openssl BLAKE-512 failed: #{error}"
     "BLAKE-512=#{Base64.strict_encode64(digest)}"
   end
 end

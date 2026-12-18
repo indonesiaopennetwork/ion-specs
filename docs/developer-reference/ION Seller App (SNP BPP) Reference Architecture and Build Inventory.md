@@ -121,7 +121,7 @@ A signed ACK means the request arrived and authenticated. It never means the ord
 
 ### Signing outbound
 
-- Catalogue requests and unsolicited callbacks (`on_status`, `on_update`, `on_cancel`, `on_track`, `on_reconcile`): `Authorization: Signature` header, algorithm `ed25519`, signed headers `(created) (expires) digest`. The digest is BLAKE2b-512 over the exact body bytes, base64-encoded. Recommended lifetime is 600 seconds.
+- Catalogue requests and unsolicited callbacks (`on_status`, `on_update`, `on_cancel`, `on_track`, `on_reconcile`): `Authorization: Signature` header, algorithm `ed25519`, signed headers `(created) (expires) digest`. The digest is BLAKE-512 over the exact body bytes, base64-encoded. Recommended lifetime is 600 seconds.
 - Solicited callbacks: add a fourth signing line, `request-signature`, holding the signature copied from the buyer's original request. Signed headers become `(created) (expires) digest request-signature`.
 - Every 200 ACK is itself signed, in a `Signature` response header.
 - Sign the bytes you actually send. Re-serialising the JSON after signing breaks verification.

@@ -431,7 +431,7 @@ maintainedArtifacts:
   upstreamCommit: a22300aa83796cb8dfc2b63cd9dd0e36a7f4d3a1
   upstreamUrl: https://raw.githubusercontent.com/beckn/protocol-specifications-v2/a22300aa83796cb8dfc2b63cd9dd0e36a7f4d3a1/api/v2.0.0/beckn.yaml
   upstreamSha256: 5afc7586ef1fbc378ea6abb139292dbe85750e4c5ea1a2fd410a40479aadc0f0
-  releasedSha256: 9d7bb5112589ba6eb94b1c8a4cf062c52e5a1be631c5c765479642a2f0501790
+  releasedSha256: 9168cbe0ab73e67b5519f66a61e6a38465f8af62f7b8d70377fc0bd4939623a4
   license: CC-BY-NC-SA-4.0
   transformations:
   - Corrected DiscoverAction.matchType.default to the declared ANY enum value.
@@ -440,6 +440,7 @@ maintainedArtifacts:
     202.
   - Added Support.supportAttributes following Beckn PR 204.
   - Added the NFH TrackingRequest component and used it for TrackAction requests.
+  - Aligned the digest wire identifier with ONIX 1.9.0 by using BLAKE-512.
 implementationGuidance:
   primaryProfile:
     id: ion-trade-pattern-storefront-v1
