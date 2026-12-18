@@ -16,4 +16,4 @@ Complete action payloads are maintained in the colocated
 
 R2 commercial rule: one provider per network contract; a unified cart may fan out to separate orders. Buyer finder fee is the inter-participant commission in ALL_INCLUSIVE. COST_PLUS markup is excluded from the network order and seller invoice. Internal marketplace allocations remain outside network reconciliation.
 
-See [common lifecycle rules](../../../R2-lifecycle-rules.md) and [common branches](../../../R2-branch-rules.yaml) for optional post-confirmation workflows.
+See [common lifecycle rules](../../../../../docs/temp/R2-lifecycle-rules.md) and [common branches](../../../../../docs/temp/R2-branch-rules.yaml) for optional post-confirmation workflows.

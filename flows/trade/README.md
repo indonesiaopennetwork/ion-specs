@@ -56,10 +56,11 @@ Other root variants remain non-normative until they are reviewed individually.
 - [`quick-commerce/v1`](patterns/quick-commerce/v1/) — rapid fulfilment and dark stores.
 - [`online-food-delivery/v1`](patterns/online-food-delivery/v1/) — prepared food, kitchen stages, pickup and cloud kitchens.
 
-[R2 common lifecycle rules](R2-lifecycle-rules.md) define the agreed new business behaviours and explicitly identify wire-level gates.
+[R2 common lifecycle rules](../../docs/temp/R2-lifecycle-rules.md) define the agreed new business behaviours and explicitly identify wire-level gates.
 
-Review [common lifecycle rules](R2-lifecycle-rules.md), [branch rules](R2-branch-rules.yaml),
-[CRC guidance](CRC-R2.md), the Storefront
+Review [common lifecycle rules](../../docs/temp/R2-lifecycle-rules.md),
+[branch rules](../../docs/temp/R2-branch-rules.yaml),
+[resource categories](../../docs/developer-reference/ION_Resource_Categories.md), the Storefront
 [return](../../flows/trade/patterns/storefront/v1/examples/return/README.md) and
 [substitution](../../flows/trade/patterns/storefront/v1/examples/substitution/README.md) message
 sequences, and the non-wire

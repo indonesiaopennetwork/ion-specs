@@ -178,4 +178,4 @@ colocated [`examples/`](examples/) tree contains the complete action messages.
 These shared examples may evolve after publication and use the latest applicable
 schema version, or the last version in which they changed.
 
-See [common lifecycle rules](../../../R2-lifecycle-rules.md) and [common branches](../../../R2-branch-rules.yaml) for optional post-confirmation workflows.
+See [common lifecycle rules](../../../../../docs/temp/R2-lifecycle-rules.md) and [common branches](../../../../../docs/temp/R2-branch-rules.yaml) for optional post-confirmation workflows.

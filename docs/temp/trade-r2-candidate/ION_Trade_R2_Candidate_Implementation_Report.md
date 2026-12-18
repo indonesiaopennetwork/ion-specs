@@ -66,7 +66,7 @@ Every listed field is optional at the root; nested structured entries have requi
 | Modify | `releases/release2/schema/extension/trade/TradeResource/v1/context.jsonld` |
 | Modify | `releases/release2/schema/extension/trade/TradeResource/v1/schema.json` |
 | Modify | `releases/release2/schema/extension/trade/TradeResource/v1/vocab.jsonld` |
-| Add | `releases/release2/flows/trade/R2-lifecycle-rules.md` |
+| Add | `docs/temp/R2-lifecycle-rules.md` |
 | Add | `releases/release2/schema/extension/trade/TradeProvider/v1/examples/{dark-store-provider,cloud-kitchen-provider}.json` |
 | Add | `releases/release2/schema/extension/trade/TradeResource/v1/examples/{electronics-variant,prepared-food-resource}.json` |
 | Add | `releases/release2/schema/extension/trade/TradeOffer/v1/examples/{cost-plus-delivery-offer,food-delivery-offer}.json` |

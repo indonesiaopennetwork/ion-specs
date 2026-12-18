@@ -2,9 +2,9 @@
 
 Prepared food ordering, including restaurant and cloud kitchen providers; delivery and self pickup.
 
-Reference profile. Reuse Storefront shared actions and applicable policies. See [R2 lifecycle rules](../../../R2-lifecycle-rules.md). No independent multi-provider contract.
+Reference profile. Reuse Storefront shared actions and applicable policies. See [R2 lifecycle rules](../../../../../docs/temp/R2-lifecycle-rules.md). No independent multi-provider contract.
 
-See [common lifecycle rules](../../../R2-lifecycle-rules.md) and [common branches](../../../R2-branch-rules.yaml) for optional post-confirmation workflows.
+See [common lifecycle rules](../../../../../docs/temp/R2-lifecycle-rules.md) and [common branches](../../../../../docs/temp/R2-branch-rules.yaml) for optional post-confirmation workflows.
 
 Complete action payloads are maintained in the colocated
 [`examples/`](examples/) directory.
