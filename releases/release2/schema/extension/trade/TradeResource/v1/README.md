@@ -69,7 +69,7 @@ is primary when the array is present. External categorisation supports catalogue
 mapping and discovery; it does not replace the optional ION `crc` field.
 
 Approved taxonomy identifiers and their pinned source versions are governed in
-the repository-level [shared policy registry](../../../../../../policies/README.md).
+the repository-level [shared policy registry](../../../../../../../policies/README.md).
 An unregistered or non-approved `taxonomyRef` is rejected by the Release 2
 executable rules using policy-derived runtime data.
 

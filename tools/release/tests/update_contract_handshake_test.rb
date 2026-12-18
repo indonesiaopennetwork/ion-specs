@@ -10,7 +10,7 @@ class UpdateContractHandshakeTest < Minitest::Test
     @release = File.join(@repository_root, "releases/release2")
     @examples = File.join(
       @repository_root,
-      "examples/release2/flows/trade/patterns/storefront/v1"
+      "flows/trade/patterns/storefront/v1/examples"
     )
     @core = load_yaml("schema/core/api/v2.0.0/ion-beckn.yaml")
   end
@@ -88,7 +88,7 @@ class UpdateContractHandshakeTest < Minitest::Test
   def wire_digest(message)
     bytes = JSON.generate(message)
     digest, error, status = Open3.capture3("openssl", "dgst", "-blake2b512", "-binary", stdin_data: bytes)
-    assert status.success?, "openssl BLAKE2b-512 failed: #{error}"
+    assert status.success?, "openssl BLAKE-512 failed: #{error}"
     "BLAKE-512=#{Base64.strict_encode64(digest)}"
   end
 end

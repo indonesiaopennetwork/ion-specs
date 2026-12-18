@@ -70,7 +70,7 @@ publish step.
 
 ## Common rejection reasons
 
-See the Release 2 [Trade error registry](../../../../../errors/README.md) for the
+See the shared [Trade error registry](../../../../../../../errors/README.md) for the
 error codes included in this release.
 
 ## Changelog

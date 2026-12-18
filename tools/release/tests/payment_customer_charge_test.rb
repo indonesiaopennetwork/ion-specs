@@ -12,7 +12,7 @@ class PaymentCustomerChargeTest < Minitest::Test
     @schema = YAML.safe_load(@pack.join("attributes.yaml").read, aliases: true)
     @example = JSON.parse(@pack.join("examples/cost-plus-customer-charge.json").read)
     @branch_rules = YAML.safe_load(
-      @root.join("releases/release2/flows/trade/R2-branch-rules.yaml").read,
+      @root.join("docs/temp/R2-branch-rules.yaml").read,
       aliases: true
     )
   end

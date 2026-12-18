@@ -100,10 +100,10 @@ release gate:
 ruby tools/rego/test_onix_integration.rb --onix-root /path/to/pinned/beckn-onix
 ```
 
-See [`../../../docs/rego/ONIX_Rego_Integration.md`](../../../docs/rego/ONIX_Rego_Integration.md)
+See [`../../../docs/OPA/ONIX_Rego_Integration.md`](../../../docs/OPA/ONIX_Rego_Integration.md)
 for the operator configuration and `tools/rego/README.md` for author
 prerequisites. Rule authors can follow the file-by-file
-[`rule creation workflow`](../../../docs/rego/ION_Rego_Rule_Creation_Workflow.md)
+[`rule creation workflow`](../../../docs/OPA/ION_Rego_Rule_Creation_Workflow.md)
 from requirement approval through bundle and publication handoff.
 
 ## Current limitations
@@ -118,6 +118,6 @@ from requirement approval through bundle and publication handoff.
   deployed `schema.ion.id` retrieval and NP adoption are publication work
   because those public rule URLs do not yet exist.
 
-See `docs/rego/` for the durable architecture and authoring guidance, and
-`docs/internal/rego/` for the delivery design, tooling record, and candidate
+See `docs/OPA/` for the durable architecture and authoring guidance, and
+`docs/temp/rego/` for the delivery design, tooling record, and candidate
 rule inventory.

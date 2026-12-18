@@ -814,7 +814,7 @@ paths:
         \ return them through /on_update with context.try true, without changing persistent\
         \ state. When context.try is false, the CN is explicitly accepting and committing\
         \ a previously previewed contract. The CN MUST include context.requestDigest\
-        \ containing the BLAKE2b-512 digest of the exact raw /on_update preview body\
+        \ containing the BLAKE-512 digest of the exact raw /on_update preview body\
         \ it accepts. This rule applies whether the preview was requested by the CN\
         \ through /update or originated by the PN through a proactive /on_update.\
         \ If the digest is absent, stale, or does not match the previewed contract,\
@@ -2086,7 +2086,7 @@ components:
       required: true
       description: "Beckn HTTP Signature authentication header for CN requests and\
         \ PN-initiated callbacks. The signing string covers `(created)`,\
-        \ `(expires)`, and the BLAKE2b-512 body digest.\n\nSee `#/components/schemas/Signature`\
+        \ `(expires)`, and the BLAKE-512 body digest.\n\nSee `#/components/schemas/Signature`\
         \ for the wire format and signing string construction. For PN solicited callbacks,\
         \ use `CallbackAuthorizationHeader` instead."
       schema:
@@ -2097,7 +2097,7 @@ components:
       required: true
       description: "Beckn HTTP Callback Signature authentication header for PN solicited\
         \ callbacks to CN `/on_*` endpoints. The signing string covers `(created)`,\
-        \ `(expires)`, the BLAKE2b-512 body digest, and `request-signature` — the\
+        \ `(expires)`, the BLAKE-512 body digest, and `request-signature` — the\
         \ raw Base64 signature value from the triggering CN request's `Authorization`\
         \ header. This chain proves the callback is a genuine response to the CN's\
         \ original request. Endpoints that also accept PN-initiated callbacks with\
@@ -2958,7 +2958,7 @@ components:
         \ a request; the PN assigns bppId and bppUri when it is the receiving actor.\
         \ Fabric services such as the CS (Cataloging Service) and DS (Discovery Service)\
         \ validate the version, action, and signature fields as part of request authentication.\n\nRelationship: Composes the RequestDigest schema via the\
-        \ requestDigest property, which carries the BLAKE2b-512 hash of the originating\
+        \ requestDigest property, which carries the BLAKE-512 hash of the originating\
         \ request body for non-repudiation of the asynchronous callback leg."
       type: object
       title: Context
@@ -3507,7 +3507,7 @@ components:
 
     RequestDigest:
       title: Request Payload Digest
-      description: "A BLAKE2b-512 binding to the exact raw JSON body of another\
+      description: "A BLAKE-512 binding to the exact raw JSON body of another\
         \ protocol message. In a normal solicited callback it identifies the inbound\
         \ request that triggered the callback. In an `update` commit it identifies\
         \ the exact `on_update` preview body whose full Contract the CN accepts, including\
@@ -3525,7 +3525,7 @@ components:
         digest:
           type: string
           pattern: ^BLAKE-512=[A-Za-z0-9+/]+=*$
-          description: 'BLAKE2b-512 hash of the parent request body, Base64-encoded with algorithm prefix.
+          description: 'BLAKE-512 hash of the parent request body, Base64-encoded with algorithm prefix.
 
             Format: `BLAKE-512={base64EncodedHash}`'
 
@@ -3918,12 +3918,12 @@ components:
         \ integrity of the request body.\n\nThe sending actor produces this by signing\
         \ a three-line canonical signing string with its Ed25519 private key registered\
         \ on the fabric GRR:\n\n    (created): {unix_timestamp}\n    (expires): {unix_timestamp}\n\
-        \    digest: BLAKE2b-512={base64_body_hash}\n\nThe `headers` attribute of\
+        \    digest: BLAKE-512={base64_body_hash}\n\nThe `headers` attribute of\
         \ the Authorization header MUST be `\"(created) (expires) digest\"`. The\
         \ `keyId` field identifies the signer using the format `{namespace}/{registry}/{record}|ed25519`\
         \ (implicit, resolved at GRR) or a full dedi protocol URL followed by `|ed25519`\
-        \ (explicit). The algorithm MUST be `ed25519`. The body digest MUST use BLAKE2b-512\
-        \ encoded as `BLAKE2b-512={Base64}`.\n\nUsed for: CN→PN requests across\
+        \ (explicit). The algorithm MUST be `ed25519`. The body digest MUST use BLAKE-512\
+        \ encoded as `BLAKE-512={Base64}`.\n\nUsed for: CN→PN requests across\
         \ all phases of the value-exchange lifecycle; PN→CN PN-initiated callbacks.\
         \ The receiving actor verifies it against the sender's registered public key.\
         \ Requests with an absent, expired, or unverifiable Signature MUST be rejected\
@@ -3945,14 +3945,14 @@ components:
         \ is a genuine response to a request it sent.\n\nThe PN produces this by\
         \ signing a four-line canonical signing string with its Ed25519 private key:\n\
         \n    (created): {unix_timestamp}\n    (expires): {unix_timestamp}\n    digest:\
-        \ BLAKE2b-512={base64_callback_body_hash}\n    request-signature: {cn_raw_base64_signature}\n\
+        \ BLAKE-512={base64_callback_body_hash}\n    request-signature: {cn_raw_base64_signature}\n\
         \nThe fourth line (`request-signature`) contains the raw Base64 Ed25519 signature\
         \ value extracted verbatim from the `signature=\"...\"` field of the CN's\
         \ original `Authorization` header. This binds the callback cryptographically\
         \ to the triggering request.\n\nThe `headers` attribute MUST be `\"(created)\
         \ (expires) digest request-signature\"`. The `keyId` identifies the PN signer.\
         \ The algorithm MUST be `ed25519`. The body digest covers the callback body\
-        \ using BLAKE2b-512.\n\nUsed for: PN→CN solicited callbacks only. For PN-initiated\
+        \ using BLAKE-512.\n\nUsed for: PN→CN solicited callbacks only. For PN-initiated\
         \ notifications (no preceding CN request), use the standard Signature schema\
         \ instead. For synchronous response signing, see components/headers/AckSignatureHeader.\
         \ See NFH-004 Authentication and Trust §6 for the full callback signing procedure."
@@ -3969,7 +3969,7 @@ components:
         \ that the responding NP received and authenticated the specific inbound request.\n\
         \nThe responding actor produces this by signing a four-line canonical signing\
         \ string with its Ed25519 private key:\n\n    (created): {unix_timestamp}\n\
-        \    (expires): {unix_timestamp}\n    digest: BLAKE2b-512={base64_response_body_hash}\n\
+        \    (expires): {unix_timestamp}\n    digest: BLAKE-512={base64_response_body_hash}\n\
         \    request-signature: {incoming_request_raw_base64_signature}\n\nThe fourth\
         \ line (`request-signature`) contains the raw Base64 Ed25519 signature value\
         \ extracted verbatim from the `signature=\"...\"` field of the incoming request's\
@@ -3977,7 +3977,7 @@ components:
         \ signed request that triggered it.\n\nThe `headers` attribute MUST be `\"(created)\
         \ (expires) digest request-signature\"`. The `keyId` identifies the responding\
         \ NP. The algorithm MUST be `ed25519`. The body digest covers the response\
-        \ body using BLAKE2b-512.\n\nUsed for: all synchronous HTTP responses across\
+        \ body using BLAKE-512.\n\nUsed for: all synchronous HTTP responses across\
         \ all Beckn endpoints. For request signing, see Signature. For PN solicited\
         \ callback signing, see CallbackSignature. See NFH-004 Authentication and\
         \ Trust §5 for the full response signing procedure."

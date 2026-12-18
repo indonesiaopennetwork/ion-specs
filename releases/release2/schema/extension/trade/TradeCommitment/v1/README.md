@@ -42,7 +42,7 @@ lists the required fields at each included API step.
 
 Missing an inherited or network-required commitment field is rejected according
 to the active ONIX validation profile. See the Release 2
-[Trade error registry](../../../../../errors/README.md) for included errors.
+[Trade error registry](../../../../../../../errors/README.md) for included errors.
 
 ## Changelog
 

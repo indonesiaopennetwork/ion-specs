@@ -246,11 +246,15 @@ module IonRegoInventory
         errors << "#{record['id']}: unresolved protocol error code #{record['errorCode']}"
       end
       {
-        "schemaPaths" => "schema/",
-        "flowPaths" => "flows/",
-        "errorPaths" => "errors/"
+        "schemaPaths" => "schema/"
       }.each do |field, prefix|
         record[field].each { |value| validate_release_path(record["id"], value, prefix, root, errors) }
+      end
+      record["flowPaths"].each do |value|
+        validate_repository_path(record["id"], value, "flows/", repository_root, errors)
+      end
+      record["errorPaths"].each do |value|
+        validate_repository_path(record["id"], value, "errors/", repository_root, errors)
       end
       record["policyIris"].each do |iri|
         errors << "#{record['id']}: unresolved policy IRI #{iri}" unless policy_iris.include?(iri)
@@ -274,6 +278,19 @@ module IonRegoInventory
     candidate = root.join(path)
     errors << "#{id}: unresolved release path #{value}" unless candidate.file?
     errors << "#{id}: release path must not traverse a symlink: #{value}" if candidate.exist? && symlink_in_path?(root, candidate)
+  end
+
+  def validate_repository_path(id, value, prefix, repository_root, errors)
+    path = Pathname.new(value)
+    if path.absolute? || path.each_filename.to_a.include?("..") || !value.start_with?(prefix)
+      errors << "#{id}: unsafe or misclassified repository path #{value.inspect}; expected #{prefix}..."
+      return
+    end
+    candidate = repository_root.join(path)
+    errors << "#{id}: unresolved repository path #{value}" unless candidate.file?
+    if candidate.exist? && symlink_in_path?(repository_root, candidate)
+      errors << "#{id}: repository path must not traverse a symlink: #{value}"
+    end
   end
 
   def symlink_in_path?(root, path)

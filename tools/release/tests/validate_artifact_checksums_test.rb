@@ -75,8 +75,9 @@ class ValidateArtifactChecksumsTest < Minitest::Test
     end
   end
 
-  def test_version_2_adds_rules_to_published_inventory
+  def test_version_2_replaces_flows_and_errors_with_rules_in_published_inventory
     with_release(status: "published", schema_version: 2) do |root, manifest|
+      assert_equal %w[schema rules], IonArtifactChecksums.artifact_roots(manifest)
       relative = "rules/rego/ion/release2/policy.rego"
       FileUtils.mkdir_p(File.dirname(File.join(root, relative)))
       File.write(File.join(root, relative), "package ion.release2\n")

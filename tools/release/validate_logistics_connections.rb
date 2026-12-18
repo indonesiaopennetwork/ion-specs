@@ -18,21 +18,24 @@ module IonLogisticsConnections
     release_root = Pathname.new(File.expand_path(release_root))
     repository_root = Pathname.new(File.expand_path(repository_root || release_root.join("../..")))
     errors = []
-    documents = load_documents(release_root, errors)
-    registry = load_document(release_root.join(STATE_REGISTRY), errors) || {}
+    manifest_path = release_root.join("release.yaml")
+    manifest = manifest_path.file? ? (load_document(manifest_path, errors) || {}) : {}
+    flow_root = manifest.fetch("schemaVersion", 1) >= 2 ? repository_root : release_root
+    documents = load_documents(flow_root, errors)
+    registry = load_document(flow_root.join(STATE_REGISTRY), errors) || {}
     machines = registry.fetch("machines", {})
     flow_catalog = registry.fetch("flowCatalog", {})
     policy_registry = load_document(repository_root.join("policies/registry.json"), errors) || {}
     policy_iris = policy_registry.fetch("policies", []).map { |entry| entry["iri"] }
 
-    validate_inventory(release_root, errors)
+    validate_inventory(flow_root, errors)
     owned_flow_ids = []
     documents.each do |path, document|
       next unless document.is_a?(Hash)
-      relative = path.relative_path_from(release_root)
+      relative = path.relative_path_from(flow_root)
       validate_actions(document, relative, errors)
       validate_schema_packs(document, release_root, relative, errors)
-      validate_state_references(document, release_root, machines, relative, errors)
+      validate_state_references(document, flow_root, machines, relative, errors)
       validate_policy_references(document, policy_iris, relative, errors)
       validate_implementation_metadata(document, path, relative, errors)
       if path.basename.to_s == "profile.json"

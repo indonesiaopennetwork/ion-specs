@@ -20,7 +20,8 @@ to RFC 3339 date-time values. ION then integrated the `beckn.yaml` changes
 proposed in Beckn PR #202, making asynchronous callback envelopes carry exactly
 one of `message` or `error`. ION then added the optional
 `Support.supportAttributes` slot proposed in Beckn PR #204, so `/support` and
-`/on_support` can carry network-defined attributes. The unmodified vendored file is retained temporarily
+`/on_support` can carry network-defined attributes. The digest wire identifier
+is `BLAKE-512`, matching ONIX 1.9.0. The unmodified vendored file is retained temporarily
 for consumers of the old URL. New references, including those in
 `ion-additional.yaml`, use the core contract. Validate the two core contracts
 together:
@@ -54,8 +55,8 @@ PROPOSE is PENDING, contains no accord. RESPOND contains accord for every includ
 
 Summary totals cover only included settlements. Existing agreedCount and totalAgreed fields in RESPOND report matching figures, not final acceptance; FINAL reports final accepted figures. Sum amount components and counts; currency IDR for Trade. An asynchronous error does not constitute a business response or agreement; correlate to the failed message and retry same logical request only when outcome is uncertain, or create a new request after a definitive failure/correction.
 
-Examples: the mutable companion
-[`reconcilliation/`](../../../../examples/release2/core/api/v2.0.0/reconcilliation/README.md)
+Examples: the shared
+[`reconcilliation/`](../../../../flows/core/api/v2.0.0/reconcilliation/README.md)
 tree contains independently valid wire messages for both initiators and final
 reaffirmation; the two original example files show a mixed response and
 proposal. Do not infer sequence from filenames alone. See

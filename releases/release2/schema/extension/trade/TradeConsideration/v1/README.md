@@ -124,7 +124,7 @@ lists the required fields at each included API step.
 ## Common rejection reasons
 
 Missing `taxDetail.rate` or an invalid ION `taxRegime` may be rejected. See
-the Release 2 [Trade error registry](../../../../../errors/README.md) for included
+the shared [Trade error registry](../../../../../../../errors/README.md) for included
 errors.
 
 ## Changelog

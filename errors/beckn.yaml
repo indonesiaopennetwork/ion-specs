@@ -1,0 +1,336 @@
+# Beckn Protocol error-code catalogue
+#
+# This is a discoverability index for the canonical ErrorCode enum in the active
+# ION-maintained Beckn contract. The generator requires this list to match that
+# enum exactly and in order. The release-qualified OpenAPI contract remains the
+# normative source for the wire schema.
+
+protocol: beckn
+protocol_version: 2.0.0
+scope: protocol
+source_ref: https://schema.ion.id/release2/schema/core/api/v2.0.0/ion-beckn.yaml#/components/schemas/ErrorCode
+usage:
+  errorCode: >-
+    The top-level Error.code identifies the canonical Beckn protocol error and
+    must be one of the values catalogued below.
+  detailsCause: >-
+    Error.details.cause carries the underlying sector-specific or downstream
+    error. Its code may therefore be an ION code such as ION-Axxxx or ION-Bxxxx
+    rather than a canonical Beckn ErrorCode value.
+layers:
+  CTX: context
+  AUT: authentication
+  SCH: schema
+  NET: network
+  BIZ: business
+  POL: policy
+description_status: informative
+description_note: >-
+  Titles and descriptions are plain-language discovery aids derived from the
+  canonical identifiers. They do not replace or redefine the release-qualified
+  Beckn protocol contract.
+errors:
+- code: CTX_MISSING_FIELD
+  layer: context
+  title: "Missing context field"
+  description: "A required field is absent from the Beckn context."
+- code: CTX_INVALID_FIELD
+  layer: context
+  title: "Invalid context field"
+  description: "A field in the Beckn context contains an invalid value."
+- code: CTX_ACTION_MISMATCH
+  layer: context
+  title: "Action mismatch"
+  description: "The context action does not match the API operation or message being processed."
+- code: CTX_VERSION_UNSUPPORTED
+  layer: context
+  title: "Unsupported protocol version"
+  description: "The requested Beckn protocol version is not supported."
+- code: CTX_TTL_EXPIRED
+  layer: context
+  title: "Message TTL expired"
+  description: "The message was received after the time-to-live declared in its context elapsed."
+- code: CTX_MESSAGE_ID_DUPLICATE
+  layer: context
+  title: "Duplicate message ID"
+  description: "The context message identifier has already been processed."
+- code: CTX_TRANSACTION_ID_UNKNOWN
+  layer: context
+  title: "Unknown transaction ID"
+  description: "The context transaction identifier is not known to the receiving participant."
+- code: CTX_CALLBACK_URL_MISSING
+  layer: context
+  title: "Missing callback URL"
+  description: "The context does not provide a callback URL required for the interaction."
+- code: CTX_INVALID_BPP_URI
+  layer: context
+  title: "Invalid BPP URI"
+  description: "The BPP URI in the context is missing, malformed, or not usable for routing."
+- code: AUT_SIGNATURE_MISSING
+  layer: authentication
+  title: "Missing signature"
+  description: "The request does not contain the required authentication signature."
+- code: AUT_SIGNATURE_INVALID
+  layer: authentication
+  title: "Invalid signature"
+  description: "The request signature could not be verified."
+- code: AUT_SUBSCRIBER_NOT_FOUND
+  layer: authentication
+  title: "Subscriber not found"
+  description: "The subscriber identified by the request could not be found in the registry."
+- code: AUT_KEY_NOT_FOUND
+  layer: authentication
+  title: "Signing key not found"
+  description: "No applicable public key could be found for signature verification."
+- code: AUT_KEY_EXPIRED_OR_REVOKED
+  layer: authentication
+  title: "Signing key expired or revoked"
+  description: "The applicable signing key is expired or has been revoked."
+- code: AUT_UNAUTHORIZED_ACTION
+  layer: authentication
+  title: "Unauthorized action"
+  description: "The authenticated participant is not authorized to perform the requested action."
+- code: AUT_DOMAIN_NOT_ALLOWED
+  layer: authentication
+  title: "Domain not allowed"
+  description: "The authenticated participant is not permitted to operate in the requested domain."
+- code: AUT_REPLAY_DETECTED
+  layer: authentication
+  title: "Replay detected"
+  description: "The request appears to replay a previously accepted signed message."
+- code: AUT_RATE_LIMITED
+  layer: authentication
+  title: "Request rate limited"
+  description: "The caller exceeded an authentication or participant-level request rate limit."
+- code: SCH_INVALID_JSON
+  layer: schema
+  title: "Invalid JSON"
+  description: "The payload is not valid JSON."
+- code: SCH_SCHEMA_VALIDATION_FAILED
+  layer: schema
+  title: "Schema validation failed"
+  description: "The payload does not satisfy the applicable schema."
+- code: SCH_REQUIRED_FIELD_MISSING
+  layer: schema
+  title: "Required field missing"
+  description: "A field required by the applicable schema is absent."
+- code: SCH_FIELD_NOT_ALLOWED
+  layer: schema
+  title: "Field not allowed"
+  description: "The payload contains a field that the applicable schema does not permit."
+- code: SCH_INVALID_ENUM
+  layer: schema
+  title: "Invalid enum value"
+  description: "A field contains a value outside its allowed enumeration."
+- code: SCH_INVALID_FORMAT
+  layer: schema
+  title: "Invalid field format"
+  description: "A field does not satisfy its declared format."
+- code: SCH_INVALID_JSONPATH
+  layer: schema
+  title: "Invalid JSONPath"
+  description: "A JSONPath expression is malformed or invalid for the operation."
+- code: SCH_INVALID_JSONLD_CONTEXT
+  layer: schema
+  title: "Invalid JSON-LD context"
+  description: "The JSON-LD context is missing, invalid, or incompatible with the payload."
+- code: SCH_TYPE_NOT_SUPPORTED
+  layer: schema
+  title: "Type not supported"
+  description: "The declared entity or attribute type is not supported."
+- code: SCH_ATTRIBUTE_PACK_INVALID
+  layer: schema
+  title: "Invalid attribute pack"
+  description: "A linked attribute pack is invalid or cannot be applied."
+- code: SCH_INVALID_ENTITY_TYPE
+  layer: schema
+  title: "Invalid entity type"
+  description: "An entity declares a type that is invalid for its position or operation."
+- code: SCH_SCHEMA_ADAPTATION_FAILED
+  layer: schema
+  title: "Schema adaptation failed"
+  description: "The payload could not be adapted to the schema version required by the receiver."
+- code: NET_TIMEOUT
+  layer: network
+  title: "Network timeout"
+  description: "A network operation did not complete within the allowed time."
+- code: NET_DOWNSTREAM_UNAVAILABLE
+  layer: network
+  title: "Downstream service unavailable"
+  description: "A downstream participant or service required for the operation is unavailable."
+- code: NET_CALLBACK_FAILED
+  layer: network
+  title: "Callback failed"
+  description: "Delivery of the asynchronous callback failed."
+- code: NET_ACK_TIMEOUT
+  layer: network
+  title: "Acknowledgement timeout"
+  description: "The expected acknowledgement was not received within the allowed time."
+- code: NET_OVERLOADED
+  layer: network
+  title: "Network component overloaded"
+  description: "The receiving network component cannot process the request because it is overloaded."
+- code: NET_INTERNAL_ERROR
+  layer: network
+  title: "Internal network error"
+  description: "An unexpected internal error occurred in a network component."
+- code: NET_NOT_IMPLEMENTED
+  layer: network
+  title: "Operation not implemented"
+  description: "The receiving participant does not implement the requested operation."
+- code: NET_CATALOG_SOURCE_UNAVAILABLE
+  layer: network
+  title: "Catalog source unavailable"
+  description: "The source required to retrieve or refresh catalog data is unavailable."
+- code: NET_CATALOG_STALE
+  layer: network
+  title: "Catalog data stale"
+  description: "The available catalog data is older than the freshness required for the operation."
+- code: BIZ_PROVIDER_NOT_FOUND
+  layer: business
+  title: "Provider not found"
+  description: "The referenced provider could not be found."
+- code: BIZ_LOCATION_NOT_FOUND
+  layer: business
+  title: "Location not found"
+  description: "The referenced location could not be found."
+- code: BIZ_CATEGORY_NOT_FOUND
+  layer: business
+  title: "Category not found"
+  description: "The referenced category could not be found."
+- code: BIZ_ITEM_NOT_FOUND
+  layer: business
+  title: "Item not found"
+  description: "The referenced item or resource could not be found."
+- code: BIZ_OFFER_NOT_FOUND
+  layer: business
+  title: "Offer not found"
+  description: "The referenced offer could not be found."
+- code: BIZ_ADDON_NOT_FOUND
+  layer: business
+  title: "Add-on not found"
+  description: "The referenced add-on could not be found."
+- code: BIZ_ORDER_NOT_FOUND
+  layer: business
+  title: "Order not found"
+  description: "The referenced order or contract could not be found."
+- code: BIZ_QUANTITY_UNAVAILABLE
+  layer: business
+  title: "Quantity unavailable"
+  description: "The requested quantity is not available."
+- code: BIZ_FULFILLMENT_UNAVAILABLE
+  layer: business
+  title: "Fulfillment unavailable"
+  description: "The requested fulfillment option or capacity is not available."
+- code: BIZ_QUOTE_EXPIRED_OR_CHANGED
+  layer: business
+  title: "Quote expired or changed"
+  description: "The referenced quote has expired or no longer matches the current commercial terms."
+- code: BIZ_PRICE_MISMATCH
+  layer: business
+  title: "Price mismatch"
+  description: "The submitted or calculated price does not match the applicable quote or offer."
+- code: BIZ_PAYMENT_NOT_SUPPORTED
+  layer: business
+  title: "Payment method not supported"
+  description: "The requested payment method or arrangement is not supported."
+- code: BIZ_PAYMENT_FAILED
+  layer: business
+  title: "Payment failed"
+  description: "The payment attempt could not be completed successfully."
+- code: BIZ_TRACKING_NOT_SUPPORTED
+  layer: business
+  title: "Tracking not supported"
+  description: "Tracking is not supported for the referenced fulfillment or order."
+- code: BIZ_SUPPORT_NOT_AVAILABLE
+  layer: business
+  title: "Support unavailable"
+  description: "Support is not available for the referenced transaction or subject."
+- code: BIZ_NO_RESULTS_FOUND
+  layer: business
+  title: "No results found"
+  description: "The request completed successfully but produced no matching results."
+- code: BIZ_INVALID_STATE_TRANSITION
+  layer: business
+  title: "Invalid state transition"
+  description: "The requested operation would cause a state transition that is not permitted."
+- code: BIZ_ALREADY_CANCELLED
+  layer: business
+  title: "Already cancelled"
+  description: "The referenced order, contract, or fulfillment has already been cancelled."
+- code: BIZ_ALREADY_CONFIRMED
+  layer: business
+  title: "Already confirmed"
+  description: "The referenced order or contract has already been confirmed."
+- code: BIZ_UPDATE_INCONSISTENT
+  layer: business
+  title: "Inconsistent update"
+  description: "The requested update is internally inconsistent or conflicts with current transaction data."
+- code: BIZ_INVALID_UPDATE_TARGET
+  layer: business
+  title: "Invalid update target"
+  description: "The requested update refers to a target that cannot be updated in this context."
+- code: BIZ_INVALID_CANCELLATION_REASON
+  layer: business
+  title: "Invalid cancellation reason"
+  description: "The supplied cancellation reason is not valid for the requested cancellation."
+- code: BIZ_RATING_TARGET_NOT_FOUND
+  layer: business
+  title: "Rating target not found"
+  description: "The entity identified as the target of a rating could not be found."
+- code: BIZ_INVALID_RATING_VALUE
+  layer: business
+  title: "Invalid rating value"
+  description: "The supplied rating is outside the permitted value or format."
+- code: BIZ_GENERIC_ERROR
+  layer: business
+  title: "Business error"
+  description: "A business-layer error occurred for which no more specific canonical code applies."
+- code: POL_CANCELLATION_NOT_ALLOWED
+  layer: policy
+  title: "Cancellation not allowed"
+  description: "Applicable policy does not permit cancellation in the current circumstances."
+- code: POL_UPDATE_NOT_ALLOWED
+  layer: policy
+  title: "Update not allowed"
+  description: "Applicable policy does not permit the requested update."
+- code: POL_GEO_RESTRICTED
+  layer: policy
+  title: "Geographic restriction"
+  description: "Applicable policy prohibits the operation for the requested geographic area."
+- code: POL_ELIGIBILITY_NOT_MET
+  layer: policy
+  title: "Eligibility requirements not met"
+  description: "The caller or transaction does not satisfy an applicable eligibility policy."
+- code: POL_KYC_REQUIRED
+  layer: policy
+  title: "KYC required"
+  description: "The operation requires completion of the applicable know-your-customer checks."
+- code: POL_CONSENT_REQUIRED
+  layer: policy
+  title: "Consent required"
+  description: "The operation requires consent that has not been provided or cannot be verified."
+- code: POL_SANCTIONED_PARTY
+  layer: policy
+  title: "Sanctioned party"
+  description: "An involved party is restricted by an applicable sanctions policy."
+- code: POL_CALLER_TRUST_INSUFFICIENT
+  layer: policy
+  title: "Insufficient caller trust"
+  description: "The caller does not satisfy the receiver's applicable trust requirements."
+- code: POL_NP_CAPACITY_EXCEEDED
+  layer: policy
+  title: "Network participant capacity exceeded"
+  description: "The receiving network participant has reached a policy-governed capacity limit."
+- code: POL_NP_DORMANT
+  layer: policy
+  title: "Network participant dormant"
+  description: "The receiving network participant is temporarily inactive under its operating policy."
+- code: POL_ENGAGEMENT_REFUSED
+  layer: policy
+  title: "Engagement refused"
+  description: "The receiving participant declines the interaction under an applicable engagement policy."
+- code: POL_GENERIC_ERROR
+  layer: policy
+  title: "Policy error"
+  description: "A policy-layer error occurred for which no more specific canonical code applies."

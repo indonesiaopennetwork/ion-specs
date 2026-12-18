@@ -23,6 +23,8 @@ rescue Psych::SyntaxError
   # The manifest validation command below reports the actionable parse error.
 end
 
+error_registry_root = release_manifest.fetch("schemaVersion", 1) >= 2 ? repository_root : release_root
+
 commands = [
   ["Specification tool tests", ["ruby", "-Itools/release/tests", "-Itools/policies/tests", "-Itools/rego/tests", "-e", 'Dir["tools/{policies,release,rego}/tests/*_test.rb"].sort.each { |file| require File.expand_path(file) }']],
   ["Published release immutability", ["ruby", "tools/release/validate_release_immutability.rb", "releases"]],
@@ -30,7 +32,7 @@ commands = [
   ["Release scope", ["ruby", "tools/release/validate_release_scope.rb", release_root.to_s]],
   ["Shared policy registry", ["ruby", "tools/policies/generate_registry.rb", repository_root.to_s]],
   ["Logistics policy migration map", ["ruby", "tools/policies/validate_logistics_policy_map.rb", repository_root.to_s]],
-  ["Generated error registry", ["ruby", "tools/release/generate_error_registry.rb", release_root.to_s]],
+  ["Generated error registry", ["ruby", "tools/release/generate_error_registry.rb", error_registry_root.to_s]],
   ["Recorded artifact inventory", ["ruby", "tools/release/record_artifact_checksums.rb", release_root.to_s]],
   ["Artifact checksums", ["ruby", "tools/release/validate_artifact_checksums.rb", release_root.to_s]],
   ["Public release URLs", ["ruby", "tools/release/validate_public_urls.rb", release_root.to_s]],

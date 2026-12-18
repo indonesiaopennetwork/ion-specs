@@ -126,7 +126,7 @@
             "properties": {
               "areas": {
                 "propertyNames": {
-                  "enum": ["ionApi", "common", "trade", "logistics", "hospitality", "finance", "flows", "errors", "rules"]
+                  "enum": ["ionApi", "common", "trade", "logistics", "hospitality", "finance", "rules"]
                 }
               }
             }
@@ -197,7 +197,7 @@
     "contentStatusV2": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["ionApi", "common", "trade", "logistics", "hospitality", "finance", "flows", "errors", "rules"],
+      "required": ["ionApi", "common", "trade", "logistics", "hospitality", "finance", "rules"],
       "properties": {
         "ionApi": { "$ref": "#/$defs/contentState" },
         "common": { "$ref": "#/$defs/contentState" },
@@ -205,8 +205,6 @@
         "logistics": { "$ref": "#/$defs/contentState" },
         "hospitality": { "$ref": "#/$defs/contentState" },
         "finance": { "$ref": "#/$defs/contentState" },
-        "flows": { "$ref": "#/$defs/contentState" },
-        "errors": { "$ref": "#/$defs/contentState" },
         "rules": { "$ref": "#/$defs/contentState" }
       }
     },

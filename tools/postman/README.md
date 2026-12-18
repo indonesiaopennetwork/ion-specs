@@ -1,7 +1,7 @@
 # ION Postman collection generator
 
 This Ruby tool generates two Postman Collection v2.1 files from the protocol
-examples stored below each release's `flows/` directory:
+examples stored in the repository's shared `flows/` directory:
 
 - `IONBuyerAppStarter.postman_collection.json` contains BAP requests to BPPs or
   the discovery service.
@@ -23,12 +23,12 @@ From this directory:
 ruby generate_collections.rb
 ```
 
-By default the command reads the repository's `releases/` directory and writes
+By default the command reads the repository's shared `flows/` directory and writes
 both collections here. Use explicit paths when operating on fixtures or another
 checkout:
 
 ```bash
-ruby generate_collections.rb --releases ../../releases --output-dir .
+ruby generate_collections.rb --flows ../../flows --output-dir .
 ```
 
 Run `ruby generate_collections.rb --help` for all options. Generation is
@@ -45,13 +45,13 @@ override the collection defaults for each deployment.
 The source layout:
 
 ```text
-releases/releaseN/flows/<sector>/{patterns,variants}/<flow>/vN/examples/*.json
+flows/<sector>/{patterns,variants}/<flow>/vN/examples/*.json
 ```
 
 becomes this Postman folder layout:
 
 ```text
-releaseN/<sector>/{patterns,variants}/<flow>/<request>
+shared/<sector>/{patterns,variants}/<flow>/<request>
 ```
 
 Buyer actions are `discover`, `select`, `init`, `confirm`, `status`, `track`,

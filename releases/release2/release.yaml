@@ -12,8 +12,6 @@ contentStatus:
   logistics: validated
   hospitality: excluded
   finance: excluded
-  flows: validation-pending
-  errors: validated
   rules: validation-pending
 dependencyStatus: complete
 dependencies:
@@ -433,7 +431,7 @@ maintainedArtifacts:
   upstreamCommit: a22300aa83796cb8dfc2b63cd9dd0e36a7f4d3a1
   upstreamUrl: https://raw.githubusercontent.com/beckn/protocol-specifications-v2/a22300aa83796cb8dfc2b63cd9dd0e36a7f4d3a1/api/v2.0.0/beckn.yaml
   upstreamSha256: 5afc7586ef1fbc378ea6abb139292dbe85750e4c5ea1a2fd410a40479aadc0f0
-  releasedSha256: 9d7bb5112589ba6eb94b1c8a4cf062c52e5a1be631c5c765479642a2f0501790
+  releasedSha256: 9168cbe0ab73e67b5519f66a61e6a38465f8af62f7b8d70377fc0bd4939623a4
   license: CC-BY-NC-SA-4.0
   transformations:
   - Corrected DiscoverAction.matchType.default to the declared ANY enum value.
@@ -442,6 +440,7 @@ maintainedArtifacts:
     202.
   - Added Support.supportAttributes following Beckn PR 204.
   - Added the NFH TrackingRequest component and used it for TrackAction requests.
+  - Aligned the digest wire identifier with ONIX 1.9.0 by using BLAKE-512.
 implementationGuidance:
   primaryProfile:
     id: ion-trade-pattern-storefront-v1
@@ -548,6 +547,13 @@ notes:
 - Logistics Phase 6 added six patterns and nine included or scoped variants. Phase
   7 reviewed all 97 legacy errors, included 30 connected errors under the ION-Bxxxx
   convention, and explicitly deferred 67.
+- The reviewed Trade and Logistics errors were subsequently promoted to the shared
+  root errors registry. Manifest schema v2 no longer owns or checksums a release-local
+  errors directory; Release 2 validation resolves the shared entries to their
+  release-qualified schema targets and canonical shared flow targets.
+- Trade and Logistics flow definitions were promoted to the shared root flows tree.
+  Manifest schema v2 no longer owns or checksums a release-local flows directory;
+  the annotated release tag preserves the repository-wide publication snapshot.
 - Logistics Phase 8 passed the complete schema-directory and example-object validator
   runs, connection checks, source-disposition closure, and the full Release 2 gate.
   Logistics is validated with preview implementation maturity.
