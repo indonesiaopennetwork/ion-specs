@@ -12,9 +12,30 @@ release-qualified `schema_ref` values preserve the Release 2 schema artifacts
 against which those definitions were validated, while `flow_ref` values resolve
 to the canonical shared root flows.
 
+[`beckn.yaml`](beckn.yaml) is the discoverability catalogue for the 76 canonical
+Beckn Protocol v2 codes in the active draft's `ErrorCode` enum. The generator
+requires its codes and ordering to match that enum exactly. The release-qualified
+OpenAPI contract remains the normative wire schema. Each catalogue entry has an
+informative English title and description to aid discovery; this prose does not
+redefine the canonical code or protocol behavior.
+
 [`trade.yaml`](trade.yaml) and [`logistics.yaml`](logistics.yaml) are the
-authoritative sector sources. [`registry.json`](registry.json) is their combined,
-deterministic shared index.
+authoritative ION sector sources. [`registry.json`](registry.json) is their
+combined, deterministic shared index. It keeps Beckn codes in the separate
+`protocolErrors` collection and ION sector codes in `errors`, so consumers do
+not have to infer their scope from naming conventions.
+
+### Beckn protocol codes and ION causes
+
+The top-level Beckn `Error.code` identifies the canonical protocol error and
+uses a code from the `ErrorCode` enum, such as
+`BIZ_QUANTITY_UNAVAILABLE`. When a more specific ION or downstream reason is
+available, `Error.details.cause.code` may carry that underlying code, such as
+`ION-A3010` or `ION-B6003`.
+
+The optional `protocol_code` field on an ION sector entry records this
+relationship in the other direction. Registry generation rejects a
+`protocol_code` that is not present in the Beckn catalogue.
 
 Published codes must not be reused or removed. When continued use should be
 discouraged, retain the original entry and add `deprecated: true`, a

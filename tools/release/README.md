@@ -80,9 +80,12 @@ permanent integer releases. It is not copied into individual release bundles.
   and the complete included/deferred migration map. Pass `--source-root` to
   compare the map with the separately checked-out pinned legacy source.
 - `generate_error_registry.rb` deterministically generates or checks the shared
-  root Trade and Logistics error registry. Passing a schema v1 release path is
-  retained only for validating immutable Release 1. The shared policy registry
-  is maintained by `tools/policies/generate_registry.rb`.
+  root Beckn protocol, Trade, and Logistics error registry. It requires the
+  Beckn catalogue to match the active draft's `ErrorCode` enum exactly and
+  validates sector `protocol_code` mappings against that catalogue. Passing a
+  schema v1 release path is retained only for validating immutable Release 1.
+  The shared policy registry is maintained by
+  `tools/policies/generate_registry.rb`.
 - `record_artifact_checksums.rb` records or checks vendored artifact checksums
   while a release is a draft, refreshes maintained-artifact released checksums,
   and records the complete normative artifact inventory once it is published.
