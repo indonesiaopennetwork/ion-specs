@@ -40,11 +40,18 @@ relative = lambda do |path|
   end
 end
 manifest = load_document.call(release_root.join("release.yaml").to_s) || {}
-public_base_url = manifest["publicBaseUrl"].to_s
 policy_public_base_url = "https://schema.ion.id/policies/"
 error_root = manifest.fetch("schemaVersion", 1) >= 2 ? repository_root : release_root
 flow_root = manifest.fetch("schemaVersion", 1) >= 2 ? repository_root : release_root
 flow_public_base_url = "https://schema.ion.id/flows/"
+release_url_target = lambda do |value|
+  match = value.match(%r{\Ahttps://schema\.ion\.id/release([1-9][0-9]*)/(.+)\z})
+  next nil unless match
+  next nil if match[1].to_i > manifest.fetch("release")
+
+  relative_path = match[2].split("#", 2).first
+  repository_root.join("releases", "release#{match[1]}", relative_path)
+end
 
 flow_files = Dir[flow_root.join("flows/trade/**/*.{yaml,yml,json}").to_s].sort
 flow_documents = flow_files.to_h { |path| [path, load_document.call(path)] }
@@ -238,8 +245,7 @@ walk = lambda do |value, source|
       if value.start_with?(policy_public_base_url)
         target = repository_root.join(value.delete_prefix("https://schema.ion.id/").split("#", 2).first)
         errors << "#{relative.call(source)}: policy URL target does not exist: #{value}" unless target.exist?
-      elsif value.start_with?(public_base_url)
-        target = release_root.join(value.delete_prefix(public_base_url).split("#", 2).first)
+      elsif (target = release_url_target.call(value))
         errors << "#{relative.call(source)}: release URL target does not exist: #{value}" unless target.exist?
       else
         errors << "#{relative.call(source)}: non-release schema.ion.id URL: #{value}"
@@ -477,8 +483,8 @@ trade_errors.each do |entry|
                repository_root.join(reference.delete_prefix("https://schema.ion.id/").split("#", 2).first)
              elsif reference.start_with?(flow_public_base_url)
                repository_root.join(reference.delete_prefix("https://schema.ion.id/").split("#", 2).first)
-             elsif reference.start_with?(public_base_url)
-               release_root.join(reference.delete_prefix(public_base_url).split("#", 2).first)
+             elsif (release_target = release_url_target.call(reference))
+               release_target
              elsif reference.match?(%r{\Ahttps?://})
                nil
              else

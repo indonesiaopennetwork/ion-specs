@@ -105,8 +105,22 @@ permanent integer releases. It is not copied into individual release bundles.
   Its Rego scaffold regression evaluates shared root flow examples against the
   targeted release rules.
 - `create_release.rb` safely copies a published release into the next integer
-  draft, rewrites the release namespace, and clears publication-only metadata.
-  It is dry-run-only unless `--write` is supplied.
+  draft, rewrites release URLs, Rego package paths, and release-local rule IDs,
+  records the draft's vendored checksums, and clears publication-only metadata.
+  It does not rewrite shared flows or errors; their release-qualified references
+  advance only when that shared artifact changes. Copied Rego bundles are
+  removed because their signatures become invalid; build a fresh bundle after
+  creation. The command is dry-run-only unless `--write` is supplied.
+
+After creating a draft that contains executable rules, regenerate the rule
+registry and build a freshly signed development bundle before running the
+complete gate:
+
+```bash
+ruby tools/rego/generate_registry.rb --write releases/release3
+ruby tools/rego/build_bundle.rb --write --ephemeral-sign releases/release3
+ruby tools/release/validate_release.rb releases/release3
+```
 
 ## Run the complete Release 1 gate
 

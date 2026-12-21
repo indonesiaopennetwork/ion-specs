@@ -1,0 +1,53 @@
+{
+  "_comment": "Source metadata: releases/release3/flows/trade/examples/r2-candidate/commercial-and-fulfilment.json fragment 1/8; pack=TradeProvider. Focused extension fragments: cost-plus, seller-defined delivery, dark-store availability, optional reservation, promotion allocation and two performances. Illustrative IDs; not an end-to-end transaction.",
+  "@context": "https://schema.ion.id/release3/schema/extension/trade/TradeProvider/v1/context.jsonld",
+  "@type": "ion:IONTradeProvider",
+  "operationalStatus": {
+    "status": "OPEN"
+  },
+  "providerLocations": [
+    {
+      "id": "FC-PROVIDER-001",
+      "geo": {
+        "type": "Point",
+        "coordinates": [
+          106.8111,
+          -6.2604
+        ]
+      },
+      "address": {
+        "streetAddress": "Jl. Jend. Sudirman",
+        "addressLocality": "Jakarta Selatan",
+        "addressRegion": "DKI Jakarta",
+        "postalCode": "12190",
+        "addressCountry": "ID"
+      }
+    }
+  ],
+  "invoicing": {
+    "model": "CENTRAL",
+    "entityId": "PROVIDER-001"
+  },
+  "verification": {
+    "status": "APPROVED",
+    "level": "STANDARD"
+  },
+  "businessRegistration": {
+    "nib": "1234567890123"
+  },
+  "providerCategories": [
+    "FMCG"
+  ],
+  "participantExtension": {
+    "@context": "https://sellerapp.example/context/provider/v1",
+    "@type": "SellerProviderExtension",
+    "merchantTier": "GOLD"
+  },
+  "locationRoles": [
+    {
+      "locationId": "FC-PROVIDER-001",
+      "role": "DARK_STORE",
+      "customerPickupAvailable": false
+    }
+  ]
+}

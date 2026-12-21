@@ -9,7 +9,6 @@ require_relative "check_toolchain"
 
 module IonRegoScaffold
   EXPECTED_RESULT = { "valid" => true, "violations" => [] }.freeze
-  PUBLIC_QUERY = "data.ion.release2.result"
 
   module_function
 
@@ -24,6 +23,7 @@ module IonRegoScaffold
     return false unless IonRegoToolchain.validate(repository_root: repository_root, opa: opa, out: out, err: err)
 
     rules_root = root.join("rules")
+    public_query = "data.ion.release#{manifest.fetch('release')}.result"
     flow_root = manifest.fetch("schemaVersion", 1) >= 2 ? repository_root : root
     production_files = Dir.glob(rules_root.join("rego/**/*.rego").to_s).sort
     test_files = Dir.glob(rules_root.join("tests/**/*_test.rego").to_s).sort
@@ -51,7 +51,7 @@ module IonRegoScaffold
     return false unless run([opa, "test", "--fail-on-empty", "--verbose", *production_files, *test_files], "unit tests", out, err)
 
     fixtures.each do |fixture|
-      actual, evaluation_error = evaluate(opa, rules_root, fixture)
+      actual, evaluation_error = evaluate(opa, rules_root, fixture, public_query)
       if evaluation_error
         err.puts "Rego smoke evaluation failed for #{fixture}: #{evaluation_error}"
         return false
@@ -69,7 +69,7 @@ module IonRegoScaffold
     core_examples = Dir.glob(flow_root.join("flows/core/**/*.json").to_s)
     reference_examples = (flow_examples + core_examples).uniq.sort
     reference_examples.each do |example|
-      actual, evaluation_error = evaluate(opa, rules_root, example)
+      actual, evaluation_error = evaluate(opa, rules_root, example, public_query)
       if evaluation_error
         err.puts "Rego reference-flow evaluation failed for #{example}: #{evaluation_error}"
         return false
@@ -81,7 +81,7 @@ module IonRegoScaffold
     end
     out.puts "Rego reference-flow regression passed: #{reference_examples.length} examples"
 
-    out.puts "Release 2 Rego scaffold validation passed: #{root}"
+    out.puts "Release #{manifest.fetch('release')} Rego scaffold validation passed: #{root}"
     true
   end
 
@@ -91,13 +91,13 @@ module IonRegoScaffold
     result.merge("violations" => result["violations"].sort_by { |violation| JSON.generate(violation) })
   end
 
-  def evaluate(opa, rules_root, input_path)
+  def evaluate(opa, rules_root, input_path, public_query)
     command = [
       opa, "eval", "--fail", "--format=json",
       "--data", rules_root.join("rego").to_s,
       "--data", rules_root.join("data/data.json").to_s,
       "--input", input_path,
-      PUBLIC_QUERY
+      public_query
     ]
     stdout, stderr, status = Open3.capture3(*command)
     return [nil, stderr.strip] unless status.success?
