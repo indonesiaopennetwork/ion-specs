@@ -1,6 +1,6 @@
 # ION Release 2 executable rules
 
-**Status:** Draft — initial rules and direct ONIX integration validated
+**Status:** Published — Release 2 `next` channel
 
 This directory is the release-owned source and publication area for ION Rego
 business rules evaluated by the ONIX OPA Policy Checker. It is distinct from
@@ -39,8 +39,8 @@ rules/
 `registry.json` is generated deterministically from rule metadata and protected
 by a freshness check. The canonical bundle and public key are generated and
 published together. An ephemeral private key signs each build and is destroyed;
-it is never committed. The same artifact pair is used for testing and, once
-Release 2 is published, production. NPs select this release explicitly through
+it is never committed. The same artifact pair is used for testing and
+production. NPs select this release explicitly through
 direct ONIX `type: bundle` configuration.
 
 ## Initial active rules
@@ -109,14 +109,12 @@ from requirement approval through bundle and publication handoff.
 ## Current limitations
 
 - No private signing key belongs in this release tree.
-- The bundle and public key are publishable artifacts only when the enclosing
-  Release 2 publication gate passes.
+- The bundle and public key are immutable Release 2 publication artifacts.
 - This is a deliberately small starter set. The initial Trade/Storefront
   candidate inventory is documented; broader Trade implementation and the
   Logistics inventory remain future work.
-- Direct bundle loading is proven only against the pinned ONIX revision;
-  deployed `schema.ion.id` retrieval and NP adoption are publication work
-  because those public rule URLs do not yet exist.
+- Direct bundle loading is proven against the pinned ONIX revision. Public-origin
+  byte verification and production NP adoption are operational deployment work.
 
 See `docs/OPA/` for the durable architecture and authoring guidance, and
 `docs/temp/rego/` for the delivery design, tooling record, and candidate

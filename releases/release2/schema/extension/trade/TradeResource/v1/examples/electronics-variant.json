@@ -2,20 +2,9 @@
   "_comment": "Source metadata: releases/release2/flows/trade/examples/r2-candidate/commercial-and-fulfilment.json fragment 2/8; pack=TradeResource. Focused extension fragments: cost-plus, seller-defined delivery, dark-store availability, optional reservation, promotion allocation and two performances. Illustrative IDs; not an end-to-end transaction. Original fragment note: Example: Samsung Galaxy S25 — VARIANT resource (TRC-electronics)",
   "@context": "https://schema.ion.id/release2/schema/extension/trade/TradeResource/v1/context.jsonld",
   "@type": "ion:IONTradeResource",
-  "quantity": {
-    "value": 1,
-    "unit": "piece"
-  },
   "resourceStructure": "VARIANT",
   "resourceTangibility": "PHYSICAL",
-  "logisticsServiceType": "DOMESTIC_SURFACE",
   "ageRestricted": false,
-  "countryOfOrigin": "KOR",
-  "images": [
-    "https://cdn.samsung.com/id/s25-black-front.jpg",
-    "https://cdn.samsung.com/id/s25-black-back.jpg",
-    "https://cdn.samsung.com/id/s25-black-side.jpg"
-  ],
   "variantFamilyId": "SAMSUNG-GALAXY-S25",
   "isDefaultVariant": true,
   "variantGroups": [
@@ -125,12 +114,15 @@
     "brand": "Samsung",
     "model": "Galaxy S25",
     "modelYear": 2025,
+    "originCountry": "KOR",
     "sku": "SAM-S25-8-256-BLK"
   },
-  "productCode": {
-    "type": "GTIN",
-    "value": "8806095548227"
-  },
+  "productCodes": [
+    {
+      "type": "GTIN",
+      "value": "8806095548227"
+    }
+  ],
   "physical": {
     "dimensions": {
       "unit": "CM",
@@ -146,17 +138,20 @@
       "unitCode": "GRM"
     }
   },
-  "packaged": {
+  "packagedGoodsDeclaration": {
     "netQuantity": {
-      "value": 1,
-      "unit": "PIECE"
+      "unitQuantity": 1,
+      "unitCode": "PIECE"
     },
     "manufacturerOrPacker": {
       "type": "MANUFACTURER",
       "name": "Samsung Electronics Co., Ltd.",
       "address": "129, Samsung-ro, Yeongtong-gu, Suwon-si, Gyeonggi-do, Korea"
     },
-    "monthYearOfManufacture": "12/2024",
+    "manufacturePackingImportDate": {
+      "month": 12,
+      "year": 2024
+    },
     "commonOrGenericName": "Smartphone"
   },
   "regulatory": {
@@ -230,7 +225,6 @@
     "@type": "SellerResourceExtension",
     "warehouseBin": "A-17"
   },
-  "itemRating": 4.8,
   "locationAvailability": [
     {
       "locationId": "FC-PROVIDER-001",
