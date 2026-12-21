@@ -1,0 +1,579 @@
+schemaVersion: 2
+release: 3
+name: release3
+status: draft
+publishedAt: null
+publicBaseUrl: https://schema.ion.id/release3/
+sourceBranch: main
+contentStatus:
+  ionApi: validated
+  common: validated
+  trade: validated
+  logistics: validated
+  hospitality: excluded
+  finance: excluded
+  rules: validated
+dependencyStatus: complete
+dependencies:
+- name: AcceptedPaymentMethod
+  type: schema
+  upstreamVersion: '2.0'
+  upstreamRepository: https://github.com/beckn/schemas
+  upstreamCommit: b0ffbdd409c2fbe988a344161345a88ebb11d544
+  upstreamUrl: https://raw.githubusercontent.com/beckn/schemas/b0ffbdd409c2fbe988a344161345a88ebb11d544/schema/AcceptedPaymentMethod/v2.0/attributes.yaml
+  vendoredPath: schema/vendored/beckn/schemas/AcceptedPaymentMethod/2.0/attributes.yaml
+  upstreamSha256: 192181c691590fdf35ddc8ff3a64ed18fa4ae36d8baa4e9b8fc2c189314ecf77
+  releasedSha256: 192181c691590fdf35ddc8ff3a64ed18fa4ae36d8baa4e9b8fc2c189314ecf77
+  license: CC-BY-NC-SA-4.0
+  transformations: []
+- name: AddOn
+  type: schema
+  upstreamVersion: '2.0'
+  upstreamRepository: https://github.com/beckn/schemas
+  upstreamCommit: b0ffbdd409c2fbe988a344161345a88ebb11d544
+  upstreamUrl: https://raw.githubusercontent.com/beckn/schemas/b0ffbdd409c2fbe988a344161345a88ebb11d544/schema/AddOn/v2.0/attributes.yaml
+  vendoredPath: schema/vendored/beckn/schemas/AddOn/2.0/attributes.yaml
+  upstreamSha256: c1976a55d95dcc6afdd98fd192d11292d901f005a90ae68422ae78e957b0f8ec
+  releasedSha256: 6f56eba86eb98e5b82c7ec04e3bfb61b18855b8a638611e78d6cb4608cebdfad
+  license: CC-BY-NC-SA-4.0
+  transformations:
+  - Rewrote schema.beckn.io $ref values to Release 3 public vendored URLs.
+- name: Address
+  type: schema
+  upstreamVersion: '2.0'
+  upstreamRepository: https://github.com/beckn/schemas
+  upstreamCommit: b0ffbdd409c2fbe988a344161345a88ebb11d544
+  upstreamUrl: https://raw.githubusercontent.com/beckn/schemas/b0ffbdd409c2fbe988a344161345a88ebb11d544/schema/Address/v2.0/attributes.yaml
+  vendoredPath: schema/vendored/beckn/schemas/Address/2.0/attributes.yaml
+  upstreamSha256: cbd663923fcbf4dc7a5050c76762320ec4db2a1b9d7ff532eab1d8442dc6b7be
+  releasedSha256: cbd663923fcbf4dc7a5050c76762320ec4db2a1b9d7ff532eab1d8442dc6b7be
+  license: CC-BY-NC-SA-4.0
+  transformations: []
+- name: Attributes
+  type: schema
+  upstreamVersion: '2.0'
+  upstreamRepository: https://github.com/beckn/schemas
+  upstreamCommit: b0ffbdd409c2fbe988a344161345a88ebb11d544
+  upstreamUrl: https://raw.githubusercontent.com/beckn/schemas/b0ffbdd409c2fbe988a344161345a88ebb11d544/schema/Attributes/v2.0/attributes.yaml
+  vendoredPath: schema/vendored/beckn/schemas/Attributes/2.0/attributes.yaml
+  upstreamSha256: bd9b439dcf0ac8e54702807fd488a6e4394fe92d826382f9ca2357f7f2c1354d
+  releasedSha256: bd9b439dcf0ac8e54702807fd488a6e4394fe92d826382f9ca2357f7f2c1354d
+  license: CC-BY-NC-SA-4.0
+  transformations: []
+- name: CategoryCode
+  type: schema
+  upstreamVersion: '2.0'
+  upstreamRepository: https://github.com/beckn/schemas
+  upstreamCommit: b0ffbdd409c2fbe988a344161345a88ebb11d544
+  upstreamUrl: https://raw.githubusercontent.com/beckn/schemas/b0ffbdd409c2fbe988a344161345a88ebb11d544/schema/CategoryCode/v2.0/attributes.yaml
+  vendoredPath: schema/vendored/beckn/schemas/CategoryCode/2.0/attributes.yaml
+  upstreamSha256: 06f3e4a3061796e2d5f2b83e123ec77d833e2b1e2d68553d2d6ae19af9145108
+  releasedSha256: 06f3e4a3061796e2d5f2b83e123ec77d833e2b1e2d68553d2d6ae19af9145108
+  license: CC-BY-NC-SA-4.0
+  transformations: []
+- name: CategoryCode
+  type: schema
+  upstreamVersion: '2.1'
+  upstreamRepository: https://github.com/beckn/schemas
+  upstreamCommit: a3cab3da821bc0d5c4d8918ab77e8477fe867454
+  upstreamUrl: https://raw.githubusercontent.com/beckn/schemas/a3cab3da821bc0d5c4d8918ab77e8477fe867454/schema/CategoryCode/v2.1/attributes.yaml
+  vendoredPath: schema/vendored/beckn/schemas/CategoryCode/2.1/attributes.yaml
+  upstreamSha256: d96e011ba3905aa6967f1c63f626653d43e756af106791ea6fc3491c14fbb5d7
+  releasedSha256: d96e011ba3905aa6967f1c63f626653d43e756af106791ea6fc3491c14fbb5d7
+  license: CC-BY-NC-SA-4.0
+  transformations: []
+- name: Commitment
+  type: schema
+  upstreamVersion: '2.0'
+  upstreamRepository: https://github.com/beckn/schemas
+  upstreamCommit: b0ffbdd409c2fbe988a344161345a88ebb11d544
+  upstreamUrl: https://raw.githubusercontent.com/beckn/schemas/b0ffbdd409c2fbe988a344161345a88ebb11d544/schema/Commitment/v2.0/attributes.yaml
+  vendoredPath: schema/vendored/beckn/schemas/Commitment/2.0/attributes.yaml
+  upstreamSha256: dd2f0346bb7540e3951b7d10df99f0e1aedcd03150a238781b71fd93ba76bc4a
+  releasedSha256: 69c86f252f359cdf8dfb64c4f79724bcf27cb851d7533040e9975966f5ad4bc4
+  license: CC-BY-NC-SA-4.0
+  transformations:
+  - Rewrote schema.beckn.io $ref values to Release 3 public vendored URLs.
+- name: Consideration
+  type: schema
+  upstreamVersion: '2.0'
+  upstreamRepository: https://github.com/beckn/schemas
+  upstreamCommit: b0ffbdd409c2fbe988a344161345a88ebb11d544
+  upstreamUrl: https://raw.githubusercontent.com/beckn/schemas/b0ffbdd409c2fbe988a344161345a88ebb11d544/schema/Consideration/v2.0/attributes.yaml
+  vendoredPath: schema/vendored/beckn/schemas/Consideration/2.0/attributes.yaml
+  upstreamSha256: 3c4b99f30f125f47059ffa5b7243d97cfbb3f1aa409b9f3b8e500eda226ac91a
+  releasedSha256: ba948ffeaf1b1d96f5d4485776fbfcae3663a94c7ff97ff4e623bfb58d15be1e
+  license: CC-BY-NC-SA-4.0
+  transformations:
+  - Rewrote schema.beckn.io $ref values to Release 3 public vendored URLs.
+- name: Contact
+  type: schema
+  upstreamVersion: '2.0'
+  upstreamRepository: https://github.com/beckn/schemas
+  upstreamCommit: b0ffbdd409c2fbe988a344161345a88ebb11d544
+  upstreamUrl: https://raw.githubusercontent.com/beckn/schemas/b0ffbdd409c2fbe988a344161345a88ebb11d544/schema/Contact/v2.0/attributes.yaml
+  vendoredPath: schema/vendored/beckn/schemas/Contact/2.0/attributes.yaml
+  upstreamSha256: 77a25837a60c2e9870e9538958b6910f005512158f0e1d01a9648d559513df92
+  releasedSha256: 77a25837a60c2e9870e9538958b6910f005512158f0e1d01a9648d559513df92
+  license: CC-BY-NC-SA-4.0
+  transformations: []
+- name: Credential
+  type: schema
+  upstreamVersion: '2.0'
+  upstreamRepository: https://github.com/beckn/schemas
+  upstreamCommit: a3cab3da821bc0d5c4d8918ab77e8477fe867454
+  upstreamUrl: https://raw.githubusercontent.com/beckn/schemas/a3cab3da821bc0d5c4d8918ab77e8477fe867454/schema/Credential/v2.0/attributes.yaml
+  vendoredPath: schema/vendored/beckn/schemas/Credential/2.0/attributes.yaml
+  upstreamSha256: 63de1311f418d483b544366d7b8f5df7ee625550095330b2573d25c7be483eb7
+  releasedSha256: 45ca7c630e5418795c145aa32233267ba3137938b4f503f5c3c5f7bb38538050
+  license: CC-BY-NC-SA-4.0
+  transformations:
+  - Rewrote schema.nfh.global $ref values to Release 3 public vendored URLs.
+- name: Contract
+  type: schema
+  upstreamVersion: '2.0'
+  upstreamRepository: https://github.com/beckn/schemas
+  upstreamCommit: b0ffbdd409c2fbe988a344161345a88ebb11d544
+  upstreamUrl: https://raw.githubusercontent.com/beckn/schemas/b0ffbdd409c2fbe988a344161345a88ebb11d544/schema/Contract/v2.0/attributes.yaml
+  vendoredPath: schema/vendored/beckn/schemas/Contract/2.0/attributes.yaml
+  upstreamSha256: f4aa8f1c6f8ad29bae698fa3f451068623089c61696327ca68779c975c1db1a7
+  releasedSha256: e8b85965d80846a41a8a88b70d2d4b138f2ec18eca3c7e3709abc62ff56f05ac
+  license: CC-BY-NC-SA-4.0
+  transformations:
+  - Rewrote schema.beckn.io $ref values to Release 3 public vendored URLs.
+- name: Descriptor
+  type: schema
+  upstreamVersion: '2.1'
+  upstreamRepository: https://github.com/beckn/schemas
+  upstreamCommit: b0ffbdd409c2fbe988a344161345a88ebb11d544
+  upstreamUrl: https://raw.githubusercontent.com/beckn/schemas/b0ffbdd409c2fbe988a344161345a88ebb11d544/schema/Descriptor/v2.1/attributes.yaml
+  vendoredPath: schema/vendored/beckn/schemas/Descriptor/2.1/attributes.yaml
+  upstreamSha256: 3d094dfc06e8a807c5a332128a239d7791e538236421846307b7f27052703059
+  releasedSha256: 49bcb75659e6a0a6b477379ad36ecf33e268e45cacd2c45ef586a16431d3de9f
+  license: CC-BY-NC-SA-4.0
+  transformations:
+  - Rewrote schema.beckn.io $ref values to Release 3 public vendored URLs.
+- name: Document
+  type: schema
+  upstreamVersion: '2.0'
+  upstreamRepository: https://github.com/beckn/schemas
+  upstreamCommit: b0ffbdd409c2fbe988a344161345a88ebb11d544
+  upstreamUrl: https://raw.githubusercontent.com/beckn/schemas/b0ffbdd409c2fbe988a344161345a88ebb11d544/schema/Document/v2.0/attributes.yaml
+  vendoredPath: schema/vendored/beckn/schemas/Document/2.0/attributes.yaml
+  upstreamSha256: 2c9ee67cb6bc218c12b9f704d49a2eb84382d1f9ed6fd1c52fb38445ef105486
+  releasedSha256: 2c9ee67cb6bc218c12b9f704d49a2eb84382d1f9ed6fd1c52fb38445ef105486
+  license: CC-BY-NC-SA-4.0
+  transformations: []
+- name: GeoJSONGeometry
+  type: schema
+  upstreamVersion: '2.0'
+  upstreamRepository: https://github.com/beckn/schemas
+  upstreamCommit: b0ffbdd409c2fbe988a344161345a88ebb11d544
+  upstreamUrl: https://raw.githubusercontent.com/beckn/schemas/b0ffbdd409c2fbe988a344161345a88ebb11d544/schema/GeoJSONGeometry/v2.0/attributes.yaml
+  vendoredPath: schema/vendored/beckn/schemas/GeoJSONGeometry/2.0/attributes.yaml
+  upstreamSha256: 66628dcd6f8d470b4af2c28316e758059ecc0ddee00ed97f1427b7b6a2bff7fd
+  releasedSha256: 12eca13aa6b16e36cb2351a76bd095d8a6ee663319bdc8ee9262f70bfd444198
+  license: CC-BY-NC-SA-4.0
+  transformations:
+  - Rewrote schema.beckn.io $ref values to Release 3 public vendored URLs.
+- name: Location
+  type: schema
+  upstreamVersion: '2.0'
+  upstreamRepository: https://github.com/beckn/schemas
+  upstreamCommit: b0ffbdd409c2fbe988a344161345a88ebb11d544
+  upstreamUrl: https://raw.githubusercontent.com/beckn/schemas/b0ffbdd409c2fbe988a344161345a88ebb11d544/schema/Location/v2.0/attributes.yaml
+  vendoredPath: schema/vendored/beckn/schemas/Location/2.0/attributes.yaml
+  upstreamSha256: 187c2b8df1ee6b2b8dd06c8390709c68555593e3349dbf6a7f6f2b3d34fa3820
+  releasedSha256: c77d60b9fead534e6ae1dc76d7f42019b110a7158911e102bbb2f915fa894f79
+  license: CC-BY-NC-SA-4.0
+  transformations:
+  - Rewrote schema.beckn.io $ref values to Release 3 public vendored URLs.
+- name: MediaFile
+  type: schema
+  upstreamVersion: '2.0'
+  upstreamRepository: https://github.com/beckn/schemas
+  upstreamCommit: b0ffbdd409c2fbe988a344161345a88ebb11d544
+  upstreamUrl: https://raw.githubusercontent.com/beckn/schemas/b0ffbdd409c2fbe988a344161345a88ebb11d544/schema/MediaFile/v2.0/attributes.yaml
+  vendoredPath: schema/vendored/beckn/schemas/MediaFile/2.0/attributes.yaml
+  upstreamSha256: 12ba5848eeb0b5661a739913c00a6d07e2577ae2153b0da0198cf23f7eb12062
+  releasedSha256: 12ba5848eeb0b5661a739913c00a6d07e2577ae2153b0da0198cf23f7eb12062
+  license: CC-BY-NC-SA-4.0
+  transformations: []
+- name: Offer
+  type: schema
+  upstreamVersion: '2.1'
+  upstreamRepository: https://github.com/beckn/schemas
+  upstreamCommit: b0ffbdd409c2fbe988a344161345a88ebb11d544
+  upstreamUrl: https://raw.githubusercontent.com/beckn/schemas/b0ffbdd409c2fbe988a344161345a88ebb11d544/schema/Offer/v2.1/attributes.yaml
+  vendoredPath: schema/vendored/beckn/schemas/Offer/2.1/attributes.yaml
+  upstreamSha256: e060492f568d7c1f91f1a5f4ac08aa0fe95262cfeab2be900eebfbda3d5cc903
+  releasedSha256: 72777c1b600eceb7b1dd3fdc2d7ab069f7766da549473cd78755ad00fb81d2bb
+  license: CC-BY-NC-SA-4.0
+  transformations:
+  - Rewrote schema.beckn.io $ref values to Release 3 public vendored URLs.
+- name: Organization
+  type: schema
+  upstreamVersion: '2.0'
+  upstreamRepository: https://github.com/beckn/schemas
+  upstreamCommit: a3cab3da821bc0d5c4d8918ab77e8477fe867454
+  upstreamUrl: https://raw.githubusercontent.com/beckn/schemas/a3cab3da821bc0d5c4d8918ab77e8477fe867454/schema/Organization/v2.0/attributes.yaml
+  vendoredPath: schema/vendored/beckn/schemas/Organization/2.0/attributes.yaml
+  upstreamSha256: cf7e5124ec98bc81cff99e51016f1ec8643595d8f9c196a9168d4ddcd45d208e
+  releasedSha256: edf9f2246c03bdbc00dc136efd82d40aa5c77b99db94c372c7a97683dd5a8906
+  license: CC-BY-NC-SA-4.0
+  transformations:
+  - Rewrote schema.nfh.global $ref values to Release 3 public vendored URLs.
+- name: Participant
+  type: schema
+  upstreamVersion: '2.0'
+  upstreamRepository: https://github.com/beckn/schemas
+  upstreamCommit: b0ffbdd409c2fbe988a344161345a88ebb11d544
+  upstreamUrl: https://raw.githubusercontent.com/beckn/schemas/b0ffbdd409c2fbe988a344161345a88ebb11d544/schema/Participant/v2.0/attributes.yaml
+  vendoredPath: schema/vendored/beckn/schemas/Participant/2.0/attributes.yaml
+  upstreamSha256: 72e753482a3745352d36c22a9b5008acae26cd87392563ffb0b358c3db2ea86c
+  releasedSha256: bf01d52189e560795f3a5a21b6b19e5a10352d03f34003420ab569dd300795c7
+  license: CC-BY-NC-SA-4.0
+  transformations:
+  - Rewrote schema.beckn.io $ref values to Release 3 public vendored URLs.
+- name: Person
+  type: schema
+  upstreamVersion: '2.0'
+  upstreamRepository: https://github.com/beckn/schemas
+  upstreamCommit: a3cab3da821bc0d5c4d8918ab77e8477fe867454
+  upstreamUrl: https://raw.githubusercontent.com/beckn/schemas/a3cab3da821bc0d5c4d8918ab77e8477fe867454/schema/Person/v2.0/attributes.yaml
+  vendoredPath: schema/vendored/beckn/schemas/Person/2.0/attributes.yaml
+  upstreamSha256: c90451d1a4a4c799f7d1cdfed528f58585793053ed833005201d252dfb9b196b
+  releasedSha256: e3fd1f3b7e4d31989381b8e9cb9a69eba4afa11421d2f4c4b3698d03b26a93bd
+  license: CC-BY-NC-SA-4.0
+  transformations:
+  - Rewrote schema.nfh.global $ref values to Release 3 public vendored URLs.
+- name: Performance
+  type: schema
+  upstreamVersion: '2.0'
+  upstreamRepository: https://github.com/beckn/schemas
+  upstreamCommit: b0ffbdd409c2fbe988a344161345a88ebb11d544
+  upstreamUrl: https://raw.githubusercontent.com/beckn/schemas/b0ffbdd409c2fbe988a344161345a88ebb11d544/schema/Performance/v2.0/attributes.yaml
+  vendoredPath: schema/vendored/beckn/schemas/Performance/2.0/attributes.yaml
+  upstreamSha256: 3e6e8acd829acc58dca0a3fc13056af2c94e267ec99902175c0e9271528a8abc
+  releasedSha256: 0acb8b7f564da8ed2a36e6835e16afe9b2e12810db0dd708ede82a4ee8ccab43
+  license: CC-BY-NC-SA-4.0
+  transformations:
+  - Rewrote schema.beckn.io $ref values to Release 3 public vendored URLs.
+- name: PriceSpecification
+  type: schema
+  upstreamVersion: '2.0'
+  upstreamRepository: https://github.com/beckn/schemas
+  upstreamCommit: b0ffbdd409c2fbe988a344161345a88ebb11d544
+  upstreamUrl: https://raw.githubusercontent.com/beckn/schemas/b0ffbdd409c2fbe988a344161345a88ebb11d544/schema/PriceSpecification/v2.0/attributes.yaml
+  vendoredPath: schema/vendored/beckn/schemas/PriceSpecification/2.0/attributes.yaml
+  upstreamSha256: 2030952a8ec9cd0039e9dfad34458e16f37e0bfaa73385d8701c753942a91777
+  releasedSha256: 6f20ed442ddea7a22c59aef21f7b7761ef252569947f533ef1e8a0d59af2c76c
+  license: CC-BY-NC-SA-4.0
+  transformations:
+  - Rewrote schema.beckn.io $ref values to Release 3 public vendored URLs.
+- name: Provider
+  type: schema
+  upstreamVersion: '2.1'
+  upstreamRepository: https://github.com/beckn/schemas
+  upstreamCommit: b0ffbdd409c2fbe988a344161345a88ebb11d544
+  upstreamUrl: https://raw.githubusercontent.com/beckn/schemas/b0ffbdd409c2fbe988a344161345a88ebb11d544/schema/Provider/v2.1/attributes.yaml
+  vendoredPath: schema/vendored/beckn/schemas/Provider/2.1/attributes.yaml
+  upstreamSha256: 7a450fe06da353b8888ef85f52847bfc182213f7c2052ef6e2415161394185d0
+  releasedSha256: 4959913d573689885e25b71772c6f83960e89e166dc1730c61b63be8956b5c44
+  license: CC-BY-NC-SA-4.0
+  transformations:
+  - Rewrote schema.beckn.io $ref values to Release 3 public vendored URLs.
+- name: Quantity
+  type: schema
+  upstreamVersion: '2.0'
+  upstreamRepository: https://github.com/beckn/schemas
+  upstreamCommit: b0ffbdd409c2fbe988a344161345a88ebb11d544
+  upstreamUrl: https://raw.githubusercontent.com/beckn/schemas/b0ffbdd409c2fbe988a344161345a88ebb11d544/schema/Quantity/v2.0/attributes.yaml
+  vendoredPath: schema/vendored/beckn/schemas/Quantity/2.0/attributes.yaml
+  upstreamSha256: 7494fb9e0590439bf284cc224f1421630c14c94ac94be53b8fb5ba2dfa852611
+  releasedSha256: 7494fb9e0590439bf284cc224f1421630c14c94ac94be53b8fb5ba2dfa852611
+  license: CC-BY-NC-SA-4.0
+  transformations: []
+- name: Resource
+  type: schema
+  upstreamVersion: '2.0'
+  upstreamRepository: https://github.com/beckn/schemas
+  upstreamCommit: b0ffbdd409c2fbe988a344161345a88ebb11d544
+  upstreamUrl: https://raw.githubusercontent.com/beckn/schemas/b0ffbdd409c2fbe988a344161345a88ebb11d544/schema/Resource/v2.0/attributes.yaml
+  vendoredPath: schema/vendored/beckn/schemas/Resource/2.0/attributes.yaml
+  upstreamSha256: ff0134a53fa6c2bf0fc4a463d5498b3663ad0b6dccafd69ff39ccb98a77710b1
+  releasedSha256: d21157da179987cab42461851a555330b25315b4402a3a7e954beefacc5980cf
+  license: CC-BY-NC-SA-4.0
+  transformations:
+  - Rewrote schema.beckn.io $ref values to Release 3 public vendored URLs.
+- name: RetailCommitment
+  type: schema
+  upstreamVersion: '2.1'
+  upstreamRepository: https://github.com/beckn/local-retail
+  upstreamCommit: 280726e123f907173f31db840931426045fcfd52
+  upstreamUrl: https://raw.githubusercontent.com/beckn/local-retail/280726e123f907173f31db840931426045fcfd52/schema/RetailCommitment/v2.1/attributes.yaml
+  vendoredPath: schema/vendored/beckn/schemas/RetailCommitment/2.1/attributes.yaml
+  upstreamSha256: 1cc702a28facb3e1abc3666f9e857584afc89f611c9db5c356302df921e2c54f
+  releasedSha256: 579f19f4c485c9b0fcfbcaa730812726ee0d70b799f37a6655624624635e7db6
+  license: CC-BY-NC-SA-4.0
+  transformations:
+  - Rewrote schema.beckn.io $ref values to Release 3 public vendored URLs.
+- name: RetailConsideration
+  type: schema
+  upstreamVersion: '2.1'
+  upstreamRepository: https://github.com/beckn/local-retail
+  upstreamCommit: 280726e123f907173f31db840931426045fcfd52
+  upstreamUrl: https://raw.githubusercontent.com/beckn/local-retail/280726e123f907173f31db840931426045fcfd52/schema/RetailConsideration/v2.1/attributes.yaml
+  vendoredPath: schema/vendored/beckn/schemas/RetailConsideration/2.1/attributes.yaml
+  upstreamSha256: f94ac0192b3fa93093c4d21c7274f3df85710575ec46339ac21075e83ae4995c
+  releasedSha256: f94ac0192b3fa93093c4d21c7274f3df85710575ec46339ac21075e83ae4995c
+  license: CC-BY-NC-SA-4.0
+  transformations: []
+- name: RetailContract
+  type: schema
+  upstreamVersion: '2.1'
+  upstreamRepository: https://github.com/beckn/local-retail
+  upstreamCommit: 280726e123f907173f31db840931426045fcfd52
+  upstreamUrl: https://raw.githubusercontent.com/beckn/local-retail/280726e123f907173f31db840931426045fcfd52/schema/RetailContract/v2.1/attributes.yaml
+  vendoredPath: schema/vendored/beckn/schemas/RetailContract/2.1/attributes.yaml
+  upstreamSha256: 9a426161ba86dfc0b78e6b8eb3fac8afe56e837821b49f880a33de7a5c9b2aab
+  releasedSha256: 9a426161ba86dfc0b78e6b8eb3fac8afe56e837821b49f880a33de7a5c9b2aab
+  license: CC-BY-NC-SA-4.0
+  transformations: []
+- name: RetailOffer
+  type: schema
+  upstreamVersion: '2.1'
+  upstreamRepository: https://github.com/beckn/local-retail
+  upstreamCommit: 280726e123f907173f31db840931426045fcfd52
+  upstreamUrl: https://raw.githubusercontent.com/beckn/local-retail/280726e123f907173f31db840931426045fcfd52/schema/RetailOffer/v2.1/attributes.yaml
+  vendoredPath: schema/vendored/beckn/schemas/RetailOffer/2.1/attributes.yaml
+  upstreamSha256: cd0e67ea8420e9cc3436e7e107d24caed855b86ecf4be7bc84274de86f0bf9aa
+  releasedSha256: af6186a65be478d86ef9f24b64a24e1a90d50acd6a34cbd90982bded529b429a
+  license: CC-BY-NC-SA-4.0
+  transformations:
+  - Rewrote schema.beckn.io $ref values to Release 3 public vendored URLs.
+- name: RetailPerformance
+  type: schema
+  upstreamVersion: '2.1'
+  upstreamRepository: https://github.com/beckn/local-retail
+  upstreamCommit: 280726e123f907173f31db840931426045fcfd52
+  upstreamUrl: https://raw.githubusercontent.com/beckn/local-retail/280726e123f907173f31db840931426045fcfd52/schema/RetailPerformance/v2.1/attributes.yaml
+  vendoredPath: schema/vendored/beckn/schemas/RetailPerformance/2.1/attributes.yaml
+  upstreamSha256: 5fcd885cedd9c0f154077da5e7f4460e2b6e162a5388424ae5b30249aae15a42
+  releasedSha256: 900733915c1ad615a1fffaa2771bf5356b8fc68de861d2543283bdca0f28932b
+  license: CC-BY-NC-SA-4.0
+  transformations:
+  - Rewrote schema.beckn.io $ref values to Release 3 public vendored URLs.
+- name: RetailResource
+  type: schema
+  upstreamVersion: '2.1'
+  upstreamRepository: https://github.com/beckn/local-retail
+  upstreamCommit: 280726e123f907173f31db840931426045fcfd52
+  upstreamUrl: https://raw.githubusercontent.com/beckn/local-retail/280726e123f907173f31db840931426045fcfd52/schema/RetailResource/v2.1/attributes.yaml
+  vendoredPath: schema/vendored/beckn/schemas/RetailResource/2.1/attributes.yaml
+  upstreamSha256: c58c8297094ce41bc110e1a9cbd0127dcee9ef38f93b510adc326e6d748f38b2
+  releasedSha256: 7d7a6498471097882af4f6ae88a90dbeea998276e8676c968161531dbef147bc
+  license: CC-BY-NC-SA-4.0
+  transformations:
+  - Rewrote schema.beckn.io $ref values to Release 3 public vendored URLs.
+- name: RetailSettlement
+  type: schema
+  upstreamVersion: '2.1'
+  upstreamRepository: https://github.com/beckn/local-retail
+  upstreamCommit: 280726e123f907173f31db840931426045fcfd52
+  upstreamUrl: https://raw.githubusercontent.com/beckn/local-retail/280726e123f907173f31db840931426045fcfd52/schema/RetailSettlement/v2.1/attributes.yaml
+  vendoredPath: schema/vendored/beckn/schemas/RetailSettlement/2.1/attributes.yaml
+  upstreamSha256: 253d7a95849a068252360a559e9747217e6b87b213d2fb1fea7aca285306f53a
+  releasedSha256: 253d7a95849a068252360a559e9747217e6b87b213d2fb1fea7aca285306f53a
+  license: CC-BY-NC-SA-4.0
+  transformations: []
+- name: Settlement
+  type: schema
+  upstreamVersion: '2.0'
+  upstreamRepository: https://github.com/beckn/schemas
+  upstreamCommit: b0ffbdd409c2fbe988a344161345a88ebb11d544
+  upstreamUrl: https://raw.githubusercontent.com/beckn/schemas/b0ffbdd409c2fbe988a344161345a88ebb11d544/schema/Settlement/v2.0/attributes.yaml
+  vendoredPath: schema/vendored/beckn/schemas/Settlement/2.0/attributes.yaml
+  upstreamSha256: 11dc9f6041ea2b791e32b2b46f3f9cc5fb8259a7c02e5cebf3c12004c3333c89
+  releasedSha256: da6c5e91b28d6131274272faf6dc5876b2aca6feecfd8e5f49dbe0aaa53a0d80
+  license: CC-BY-NC-SA-4.0
+  transformations:
+  - Rewrote schema.beckn.io $ref values to Release 3 public vendored URLs.
+- name: Skill
+  type: schema
+  upstreamVersion: '2.0'
+  upstreamRepository: https://github.com/beckn/schemas
+  upstreamCommit: a3cab3da821bc0d5c4d8918ab77e8477fe867454
+  upstreamUrl: https://raw.githubusercontent.com/beckn/schemas/a3cab3da821bc0d5c4d8918ab77e8477fe867454/schema/Skill/v2.0/attributes.yaml
+  vendoredPath: schema/vendored/beckn/schemas/Skill/2.0/attributes.yaml
+  upstreamSha256: fb28a7ec6e0b0ed6d9f5ccc340c49f56fabd3c595288e82a095cef8d22af505a
+  releasedSha256: 8f652107b8e6e03bf4605582ca004edc55a2883418128b65cb885fa3bd16214e
+  license: CC-BY-NC-SA-4.0
+  transformations:
+  - Rewrote schema.nfh.global $ref values to Release 3 public vendored URLs.
+- name: TimePeriod
+  type: schema
+  upstreamVersion: '2.1'
+  upstreamRepository: https://github.com/beckn/schemas
+  upstreamCommit: b0ffbdd409c2fbe988a344161345a88ebb11d544
+  upstreamUrl: https://raw.githubusercontent.com/beckn/schemas/b0ffbdd409c2fbe988a344161345a88ebb11d544/schema/TimePeriod/v2.1/attributes.yaml
+  vendoredPath: schema/vendored/beckn/schemas/TimePeriod/2.1/attributes.yaml
+  upstreamSha256: 1c0aa5b18eee71acc8c85f217fc5ebda3caa567b20b5c6020b847eb0e8c33ab5
+  releasedSha256: 1c0aa5b18eee71acc8c85f217fc5ebda3caa567b20b5c6020b847eb0e8c33ab5
+  license: CC-BY-NC-SA-4.0
+  transformations: []
+maintainedArtifacts:
+- name: IONBecknProtocol
+  type: protocol
+  path: schema/core/api/v2.0.0/ion-beckn.yaml
+  upstreamVersion: 2.0.0
+  upstreamRepository: https://github.com/beckn/protocol-specifications-v2
+  upstreamCommit: a22300aa83796cb8dfc2b63cd9dd0e36a7f4d3a1
+  upstreamUrl: https://raw.githubusercontent.com/beckn/protocol-specifications-v2/a22300aa83796cb8dfc2b63cd9dd0e36a7f4d3a1/api/v2.0.0/beckn.yaml
+  upstreamSha256: 5afc7586ef1fbc378ea6abb139292dbe85750e4c5ea1a2fd410a40479aadc0f0
+  releasedSha256: 9168cbe0ab73e67b5519f66a61e6a38465f8af62f7b8d70377fc0bd4939623a4
+  license: CC-BY-NC-SA-4.0
+  transformations:
+  - Corrected DiscoverAction.matchType.default to the declared ANY enum value.
+  - Corrected catalog publication offer validity examples to RFC 3339 date-time values.
+  - Added AsyncError support to asynchronous callback envelopes following Beckn PR
+    202.
+  - Added Support.supportAttributes following Beckn PR 204.
+  - Added the NFH TrackingRequest component and used it for TrackAction requests.
+  - Aligned the digest wire identifier with ONIX 1.9.0 by using BLAKE-512.
+implementationGuidance:
+  primaryProfile:
+    id: ion-trade-pattern-storefront-v1
+    path: flows/trade/patterns/storefront/v1/pattern.yaml
+    maturity: implementation-ready
+    description: Storefront is the primary Release 3 implementation profile and has
+      the most complete transaction coverage, examples, variants, and guidance.
+  areas:
+    trade:
+      maturity: reference
+      primaryProfile: ion-trade-pattern-storefront-v1
+      notes:
+      - Storefront is the recommended starting point for Release 3 implementations.
+      - Other Trade patterns are reference profiles with narrower implementation coverage.
+    logistics:
+      maturity: preview
+      productionRecommended: false
+      notes:
+      - Logistics artifacts pass Release 3 structural and connection validation.
+      - They have not received sufficient implementation and interoperability testing.
+      - Implementers should treat Logistics as an evaluation target and expect refinements
+        in Release 4.
+artifactChecksums:
+  schema/vendored/beckn/licenses/local-retail/LICENSE.md: 8386f4aded6116293b4a2daf378638abe4ed49406c696c12d4e8c19310aec46e
+  schema/vendored/beckn/licenses/protocol-specifications-v2/LICENSE: ec5bc2d54dae0ebc2c8ec5a147d0b48d48af5b3f73acdcb8e33f104a7ad4407c
+  schema/vendored/beckn/licenses/schemas/LICENSE.md: ec5bc2d54dae0ebc2c8ec5a147d0b48d48af5b3f73acdcb8e33f104a7ad4407c
+  schema/vendored/beckn/schemas/AcceptedPaymentMethod/2.0/attributes.yaml: 192181c691590fdf35ddc8ff3a64ed18fa4ae36d8baa4e9b8fc2c189314ecf77
+  schema/vendored/beckn/schemas/AddOn/2.0/attributes.yaml: 6f56eba86eb98e5b82c7ec04e3bfb61b18855b8a638611e78d6cb4608cebdfad
+  schema/vendored/beckn/schemas/Address/2.0/attributes.yaml: cbd663923fcbf4dc7a5050c76762320ec4db2a1b9d7ff532eab1d8442dc6b7be
+  schema/vendored/beckn/schemas/Attributes/2.0/attributes.yaml: bd9b439dcf0ac8e54702807fd488a6e4394fe92d826382f9ca2357f7f2c1354d
+  schema/vendored/beckn/schemas/CategoryCode/2.0/attributes.yaml: 06f3e4a3061796e2d5f2b83e123ec77d833e2b1e2d68553d2d6ae19af9145108
+  schema/vendored/beckn/schemas/CategoryCode/2.1/attributes.yaml: d96e011ba3905aa6967f1c63f626653d43e756af106791ea6fc3491c14fbb5d7
+  schema/vendored/beckn/schemas/Commitment/2.0/attributes.yaml: 69c86f252f359cdf8dfb64c4f79724bcf27cb851d7533040e9975966f5ad4bc4
+  schema/vendored/beckn/schemas/Consideration/2.0/attributes.yaml: ba948ffeaf1b1d96f5d4485776fbfcae3663a94c7ff97ff4e623bfb58d15be1e
+  schema/vendored/beckn/schemas/Contact/2.0/attributes.yaml: 77a25837a60c2e9870e9538958b6910f005512158f0e1d01a9648d559513df92
+  schema/vendored/beckn/schemas/Contract/2.0/attributes.yaml: e8b85965d80846a41a8a88b70d2d4b138f2ec18eca3c7e3709abc62ff56f05ac
+  schema/vendored/beckn/schemas/Credential/2.0/attributes.yaml: 45ca7c630e5418795c145aa32233267ba3137938b4f503f5c3c5f7bb38538050
+  schema/vendored/beckn/schemas/Descriptor/2.1/attributes.yaml: 49bcb75659e6a0a6b477379ad36ecf33e268e45cacd2c45ef586a16431d3de9f
+  schema/vendored/beckn/schemas/Document/2.0/attributes.yaml: 2c9ee67cb6bc218c12b9f704d49a2eb84382d1f9ed6fd1c52fb38445ef105486
+  schema/vendored/beckn/schemas/GeoJSONGeometry/2.0/attributes.yaml: 12eca13aa6b16e36cb2351a76bd095d8a6ee663319bdc8ee9262f70bfd444198
+  schema/vendored/beckn/schemas/Location/2.0/attributes.yaml: c77d60b9fead534e6ae1dc76d7f42019b110a7158911e102bbb2f915fa894f79
+  schema/vendored/beckn/schemas/MediaFile/2.0/attributes.yaml: 12ba5848eeb0b5661a739913c00a6d07e2577ae2153b0da0198cf23f7eb12062
+  schema/vendored/beckn/schemas/Offer/2.1/attributes.yaml: 72777c1b600eceb7b1dd3fdc2d7ab069f7766da549473cd78755ad00fb81d2bb
+  schema/vendored/beckn/schemas/Organization/2.0/attributes.yaml: edf9f2246c03bdbc00dc136efd82d40aa5c77b99db94c372c7a97683dd5a8906
+  schema/vendored/beckn/schemas/Participant/2.0/attributes.yaml: bf01d52189e560795f3a5a21b6b19e5a10352d03f34003420ab569dd300795c7
+  schema/vendored/beckn/schemas/Performance/2.0/attributes.yaml: 0acb8b7f564da8ed2a36e6835e16afe9b2e12810db0dd708ede82a4ee8ccab43
+  schema/vendored/beckn/schemas/Person/2.0/attributes.yaml: e3fd1f3b7e4d31989381b8e9cb9a69eba4afa11421d2f4c4b3698d03b26a93bd
+  schema/vendored/beckn/schemas/PriceSpecification/2.0/attributes.yaml: 6f20ed442ddea7a22c59aef21f7b7761ef252569947f533ef1e8a0d59af2c76c
+  schema/vendored/beckn/schemas/Provider/2.1/attributes.yaml: 4959913d573689885e25b71772c6f83960e89e166dc1730c61b63be8956b5c44
+  schema/vendored/beckn/schemas/Quantity/2.0/attributes.yaml: 7494fb9e0590439bf284cc224f1421630c14c94ac94be53b8fb5ba2dfa852611
+  schema/vendored/beckn/schemas/Resource/2.0/attributes.yaml: d21157da179987cab42461851a555330b25315b4402a3a7e954beefacc5980cf
+  schema/vendored/beckn/schemas/RetailCommitment/2.1/attributes.yaml: 579f19f4c485c9b0fcfbcaa730812726ee0d70b799f37a6655624624635e7db6
+  schema/vendored/beckn/schemas/RetailConsideration/2.1/attributes.yaml: f94ac0192b3fa93093c4d21c7274f3df85710575ec46339ac21075e83ae4995c
+  schema/vendored/beckn/schemas/RetailContract/2.1/attributes.yaml: 9a426161ba86dfc0b78e6b8eb3fac8afe56e837821b49f880a33de7a5c9b2aab
+  schema/vendored/beckn/schemas/RetailOffer/2.1/attributes.yaml: af6186a65be478d86ef9f24b64a24e1a90d50acd6a34cbd90982bded529b429a
+  schema/vendored/beckn/schemas/RetailPerformance/2.1/attributes.yaml: 900733915c1ad615a1fffaa2771bf5356b8fc68de861d2543283bdca0f28932b
+  schema/vendored/beckn/schemas/RetailResource/2.1/attributes.yaml: 7d7a6498471097882af4f6ae88a90dbeea998276e8676c968161531dbef147bc
+  schema/vendored/beckn/schemas/RetailSettlement/2.1/attributes.yaml: 253d7a95849a068252360a559e9747217e6b87b213d2fb1fea7aca285306f53a
+  schema/vendored/beckn/schemas/Settlement/2.0/attributes.yaml: da6c5e91b28d6131274272faf6dc5876b2aca6feecfd8e5f49dbe0aaa53a0d80
+  schema/vendored/beckn/schemas/Skill/2.0/attributes.yaml: 8f652107b8e6e03bf4605582ca004edc55a2883418128b65cb885fa3bd16214e
+  schema/vendored/beckn/schemas/TimePeriod/2.0/attributes.yaml: d1d365abfe4a7b81313255291a23284ea65e1e59264de6bf9aadbf3643ae6c91
+  schema/vendored/beckn/schemas/TimePeriod/2.1/attributes.yaml: 1c0aa5b18eee71acc8c85f217fc5ebda3caa567b20b5c6020b847eb0e8c33ab5
+toolingCommit: null
+notes:
+- Draft release envelope created during migration Phase 2.
+- Phase 2 added the release-owned executable-rules scaffold, representative Trade
+  and Logistics smoke inputs, and a pinned OPA toolchain.
+- Phase 3 added rule metadata validation, deterministic registry generation, and integrated
+  Release 3 gate coverage. The registry was initially empty and now contains the nine
+  validated rules included in the draft.
+- Phase 4 added allowlisted OPA bundle construction, logical source freshness, safe-archive
+  and size validation, and ES256 signature verification with key ID default. The committed
+  bundle and public key are generated together with an ephemeral private key that
+  is destroyed after the build; the same artifact pair is selected for testing and
+  publication.
+- Phase 5 added three initial active rules covering paid settlements requiring paidAt,
+  temporarily closed Trade providers require until, and centrally invoicing Trade
+  providers require entityId. Their valid and invalid attributes remain schema-valid;
+  Rego enforces the action-dependent network conditions.
+- Trade catalogue variant work restored the Release 3 SKU-family fields, added ordered
+  variantGroups and localized coded variantValues with conditional requirements, corrected
+  the seven pattern path sets, and added ION-R3-TRD-0003 for catalogue-wide family
+  consistency.
+- Trade catalogue price work defines tax-inclusive UNIT list prices and optional negative
+  DISCOUNT components that sum to the selling price, with ION-R3-TRD-0004 enforcing
+  the representation on publish and discovery.
+- Phase 6 proved signed-bundle loading and policy decisions through the actual ONIX
+  policy-checker package at a pinned revision. The Docker-free integration remains
+  an explicit optional author and pre-publication command rather than part of the
+  ordinary specification validation gate.
+- The final draft signed bundle and public key were rebuilt together with an ephemeral
+  signing key and passed bundle verification plus the optional ONIX integration at
+  pinned revision bbfb517114e1cefc63b72423d8dfdc4ad13c0191. ION API, Common, Trade,
+  Logistics, and Rules are validated for publication review.
+- Beckn dependencies were vendored and the offline reference graph was closed during
+  Phase 4.
+- Standalone Trade and Trade-required common packs, JSON-LD files, and examples were
+  validated during Phase 5.
+- Release 3 contains validated standalone Trade, its required common packs, and Logistics
+  material. The Hospitality and Finance sectors are explicitly excluded.
+- Phase 8A initially included the Storefront v1 flow, 67 Trade or cross-sector policy
+  terms, and 8 Trade errors. Later Trade work expanded this to seven reference flows,
+  the During-Transaction v1 and Cancellation v1 variants, and the shared Trade error
+  set validated by the active-draft gate.
+- Logistics Phase 5 added 22 reviewed draft terms to the shared registry, bringing
+  it to 89 terms. These terms are resolvable but are not ratified or effective.
+- Logistics Phase 6 added six patterns and nine included or scoped variants. Phase
+  7 reviewed all 97 legacy errors, included 30 connected errors under the ION-Bxxxx
+  convention, and explicitly deferred 67.
+- The reviewed Trade and Logistics errors were subsequently promoted to the shared
+  root errors registry. Manifest schema v2 no longer owns or checksums a release-local
+  errors directory; Release 3 validation resolves the shared entries to their release-qualified
+  schema targets and canonical shared flow targets.
+- Trade and Logistics flow definitions were promoted to the shared root flows tree.
+  Manifest schema v2 no longer owns or checksums a release-local flows directory;
+  the annotated release tag preserves the repository-wide publication snapshot.
+- Logistics Phase 8 passed the complete schema-directory and example-object validator
+  runs, connection checks, source-disposition closure, and the full Release 3 gate.
+  Logistics is validated with preview implementation maturity.
+- The Beckn Protocol contract was initially copied without changes from upstream file
+  commit df1ade0c6610d4160968177a706f32df680e4758 to schema/core/api/v2.0.0/ion-beckn.yaml
+  as the ION-maintained contract and the identical upstream bytes were re-verified
+  at manifest-pinned commit a22300aa83796cb8dfc2b63cd9dd0e36a7f4d3a1. ION then corrected
+  DiscoverAction.matchType.default from `any` to the declared enum value `ANY` and
+  corrected the /catalog/publish example's offer validity values to RFC 3339 date-times.
+  ION then integrated the beckn.yaml changes proposed in Beckn pull request 202, making
+  asynchronous callback envelopes carry exactly one of message or error. ION then
+  added the optional Support.supportAttributes slot proposed in Beckn pull request
+  204. Release 3 publishes only this maintained protocol path; its upstream source
+  and ION transformations are recorded under maintainedArtifacts.
+- Schema content groups core, common, extension, and vendored below schema/ rather
+  than flattening them at the release root.
+- Release 3 URLs became permanent when Release 3 was published into the `next` channel
+  on 21 December 2026.
+- The Grievance common pack attaches to Support.supportAttributes, the optional slot
+  ION added to Support in ion-beckn.yaml.

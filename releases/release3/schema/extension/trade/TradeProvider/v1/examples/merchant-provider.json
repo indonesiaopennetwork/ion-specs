@@ -1,0 +1,72 @@
+{
+  "@context": "https://schema.ion.id/release3/schema/extension/trade/TradeProvider/v1/context.jsonld",
+  "@type": "ion:IONTradeProvider",
+  "operationalStatus": {
+    "status": "OPEN"
+  },
+  "providerLocations": [
+    {
+      "id": "FC-PROVIDER-001",
+      "geo": {
+        "type": "Point",
+        "coordinates": [
+          106.8111,
+          -6.2604
+        ]
+      },
+      "address": {
+        "streetAddress": "Jl. Jend. Sudirman",
+        "addressLocality": "Jakarta Selatan",
+        "addressRegion": "DKI Jakarta",
+        "postalCode": "12190",
+        "addressCountry": "ID"
+      }
+    }
+  ],
+  "invoicing": {
+    "model": "CENTRAL",
+    "entityId": "PROVIDER-001"
+  },
+  "verification": {
+    "status": "APPROVED",
+    "level": "STANDARD"
+  },
+  "businessRegistration": {
+    "nib": "1234567890123"
+  },
+  "providerCategories": [
+    "TRC-food-bev"
+  ],
+  "serviceabilityByCategory": [
+    {
+      "categoryId": "TRC-food-bev",
+      "locationId": "FC-PROVIDER-001",
+      "geo": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [106.78, -6.20],
+            [106.84, -6.20],
+            [106.84, -6.27],
+            [106.78, -6.27],
+            [106.78, -6.20]
+          ]
+        ]
+      }
+    },
+    {
+      "categoryId": "TRC-food-bev",
+      "administrativeArea": {
+        "addressCountry": "ID",
+        "provinsiCode": "BPS-31",
+        "kabupatenCode": "3171",
+        "postalCodes": [
+          "12190"
+        ]
+      }
+    }
+  ],
+  "participantExtension": {
+    "merchantTier": "GOLD"
+  }
+}

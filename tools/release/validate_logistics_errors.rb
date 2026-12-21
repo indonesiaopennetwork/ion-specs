@@ -45,9 +45,16 @@ module IonLogisticsErrors
     failures = []
 
     manifest = load_yaml(release_root.join("release.yaml"))
-    public_base_url = manifest.fetch("publicBaseUrl")
     shared_errors = manifest.fetch("schemaVersion", 1) >= 2
     error_root = shared_errors ? repository_root : release_root
+    release_url_target = lambda do |value|
+      match = value.to_s.match(%r{\Ahttps://schema\.ion\.id/release([1-9][0-9]*)/(.+)\z})
+      next nil unless match
+      next nil if match[1].to_i > manifest.fetch("release")
+
+      relative_path = match[2].split("#", 2).first
+      repository_root.join("releases", "release#{match[1]}", relative_path)
+    end
 
     source_path = error_root.join("errors/logistics.yaml")
     registry_path = error_root.join("errors/registry.json")
@@ -89,8 +96,15 @@ module IonLogisticsErrors
       end
 
       schema_ref = entry["schema_ref"]
-      schema_relative = schema_ref.to_s.delete_prefix(public_base_url)
-      schema_dir = release_root.join(schema_relative)
+      schema_dir = if schema_ref.to_s.match?(%r{\Ahttps?://})
+                     release_url_target.call(schema_ref)
+                   else
+                     release_root.join(schema_ref.to_s)
+                   end
+      unless schema_dir
+        failures << "#{label}: schema_ref uses an unsupported release target: #{schema_ref}"
+        next
+      end
       schema_path = schema_dir.join("attributes.yaml")
       unless schema_path.file?
         failures << "#{label}: schema target does not exist: #{schema_ref}"
@@ -104,8 +118,8 @@ module IonLogisticsErrors
                  nil
                elsif flow_ref.start_with?("https://schema.ion.id/policies/")
                  repository_root.join(flow_ref.delete_prefix("https://schema.ion.id/").split("#", 2).first)
-               elsif flow_ref.start_with?(public_base_url)
-                 release_root.join(flow_ref.delete_prefix(public_base_url).split("#", 2).first)
+               elsif (release_target = release_url_target.call(flow_ref))
+                 release_target
                elsif flow_ref.start_with?("https://schema.ion.id/flows/")
                  repository_root.join(flow_ref.delete_prefix("https://schema.ion.id/").split("#", 2).first)
                elsif flow_ref.match?(%r{\Ahttps?://})

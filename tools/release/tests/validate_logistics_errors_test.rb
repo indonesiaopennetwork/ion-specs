@@ -7,7 +7,6 @@ require_relative "../validate_logistics_errors"
 class ValidateLogisticsErrorsTest < Minitest::Test
   REPOSITORY_ROOT = Pathname.new(File.expand_path("../../..", __dir__))
   RELEASE_ROOT = REPOSITORY_ROOT.join("releases/release1")
-  RELEASE2_ROOT = REPOSITORY_ROOT.join("releases/release2")
   MAP_PATH = REPOSITORY_ROOT.join("tools/release/release1-logistics-error-map.yaml")
 
   def test_release_logistics_errors_are_connected
@@ -19,9 +18,9 @@ class ValidateLogisticsErrorsTest < Minitest::Test
     assert_empty failures, failures.join("\n")
   end
 
-  def test_shared_logistics_errors_are_connected_to_release2
+  def test_shared_logistics_errors_are_connected_to_active_draft
     failures = IonLogisticsErrors.validate(
-      RELEASE2_ROOT,
+      active_draft_root,
       repository_root: REPOSITORY_ROOT,
       map_path: MAP_PATH
     )
@@ -37,5 +36,15 @@ class ValidateLogisticsErrorsTest < Minitest::Test
   def test_localized_text_rejects_yaml_flow_mapping_spillover
     assert IonLogisticsErrors.localized_text?({"en" => "Valid"}, %w[en])
     refute IonLogisticsErrors.localized_text?({"en" => "Truncated", "remainder" => nil}, %w[en])
+  end
+
+  private
+
+  def active_draft_root
+    drafts = Dir[REPOSITORY_ROOT.join("releases/release*/release.yaml").to_s].map do |path|
+      manifest = YAML.safe_load(File.read(path), permitted_classes: [Date, Time], aliases: true)
+      [manifest.fetch("release"), Pathname.new(path).dirname] if manifest["status"] == "draft"
+    end.compact
+    drafts.max_by(&:first).last
   end
 end

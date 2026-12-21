@@ -1,0 +1,659 @@
+openapi: 3.1.1
+info:
+  title: ION Trade Performance Extension (v1)
+  description: 'Trade sector performance and fulfilment attributes. Covers the selected execution mode and service
+    level, carrier tracking reference, assigned agent extensions, material delay events, handover attempts, return
+    QC details, SLA breaches, verification outcomes, and package facts. Attaches to: beckn:Performance.performanceAttributes
+
+    '
+  version: 1.0.0
+  license:
+    name: Apache-2.0
+    url: https://www.apache.org/licenses/LICENSE-2.0
+  contact:
+    name: ION Network
+    url: https://schema.ion.id
+components:
+  schemas:
+    HandoverAttempt:
+      type: object
+      title: HandoverAttempt
+      description: >
+        One delivery or consumer-pickup handover attempt. The shape aligns with
+        LogisticsPerformance.DeliveryAttempt while adding the Trade channel,
+        verification outcome, next action, and references to any resulting
+        financial resolution. Retain attempts in later full Performance
+        snapshots and keep id stable so receivers can suppress duplicates.
+        Never place a usable OTP, pickup code, identity number, or other secret
+        in this object.
+      additionalProperties: false
+      required:
+      - id
+      - channel
+      - attemptNumber
+      - attemptedAt
+      - outcome
+      - verificationResult
+      - nextAction
+      properties:
+        id:
+          type: string
+          minLength: 1
+          description: Stable provider-issued identifier for this attempt.
+        channel:
+          type: string
+          enum:
+          - DELIVERY
+          - SELF_PICKUP
+          description: Handover channel used for this attempt.
+        attemptNumber:
+          type: integer
+          minimum: 1
+          description: Monotonically increasing attempt number within the Performance.
+        attemptedAt:
+          type: string
+          format: date-time
+          description: Time at which the handover was attempted.
+        outcome:
+          type: string
+          enum:
+          - DELIVERED
+          - PICKED_UP
+          - FAILED
+          - RESCHEDULED
+          - RETURN_INITIATED
+          - EXPIRED
+          description: Result of this handover attempt.
+        verificationResult:
+          type: string
+          enum:
+          - NOT_REQUIRED
+          - NOT_VERIFIED
+          - VERIFIED
+          - FAILED
+          description: Outcome of the verification required for this handover.
+        reasonCode:
+          type: string
+          enum:
+          - RECIPIENT_UNAVAILABLE
+          - BUYER_UNAVAILABLE
+          - INVALID_OTP
+          - VERIFICATION_FAILED
+          - BUYER_REFUSED
+          - ADDRESS_INACCESSIBLE
+          - PICKUP_LOCATION_CLOSED
+          - ORDER_NOT_READY
+          - PICKUP_WINDOW_EXPIRED
+          - WEATHER
+          - OTHER
+          description: Stable operational reason for a failed or expired attempt.
+        nextAction:
+          type: string
+          enum:
+          - NONE
+          - REATTEMPT
+          - RESCHEDULE
+          - RTO
+          - REFUND
+          - REPLACEMENT
+          - CONTACT_SUPPORT
+          description: Operational or buyer-facing action following this attempt.
+        reattemptAt:
+          type: string
+          format: date-time
+          description: Scheduled time of the next attempt or rescheduled handover.
+        locationId:
+          type: string
+          description: Stop or provider location at which the attempt occurred.
+        proofReference:
+          type: string
+          description: Identifier of retained proof or verification evidence; never a usable credential.
+        financialEffect:
+          type: object
+          additionalProperties: false
+          description: >
+            References the consideration, refund, replacement, or RTO artifact
+            that represents the financial or fulfilment consequence. Amounts
+            remain in their owning consideration or payment object and are not
+            duplicated here.
+          required:
+          - type
+          - status
+          properties:
+            type:
+              type: string
+              enum:
+              - NONE
+              - FEE
+              - REFUND
+              - REPLACEMENT
+              - RTO
+            status:
+              type: string
+              enum:
+              - EXPECTED
+              - INITIATED
+              - COMPLETED
+              - FAILED
+            policyRef:
+              type: string
+              format: uri
+              description: Registered policy governing this effect.
+            considerationId:
+              type: string
+            settlementId:
+              type: string
+            refundEventId:
+              type: string
+            relatedPerformanceId:
+              type: string
+          allOf:
+          - if:
+              properties:
+                type:
+                  enum:
+                  - FEE
+                  - REFUND
+                  - REPLACEMENT
+                  - RTO
+              required:
+              - type
+            then:
+              anyOf:
+              - required:
+                - considerationId
+              - required:
+                - settlementId
+              - required:
+                - refundEventId
+              - required:
+                - relatedPerformanceId
+      allOf:
+      - if:
+          properties:
+            outcome:
+              enum:
+              - FAILED
+              - EXPIRED
+          required:
+          - outcome
+        then:
+          required:
+          - reasonCode
+      - if:
+          properties:
+            nextAction:
+              enum:
+              - REATTEMPT
+              - RESCHEDULE
+          required:
+          - nextAction
+        then:
+          required:
+          - reattemptAt
+    IONTradePerformance:
+      type: object
+      title: IONTradePerformance
+      description: 'ION trade performance attributes. Inherits directly from RetailPerformance 2.1 and combines
+        generic fulfillment semantics with Indonesia-specific age-verification methods and ION-aware route stops.
+
+        Properties originating in the former ION-specific layer are identified by x-attr-ion-layer: ion.
+
+        '
+      x-ion-layer: ion
+      x-ion-split-version: 0.7.0
+      x-recommended-parent: Performance.performanceAttributes
+      additionalProperties: true
+      x-jsonld:
+        '@context': https://schema.ion.id/release3/schema/extension/trade/TradePerformance/v1/context.jsonld
+        '@type': ion:IONTradePerformance
+      x-beckn-attaches-to: Performance.performanceAttributes
+      x-ion-closed-extensions: false
+      allOf:
+      - $ref: https://schema.ion.id/release3/schema/vendored/beckn/schemas/RetailPerformance/2.1/attributes.yaml#/components/schemas/RetailPerformance
+      - type: object
+        properties:
+          ageVerification:
+            x-attr-ion-layer: ion
+            allOf:
+            - type: object
+              properties:
+                method:
+                  type: string
+                  enum:
+                  - KTP_SIGHTED
+                  - KTP_SCANNED
+                  - SIM_SIGHTED
+                  - PASSPORT_SIGHTED
+                  - SELFIE_COMPARISON
+                  - BIOMETRIC_API
+                  - NONE
+                  description: 'ION method used to verify age. KTP_SIGHTED and KTP_SCANNED use the Indonesian national
+                    identity card; SIM_SIGHTED uses an Indonesian driving licence. PASSPORT_SIGHTED, SELFIE_COMPARISON,
+                    and BIOMETRIC_API cover other supported verification methods. NONE records that no method was
+                    used.
+
+                    '
+                  x-ion-regulatory: UU 39/2007 tentang Cukai (tobacco); PP 109/2012; PerBPOM 28/2021 (alcohol)
+      properties:
+        performancePurpose:
+          type: string
+          description: >
+            Business purpose of this execution leg. Omission is equivalent to
+            FORWARD for backward compatibility. RETURN, REPLACEMENT, and RTO
+            identify reverse or remedial legs and should be used together with
+            relatedPerformanceId to identify the original forward Performance.
+          enum:
+          - FORWARD
+          - RETURN
+          - REPLACEMENT
+          - RTO
+          default: FORWARD
+        logisticsArrangedBy:
+          type: string
+          description: Party arranging logistics; omission retains existing seller-arranged behaviour.
+          enum:
+          - BAP
+          - BPP
+        deliveryOptionId:
+          type: string
+          description: Selected seller-defined delivery option ID.
+        commitmentAllocations:
+          type: array
+          minItems: 1
+          description: Required for a commitment split across multiple performances; sums must equal the applicable
+            commitment quantity.
+          items:
+            type: object
+            additionalProperties: false
+            required:
+            - commitmentId
+            - resourceId
+            - quantity
+            properties:
+              commitmentId:
+                type: string
+                description: Core commitment ID.
+              resourceId:
+                type: string
+                description: Resource ID within commitment.
+              quantity:
+                $ref: https://schema.ion.id/release3/schema/vendored/beckn/schemas/Quantity/2.0/attributes.yaml#/components/schemas/Quantity
+                description: Allocated quantity in original commitment unit.
+        relatedPerformanceId:
+          type: string
+          description: Original forward performance ID for a linked return, replacement or RTO.
+        estimatedPreparationTime:
+          type: string
+          description: 'OFD only: estimated duration until ready for handover.'
+          format: duration
+        delayEvents:
+          type: array
+          minItems: 1
+          description: >
+            Material estimate delays reported for this Performance. Routine estimate
+            recalculation does not create an event. Each event is retained in later
+            full snapshots so its stable id can be used to suppress duplicate buyer
+            notifications. A delay event does not change the Performance state,
+            constitute buyer consent, or itself change payment state.
+          items:
+            type: object
+            additionalProperties: false
+            required:
+            - id
+            - reason
+            - occurredAt
+            - affectedEstimate
+            - previousEstimate
+            - newEstimate
+            - buyerActionRequired
+            properties:
+              id:
+                type: string
+                minLength: 1
+                description: Stable provider-issued identifier for this delay occurrence.
+              reason:
+                type: string
+                description: Primary operational reason for the material delay.
+                enum:
+                - KITCHEN_CAPACITY
+                - INGREDIENT_UNAVAILABLE
+                - EQUIPMENT_ISSUE
+                - COURIER_DELAY
+                - WEATHER
+                - OTHER
+              occurredAt:
+                type: string
+                format: date-time
+                description: Time at which the provider identified and reported the material delay.
+              affectedEstimate:
+                type: string
+                description: The completion estimate revised by this event.
+                enum:
+                - PREPARATION_READY
+                - DELIVERY
+              previousEstimate:
+                type: string
+                format: date-time
+                description: Absolute completion estimate communicated immediately before this event.
+              newEstimate:
+                type: string
+                format: date-time
+                description: Revised absolute completion estimate after this event.
+              buyerActionRequired:
+                type: boolean
+                description: >
+                  Whether the buyer must respond to the delay. When true, the buyer
+                  responds separately through /update or /cancel; this event is not
+                  itself an update request, cancellation request, or consent record.
+        handoverAttempts:
+          type: array
+          minItems: 1
+          description: >
+            Auditable delivery and consumer-pickup attempts for this Performance.
+            A temporary failure records the next action and reattempt time without
+            itself changing payment state. A final failure links any fee, refund,
+            replacement, or RTO through financialEffect rather than duplicating
+            its amount. Later full snapshots retain earlier attempts.
+          items:
+            $ref: '#/components/schemas/HandoverAttempt'
+        deliveryInstructions:
+          type: string
+          description: Accepted fulfilment-specific delivery instructions.
+        deliveryCharge:
+          type: number
+          description: Selected shipment charge in contract currency, included exactly once in consideration.
+          minimum: 0
+        fulfillingLocationId:
+          type: string
+          description: 'Identifier of the Provider operating location from which this Performance is fulfilled.
+            It applies to this execution unit rather than the Contract as a whole, allowing different performances
+            in one Contract to originate from different locations.
+
+            '
+          example: FC-SBY-01
+        performanceMode:
+          type: string
+          enum:
+          - DELIVERY
+          - SELF_PICKUP
+          - SERVICE
+          - DINE_IN
+          - CURBSIDE
+          description: 'Selected mode by which this performance is executed. Values align with the modes declared
+            by inherited supportedPerformanceModes. DELIVERY uses logistics to deliver to the recipient; SELF_PICKUP
+            requires collection from the provider; SERVICE represents a performed service; DINE_IN is consumption
+            on premises; and CURBSIDE is collection at a designated vehicle pickup point.
+
+            '
+          example: DELIVERY
+        serviceLevel:
+          type: string
+          enum:
+          - ECONOMY
+          - STANDARD
+          - EXPRESS
+          - SAME_DAY
+          - NEXT_DAY
+          - SCHEDULED
+          description: >
+            Machine-readable delivery-speed or scheduling class for this
+            Performance. Values align with LogisticsOffer ServiceDefinition's
+            serviceLevel enum. When on_select returns multiple performances
+            offering DELIVERY for the same commitments, serviceLevel and sla
+            distinguish the mutually exclusive options; the BAP selects one by
+            returning its Performance id and performanceMode DELIVERY in init.
+          example: EXPRESS
+        trackingNumber:
+          type: string
+          description: 'Carrier-issued identifier used to track the shipment. This network-neutral term covers airway
+            bills, courier consignment numbers, postal tracking numbers, and equivalent identifiers.
+
+            '
+          example: JNE1234567890
+          x-ion-condition: Added when a carrier assigns a shipment identifier
+        trackingUrl:
+          type: string
+          format: uri
+          description: 'URL for real-time shipment tracking. Provided by logistics provider after pickup. BAP renders
+            as tracking link or embedded tracker.
+
+            '
+          example: https://jne.co.id/track?awb=JNE1234567890
+          x-ion-condition: Present after DISPATCHED state
+        estimatedDeliveryTime:
+          type: string
+          format: date-time
+          description: 'Updated estimated delivery datetime in ISO 8601 with timezone. BPP updates dynamically as
+            fulfilment progresses.
+
+            '
+          example: '2026-04-19 14:30:00+07:00'
+          x-ion-condition: Present from DISPATCHED state onwards
+        logisticsProviderId:
+          type: string
+          description: 'Identifier of the logistics provider responsible for this performance. When the provider
+            is a network participant, this value may be its network participant identifier.
+
+            '
+          example: lsp.jne.ion.id
+          x-ion-condition: Present when fulfilment is handled by on-network LSP
+        agent:
+          allOf:
+          - $ref: https://schema.ion.id/release3/schema/vendored/beckn/schemas/RetailPerformance/2.1/attributes.yaml#/components/schemas/RetailPerformance/properties/agent
+          - type: object
+            description: 'Agent assigned to this performance. A return uses a separate Performance with a RETURN_*
+              state and populates this same agent object; return-specific duplicate fields are not used.
+
+              '
+            properties:
+              id:
+                type: string
+                description: Provider-issued identifier of the assigned agent.
+                example: SPX-RIDER-28471
+              photo:
+                type: string
+                format: uri
+                description: URI of a photo used to verify the assigned agent.
+                example: https://sellerapp.ion.id/agents/budi-santoso.jpg
+              vehicle:
+                type: object
+                additionalProperties: true
+                properties:
+                  type:
+                    type: string
+                    enum:
+                    - MOTORCYCLE
+                    - CAR
+                    - VAN
+                    - TRUCK
+                    - BICYCLE
+                    - WALK
+                    - PUBLIC_TRANSPORT
+                    description: Vehicle or transport mode used by the agent.
+                  registrationNumber:
+                    type: string
+                    description: Jurisdiction-issued vehicle registration number.
+                    example: B 1234 XYZ
+        agentBadgeNumber:
+          type: string
+          description: 'Physical badge number carried by the agent. This remains distinct from agent.id, which identifies
+            the agent in the provider system.
+
+            '
+          example: SPX-28471
+        returnQcDetails:
+          type: object
+          additionalProperties: false
+          description: 'Additional findings supporting the inherited returnQcResult. The normalized outcome remains
+            in returnQcResult; this object carries explanatory notes and typed evidence.
+
+            '
+          properties:
+            notes:
+              type: string
+              description: Explanation of the quality-control findings.
+            evidence:
+              type: array
+              description: Documents or media supporting the quality-control findings.
+              items:
+                $ref: https://schema.ion.id/release3/schema/vendored/beckn/schemas/Document/2.0/attributes.yaml#/components/schemas/Document
+        slaBreaches:
+          type: array
+          description: 'Audit records for SLA breaches observed during this performance. A breach count is derived
+            from the length of this array.
+
+            '
+          items:
+            type: object
+            additionalProperties: false
+            properties:
+              tatType:
+                type: string
+                enum:
+                - ORDER_ACCEPTANCE
+                - PACKED
+                - DISPATCHED
+                - DELIVERY
+                - PICKUP_RETURN
+                - RETURN_DELIVERED
+                - REFUND_INITIATED
+              expectedBy:
+                type: string
+                format: date-time
+              breachedAt:
+                type: string
+                format: date-time
+              breachDurationSeconds:
+                type: integer
+                minimum: 0
+        ageVerification:
+          type: object
+          additionalProperties: true
+          description: 'Outcome of an age-verification attempt performed during this performance. Whether verification
+            is required is a Resource, Offer, or Contract policy and is not duplicated here.
+
+            '
+          properties:
+            verifiedAt:
+              type: string
+              format: date-time
+              description: Timestamp at which age verification succeeded.
+            verifiedByAgentId:
+              type: string
+              description: Identifier of the agent that performed verification.
+            evidence:
+              type: array
+              description: 'Evidence retained under the applicable privacy, security, and data-residency policy.
+
+                '
+              items:
+                $ref: https://schema.ion.id/release3/schema/vendored/beckn/schemas/Document/2.0/attributes.yaml#/components/schemas/Document
+            failureReason:
+              type: string
+              enum:
+              - BUYER_UNDERAGE
+              - BUYER_UNAVAILABLE_VERIFIER_NEEDED
+              - BUYER_REFUSED_TO_SHOW_ID
+              - ID_DOCUMENT_NOT_PRESENTED
+              - ID_DOCUMENT_INVALID
+              - BIOMETRIC_API_FAILED
+              description: Reason the age-verification attempt failed.
+        packageCount:
+          type: integer
+          minimum: 1
+          description: 'Number of physical packages in this performance, independent of whether they are cartons,
+            crates, pallets, bags, or parcels.
+
+            '
+          example: 3
+          x-ion-condition: Present when the performance has multiple packages
+        totalWeight:
+          allOf:
+          - $ref: https://schema.ion.id/release3/schema/vendored/beckn/schemas/Quantity/2.0/attributes.yaml#/components/schemas/Quantity
+          description: 'Total packed weight. The unit is carried by the Quantity rather than being encoded in the
+            property name.
+
+            '
+          example:
+            unitCode: KGM
+            unitText: kilogram
+            unitQuantity: 12.5
+          x-ion-condition: Present at PACKED state and later
+        deliveryReceiptId:
+          type: string
+          description: 'Identifier of the delivery receipt issued at handover. The actual proof or document is represented
+            by inherited proofOfDelivery.
+
+            '
+          example: DLV-RCP-2026-00012345
+          x-ion-condition: Present after DELIVERED when a receipt was issued
+        stops:
+          x-attr-ion-layer: ion
+          type: array
+          description: 'Ordered list of stops for this performance leg. Each stop carries a location and a role
+            (START, END, INTERMEDIATE). The location reuses Beckn GeoJSONGeometry and Address and adds IONAddress
+            for Indonesian administrative subdivisions.
+
+            '
+          items:
+            type: object
+            additionalProperties: false
+            properties:
+              id:
+                type: string
+                description: Unique identifier for this stop within this performance
+              type:
+                type: string
+                enum:
+                - START
+                - END
+                - INTERMEDIATE
+                description: 'START — pickup/origin point. END — delivery/destination point. INTERMEDIATE — waypoint
+                  (e.g. multi-stop deliveries, hub transfers).
+
+                  '
+              location:
+                type: object
+                additionalProperties: false
+                description: 'ION-aware location. The geo and address properties have the same shapes as Beckn Location;
+                  ionAddressAttributes carries Indonesian administrative subdivisions that cannot be added directly
+                  to the closed Beckn Address object.
+
+                  '
+                properties:
+                  geo:
+                    $ref: https://schema.ion.id/release3/schema/vendored/beckn/schemas/GeoJSONGeometry/2.0/attributes.yaml#/components/schemas/GeoJSONGeometry
+                  address:
+                    $ref: https://schema.ion.id/release3/schema/vendored/beckn/schemas/Address/2.0/attributes.yaml#/components/schemas/Address
+                  ionAddressAttributes:
+                    $ref: https://schema.ion.id/release3/schema/common/Address/v1/attributes.yaml#/components/schemas/IONAddress
+              contact:
+                type: object
+                required:
+                - name
+                - phone
+                properties:
+                  name:
+                    type: string
+                  phone:
+                    type: string
+              instructions:
+                type: string
+                description: Delivery or pickup instructions for this stop
+              estimatedArrival:
+                type: string
+                format: date-time
+                description: Estimated arrival datetime at this stop
+              actualArrival:
+                type: string
+                format: date-time
+                description: Actual arrival time — populated after stop is reached
+              proof:
+                $ref: https://schema.ion.id/release3/schema/vendored/beckn/schemas/Document/2.0/attributes.yaml#/components/schemas/Document
+                description: Documentary proof associated with completion of this stop.
+        estimatedDeliveryDuration:
+          type: string
+          format: duration
+          description: 'OFD only: estimated transport duration after kitchen handover; not total time from order
+            acceptance.'

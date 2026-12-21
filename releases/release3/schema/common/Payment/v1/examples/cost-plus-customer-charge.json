@@ -1,0 +1,44 @@
+{
+  "@context": "https://schema.ion.id/release3/schema/common/Payment/v1/context.jsonld",
+  "@type": "ion:IONPayment",
+  "method": "QRIS",
+  "paymentRail": "QRIS",
+  "collectedBy": "BAP",
+  "timing": "ON_ORDER",
+  "status": "PAID",
+  "amount": 100000,
+  "currency": "IDR",
+  "paidAt": "2026-12-16T10:00:00+07:00",
+  "gatewayRef": "PAY-COST-PLUS-20261216-001",
+  "customerCharges": [
+    {
+      "id": "BAP-FEE-001",
+      "chargeType": "BUYER_APP_FEE",
+      "amount": 10000,
+      "currency": "IDR",
+      "tax": {
+        "amount": 0,
+        "detail": {
+          "rate": 0,
+          "included": true,
+          "taxableBase": 10000,
+          "taxRegime": "EXEMPT"
+        }
+      },
+      "disclosure": {
+        "label": "Buyer app service fee",
+        "description": "Service fee charged independently by the buyer app.",
+        "disclosedBeforePayment": true
+      },
+      "collector": "BAP",
+      "paymentReference": "PAY-COST-PLUS-20261216-001",
+      "invoiceReference": "BAP-INV-20261216-001",
+      "refundPolicy": {
+        "refundable": true,
+        "policyRef": "https://buyer.example/policies/customer-fee-refunds/v1",
+        "description": "Refunded when the order is cancelled before fulfilment."
+      },
+      "excludedFromNetworkOrderValue": true
+    }
+  ]
+}
