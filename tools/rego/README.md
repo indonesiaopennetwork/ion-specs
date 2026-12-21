@@ -218,7 +218,7 @@ ION_OPA=/absolute/path/to/opa ruby -Itools/rego/tests -e \
 
 ## Current limitations
 
-- The registry contains only the three starter rules; comprehensive Trade and
+- The registry contains nine starter rules; comprehensive Trade and
   Logistics coverage is not yet implemented.
 - The bundle and public key share one GitHub-backed publication origin; this is
   operationally simple but is not an independent trust channel.

@@ -16,8 +16,8 @@ The vendored beckn.yaml has now been replaced by a ion-beckn.yaml. This requires
 |---|---|---|
 | LTS | None | No releases are currently under long-term support. |
 | Current | [Release 1](releases/release1/README.md) | Published, immutable, and recommended for new Storefront implementations. |
-| Next | None | No newer published release is undergoing stabilization. |
-| Draft | [Release 2](releases/release2/README.md) | Active mutable draft derived from the Release 1 baseline. |
+| Next | [Release 2](releases/release2/README.md) | Published, immutable, and undergoing stabilization until at least 28 December 2026. |
+| Draft | None | The next mutable draft has not yet been created. |
 
 ### Release 1 (`current`)
 
@@ -119,8 +119,8 @@ releases/
     flows/logistics/           Validated Logistics patterns and variants
     errors/                    Included Trade and Logistics errors and registry
 
-  release2/                    Active mutable draft for subsequent changes
-    release.yaml               Draft scope, provenance, and checksums
+  release2/                    Published immutable release in the next channel
+    release.yaml               Published scope, provenance, and checksums
     schema/                    Release 2 API, packs, and vendored dependencies
     rules/                     Release 2 executable-rules scaffold
 

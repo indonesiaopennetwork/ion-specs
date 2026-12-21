@@ -5,8 +5,8 @@ release-qualified policy bundle directly. The configuration pattern is the same
 for later releases; the bundle path, verification key, OPA query, and test
 fixtures must all come from the same selected release.
 
-Release 2 is the current worked example. It and its committed bundle remain
-drafts until Release 2 is published. ION currently co-hosts the bundle and its
+Release 2 is the current worked example. It and its committed bundle are
+published and immutable. ION currently co-hosts the bundle and its
 public verification key on the GitHub-backed `schema.ion.id` origin. This
 deliberately favors operational simplicity over an independent key trust
 channel; see the architecture decision linked below.
@@ -118,9 +118,9 @@ message body.
 ## Expected behavior
 
 For the Release 2 example, ONIX must report at startup that it loaded a `bundle`
-for network `ion.id`, query `data.ion.release2.result`, and the three Release 2
-modules. Startup must fail if the bundle cannot be fetched or its signature
-cannot be verified.
+for network `ion.id`, query `data.ion.release2.result`, and the Release 2 public
+router plus its nine rule modules. Startup must fail if the bundle cannot be
+fetched or its signature cannot be verified.
 
 For an applicable, structurally valid message:
 
@@ -142,14 +142,12 @@ Useful negative fixtures are:
 Remove each fixture's `_meta` member before sending it as a protocol message if
 the configured schema validator rejects undeclared top-level properties.
 
-## Updating the draft bundle
+## Release immutability
 
-Before Release 2 publication, the files behind the URLs above can change when a
-Rego change is deployed. `refreshInterval` makes ONIX periodically refetch and
-recompile the policy. A failed refresh keeps the last valid loaded policy;
-inspect ONIX logs after an update.
+The files behind the Release 2 URLs cannot change. Normative corrections and new
+rules belong in a later integer release. `refreshInterval` lets ONIX recover from
+temporary retrieval failures without changing the selected release contract; a
+failed refresh keeps the last valid loaded policy.
 
 For a controlled test, pin or copy the bundle and public key together. Never
-combine a newly signed bundle with an older public key. Production adoption must
-wait until Release 2 is published and this exact artifact pair becomes
-immutable.
+combine artifacts from different integer releases.

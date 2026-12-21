@@ -1,14 +1,16 @@
 # ION Release 2
 
-> **Status: DRAFT — not assigned to a release channel.**
+> **Status: PUBLISHED — `next` channel.**
 
-Release 2 is the mutable successor to the published Release 1 baseline. It
+Release 2 is the published successor to the Release 1 baseline. It
 defines the ION API additions, common attribute packs, Trade and Logistics
 extensions, the executable-rules scaffold, and
 pinned Beckn dependencies included in this release.
 
-Release 2 is the active mutable draft. It is not assigned to a release channel,
-and its public URLs are unsupported until publication.
+Release 2 was published into the `next` channel on 21 December 2026. It is
+immutable and undergoes a seven-day stabilization period before becoming
+eligible for discretionary promotion to `current` on 28 December 2026. Release
+1 remains the recommended `current` release during this period.
 
 ## Implementation maturity
 
@@ -25,7 +27,8 @@ and connection gates; it does not by itself claim production experience.
 Release 2 Logistics is normative and validation-complete, but it has not received
 sufficient implementation and interoperability testing to be considered battle
 ready. Because a published release is immutable, any normative refinements found
-during evaluation will be made in Release 2.
+during evaluation after publication will be made in Release 3 or a later integer
+release.
 
 ## Release contents
 
@@ -124,17 +127,19 @@ IRIs in the shared registry published at
 business rules that depend on this release's message, schema, and flow
 contracts. Its stable public query is `data.ion.release2.result`. The current
 vertical slice enforces one common payment condition and eight Trade conditions,
-including promotion-mechanics consistency. Its generated registry and canonical signed draft bundle are
-freshness-checked; broader sector coverage and publication readiness are later
-phases. The optional direct ONIX integration has been proven against a pinned
-ONIX revision. Operators can follow the
+including promotion-mechanics consistency. Its generated registry and canonical
+signed bundle are freshness-checked. The published bundle and public key
+were rebuilt together and passed verification plus direct integration against
+the pinned ONIX revision. Broader sector rule coverage is intentionally deferred.
+Operators can follow the
 [`ONIX Rego integration guide`](../../docs/OPA/ONIX_Rego_Integration.md) to
-load and test the draft bundle.
+load and test the published bundle.
 
 Executable rules are release-owned artifacts and are distinct from the shared
-policy terms in root `policies/`. The area remains `validation-pending`: direct
-plugin compatibility is proven, but remote direct-bundle distribution,
-publication, and NP interoperability are not complete.
+policy terms in root `policies/`. The area is validated for publication review:
+source, metadata, registry, tests, flow regression, signed-bundle verification,
+and pinned ONIX interoperability gates pass. Retrieval from the deployed public
+origin remains a post-publication verification step.
 
 ### Vendored dependencies
 
@@ -167,7 +172,7 @@ upstream baseline:
 The authoritative scope and validation state are defined by
 [`release.yaml`](release.yaml). Trade, Logistics, and their common dependencies
 are validated. The connected shared flows and error registry are validated by
-the Release 2 gate. Executable rules are validation-pending.
+the Release 2 gate. Executable rules are validated.
 Hospitality and Finance are excluded. The
 standalone core API contracts, `ion-beckn.yaml` and `ion-additional.yaml`, have completed review and
 are validated for Release 2.
@@ -175,6 +180,11 @@ are validated for Release 2.
 The contents of this directory define the release boundary. Material elsewhere
 in the repository is not part of Release 2 unless a release artifact explicitly
 references it, as with the shared flows, policy registry, and error registry.
+
+## Release notes
+
+[`RELEASE_NOTES.md`](RELEASE_NOTES.md) describes Release 2's breaking,
+additive, corrective, and documentation-only changes relative to Release 1.
 
 ## Public URLs
 
@@ -201,6 +211,7 @@ namespaces; they are not retrieval dependencies.
 ```text
 release2/
   release.yaml              Release scope, state, provenance, and checksums
+  RELEASE_NOTES.md          Compatibility impact and release changes
   NOTICES.md                Dependency attribution and modifications
   schema/
     core/                   ION-maintained API contracts
@@ -224,7 +235,8 @@ signed-bundle freshness, formatting and compilation, rule tests and smoke inputs
 release-tool tests, manifest, scope, shared generated registries, artifact checksums,
 offline references, public-path mapping, and Trade and Logistics connections.
 
-The publication form is expected to fail while the manifest remains a draft:
+Run the publication gate to verify the immutable release and its channel
+assignment:
 
 ```bash
 ruby tools/release/validate_release.rb --publication releases/release2
