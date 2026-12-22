@@ -15,14 +15,20 @@
   },
   "indexing": {
     "indexable": [
+      { "path": "$.administrativeCodeSystem" },
       { "path": "$.provinsiCode" },
-      { "path": "$.kabupatenCode" },
+      { "path": "$.kabupatenKotaCode" },
+      { "path": "$.kecamatanCode" },
+      { "path": "$.desaKelurahanCode" },
       { "path": "$.postalCodes[*]" }
     ],
     "filterable": [
       { "path": "$.addressCountry" },
+      { "path": "$.administrativeCodeSystem" },
       { "path": "$.provinsiCode" },
-      { "path": "$.kabupatenCode" },
+      { "path": "$.kabupatenKotaCode" },
+      { "path": "$.kecamatanCode" },
+      { "path": "$.desaKelurahanCode" },
       { "path": "$.postalCodes[*]" }
     ],
     "sortable": []

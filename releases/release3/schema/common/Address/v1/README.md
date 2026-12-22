@@ -32,10 +32,13 @@ adds the Indonesian properties to the same flat object.
 | streetAddress | string | optional | Building name or number and street name. |
 | extendedAddress | string | optional | Apartment, suite, floor, care-of, or other supplemental information. |
 | postalCode | string | optional | Indonesian five-digit postal code. |
-| provinsiCode | enum | network policy | BPS province code (BPS-11 to BPS-94). 34 provinces. |
-| kabupatenCode | string | optional | BPS 4-digit kabupaten/kota code |
-| kelurahan | string | conditional | Village/urban zone. Required for delivery addresses. |
-| kecamatan | string | conditional | District/sub-city. Required for delivery addresses. |
+| administrativeCodeSystem | enum | when any administrative code is present | `BPS` or `KEMENDAGRI`; applies to every code in the address. |
+| provinsiCode | string | optional | Two-digit province code. |
+| kabupatenKotaCode | string | optional | Kabupaten/kota code in the selected system. |
+| kecamatan | string | optional | District/sub-city name. |
+| kecamatanCode | string | optional | Kecamatan code in the selected system. |
+| desaKelurahan | string | optional | Village or urban-village name. |
+| desaKelurahanCode | string | optional | Desa/kelurahan code in the selected system. |
 | rt | string | optional | Rukun Tetangga — neighborhood group |
 | rw | string | optional | Rukun Warga — association of RTs |
 
@@ -71,3 +74,4 @@ shared [Trade error registry](../../../../../../errors/README.md) for included e
 |---|---|---|
 | v1 | 2026-06-02 | Initial release |
 | v1 draft | 2026-11-15 | Made `IONAddress` a complete address by composing all Beckn `Address/2.0` properties with the Indonesian fields. |
+| v1 draft | 2026-12-22 | Added explicit BPS/Kemendagri selection, optional codes at every administrative level, and dotted Kemendagri representations. |
