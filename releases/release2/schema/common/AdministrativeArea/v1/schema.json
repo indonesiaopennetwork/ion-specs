@@ -6,7 +6,7 @@
     "AdministrativeArea": {
       "type": "object",
       "title": "AdministrativeArea",
-      "description": "An Indonesian administrative or postal area expressed with canonical country, BPS, and postal identifiers. It intentionally excludes street, building, RT/RW, receiver, and delivery-instruction fields because it describes a service area rather than a particular address. Fields in one object are cumulative constraints; a destination must match every field that is present. Values inside postalCodes are alternatives. This reusable shape is embedded by ION attribute packs that require administrative-area matching.\n",
+      "description": "An Indonesian administrative or postal area expressed with canonical country, administrative, and postal identifiers. It intentionally excludes street, building, RT/RW, receiver, and delivery-instruction fields because it describes a service area rather than a particular address. Fields in one object are cumulative constraints; a destination must match every field that is present. Values inside postalCodes are alternatives. This reusable shape is embedded by ION attribute packs that require administrative-area matching.\n",
       "additionalProperties": false,
       "required": [
         "addressCountry"
@@ -23,13 +23,25 @@
           "description": "ISO 3166-1 alpha-2 country code. AdministrativeArea v1 is limited to Indonesia.",
           "example": "ID"
         },
+        "administrativeCodeSystem": {
+          "$ref": "https://schema.ion.id/release2/schema/common/Address/v1/attributes.yaml#/components/schemas/IONAddress/properties/administrativeCodeSystem",
+          "description": "Coding system used by every administrative subdivision code present in this area."
+        },
         "provinsiCode": {
           "$ref": "https://schema.ion.id/release2/schema/common/Address/v1/attributes.yaml#/components/schemas/IONAddress/properties/provinsiCode",
-          "description": "Canonical BPS province code, including the BPS- prefix."
+          "description": "Province code in the selected administrative code system."
         },
-        "kabupatenCode": {
-          "$ref": "https://schema.ion.id/release2/schema/common/Address/v1/attributes.yaml#/components/schemas/IONAddress/properties/kabupatenCode",
-          "description": "Canonical four-digit BPS kabupaten or kota code."
+        "kabupatenKotaCode": {
+          "$ref": "https://schema.ion.id/release2/schema/common/Address/v1/attributes.yaml#/components/schemas/IONAddress/properties/kabupatenKotaCode",
+          "description": "Kabupaten or kota code in the selected administrative code system."
+        },
+        "kecamatanCode": {
+          "$ref": "https://schema.ion.id/release2/schema/common/Address/v1/attributes.yaml#/components/schemas/IONAddress/properties/kecamatanCode",
+          "description": "Kecamatan code in the selected administrative code system."
+        },
+        "desaKelurahanCode": {
+          "$ref": "https://schema.ion.id/release2/schema/common/Address/v1/attributes.yaml#/components/schemas/IONAddress/properties/desaKelurahanCode",
+          "description": "Desa or kelurahan code in the selected administrative code system."
         },
         "postalCodes": {
           "type": "array",
@@ -44,7 +56,73 @@
             "12190"
           ]
         }
-      }
+      },
+      "dependentRequired": {
+        "provinsiCode": [
+          "administrativeCodeSystem"
+        ],
+        "kabupatenKotaCode": [
+          "administrativeCodeSystem"
+        ],
+        "kecamatanCode": [
+          "administrativeCodeSystem"
+        ],
+        "desaKelurahanCode": [
+          "administrativeCodeSystem"
+        ]
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "administrativeCodeSystem": {
+                "const": "BPS"
+              }
+            },
+            "required": [
+              "administrativeCodeSystem"
+            ]
+          },
+          "then": {
+            "properties": {
+              "kabupatenKotaCode": {
+                "pattern": "^[0-9]{4}$"
+              },
+              "kecamatanCode": {
+                "pattern": "^[0-9]{7}$"
+              },
+              "desaKelurahanCode": {
+                "pattern": "^[0-9]{10}$"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "administrativeCodeSystem": {
+                "const": "KEMENDAGRI"
+              }
+            },
+            "required": [
+              "administrativeCodeSystem"
+            ]
+          },
+          "then": {
+            "properties": {
+              "kabupatenKotaCode": {
+                "pattern": "^(?:[0-9]{4}|[0-9]{2}\\.[0-9]{2})$"
+              },
+              "kecamatanCode": {
+                "pattern": "^(?:[0-9]{6}|[0-9]{2}\\.[0-9]{2}\\.[0-9]{2})$"
+              },
+              "desaKelurahanCode": {
+                "pattern": "^(?:[0-9]{10}|[0-9]{2}\\.[0-9]{2}\\.[0-9]{2}\\.[0-9]{4})$"
+              }
+            }
+          }
+        }
+      ]
     }
   }
 }

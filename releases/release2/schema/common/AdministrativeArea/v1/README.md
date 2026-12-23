@@ -10,13 +10,20 @@ rules.
 | Property | Type | Required | Matching meaning |
 |---|---|---|---|
 | `addressCountry` | constant `ID` | yes | Restricts the area to Indonesia. |
-| `provinsiCode` | BPS province enum | no | Destination province must equal this code. |
-| `kabupatenCode` | four-digit BPS code | no | Destination kabupaten/kota must equal this code. |
+| `administrativeCodeSystem` | `BPS` or `KEMENDAGRI` | when any administrative code is present | Selects the coding system for every subdivision code in the area. |
+| `provinsiCode` | two-digit code | no | Destination province must equal this code. |
+| `kabupatenKotaCode` | administrative code | no | Destination kabupaten/kota must equal this code. |
+| `kecamatanCode` | administrative code | no | Destination kecamatan must equal this code. |
+| `desaKelurahanCode` | administrative code | no | Destination desa/kelurahan must equal this code. |
 | `postalCodes` | unique array of five-digit strings | no | Destination postal code must equal any member. |
 
 Fields in one object are cumulative constraints. For example, an area carrying
-both `kabupatenCode` and `postalCodes` matches only destinations satisfying the
+both `kabupatenKotaCode` and `postalCodes` matches only destinations satisfying the
 kabupaten and one of the postal codes.
+
+Administrative codes may stop at any level. When one or more codes are present,
+`administrativeCodeSystem` identifies whether all of them use BPS or Kemendagri.
+Codes from the two systems must not be mixed in one area.
 
 The shape intentionally excludes street, building, `rt`, `rw`, receiver, and
 delivery-instruction properties from `IONAddress`. Those properties identify a
@@ -34,8 +41,9 @@ location is selected during contracting.
 ```json
 {
   "addressCountry": "ID",
-  "provinsiCode": "BPS-31",
-  "kabupatenCode": "3171",
+  "administrativeCodeSystem": "KEMENDAGRI",
+  "provinsiCode": "31",
+  "kabupatenKotaCode": "31.71",
   "postalCodes": ["12180", "12190"]
 }
 ```
@@ -45,3 +53,4 @@ location is selected during contracting.
 | Version | Date | Summary |
 |---|---|---|
 | v1 | 2026-12-10 | Initial reusable administrative-area shape. |
+| v1 draft | 2026-12-22 | Added BPS and Kemendagri code-system selection and optional codes through desa/kelurahan. |

@@ -19,15 +19,28 @@
       "properties": {
         "addressCountry": {
           "$ref": "https://schema.ion.id/release2/schema/vendored/beckn/schemas/Address/2.0/attributes.yaml#/components/schemas/Address/properties/addressCountry",
-          "description": "Country name or ISO-3166-1 alpha-2 code; use ID for an Indonesian address."
-        },
-        "addressLocality": {
-          "$ref": "https://schema.ion.id/release2/schema/vendored/beckn/schemas/Address/2.0/attributes.yaml#/components/schemas/Address/properties/addressLocality",
-          "description": "City or locality name, such as Jakarta Pusat."
+          "description": "Country name or ISO-3166-1 alpha-2 code; use ID for an Indonesian address.",
+          "example": "ID"
         },
         "addressRegion": {
           "$ref": "https://schema.ion.id/release2/schema/vendored/beckn/schemas/Address/2.0/attributes.yaml#/components/schemas/Address/properties/addressRegion",
-          "description": "Province or region name, such as DKI Jakarta."
+          "description": "Province(provinsi) or region name",
+          "example": "DKI Jakarta"
+        },
+        "addressLocality": {
+          "$ref": "https://schema.ion.id/release2/schema/vendored/beckn/schemas/Address/2.0/attributes.yaml#/components/schemas/Address/properties/addressLocality",
+          "description": "Regency (Kabupaten) or City(Kota) name",
+          "example": "Jakarta Pusat"
+        },
+        "kecamatan": {
+          "type": "string",
+          "description": "Name of the district (kecamatan) or its regional equivalent.",
+          "example": "Gambir"
+        },
+        "desaKelurahan": {
+          "type": "string",
+          "description": "Name of the village (desa), urban village (kelurahan), or its regional equivalent.",
+          "example": "Gambir"
         },
         "extendedAddress": {
           "$ref": "https://schema.ion.id/release2/schema/vendored/beckn/schemas/Address/2.0/attributes.yaml#/components/schemas/Address/properties/extendedAddress",
@@ -37,67 +50,38 @@
           "$ref": "https://schema.ion.id/release2/schema/vendored/beckn/schemas/Address/2.0/attributes.yaml#/components/schemas/Address/properties/streetAddress",
           "description": "Building name or number and street name."
         },
-        "provinsiCode": {
+        "administrativeCodeSystem": {
           "type": "string",
           "enum": [
-            "BPS-11",
-            "BPS-12",
-            "BPS-13",
-            "BPS-14",
-            "BPS-15",
-            "BPS-16",
-            "BPS-17",
-            "BPS-18",
-            "BPS-19",
-            "BPS-21",
-            "BPS-31",
-            "BPS-32",
-            "BPS-33",
-            "BPS-34",
-            "BPS-35",
-            "BPS-36",
-            "BPS-51",
-            "BPS-52",
-            "BPS-53",
-            "BPS-61",
-            "BPS-62",
-            "BPS-63",
-            "BPS-64",
-            "BPS-65",
-            "BPS-71",
-            "BPS-72",
-            "BPS-73",
-            "BPS-74",
-            "BPS-75",
-            "BPS-76",
-            "BPS-81",
-            "BPS-82",
-            "BPS-91",
-            "BPS-92",
-            "BPS-94"
+            "BPS",
+            "KEMENDAGRI"
           ],
-          "description": "Indonesian province code using BPS 2-digit numeric codes prefixed with BPS-. 34 provinces. Used for serviceability, tax zone determination, and logistics pricing.\n",
-          "example": "BPS-31",
-          "x-ion-regulatory": "Permendagri 72/2019 tentang Perubahan atas Permendagri 137/2017"
+          "description": "Coding system applicable to all administrative area codes supplied in this address. BPS refers to Badan Pusat Statistik. KEMENDAGRI refers to Kementerian Dalam Negeri. BPS codes use digits without separators; Kemendagri codes may use either digits without separators or dots between administrative levels.",
+          "example": "BPS"
         },
-        "kabupatenCode": {
+        "provinsiCode": {
           "type": "string",
-          "pattern": "^[0-9]{4}$",
-          "description": "BPS 4-digit kabupaten/kota code. 514 kabupaten and kota in Indonesia. Used for granular serviceability and tax zone resolution.\n",
-          "example": "3171",
-          "x-ion-regulatory": "Permendagri 72/2019"
+          "pattern": "^[0-9]{2}$",
+          "description": "Two-digit province code in the selected administrative code system.",
+          "example": "31"
         },
-        "kelurahan": {
+        "kabupatenKotaCode": {
           "type": "string",
-          "description": "Village or urban administrative zone (kelurahan/desa). Required for precise last-mile delivery address.\n",
-          "example": "Gambir",
-          "x-ion-condition": "Required for delivery addresses"
+          "pattern": "^(?:[0-9]{4}|[0-9]{2}\\.[0-9]{2})$",
+          "description": "Kabupaten or kota code in the selected administrative code system.",
+          "example": "31.71"
         },
-        "kecamatan": {
+        "kecamatanCode": {
           "type": "string",
-          "description": "District or sub-city (kecamatan). Administrative level between kabupaten and kelurahan.\n",
-          "example": "Gambir",
-          "x-ion-condition": "Required for delivery addresses"
+          "pattern": "^(?:[0-9]{6,7}|[0-9]{2}\\.[0-9]{2}\\.[0-9]{2})$",
+          "description": "Kecamatan code in the selected administrative code system.",
+          "example": "31.71.01"
+        },
+        "desaKelurahanCode": {
+          "type": "string",
+          "pattern": "^(?:[0-9]{10}|[0-9]{2}\\.[0-9]{2}\\.[0-9]{2}\\.[0-9]{4})$",
+          "description": "Desa or kelurahan code in the selected administrative code system.",
+          "example": "31.71.01.1001"
         },
         "rt": {
           "type": "string",
@@ -161,6 +145,72 @@
           "example": "Blok A3 Lantai 12 Unit 05"
         }
       },
+      "dependentRequired": {
+        "provinsiCode": [
+          "administrativeCodeSystem"
+        ],
+        "kabupatenKotaCode": [
+          "administrativeCodeSystem"
+        ],
+        "kecamatanCode": [
+          "administrativeCodeSystem"
+        ],
+        "desaKelurahanCode": [
+          "administrativeCodeSystem"
+        ]
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "administrativeCodeSystem": {
+                "const": "BPS"
+              }
+            },
+            "required": [
+              "administrativeCodeSystem"
+            ]
+          },
+          "then": {
+            "properties": {
+              "kabupatenKotaCode": {
+                "pattern": "^[0-9]{4}$"
+              },
+              "kecamatanCode": {
+                "pattern": "^[0-9]{7}$"
+              },
+              "desaKelurahanCode": {
+                "pattern": "^[0-9]{10}$"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "administrativeCodeSystem": {
+                "const": "KEMENDAGRI"
+              }
+            },
+            "required": [
+              "administrativeCodeSystem"
+            ]
+          },
+          "then": {
+            "properties": {
+              "kabupatenKotaCode": {
+                "pattern": "^(?:[0-9]{4}|[0-9]{2}\\.[0-9]{2})$"
+              },
+              "kecamatanCode": {
+                "pattern": "^(?:[0-9]{6}|[0-9]{2}\\.[0-9]{2}\\.[0-9]{2})$"
+              },
+              "desaKelurahanCode": {
+                "pattern": "^(?:[0-9]{10}|[0-9]{2}\\.[0-9]{2}\\.[0-9]{2}\\.[0-9]{4})$"
+              }
+            }
+          }
+        }
+      ],
       "x-ion-closed-extensions": false
     }
   }
