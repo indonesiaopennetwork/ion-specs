@@ -11,7 +11,7 @@
       "@id": "ion:AdministrativeArea",
       "@type": "rdfs:Class",
       "rdfs:label": "Administrative Area",
-      "rdfs:comment": "An Indonesian administrative or postal area expressed with canonical country, BPS, and postal identifiers for matching rules that apply to an area rather than a particular address."
+      "rdfs:comment": "An Indonesian administrative or postal area expressed with canonical country, administrative, and postal identifiers for matching rules that apply to an area rather than a particular address."
     },
     {
       "@id": "schema:addressCountry",
@@ -23,19 +23,37 @@
       "@id": "ionAddress:provinsiCode",
       "@type": "rdf:Property",
       "rdfs:label": "provinsiCode",
-      "rdfs:comment": "Canonical BPS province code, including the BPS- prefix."
-    },
-    {
-      "@id": "ionAddress:kabupatenCode",
-      "@type": "rdf:Property",
-      "rdfs:label": "kabupatenCode",
-      "rdfs:comment": "Canonical four-digit BPS kabupaten or kota code."
+      "rdfs:comment": "Province code in the selected administrative code system."
     },
     {
       "@id": "ion:postalCodes",
       "@type": "rdf:Property",
       "rdfs:label": "postalCodes",
       "rdfs:comment": "Indonesian five-digit postal codes included in the area; any listed value may match while other properties remain cumulative constraints."
+    },
+    {
+      "@id": "ionAddress:administrativeCodeSystem",
+      "@type": "rdf:Property",
+      "rdfs:label": "administrativeCodeSystem",
+      "rdfs:comment": "Coding system used by every administrative subdivision code present in this area."
+    },
+    {
+      "@id": "ionAddress:kabupatenKotaCode",
+      "@type": "rdf:Property",
+      "rdfs:label": "kabupatenKotaCode",
+      "rdfs:comment": "Kabupaten or kota code in the selected administrative code system."
+    },
+    {
+      "@id": "ionAddress:kecamatanCode",
+      "@type": "rdf:Property",
+      "rdfs:label": "kecamatanCode",
+      "rdfs:comment": "Kecamatan code in the selected administrative code system."
+    },
+    {
+      "@id": "ionAddress:desaKelurahanCode",
+      "@type": "rdf:Property",
+      "rdfs:label": "desaKelurahanCode",
+      "rdfs:comment": "Desa or kelurahan code in the selected administrative code system."
     }
   ]
 }
