@@ -23,6 +23,14 @@ class AdministrativeAreaTest < Minitest::Test
 
   GEO_REF = "https://schema.ion.id/release2/schema/vendored/beckn/schemas/GeoJSONGeometry/2.0/attributes.yaml#/components/schemas/GeoJSONGeometry"
   ADMIN_REF = "https://schema.ion.id/release2/schema/common/AdministrativeArea/v1/attributes.yaml#/components/schemas/AdministrativeArea"
+  RELEASE3_ADMIN_ATTRIBUTES = File.join(
+    ROOT,
+    "releases/release3/schema/common/AdministrativeArea/v1/attributes.yaml"
+  )
+  RELEASE3_ADMIN_EXAMPLE = File.join(
+    ROOT,
+    "releases/release3/schema/common/AdministrativeArea/v1/examples/jakarta-service-area.json"
+  )
 
   def test_administrative_area_reuses_canonical_address_properties
     area = YAML.safe_load(File.read(ADMIN_ATTRIBUTES)).dig(
@@ -36,6 +44,35 @@ class AdministrativeAreaTest < Minitest::Test
     assert_match %r{/Address/v1/attributes\.yaml#.+/kabupatenCode\z},
                  area.dig("properties", "kabupatenCode", "$ref")
     assert_equal true, area.dig("properties", "postalCodes", "uniqueItems")
+  end
+
+  def test_release3_administrative_area_uses_one_address_code_system
+    area = YAML.safe_load(File.read(RELEASE3_ADMIN_ATTRIBUTES)).dig(
+      "components", "schemas", "AdministrativeArea"
+    )
+    properties = area.fetch("properties")
+
+    %w[administrativeCodeSystem provinsiCode kabupatenKotaCode kecamatanCode desaKelurahanCode].each do |name|
+      assert_match %r{/Address/v1/attributes\.yaml#.+/properties/#{name}\z},
+                   properties.dig(name, "$ref")
+    end
+
+    expected_dependencies = %w[provinsiCode kabupatenKotaCode kecamatanCode desaKelurahanCode]
+    assert_equal expected_dependencies.sort, area.fetch("dependentRequired").keys.sort
+    area.fetch("dependentRequired").each_value do |dependencies|
+      assert_equal ["administrativeCodeSystem"], dependencies
+    end
+
+    bps, kemendagri = area.fetch("allOf")
+    assert_equal "BPS", bps.dig("if", "properties", "administrativeCodeSystem", "const")
+    assert_equal "^[0-9]{7}$", bps.dig("then", "properties", "kecamatanCode", "pattern")
+    assert_equal "KEMENDAGRI", kemendagri.dig("if", "properties", "administrativeCodeSystem", "const")
+    assert_includes kemendagri.dig("then", "properties", "kecamatanCode", "pattern"), "\\."
+
+    example = JSON.parse(File.read(RELEASE3_ADMIN_EXAMPLE))
+    assert_equal "KEMENDAGRI", example.fetch("administrativeCodeSystem")
+    assert_equal "31.71", example.fetch("kabupatenKotaCode")
+    refute example.key?("kabupatenCode")
   end
 
   def test_serviceability_accepts_geo_or_administrative_area
