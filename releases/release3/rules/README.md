@@ -1,6 +1,6 @@
 # ION Release 3 executable rules
 
-**Status:** Published — Release 3 `next` channel
+**Status:** Draft — not assigned to a release channel
 
 This directory is the release-owned source and publication area for ION Rego
 business rules evaluated by the ONIX OPA Policy Checker. It is distinct from
@@ -37,11 +37,10 @@ rules/
 ```
 
 `registry.json` is generated deterministically from rule metadata and protected
-by a freshness check. The canonical bundle and public key are generated and
-published together. An ephemeral private key signs each build and is destroyed;
-it is never committed. The same artifact pair is used for testing and
-production. NPs select this release explicitly through
-direct ONIX `type: bundle` configuration.
+by a freshness check. The draft bundle and public key are generated together.
+An ephemeral private key signs each build and is destroyed; it is never
+committed. These artifacts are for development and interoperability testing
+until Release 3 is published.
 
 ## Initial active rules
 
@@ -109,7 +108,7 @@ from requirement approval through bundle and publication handoff.
 ## Current limitations
 
 - No private signing key belongs in this release tree.
-- The bundle and public key are immutable Release 3 publication artifacts.
+- The draft bundle and public key may change until Release 3 is published.
 - This is a deliberately small starter set. The initial Trade/Storefront
   candidate inventory is documented; broader Trade implementation and the
   Logistics inventory remain future work.

@@ -18,6 +18,11 @@ backed by the relevant validation commands.
 - Every publication must create and protect an annotated `releaseN` tag at the
   merged publication commit. That tag is the historical snapshot of shared
   flows, policies, and errors used by the release.
+- During the Council-authorized Release 2 publication retraction, Release 2 is
+  the authoritative active draft and Release 3 is its forward draft. A developer
+  changing Release 2 is responsible for applying the equivalent Release 3 change
+  in the same pull request, including translated release URLs, rule packages,
+  identifiers, and generated artifacts.
 
 ## Schema changes
 
@@ -95,6 +100,14 @@ Include:
 - schema, flow, policy, error, documentation, and tooling impacts;
 - commands actually run and their results; and
 - any intentionally deferred work.
+
+For a change to Release 2, also confirm:
+
+- every normative Release 2 change was manually forward-ported to Release 3;
+- release-qualified URLs, Rego packages, rule IDs, bundle names, and generated
+  artifacts were translated rather than copied blindly; and
+- both `ruby tools/release/validate_release.rb releases/release2` and
+  `ruby tools/release/validate_release.rb releases/release3` passed.
 
 Changes to release scope, publication status, channel assignment, vendored
 dependencies, semantic IRIs, required fields, or public schema names require ION

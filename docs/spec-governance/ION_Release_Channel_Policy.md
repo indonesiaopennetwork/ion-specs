@@ -108,6 +108,33 @@ A draft carries no permanence or support guarantee. Validation may pass while a
 release remains a draft, but passing validation does not publish it or assign it
 to a channel.
 
+### Release 2 publication retraction
+
+On 23 December 2026, the Council retracted Release 2's premature publication
+before it was announced. This is a narrow exception to the normal irreversible
+publication lifecycle, not a reusable channel transition. The repository records
+the decision in `releases/publication-retractions.yaml` so the immutability gate
+can authorize the specific `published` to `draft` transition without weakening
+protection for any other published release.
+
+The retraction requires all of the following actions to remain coordinated:
+
+1. Remove Release 2 from `next` and leave `next: null`.
+2. Restore `status: draft`, clear publication-only metadata, and reduce artifact
+   checksums to the draft vendored-dependency inventory.
+3. Retract the annotated publication tag and any release announcement or
+   deployment metadata that presents Release 2 as immutable.
+4. Keep Release 1 in `current`; Release 2 receives no LTS entry because it never
+   occupied `current`.
+5. Continue Release 2 as the authoritative active draft.
+
+Release 3 remains a forward draft during this exceptional period. A developer
+who changes a normative Release 2 artifact MUST manually apply the equivalent
+change to Release 3 in the same pull request, translating release-qualified URLs,
+Rego packages, rule IDs, bundle names, and generated artifacts as needed. Both
+draft release gates MUST pass. Shared root flows, errors, and policies remain
+single-source artifacts and are not copied between releases.
+
 ## Publishing A Draft As `next`
 
 When the Council decides that a draft is ready for cutting-edge adoption, the

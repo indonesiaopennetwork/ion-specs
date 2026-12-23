@@ -5,11 +5,11 @@ release-qualified policy bundle directly. The configuration pattern is the same
 for later releases; the bundle path, verification key, OPA query, and test
 fixtures must all come from the same selected release.
 
-Release 2 is the current worked example. It and its committed bundle are
-published and immutable. ION currently co-hosts the bundle and its
-public verification key on the GitHub-backed `schema.ion.id` origin. This
-deliberately favors operational simplicity over an independent key trust
-channel; see the architecture decision linked below.
+Release 2 is the current worked example, but it is a draft. Its committed bundle
+and verification key are for development and interoperability testing and may
+change until publication. ION co-hosts the bundle and key on the GitHub-backed
+`schema.ion.id` origin. This deliberately favors operational simplicity over an
+independent key trust channel; see the architecture decision linked below.
 
 ## Select one release consistently
 
@@ -21,12 +21,11 @@ the values it declares. Do not combine artifacts from different releases.
 | Release tree | `releases/release2/rules/` | `releases/releaseN/rules/` |
 | Bundle | `ion-release2-policy.tar.gz` | Release README's canonical bundle |
 | Public query | `data.ion.release2.result` | Release README's public query |
-| Verification key | Release 2 public key below | Key published for that exact bundle |
+| Verification key | Release 2 public key below | Key generated for that exact bundle |
 | Fixtures | `releases/release2/rules/tests/fixtures/` | Selected release's fixtures |
 
-For example, Release 3 is expected to use Release 3 paths and a
-`data.ion.release3.result` query, but its own `rules/README.md` remains the
-authority when that release is created.
+Release 3 uses Release 3 paths and a `data.ion.release3.result` query; its own
+`rules/README.md` remains authoritative for that forward draft.
 
 ION currently standardizes on direct `type: bundle` configuration rather than
 ONIX `type: manifest`. Current manifest resolution gives one `networkId` one
@@ -142,12 +141,13 @@ Useful negative fixtures are:
 Remove each fixture's `_meta` member before sending it as a protocol message if
 the configured schema validator rejects undeclared top-level properties.
 
-## Release immutability
+## Draft mutability and release immutability
 
-The files behind the Release 2 URLs cannot change. Normative corrections and new
-rules belong in a later integer release. `refreshInterval` lets ONIX recover from
-temporary retrieval failures without changing the selected release contract; a
-failed refresh keeps the last valid loaded policy.
+The files behind the Release 2 URLs may change while Release 2 remains a draft;
+operators must not treat them as a stable production contract. After publication,
+the files become immutable and normative corrections belong in a later integer
+release. `refreshInterval` lets ONIX recover from temporary retrieval failures;
+a failed refresh keeps the last valid loaded policy.
 
 For a controlled test, pin or copy the bundle and public key together. Never
 combine artifacts from different integer releases.

@@ -45,7 +45,7 @@ inlined the NFH `TrackingRequest` v2.0 component from
 `TrackAction` to carry it under `trackingRequest`, keeping the response-oriented
 `Tracking` component on `OnTrackAction`. The maintained copy remains subject to
 the upstream license above.
-Release 2 publishes only this ION-maintained protocol contract. Its upstream
+Release 2 will publish only this ION-maintained protocol contract. Its upstream
 source and transformations remain recorded in the manifest; there is no second
 vendored protocol URL.
 
