@@ -1,8 +1,8 @@
 # ION Release 2 release notes
 
 Release 2 is the successor to Release 1. These notes classify compatibility
-impact by change type. Release 2 was published into the `next` channel on 21
-December 2026 and is immutable.
+impact by change type. Release 2 remains a mutable draft and is not assigned to
+a release channel.
 
 ## Breaking changes
 

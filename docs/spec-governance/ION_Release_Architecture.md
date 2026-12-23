@@ -57,6 +57,11 @@ Each release directory is a complete, permanent versioned specification bundle.
 It may reference the independently governed shared policy registry. Once a
 release is published, its files MUST NOT be modified or removed. A correction or
 clarification to a published release MUST be issued in a new release directory.
+The Council-authorized Release 2 pre-announcement retraction recorded in
+`releases/publication-retractions.yaml` is the sole exception: it declares that
+publication attempt void and restores Release 2 to draft before any announced
+support or adoption commitment. The exception does not permit retraction of an
+announced or adopted release.
 
 Manifest schema v1 releases keep three principal specification areas at the
 release root: `schema/`, `flows/`, and `errors/`. Manifest schema v2 keeps
@@ -528,6 +533,13 @@ final manifest contract is defined in
 9. Move every release that leaves `current` into LTS with an explicit support end
    date. A former `current` cannot become unsupported before completing that
    guaranteed LTS period.
+
+During the Release 2 pre-announcement retraction, Release 2 is the authoritative
+active draft and Release 3 is retained as a forward draft. Developers manually
+forward-port every normative Release 2 change to Release 3 in the same pull
+request and validate both release trees. This temporary arrangement does not
+change the normal rule that the following integer draft is opened only after
+publication.
 
 Draft paths may be visible from `main`, but they are not stable or supported until
 the manifest says `published`. Only published release URLs carry the permanence

@@ -1,16 +1,15 @@
 # ION Release 2
 
-> **Status: PUBLISHED — `next` channel.**
+> **Status: DRAFT — not assigned to a release channel.**
 
-Release 2 is the published successor to the Release 1 baseline. It
+Release 2 is the active mutable successor to the Release 1 baseline. It
 defines the ION API additions, common attribute packs, Trade and Logistics
 extensions, the executable-rules scaffold, and
 pinned Beckn dependencies included in this release.
 
-Release 2 was published into the `next` channel on 21 December 2026. It is
-immutable and undergoes a seven-day stabilization period before becoming
-eligible for discretionary promotion to `current` on 28 December 2026. Release
-1 remains the recommended `current` release during this period.
+The Council retracted Release 2's premature publication before it was announced.
+Release 2 remains mutable and unsupported until a later publication decision.
+Release 1 remains the recommended `current` release.
 
 ## Implementation maturity
 
@@ -24,11 +23,10 @@ and connection gates; it does not by itself claim production experience.
 | Other Trade profiles | Reference | Validated reference profiles with narrower implementation coverage; adopt after establishing Storefront where applicable. |
 | Logistics | Preview | Evaluation and interoperability testing only; not recommended for production use in Release 2. |
 
-Release 2 Logistics is normative and validation-complete, but it has not received
+Release 2 Logistics is validation-complete, but it has not received
 sufficient implementation and interoperability testing to be considered battle
-ready. Because a published release is immutable, any normative refinements found
-during evaluation after publication will be made in Release 3 or a later integer
-release.
+ready. Normative refinements may continue in this draft and must be manually
+forward-ported to Release 3 by the developer making the change.
 
 ## Release contents
 
@@ -128,12 +126,12 @@ business rules that depend on this release's message, schema, and flow
 contracts. Its stable public query is `data.ion.release2.result`. The current
 vertical slice enforces one common payment condition and eight Trade conditions,
 including promotion-mechanics consistency. Its generated registry and canonical
-signed bundle are freshness-checked. The published bundle and public key
-were rebuilt together and passed verification plus direct integration against
+signed bundle are freshness-checked. The draft bundle and public key were
+rebuilt together and passed verification plus direct integration against
 the pinned ONIX revision. Broader sector rule coverage is intentionally deferred.
 Operators can follow the
 [`ONIX Rego integration guide`](../../docs/OPA/ONIX_Rego_Integration.md) to
-load and test the published bundle.
+load and test the draft bundle.
 
 Executable rules are release-owned artifacts and are distinct from the shared
 policy terms in root `policies/`. The area is validated for publication review:
@@ -188,8 +186,9 @@ additive, corrective, and documentation-only changes relative to Release 1.
 
 ## Public URLs
 
-After publication, every file maps to a permanent URL by removing the
-repository-only `releases/` path segment:
+Every file maps to its planned public URL by removing the repository-only
+`releases/` path segment. These draft URLs are unsupported and may change until
+publication:
 
 ```text
 Repository: releases/release2/<path>
@@ -235,14 +234,15 @@ signed-bundle freshness, formatting and compilation, rule tests and smoke inputs
 release-tool tests, manifest, scope, shared generated registries, artifact checksums,
 offline references, public-path mapping, and Trade and Logistics connections.
 
-Run the publication gate to verify the immutable release and its channel
-assignment:
+The publication form is intentionally expected to fail while Release 2 remains
+a draft:
 
 ```bash
 ruby tools/release/validate_release.rb --publication releases/release2
 ```
 
-After the release is merged to `main` and deployed, verify the public origin:
+After a future publication is merged to `main` and deployed, verify the public
+origin:
 
 ```bash
 ruby tools/release/validate_deployed_urls.rb releases/release2

@@ -3,6 +3,8 @@
 require "open3"
 require "optparse"
 require "pathname"
+require "date"
+require "time"
 require "yaml"
 
 module IonReleaseImmutability
@@ -41,13 +43,70 @@ module IonReleaseImmutability
     statuses.select { |_, status| status == "published" }.keys.sort
   end
 
-  def validate_transitions(base_statuses, current_statuses)
-    current_statuses.each_with_object([]) do |(release_path, status), errors|
+  def validate_transitions(base_statuses, current_statuses, authorized_retractions: [])
+    errors = current_statuses.each_with_object([]) do |(release_path, status), result|
       next unless status == "published"
       next if %w[draft published].include?(base_statuses[release_path])
 
-      errors << "published release must transition from an existing draft: #{release_path}"
+      result << "published release must transition from an existing draft: #{release_path}"
     end
+
+    base_statuses.each do |release_path, status|
+      next unless status == "published" && current_statuses[release_path] == "draft"
+      next if authorized_retractions.include?(release_path)
+
+      errors << "published release may return to draft only through an authorized retraction: #{release_path}"
+    end
+    errors
+  end
+
+  def authorized_retractions(releases_root, base_statuses, current_statuses)
+    path = Pathname.new(releases_root).join("publication-retractions.yaml")
+    return [[], []] unless path.file?
+
+    data = YAML.safe_load(File.read(path), permitted_classes: [Date, Time], aliases: true)
+    errors = []
+    unless data.is_a?(Hash) && data.keys.sort == %w[retractions schemaVersion]
+      return [[], ["publication retraction ledger must contain only schemaVersion and retractions"]]
+    end
+    errors << "publication retraction ledger schemaVersion must be 1" unless data["schemaVersion"] == 1
+    entries = data["retractions"]
+    return [[], errors << "publication retractions must be an array"] unless entries.is_a?(Array)
+
+    authorized = []
+    entries.each_with_index do |entry, index|
+      label = "publication retraction #{index}"
+      required = %w[release publicationCommit publishedAt retractedAt reason announcementMade]
+      unless entry.is_a?(Hash)
+        errors << "#{label} must be an object"
+        next
+      end
+      missing = required.reject { |field| entry.key?(field) }
+      extra = entry.keys - required
+      errors << "#{label} missing: #{missing.join(', ')}" unless missing.empty?
+      errors << "#{label} has unknown fields: #{extra.join(', ')}" unless extra.empty?
+
+      release = entry["release"]
+      release_path = "releases/#{release}"
+      errors << "#{label} release must be a release name" unless release.to_s.match?(/\Arelease[1-9][0-9]*\z/)
+      errors << "#{label} publicationCommit must be a 40-character commit" unless entry["publicationCommit"].to_s.match?(/\A[0-9a-f]{40}\z/)
+      %w[publishedAt retractedAt].each do |field|
+        begin
+          Time.iso8601(entry[field].to_s)
+        rescue ArgumentError
+          errors << "#{label} #{field} must be an ISO 8601 date-time"
+        end
+      end
+      errors << "#{label} reason must not be empty" if entry["reason"].to_s.strip.empty?
+      errors << "#{label} announcementMade must be false" unless entry["announcementMade"] == false
+      transition = base_statuses[release_path] == "published" && current_statuses[release_path] == "draft"
+      authorized << release_path if transition && errors.none? { |error| error.start_with?(label) }
+    end
+    duplicates = authorized.group_by(&:itself).select { |_, values| values.length > 1 }.keys
+    duplicates.each { |release_path| errors << "duplicate publication retraction: #{release_path}" }
+    [authorized.uniq, errors]
+  rescue Psych::SyntaxError => e
+    [[], ["invalid publication retraction ledger: #{e.message.lines.first.strip}"]]
   end
 
   def manifest_paths(root)
@@ -92,7 +151,12 @@ if $PROGRAM_NAME == __FILE__
     exit 2
   end
 
-  published = IonReleaseImmutability.published_paths(baseline_statuses)
+  authorized_retractions, retraction_errors = IonReleaseImmutability.authorized_retractions(
+    releases_path,
+    baseline_statuses,
+    current_statuses
+  )
+  published = IonReleaseImmutability.published_paths(baseline_statuses) - authorized_retractions
 
   commands = [["git", "status", "--porcelain", "--untracked-files=all", "--", *published]]
   commands << ["git", "diff", "--name-only", baseline_ref, "--", *published] if !published.empty?
@@ -110,8 +174,15 @@ if $PROGRAM_NAME == __FILE__
     end
   end.reject(&:empty?).uniq
 
-  errors = IonReleaseImmutability.validate(published, changed)
-  errors.concat(IonReleaseImmutability.validate_transitions(baseline_statuses, current_statuses))
+  errors = retraction_errors
+  errors.concat(IonReleaseImmutability.validate(published, changed))
+  errors.concat(
+    IonReleaseImmutability.validate_transitions(
+      baseline_statuses,
+      current_statuses,
+      authorized_retractions: authorized_retractions
+    )
+  )
   if errors.empty?
     puts "published release immutability validation passed against #{baseline_ref}"
   else

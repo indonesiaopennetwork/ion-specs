@@ -16,8 +16,9 @@ The vendored beckn.yaml has now been replaced by a ion-beckn.yaml. This requires
 |---|---|---|
 | LTS | None | No releases are currently under long-term support. |
 | Current | [Release 1](releases/release1/README.md) | Published, immutable, and recommended for new Storefront implementations. |
-| Next | [Release 2](releases/release2/README.md) | Published, immutable, and undergoing stabilization until at least 28 December 2026. |
-| Draft | [Release 3](releases/release3/README.md) | Mutable development release; not assigned to a channel. |
+| Next | None | No release is currently undergoing channel stabilization. |
+| Active draft | [Release 2](releases/release2/README.md) | Mutable development release; not assigned to a channel. |
+| Forward draft | [Release 3](releases/release3/README.md) | Mutable future release kept aligned manually with Release 2 changes. |
 
 ### Release 1 (`current`)
 
@@ -28,20 +29,22 @@ Logistics remains preview maturity.
 - [Manifest and checksums](releases/release1/release.yaml)
 - [Errata](docs/releases/release1/release1_errata.md)
 
-### Release 2 (`next`)
+### Release 2 (`draft`)
 
-The newest published release, currently in stabilization and not yet recommended
-for new production integrations.
+The active mutable development release. Its premature publication was retracted
+before announcement, and its contents and public paths remain unsupported until
+publication.
 
 - [Overview and validation](releases/release2/README.md)
 - [Release notes](releases/release2/RELEASE_NOTES.md)
 - [Manifest and checksums](releases/release2/release.yaml)
 - [Errata](docs/releases/release2/release2_errata.md)
 
-### Release 3 (`draft`)
+### Release 3 (`forward draft`)
 
-The mutable development release. Its contents and public paths are unsupported
-until publication.
+The mutable future release. Developers who change Release 2 are responsible for
+manually forward-porting the equivalent change to Release 3 in the same pull
+request. Its contents and public paths are unsupported until publication.
 
 - [Draft overview and validation](releases/release3/README.md)
 - [Draft release notes](releases/release3/RELEASE_NOTES.md)
@@ -62,10 +65,10 @@ releases/
     schema/                    API, common, Trade, Logistics, and dependencies
     flows/                     Release 1 flow snapshot
     errors/                    Release 1 error snapshot
-  release2/                    Published, immutable, next
+  release2/                    Active mutable draft
     schema/                    API, packs, and vendored dependencies
     rules/                     Release-owned executable rules
-  release3/                    Mutable draft
+  release3/                    Mutable forward draft
     schema/                    Draft API, packs, and vendored dependencies
     rules/                     Draft executable rules
 
