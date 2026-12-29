@@ -168,7 +168,8 @@ upstream baseline:
 ## Hospitality event ticketing
 
 The [event-ticketing proposal](../../flows/hospitality/variants/event-ticketing/v1/README.md)
-covers HSP-06 / HSC-events as a proposed experience-booking variant. Seven
+covers HSP-06 / HSC-events as a variant of the draft
+[Experience Booking pattern](../../flows/hospitality/patterns/experience-booking/v1/README.md). Seven
 draft Hospitality packs and four candidate rules are included for review.
 
 ## Scope

@@ -46,7 +46,7 @@ valid_seat_count(allocation) if {
 #   schema_paths:
 #   - schema/extension/hospitality/HospitalityResource/v1/attributes.yaml
 #   flow_paths:
-#   - flows/hospitality/variants/event-ticketing/v1/pattern.proposed.yaml
+#   - flows/hospitality/variants/event-ticketing/v1/variant.yaml
 #   error_paths: []
 #   policy_iris: []
 #   config_keys: []
@@ -76,7 +76,7 @@ violations contains violation if {
 #   schema_paths:
 #   - schema/extension/hospitality/HospitalityOffer/v1/attributes.yaml
 #   flow_paths:
-#   - flows/hospitality/variants/event-ticketing/v1/pattern.proposed.yaml
+#   - flows/hospitality/variants/event-ticketing/v1/variant.yaml
 #   error_paths: []
 #   policy_iris: []
 #   config_keys: []
@@ -117,7 +117,7 @@ violations contains violation if {
 #   schema_paths:
 #   - schema/extension/hospitality/HospitalityCommitment/v1/attributes.yaml
 #   flow_paths:
-#   - flows/hospitality/variants/event-ticketing/v1/pattern.proposed.yaml
+#   - flows/hospitality/variants/event-ticketing/v1/variant.yaml
 #   error_paths: []
 #   policy_iris: []
 #   config_keys: []
@@ -157,7 +157,7 @@ violations contains violation if {
 #   schema_paths:
 #   - schema/extension/hospitality/HospitalityCommitment/v1/attributes.yaml
 #   flow_paths:
-#   - flows/hospitality/variants/event-ticketing/v1/pattern.proposed.yaml
+#   - flows/hospitality/variants/event-ticketing/v1/variant.yaml
 #   error_paths: []
 #   policy_iris: []
 #   config_keys: []

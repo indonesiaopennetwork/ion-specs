@@ -7,8 +7,8 @@ experience grows.
 
 [`trade/`](trade/) contains Trade patterns and variants. [`logistics/`](logistics/)
 contains Logistics patterns, variants, and the shared performance-state
-registry. [Hospitality event ticketing](hospitality/variants/event-ticketing/v1/README.md)
-is a Release 3 candidate. Flow definitions identify the schema packs and policies needed for
+registry. [`hospitality/`](hospitality/README.md) contains the draft Experience Booking
+pattern and Event Ticketing variant for Release 3. Flow definitions identify the schema packs and policies needed for
 validation; the repository release gate validates the current flows against the
 active draft release.
 
