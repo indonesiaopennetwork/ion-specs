@@ -1,0 +1,23 @@
+{
+  "_comment": "Source metadata: releases/release2/flows/trade/examples/r2-candidate/commercial-and-fulfilment.json fragment 7/8; pack=TradePerformance. Focused extension fragments: cost-plus, seller-defined delivery, dark-store availability, optional reservation, promotion allocation and two performances. Illustrative IDs; not an end-to-end transaction.",
+  "@context": "https://schema.ion.id/release2/schema/extension/trade/TradePerformance/v1/context.jsonld",
+  "@type": "ion:IONTradePerformance",
+  "performanceMode": "DELIVERY",
+  "fulfillingLocationId": "FC-PROVIDER-001",
+  "logisticsArrangedBy": "BPP",
+  "deliveryOptionId": "STD",
+  "deliveryCharge": 0,
+  "commitmentAllocations": [
+    {
+      "commitmentId": "L01",
+      "resourceId": "SKU-01",
+      "quantity": {
+        "unitQuantity": 1,
+        "unitCode": "EA"
+      }
+    }
+  ],
+  "supportedPerformanceModes": [
+    "DELIVERY"
+  ]
+}

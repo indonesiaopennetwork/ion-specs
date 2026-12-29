@@ -49,25 +49,13 @@
       "@id": "ion:provinsiCode",
       "@type": "rdf:Property",
       "rdfs:label": "provinsiCode",
-      "rdfs:comment": "Indonesian province code using BPS 2-digit numeric codes prefixed with BPS-. 34 provinces. Used for serviceability, tax zone determination, and logistics pricing.\n"
-    },
-    {
-      "@id": "ion:kabupatenCode",
-      "@type": "rdf:Property",
-      "rdfs:label": "kabupatenCode",
-      "rdfs:comment": "BPS 4-digit kabupaten/kota code. 514 kabupaten and kota in Indonesia. Used for granular serviceability and tax zone resolution.\n"
-    },
-    {
-      "@id": "ion:kelurahan",
-      "@type": "rdf:Property",
-      "rdfs:label": "kelurahan",
-      "rdfs:comment": "Village or urban administrative zone (kelurahan/desa). Required for precise last-mile delivery address.\n"
+      "rdfs:comment": "Two-digit province code in the selected administrative code system."
     },
     {
       "@id": "ion:kecamatan",
       "@type": "rdf:Property",
       "rdfs:label": "kecamatan",
-      "rdfs:comment": "District or sub-city (kecamatan). Administrative level between kabupaten and kelurahan.\n"
+      "rdfs:comment": "Name of the district (kecamatan) or its regional equivalent."
     },
     {
       "@id": "ion:rt",
@@ -116,6 +104,36 @@
       "@type": "rdf:Property",
       "rdfs:label": "blockUnit",
       "rdfs:comment": "Block/unit identifier for apartments and complexes. Beckn core 'door' captures house number; this captures block/floor/unit where applicable.\n"
+    },
+    {
+      "@id": "ion:desaKelurahan",
+      "@type": "rdf:Property",
+      "rdfs:label": "desaKelurahan",
+      "rdfs:comment": "Name of the village (desa), urban village (kelurahan), or its regional equivalent."
+    },
+    {
+      "@id": "ion:administrativeCodeSystem",
+      "@type": "rdf:Property",
+      "rdfs:label": "administrativeCodeSystem",
+      "rdfs:comment": "Coding system applicable to all administrative area codes supplied in this address. BPS refers to Badan Pusat Statistik. KEMENDAGRI refers to Kementerian Dalam Negeri. BPS codes use digits without separators; Kemendagri codes may use either digits without separators or dots between administrative levels."
+    },
+    {
+      "@id": "ion:kabupatenKotaCode",
+      "@type": "rdf:Property",
+      "rdfs:label": "kabupatenKotaCode",
+      "rdfs:comment": "Kabupaten or kota code in the selected administrative code system."
+    },
+    {
+      "@id": "ion:kecamatanCode",
+      "@type": "rdf:Property",
+      "rdfs:label": "kecamatanCode",
+      "rdfs:comment": "Kecamatan code in the selected administrative code system."
+    },
+    {
+      "@id": "ion:desaKelurahanCode",
+      "@type": "rdf:Property",
+      "rdfs:label": "desaKelurahanCode",
+      "rdfs:comment": "Desa or kelurahan code in the selected administrative code system."
     }
   ]
 }

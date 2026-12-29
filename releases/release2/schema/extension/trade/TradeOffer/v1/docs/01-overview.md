@@ -27,3 +27,13 @@ DEFECTIVE and DAMAGED_IN_TRANSIT are always implied by UU 8/1999 regardless of w
 
 ## Promotions
 `offerType = DISCOUNT/BUNDLE/CASHBACK/VOUCHER/AUCTION/FLASH_SALE`, `voucherCode`, `stackingGroup`, `stackingRules`, and `subsidyBreakup` (which party funds the promotion: seller, platform, or brand).
+
+## Catalogue list and selling prices
+
+At catalogue publication and discovery, `price.value` is the tax-inclusive
+selling price. `price.components` contains exactly one tax-inclusive `UNIT` list
+price and, only when the product is reduced, one negative `DISCOUNT`. Components
+use `price.currency`, contain no other types, and add exactly to `price.value`.
+`ION-R2-TRD-0004` enforces this representation. Order-level tax, delivery, fee
+and surcharge lines belong in a Consideration breakup rather than this catalogue
+Offer price.

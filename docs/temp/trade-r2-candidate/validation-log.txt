@@ -1,0 +1,79 @@
+
+== Specification tool tests ==
+deployment audit attempt 1/2: 1 artifact(s) not ready; retrying in 0s
+Run options: --seed 10409
+
+# Running:
+
+................................................................SSSSSSSSS...........................................................................................................
+
+Finished in 2.084747s, 86.3414 runs/s, 306.0323 assertions/s.
+
+180 runs, 638 assertions, 0 failures, 0 errors, 9 skips
+
+You have skipped tests. Run with --verbose for details.
+
+== Published release immutability ==
+published release immutability validation passed against HEAD
+
+== Release channels ==
+release channel validation passed: /tmp/ionwork/ion-specs-main/releases/channels.yaml
+
+== Manifest ==
+valid release manifest: /tmp/ionwork/ion-specs-main/releases/release2/release.yaml
+
+== Release scope ==
+release scope validation passed: /tmp/ionwork/ion-specs-main/releases/release2
+
+== Release runtime data ==
+generated release runtime data is current: /tmp/ionwork/ion-specs-main/releases/release2/rules/data/data.json
+
+== Rego source and metadata ==
+OPA executable not found: opa
+Install OPA 1.15.2 or pass --opa /absolute/path/to/opa.
+
+== Generated Rego registry ==
+generated rule registry is current: /tmp/ionwork/ion-specs-main/releases/release2/rules/registry.json
+
+== Rego unit and smoke tests ==
+OPA executable not found: opa
+Install OPA 1.15.2 or pass --opa /absolute/path/to/opa.
+
+== Signed Rego bundle ==
+OPA executable not found: opa
+Install OPA 1.15.2 or pass --opa /absolute/path/to/opa.
+
+== Shared policy registry ==
+generated registry is current: /tmp/ionwork/ion-specs-main/policies/registry.json
+
+== Logistics policy migration map ==
+Logistics policy migration map passed: /tmp/ionwork/ion-specs-main/tools/policies/logistics-policy-migration-map.yaml
+
+== Generated error registry ==
+generated registry is current: /tmp/ionwork/ion-specs-main/releases/release2/errors/registry.json
+
+== Recorded artifact inventory ==
+release artifact checksums are current: 39 files
+
+== Artifact checksums ==
+artifact checksum validation passed: /tmp/ionwork/ion-specs-main/releases/release2
+
+== Public release URLs ==
+release public URL validation passed: /tmp/ionwork/ion-specs-main/releases/release2
+
+== Offline references ==
+offline reference validation passed: 328 documents, 1257 references
+
+== Trade connections ==
+Trade connection validation passed: 70 structured flow files, 180 concrete policy references, 101 policies, 14 Trade errors
+
+== Logistics performance states ==
+Logistics performance-state validation passed: 10 machines, 135 states
+
+== Logistics connections ==
+Logistics connection validation passed: 6 patterns, 9 variants
+
+== Logistics errors ==
+
+Release validation failed: Rego source and metadata, Rego unit and smoke tests, Signed Rego bundle
+Logistics error validation passed: 30 included errors

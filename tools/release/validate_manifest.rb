@@ -6,9 +6,9 @@ require "time"
 require "yaml"
 
 module IonReleaseManifest
-  BASE_CONTENT_AREAS = %w[ionApi common trade logistics hospitality finance flows errors].freeze
+  BASE_CONTENT_AREAS = %w[ionApi common trade logistics hospitality finance].freeze
   CONTENT_AREAS_BY_SCHEMA_VERSION = {
-    1 => BASE_CONTENT_AREAS,
+    1 => (BASE_CONTENT_AREAS + %w[flows errors]).freeze,
     2 => (BASE_CONTENT_AREAS + %w[rules]).freeze
   }.freeze
   CONTENT_STATES = %w[review-required validation-pending validated excluded].freeze

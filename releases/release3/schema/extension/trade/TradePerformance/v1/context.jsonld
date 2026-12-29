@@ -1,0 +1,139 @@
+{
+  "@context": {
+    "@version": 1.1,
+    "@protected": true,
+    "ion": "https://schema.ion.id/trade/performance/v1#",
+    "rcpa": "https://schema.beckn.io/RetailPerformance#",
+    "beckn": "https://schema.beckn.io/",
+    "schema": "https://schema.org/",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "skos": "http://www.w3.org/2004/02/skos/core#",
+    "owl": "http://www.w3.org/2002/07/owl#",
+    "Performance": "beckn:Performance",
+    "RetailPerformance": "rcpa:RetailPerformance",
+    "IONTradePerformance": "ion:IONTradePerformance",
+    "fulfillingLocationId": "ion:fulfillingLocationId",
+    "agent": "rcpa:agent",
+    "performanceMode": "ion:performanceMode",
+    "trackingNumber": "ion:trackingNumber",
+    "trackingUrl": {
+      "@id": "ion:trackingUrl",
+      "@type": "@id"
+    },
+    "estimatedDeliveryTime": {
+      "@id": "ion:estimatedDeliveryTime",
+      "@type": "xsd:dateTime"
+    },
+    "logisticsProviderId": "ion:logisticsProviderId",
+    "id": "beckn:id",
+    "photo": {
+      "@id": "ion:photo",
+      "@type": "@id"
+    },
+    "vehicle": "ion:vehicle",
+    "type": "ion:type",
+    "registrationNumber": "ion:registrationNumber",
+    "agentBadgeNumber": "ion:agentBadgeNumber",
+    "returnQcDetails": "ion:returnQcDetails",
+    "notes": "ion:notes",
+    "evidence": "ion:evidence",
+    "slaBreaches": "ion:slaBreaches",
+    "tatType": "ion:tatType",
+    "expectedBy": {
+      "@id": "ion:expectedBy",
+      "@type": "xsd:dateTime"
+    },
+    "breachedAt": {
+      "@id": "ion:breachedAt",
+      "@type": "xsd:dateTime"
+    },
+    "breachDurationSeconds": "ion:breachDurationSeconds",
+    "ageVerification": "ion:ageVerification",
+    "method": "ion:method",
+    "verifiedAt": {
+      "@id": "ion:verifiedAt",
+      "@type": "xsd:dateTime"
+    },
+    "verifiedByAgentId": "ion:verifiedByAgentId",
+    "failureReason": "ion:failureReason",
+    "packageCount": "ion:packageCount",
+    "totalWeight": "ion:totalWeight",
+    "deliveryReceiptId": "ion:deliveryReceiptId",
+    "stops": "ion:stops",
+    "location": "ion:location",
+    "geo": "beckn:geo",
+    "address": "beckn:address",
+    "ionAddressAttributes": "ion:ionAddressAttributes",
+    "contact": "ion:contact",
+    "name": "ion:name",
+    "phone": "ion:phone",
+    "instructions": "ion:instructions",
+    "estimatedArrival": {
+      "@id": "ion:estimatedArrival",
+      "@type": "xsd:dateTime"
+    },
+    "actualArrival": {
+      "@id": "ion:actualArrival",
+      "@type": "xsd:dateTime"
+    },
+    "proof": {
+      "@id": "ion:proof",
+      "@type": "@id"
+    },
+    "serviceLevel": "ion:serviceLevel",
+    "logisticsArrangedBy": "ion:logisticsArrangedBy",
+    "deliveryOptionId": "ion:deliveryOptionId",
+    "commitmentAllocations": "ion:commitmentAllocations",
+    "relatedPerformanceId": "ion:relatedPerformanceId",
+    "estimatedPreparationTime": "ion:estimatedPreparationTime",
+    "deliveryInstructions": "ion:deliveryInstructions",
+    "deliveryCharge": "ion:deliveryCharge",
+    "commitmentId": "ion:commitmentId",
+    "resourceId": "ion:resourceId",
+    "quantity": "ion:quantity",
+    "estimatedDeliveryDuration": "ion:estimatedDeliveryDuration",
+    "delayEvents": "ion:delayEvents",
+    "reason": "ion:reason",
+    "occurredAt": {
+      "@id": "ion:occurredAt",
+      "@type": "xsd:dateTime"
+    },
+    "affectedEstimate": "ion:affectedEstimate",
+    "previousEstimate": {
+      "@id": "ion:previousEstimate",
+      "@type": "xsd:dateTime"
+    },
+    "newEstimate": {
+      "@id": "ion:newEstimate",
+      "@type": "xsd:dateTime"
+    },
+    "buyerActionRequired": "ion:buyerActionRequired",
+    "channel": "ion:channel",
+    "attemptNumber": "ion:attemptNumber",
+    "attemptedAt": {
+      "@id": "ion:attemptedAt",
+      "@type": "xsd:dateTime"
+    },
+    "outcome": "ion:outcome",
+    "verificationResult": "ion:verificationResult",
+    "reasonCode": "ion:reasonCode",
+    "nextAction": "ion:nextAction",
+    "reattemptAt": {
+      "@id": "ion:reattemptAt",
+      "@type": "xsd:dateTime"
+    },
+    "locationId": "ion:locationId",
+    "proofReference": "ion:proofReference",
+    "financialEffect": "ion:financialEffect",
+    "status": "ion:status",
+    "policyRef": "ion:policyRef",
+    "considerationId": "ion:considerationId",
+    "settlementId": "ion:settlementId",
+    "refundEventId": "ion:refundEventId",
+    "handoverAttempts": "ion:handoverAttempts",
+    "HandoverAttempt": "ion:HandoverAttempt",
+    "performancePurpose": "ion:performancePurpose"
+  }
+}

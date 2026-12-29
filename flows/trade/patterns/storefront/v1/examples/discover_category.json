@@ -1,0 +1,33 @@
+{
+  "_meta": {
+    "description": "Storefront discover — BAP searches the ION catalog for apple and filters results to fruit using the food-and-beverage CRC.",
+    "pattern": "storefront",
+    "step": "discover",
+    "sent_by": "BAP",
+    "received_by": "ION Discovery Service",
+    "becknAction": "DiscoverAction",
+    "schemaPacks": []
+  },
+  "context": {
+    "action": "discover",
+    "version": "2.0.0",
+    "bapId": "buyerapp.ion.id",
+    "bapUri": "https://buyerapp.ion.id/beckn",
+    "bppId": "discovery.ion.id",
+    "bppUri": "https://discovery.ion.id/beckn",
+    "networkId": "ion.id",
+    "transactionId": "c95da2cf-05c4-46a8-b7ef-ae2b2d224b39",
+    "messageId": "3d3c76fc-6dad-48ac-a7a7-506f4531afda",
+    "timestamp": "2026-09-19T09:57:00.000+07:00",
+    "ttl": "PT30S"
+  },
+  "message": {
+    "intent": {
+      "textSearch": "apple",
+      "filters": {
+        "type": "jsonpath",
+        "expression": "$[?(@.resources[?(@.resourceAttributes.crc == \"TRC-food-bev\")])]"
+      }
+    }
+  }
+}

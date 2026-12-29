@@ -57,6 +57,41 @@ components:
                       example: STANDARD
 
       properties:
+        locationRoles:
+          type: array
+          minItems: 1
+          description: Optional location classification; no additional participant role.
+          items:
+            type: object
+            additionalProperties: false
+            required:
+            - locationId
+            - role
+            properties:
+              locationId:
+                type: string
+                description: Existing provider location ID.
+              role:
+                type: string
+                description: Location function.
+                enum:
+                - RETAIL_STORE
+                - DARK_STORE
+                - WAREHOUSE
+                - DISTRIBUTION_CENTRE
+                - RESTAURANT
+                - CLOUD_KITCHEN
+              customerPickupAvailable:
+                type: boolean
+                description: Whether customer pickup is offered at this location.
+        participantExtension:
+          type: object
+          additionalProperties: true
+          description: >
+            Optional opaque key-value object for Network Participant-defined
+            provider data. Keys are strings and values may be any JSON value.
+            This schema does not constrain or interpret the entries.
+
         invoicing:
           type: object
           additionalProperties: false
@@ -169,15 +204,28 @@ components:
         serviceabilityByCategory:
           type: array
           description: >
-            Provider-level geographic serviceability overrides for a category.
-            Offer- or Resource-specific serviceability takes precedence.
+            Provider-level serviceability overrides for a category, expressed
+            as GeoJSON, an Indonesian administrative area, or both. Existing
+            geo-only entries remain valid. When locationId is omitted, the area
+            applies provider-wide and the fulfilling location is selected
+            during contracting. When both geo and administrativeArea are
+            present, a destination must match both. Offer- or Resource-specific
+            serviceability takes precedence.
           items:
             type: object
             additionalProperties: false
+            anyOf:
+              - required: [geo]
+              - required: [administrativeArea]
             properties:
               categoryId:
                 type: string
-                description: Identifier of the applicable trade category.
+                description: >
+                  ION Catalogue Resource Category code to which this
+                  serviceability rule applies. The value uses the same TRC-*
+                  identifier space as TradeResource.resourceAttributes.crc and
+                  should occur in the enclosing providerCategories array.
+                example: TRC-food-bev
               locationId:
                 type: string
                 description: >
@@ -185,12 +233,19 @@ components:
                   this area applies.
               geo:
                 $ref: https://schema.ion.id/release2/schema/vendored/beckn/schemas/GeoJSONGeometry/2.0/attributes.yaml#/components/schemas/GeoJSONGeometry
+                description: Geographic service area. Retained unchanged for backward compatibility.
+              administrativeArea:
+                allOf:
+                  - $ref: https://schema.ion.id/release2/schema/common/AdministrativeArea/v1/attributes.yaml#/components/schemas/AdministrativeArea
+                description: >
+                  Administrative or postal service area. When locationId is
+                  absent, this area applies provider-wide.
 
         averagePreparationTime:
           type: string
           format: duration
           description: >
-            Provider-level average duration from confirmation until a resource
+            OFD provider-level average duration from confirmation until a resource
             is ready for pickup or delivery. A Resource-specific preparation
             duration takes precedence.
           example: PT25M
@@ -200,29 +255,17 @@ components:
           type: array
           uniqueItems: true
           description: >
-            Categories in which the provider operates. Values are category
-            identifiers governed by the applicable trade taxonomy rather than
-            a closed schema enum.
+            ION Catalogue Resource Category codes represented in this
+            provider's catalogue. Values use the same TRC-* identifier space as
+            TradeResource.resourceAttributes.crc. Release 2 does not publish a
+            normative CRC registry, so this remains an open string array; the
+            listed values are informative examples rather than an enum.
           items:
             type: string
           x-ion-suggested-values:
-            - RESTAURANT
-            - CLOUD_KITCHEN
-            - GROCERY
-            - PHARMACY
-            - FASHION
-            - ELECTRONICS
-            - BEAUTY
-            - FMCG
-            - AGRITECH
-            - B2B_DISTRIBUTOR
-            - QUICK_COMMERCE
-            - HOME_AND_KITCHEN
-            - PET_SUPPLIES
-            - BOOKS_STATIONERY
-            - TOYS_GAMES
-            - SPORTS_OUTDOORS
-            - AUTOMOTIVE_PARTS
+            - TRC-food-bev
+            - TRC-fashion
+            - TRC-electronics
 
         logistics:
           type: object
@@ -332,6 +375,10 @@ components:
               categoryIds:
                 type: array
                 uniqueItems: true
+                description: >
+                  ION Catalogue Resource Category codes to which the licence
+                  applies, using the same TRC-* identifier space as
+                  TradeResource.resourceAttributes.crc.
                 items:
                   type: string
               licenseType:

@@ -1,10 +1,11 @@
 # Generated bundles
 
-`ion-release2-policy.tar.gz` is the canonical Release 2 OPA bundle.
+`ion-release2-policy.tar.gz` is the draft Release 2 OPA bundle.
 `ion-release2-policy-public.pem` verifies its embedded ES256 signature. Both
-files are committed and published together through
-`https://schema.ion.id/release2/rules/bundles/`. They are used by tests and,
-after Release 2 publication, by production ONIX deployments.
+files are committed together and may be served from
+`https://schema.ion.id/release2/rules/bundles/`. The draft URL is unsupported;
+the artifacts are used by tests and, after publication, by production ONIX
+deployments.
 
 Each rebuild generates a new ephemeral key pair. The private key exists only in
 the build's temporary directory and is destroyed; only the public key and its

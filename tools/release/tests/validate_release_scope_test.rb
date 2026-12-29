@@ -125,9 +125,11 @@ class ValidateReleaseScopeTest < Minitest::Test
   def test_version_2_review_required_rules_may_be_absent
     Dir.mktmpdir do |root|
       create_validated_baseline(root)
+      FileUtils.rm_rf(File.join(root, "errors"))
+      FileUtils.rm_rf(File.join(root, "flows"))
       manifest = {
         "schemaVersion" => 2,
-        "contentStatus" => statuses.merge("rules" => "review-required")
+        "contentStatus" => statuses.reject { |area, _| %w[flows errors].include?(area) }.merge("rules" => "review-required")
       }
 
       assert_empty IonReleaseScope.validate(root, manifest)
@@ -137,10 +139,12 @@ class ValidateReleaseScopeTest < Minitest::Test
   def test_version_2_excluded_rules_must_be_absent
     Dir.mktmpdir do |root|
       create_validated_baseline(root)
+      FileUtils.rm_rf(File.join(root, "errors"))
+      FileUtils.rm_rf(File.join(root, "flows"))
       FileUtils.mkdir_p(File.join(root, "rules"))
       manifest = {
         "schemaVersion" => 2,
-        "contentStatus" => statuses.merge("rules" => "excluded")
+        "contentStatus" => statuses.reject { |area, _| %w[flows errors].include?(area) }.merge("rules" => "excluded")
       }
 
       errors = IonReleaseScope.validate(root, manifest)
@@ -152,14 +156,46 @@ class ValidateReleaseScopeTest < Minitest::Test
   def test_version_2_validated_rules_must_be_present
     Dir.mktmpdir do |root|
       create_validated_baseline(root)
+      FileUtils.rm_rf(File.join(root, "errors"))
+      FileUtils.rm_rf(File.join(root, "flows"))
       manifest = {
         "schemaVersion" => 2,
-        "contentStatus" => statuses.merge("rules" => "validated")
+        "contentStatus" => statuses.reject { |area, _| %w[flows errors].include?(area) }.merge("rules" => "validated")
       }
 
       errors = IonReleaseScope.validate(root, manifest)
 
       assert_includes errors, "validated content is absent for rules"
+    end
+  end
+
+  def test_version_2_rejects_release_local_errors
+    Dir.mktmpdir do |root|
+      create_validated_baseline(root)
+      FileUtils.rm_rf(File.join(root, "flows"))
+      manifest = {
+        "schemaVersion" => 2,
+        "contentStatus" => statuses.reject { |area, _| %w[flows errors].include?(area) }.merge("rules" => "review-required")
+      }
+
+      errors = IonReleaseScope.validate(root, manifest)
+
+      assert_includes errors, "shared errors must not be copied into a schemaVersion 2 release: errors"
+    end
+  end
+
+  def test_version_2_rejects_release_local_flows
+    Dir.mktmpdir do |root|
+      create_validated_baseline(root)
+      FileUtils.rm_rf(File.join(root, "errors"))
+      manifest = {
+        "schemaVersion" => 2,
+        "contentStatus" => statuses.reject { |area, _| %w[flows errors].include?(area) }.merge("rules" => "review-required")
+      }
+
+      errors = IonReleaseScope.validate(root, manifest)
+
+      assert_includes errors, "shared flows must not be copied into a schemaVersion 2 release: flows"
     end
   end
 

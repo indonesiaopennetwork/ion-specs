@@ -3,20 +3,18 @@
   "@type": "ion:IONTradeResource",
   "_comment": "Example: men's hand-drawn batik shirt from Pekalongan — PLAIN resource (TRC-fashion)",
   "crc": "TRC-fashion",
-  "quantity": {
-    "value": 1,
-    "unit": "piece"
-  },
+  "categorisation": [
+    {
+      "taxonomyRef": "ion://policy/taxonomy/shopify-product-2026-08",
+      "code": "aa-1-2",
+      "path": "Apparel & Accessories > Clothing > Shirts & Tops",
+      "primary": true
+    }
+  ],
   "resourceStructure": "PLAIN",
   "resourceTangibility": "PHYSICAL",
-  "logisticsServiceType": "DOMESTIC_SURFACE",
   "ageRestricted": false,
-  "countryOfOrigin": "IDN",
   "regionOfOrigin": "ID-JT",
-  "images": [
-    "https://cdn.batikpesisir.id/kemeja-parang-tulis-depan.jpg",
-    "https://cdn.batikpesisir.id/kemeja-parang-tulis-detail.jpg"
-  ],
   "availability": {
     "status": "IN_STOCK",
     "maxOrderQty": 5,
@@ -24,6 +22,7 @@
   },
   "identity": {
     "brand": "Batik Pesisir",
+    "originCountry": "IDN",
     "sku": "BPS-KMJ-PRG-L"
   },
   "fashion": {

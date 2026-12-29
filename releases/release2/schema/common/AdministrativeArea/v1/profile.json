@@ -1,0 +1,39 @@
+{
+  "id": "ion-common-administrative-area-v1",
+  "version": "1.0.0",
+  "status": "ready",
+  "domain": "common",
+  "type": "AttributePack",
+  "name": "ION Administrative Area (v1)",
+  "description": "Reusable Indonesian administrative and postal area for catalogue matching.",
+  "packSchema": "./schema.json",
+  "jsonldContext": "./context.jsonld",
+  "attachmentPoints": {
+    "reusableShape": [
+      "AdministrativeArea"
+    ]
+  },
+  "indexing": {
+    "indexable": [
+      { "path": "$.administrativeCodeSystem" },
+      { "path": "$.provinsiCode" },
+      { "path": "$.kabupatenKotaCode" },
+      { "path": "$.kecamatanCode" },
+      { "path": "$.desaKelurahanCode" },
+      { "path": "$.postalCodes[*]" }
+    ],
+    "filterable": [
+      { "path": "$.addressCountry" },
+      { "path": "$.administrativeCodeSystem" },
+      { "path": "$.provinsiCode" },
+      { "path": "$.kabupatenKotaCode" },
+      { "path": "$.kecamatanCode" },
+      { "path": "$.desaKelurahanCode" },
+      { "path": "$.postalCodes[*]" }
+    ],
+    "sortable": []
+  },
+  "minimalForDiscovery": [
+    "addressCountry"
+  ]
+}

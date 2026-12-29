@@ -1,0 +1,20 @@
+$ python tools/trade/validate_r2_candidate.py
+Exit 0
+New focused extension fragments: 17 errors: 0
+State transitions with valid endpoints: 51
+Focused negative schema checks: 4 passed
+
+
+$ ruby tools/release/validate_trade_connections.rb --repository-root /tmp/rc/ion-specs-main /tmp/rc/ion-specs-main/releases/release2
+Exit 0
+Trade connection validation passed: 89 structured flow files, 318 concrete policy references, 101 policies, 14 Trade errors
+
+
+$ ruby tools/release/validate_offline_refs.rb /tmp/rc/ion-specs-main/releases/release2
+Exit 0
+offline reference validation passed: 348 documents, 1264 references
+
+
+Release 1 / R2 vendored changes: []
+
+NOT RUN: full policy/Rego validation, full wire envelope validation, cross-pattern business and financial regression, signature/ACK/retry tests, ONIX routing and runtime, live payment tests.

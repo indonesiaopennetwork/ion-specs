@@ -1,0 +1,498 @@
+{
+  "@context": {
+    "ion": "https://schema.ion.id/trade/performance/v1#",
+    "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "beckn": "https://schema.beckn.io/",
+    "rcpa": "https://schema.beckn.io/RetailPerformance#",
+    "skos": "http://www.w3.org/2004/02/skos/core#"
+  },
+  "@graph": [
+    {
+      "@id": "ion:fulfillingLocationId",
+      "@type": "rdf:Property",
+      "rdfs:label": "fulfillingLocationId",
+      "rdfs:comment": "Identifier of the Provider operating location from which a Performance is fulfilled."
+    },
+    {
+      "@id": "ion:IONTradePerformance",
+      "@type": "rdfs:Class",
+      "rdfs:label": "IONTradePerformance",
+      "rdfs:comment": "ION trade performance extension. Extends RetailPerformance v2.1 with generic fulfillment semantics, Indonesia-specific age-verification methods, and ION-aware route stops.",
+      "rdfs:subClassOf": {
+        "@id": "rcpa:RetailPerformance"
+      },
+      "skos:broader": {
+        "@id": "beckn:Performance"
+      }
+    },
+    {
+      "@id": "rcpa:agent",
+      "@type": "rdf:Property",
+      "rdfs:label": "agent",
+      "rdfs:comment": "Agent assigned to execute the retail performance."
+    },
+    {
+      "@id": "beckn:id",
+      "@type": "rdf:Property",
+      "rdfs:label": "id",
+      "rdfs:comment": "Identifier of an entity within the performance."
+    },
+    {
+      "@id": "ion:type",
+      "@type": "rdf:Property",
+      "rdfs:label": "type",
+      "rdfs:comment": "Type discriminator for a performance-specific nested object."
+    },
+    {
+      "@id": "beckn:geo",
+      "@type": "rdf:Property",
+      "rdfs:label": "geo",
+      "rdfs:comment": "Geographic geometry associated with a performance stop."
+    },
+    {
+      "@id": "beckn:address",
+      "@type": "rdf:Property",
+      "rdfs:label": "address",
+      "rdfs:comment": "Postal address associated with a performance stop."
+    },
+    {
+      "@id": "ion:performanceMode",
+      "@type": "rdf:Property",
+      "rdfs:label": "performanceMode",
+      "rdfs:comment": "Selected mode by which the performance is executed."
+    },
+    {
+      "@id": "ion:trackingNumber",
+      "@type": "rdf:Property",
+      "rdfs:label": "trackingNumber",
+      "rdfs:comment": "Carrier-issued identifier used to track a shipment."
+    },
+    {
+      "@id": "ion:trackingUrl",
+      "@type": "rdf:Property",
+      "rdfs:label": "trackingUrl",
+      "rdfs:comment": "URL supplied for shipment tracking."
+    },
+    {
+      "@id": "ion:estimatedDeliveryTime",
+      "@type": "rdf:Property",
+      "rdfs:label": "estimatedDeliveryTime",
+      "rdfs:comment": "Current estimated date and time of delivery."
+    },
+    {
+      "@id": "ion:logisticsProviderId",
+      "@type": "rdf:Property",
+      "rdfs:label": "logisticsProviderId",
+      "rdfs:comment": "Identifier of the logistics provider responsible for the performance."
+    },
+    {
+      "@id": "ion:photo",
+      "@type": "rdf:Property",
+      "rdfs:label": "photo",
+      "rdfs:comment": "Photo used to verify the agent assigned to the performance."
+    },
+    {
+      "@id": "ion:vehicle",
+      "@type": "rdf:Property",
+      "rdfs:label": "vehicle",
+      "rdfs:comment": "Vehicle or transport details for the assigned agent."
+    },
+    {
+      "@id": "ion:registrationNumber",
+      "@type": "rdf:Property",
+      "rdfs:label": "registrationNumber",
+      "rdfs:comment": "Jurisdiction-issued vehicle registration number."
+    },
+    {
+      "@id": "ion:agentBadgeNumber",
+      "@type": "rdf:Property",
+      "rdfs:label": "agentBadgeNumber",
+      "rdfs:comment": "Physical badge number carried by the assigned agent."
+    },
+    {
+      "@id": "ion:returnQcDetails",
+      "@type": "rdf:Property",
+      "rdfs:label": "returnQcDetails",
+      "rdfs:comment": "Detailed findings supporting the inherited returnQcResult."
+    },
+    {
+      "@id": "ion:notes",
+      "@type": "rdf:Property",
+      "rdfs:label": "notes",
+      "rdfs:comment": "Explanatory notes associated with a result."
+    },
+    {
+      "@id": "ion:evidence",
+      "@type": "rdf:Property",
+      "rdfs:label": "evidence",
+      "rdfs:comment": "Typed documentary evidence supporting a recorded result."
+    },
+    {
+      "@id": "ion:slaBreaches",
+      "@type": "rdf:Property",
+      "rdfs:label": "slaBreaches",
+      "rdfs:comment": "Audit records for SLA breaches observed during the performance."
+    },
+    {
+      "@id": "ion:tatType",
+      "@type": "rdf:Property",
+      "rdfs:label": "tatType",
+      "rdfs:comment": "Turnaround-time milestone against which an SLA breach was measured."
+    },
+    {
+      "@id": "ion:expectedBy",
+      "@type": "rdf:Property",
+      "rdfs:label": "expectedBy",
+      "rdfs:comment": "Date and time by which the milestone was expected."
+    },
+    {
+      "@id": "ion:breachedAt",
+      "@type": "rdf:Property",
+      "rdfs:label": "breachedAt",
+      "rdfs:comment": "Date and time at which the SLA breach was recorded."
+    },
+    {
+      "@id": "ion:breachDurationSeconds",
+      "@type": "rdf:Property",
+      "rdfs:label": "breachDurationSeconds",
+      "rdfs:comment": "Duration of the SLA breach in seconds."
+    },
+    {
+      "@id": "ion:ageVerification",
+      "@type": "rdf:Property",
+      "rdfs:label": "ageVerification",
+      "rdfs:comment": "Outcome of an age-verification attempt performed during the performance."
+    },
+    {
+      "@id": "ion:method",
+      "@type": "rdf:Property",
+      "rdfs:label": "method",
+      "rdfs:comment": "ION-specific method used to verify age."
+    },
+    {
+      "@id": "ion:verifiedAt",
+      "@type": "rdf:Property",
+      "rdfs:label": "verifiedAt",
+      "rdfs:comment": "Date and time at which verification succeeded."
+    },
+    {
+      "@id": "ion:verifiedByAgentId",
+      "@type": "rdf:Property",
+      "rdfs:label": "verifiedByAgentId",
+      "rdfs:comment": "Identifier of the agent that performed verification."
+    },
+    {
+      "@id": "ion:failureReason",
+      "@type": "rdf:Property",
+      "rdfs:label": "failureReason",
+      "rdfs:comment": "Reason an age-verification attempt failed."
+    },
+    {
+      "@id": "ion:packageCount",
+      "@type": "rdf:Property",
+      "rdfs:label": "packageCount",
+      "rdfs:comment": "Number of physical packages associated with the performance."
+    },
+    {
+      "@id": "ion:totalWeight",
+      "@type": "rdf:Property",
+      "rdfs:label": "totalWeight",
+      "rdfs:comment": "Total packed weight expressed as a Quantity."
+    },
+    {
+      "@id": "ion:deliveryReceiptId",
+      "@type": "rdf:Property",
+      "rdfs:label": "deliveryReceiptId",
+      "rdfs:comment": "Identifier of the delivery receipt issued at handover."
+    },
+    {
+      "@id": "ion:stops",
+      "@type": "rdf:Property",
+      "rdfs:label": "stops",
+      "rdfs:comment": "Ordered list of stops for the performance leg."
+    },
+    {
+      "@id": "ion:location",
+      "@type": "rdf:Property",
+      "rdfs:label": "location",
+      "rdfs:comment": "Location associated with a performance stop."
+    },
+    {
+      "@id": "ion:ionAddressAttributes",
+      "@type": "rdf:Property",
+      "rdfs:label": "ionAddressAttributes",
+      "rdfs:comment": "ION-specific structured address attributes."
+    },
+    {
+      "@id": "ion:instructions",
+      "@type": "rdf:Property",
+      "rdfs:label": "instructions",
+      "rdfs:comment": "Execution instructions associated with a performance stop."
+    },
+    {
+      "@id": "ion:estimatedArrival",
+      "@type": "rdf:Property",
+      "rdfs:label": "estimatedArrival",
+      "rdfs:comment": "Estimated arrival time at a performance stop."
+    },
+    {
+      "@id": "ion:actualArrival",
+      "@type": "rdf:Property",
+      "rdfs:label": "actualArrival",
+      "rdfs:comment": "Actual arrival time at a performance stop."
+    },
+    {
+      "@id": "ion:proof",
+      "@type": "rdf:Property",
+      "rdfs:label": "proof",
+      "rdfs:comment": "Proof associated with completion of a performance stop."
+    },
+    {
+      "@id": "ion:contact",
+      "@type": "rdf:Property",
+      "rdfs:label": "contact",
+      "rdfs:comment": "contact property."
+    },
+    {
+      "@id": "ion:name",
+      "@type": "rdf:Property",
+      "rdfs:label": "name",
+      "rdfs:comment": "name property."
+    },
+    {
+      "@id": "ion:phone",
+      "@type": "rdf:Property",
+      "rdfs:label": "phone",
+      "rdfs:comment": "phone property."
+    },
+    {
+      "@id": "ion:serviceLevel",
+      "@type": "rdf:Property",
+      "rdfs:label": "serviceLevel",
+      "rdfs:comment": "Machine-readable delivery-speed or scheduling class for this Performance. Values align with LogisticsOffer ServiceDefinition's serviceLevel enum. When on_select returns multiple performances offering DELIVERY for the same commitments, serviceLevel and sla distinguish the mutually exclusive options; the BAP selects one by returning its Performance id and performanceMode DELIVERY in init."
+    },
+    {
+      "@id": "ion:logisticsArrangedBy",
+      "@type": "rdf:Property",
+      "rdfs:label": "logisticsArrangedBy",
+      "rdfs:comment": "Party arranging logistics; omission retains existing seller-arranged behaviour."
+    },
+    {
+      "@id": "ion:deliveryOptionId",
+      "@type": "rdf:Property",
+      "rdfs:label": "deliveryOptionId",
+      "rdfs:comment": "Selected seller-defined delivery option ID."
+    },
+    {
+      "@id": "ion:commitmentAllocations",
+      "@type": "rdf:Property",
+      "rdfs:label": "commitmentAllocations",
+      "rdfs:comment": "Required for a commitment split across multiple performances; sums must equal the applicable commitment quantity."
+    },
+    {
+      "@id": "ion:relatedPerformanceId",
+      "@type": "rdf:Property",
+      "rdfs:label": "relatedPerformanceId",
+      "rdfs:comment": "Original forward performance ID for a linked return, replacement or RTO."
+    },
+    {
+      "@id": "ion:estimatedPreparationTime",
+      "@type": "rdf:Property",
+      "rdfs:label": "estimatedPreparationTime",
+      "rdfs:comment": "OFD only: estimated duration until ready for handover."
+    },
+    {
+      "@id": "ion:deliveryInstructions",
+      "@type": "rdf:Property",
+      "rdfs:label": "deliveryInstructions",
+      "rdfs:comment": "Accepted fulfilment-specific delivery instructions."
+    },
+    {
+      "@id": "ion:deliveryCharge",
+      "@type": "rdf:Property",
+      "rdfs:label": "deliveryCharge",
+      "rdfs:comment": "Selected shipment charge in contract currency, included exactly once in consideration."
+    },
+    {
+      "@id": "ion:commitmentId",
+      "@type": "rdf:Property",
+      "rdfs:label": "commitmentId",
+      "rdfs:comment": "Core commitment ID."
+    },
+    {
+      "@id": "ion:resourceId",
+      "@type": "rdf:Property",
+      "rdfs:label": "resourceId",
+      "rdfs:comment": "Resource ID within commitment."
+    },
+    {
+      "@id": "ion:quantity",
+      "@type": "rdf:Property",
+      "rdfs:label": "quantity",
+      "rdfs:comment": "Allocated quantity in original commitment unit."
+    },
+    {
+      "@id": "ion:estimatedDeliveryDuration",
+      "@type": "rdf:Property",
+      "rdfs:label": "estimatedDeliveryDuration",
+      "rdfs:comment": "OFD only: estimated transport duration after kitchen handover; not total time from order acceptance."
+    },
+    {
+      "@id": "ion:delayEvents",
+      "@type": "rdf:Property",
+      "rdfs:label": "delayEvents",
+      "rdfs:comment": "Material estimate delays reported for this Performance. Routine estimate recalculation does not create an event. Each event is retained in later full snapshots so its stable id can be used to suppress duplicate buyer notifications. A delay event does not change the Performance state, constitute buyer consent, or itself change payment state."
+    },
+    {
+      "@id": "ion:reason",
+      "@type": "rdf:Property",
+      "rdfs:label": "reason",
+      "rdfs:comment": "Primary operational reason for the material delay."
+    },
+    {
+      "@id": "ion:occurredAt",
+      "@type": "rdf:Property",
+      "rdfs:label": "occurredAt",
+      "rdfs:comment": "Time at which the provider identified and reported the material delay."
+    },
+    {
+      "@id": "ion:affectedEstimate",
+      "@type": "rdf:Property",
+      "rdfs:label": "affectedEstimate",
+      "rdfs:comment": "The completion estimate revised by this event."
+    },
+    {
+      "@id": "ion:previousEstimate",
+      "@type": "rdf:Property",
+      "rdfs:label": "previousEstimate",
+      "rdfs:comment": "Absolute completion estimate communicated immediately before this event."
+    },
+    {
+      "@id": "ion:newEstimate",
+      "@type": "rdf:Property",
+      "rdfs:label": "newEstimate",
+      "rdfs:comment": "Revised absolute completion estimate after this event."
+    },
+    {
+      "@id": "ion:buyerActionRequired",
+      "@type": "rdf:Property",
+      "rdfs:label": "buyerActionRequired",
+      "rdfs:comment": "Whether the buyer must respond to the delay. When true, the buyer responds separately through /update or /cancel; this event is not itself an update request, cancellation request, or consent record."
+    },
+    {
+      "@id": "ion:channel",
+      "@type": "rdf:Property",
+      "rdfs:label": "channel",
+      "rdfs:comment": "Handover channel used for this attempt."
+    },
+    {
+      "@id": "ion:attemptNumber",
+      "@type": "rdf:Property",
+      "rdfs:label": "attemptNumber",
+      "rdfs:comment": "Monotonically increasing attempt number within the Performance."
+    },
+    {
+      "@id": "ion:attemptedAt",
+      "@type": "rdf:Property",
+      "rdfs:label": "attemptedAt",
+      "rdfs:comment": "Time at which the handover was attempted."
+    },
+    {
+      "@id": "ion:outcome",
+      "@type": "rdf:Property",
+      "rdfs:label": "outcome",
+      "rdfs:comment": "Result of this handover attempt."
+    },
+    {
+      "@id": "ion:verificationResult",
+      "@type": "rdf:Property",
+      "rdfs:label": "verificationResult",
+      "rdfs:comment": "Outcome of the verification required for this handover."
+    },
+    {
+      "@id": "ion:reasonCode",
+      "@type": "rdf:Property",
+      "rdfs:label": "reasonCode",
+      "rdfs:comment": "Stable operational reason for a failed or expired attempt."
+    },
+    {
+      "@id": "ion:nextAction",
+      "@type": "rdf:Property",
+      "rdfs:label": "nextAction",
+      "rdfs:comment": "Operational or buyer-facing action following this attempt."
+    },
+    {
+      "@id": "ion:reattemptAt",
+      "@type": "rdf:Property",
+      "rdfs:label": "reattemptAt",
+      "rdfs:comment": "Scheduled time of the next attempt or rescheduled handover."
+    },
+    {
+      "@id": "ion:locationId",
+      "@type": "rdf:Property",
+      "rdfs:label": "locationId",
+      "rdfs:comment": "Stop or provider location at which the attempt occurred."
+    },
+    {
+      "@id": "ion:proofReference",
+      "@type": "rdf:Property",
+      "rdfs:label": "proofReference",
+      "rdfs:comment": "Identifier of retained proof or verification evidence; never a usable credential."
+    },
+    {
+      "@id": "ion:financialEffect",
+      "@type": "rdf:Property",
+      "rdfs:label": "financialEffect",
+      "rdfs:comment": "References the consideration, refund, replacement, or RTO artifact that represents the financial or fulfilment consequence. Amounts remain in their owning consideration or payment object and are not duplicated here."
+    },
+    {
+      "@id": "ion:status",
+      "@type": "rdf:Property",
+      "rdfs:label": "status",
+      "rdfs:comment": "status property."
+    },
+    {
+      "@id": "ion:policyRef",
+      "@type": "rdf:Property",
+      "rdfs:label": "policyRef",
+      "rdfs:comment": "Registered policy governing this effect."
+    },
+    {
+      "@id": "ion:considerationId",
+      "@type": "rdf:Property",
+      "rdfs:label": "considerationId",
+      "rdfs:comment": "considerationId property."
+    },
+    {
+      "@id": "ion:settlementId",
+      "@type": "rdf:Property",
+      "rdfs:label": "settlementId",
+      "rdfs:comment": "settlementId property."
+    },
+    {
+      "@id": "ion:refundEventId",
+      "@type": "rdf:Property",
+      "rdfs:label": "refundEventId",
+      "rdfs:comment": "refundEventId property."
+    },
+    {
+      "@id": "ion:handoverAttempts",
+      "@type": "rdf:Property",
+      "rdfs:label": "handoverAttempts",
+      "rdfs:comment": "Auditable delivery and consumer-pickup attempts for this Performance. A temporary failure records the next action and reattempt time without itself changing payment state. A final failure links any fee, refund, replacement, or RTO through financialEffect rather than duplicating its amount. Later full snapshots retain earlier attempts."
+    },
+    {
+      "@id": "ion:HandoverAttempt",
+      "@type": "rdfs:Class",
+      "rdfs:label": "HandoverAttempt",
+      "rdfs:comment": "One delivery or consumer-pickup handover attempt. The shape aligns with LogisticsPerformance.DeliveryAttempt while adding the Trade channel, verification outcome, next action, and references to any resulting financial resolution. Retain attempts in later full Performance snapshots and keep id stable so receivers can suppress duplicates. Never place a usable OTP, pickup code, identity number, or other secret in this object."
+    },
+    {
+      "@id": "ion:performancePurpose",
+      "@type": "rdf:Property",
+      "rdfs:label": "performancePurpose",
+      "rdfs:comment": "Business purpose of this execution leg. Omission is equivalent to FORWARD for backward compatibility. RETURN, REPLACEMENT, and RTO identify reverse or remedial legs and should be used together with relatedPerformanceId to identify the original forward Performance."
+    }
+  ]
+}

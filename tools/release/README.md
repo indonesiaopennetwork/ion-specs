@@ -63,6 +63,9 @@ permanent integer releases. It is not copied into individual release bundles.
 - `generate_schema_pack_json.rb` deterministically derives a pack's standalone
   `schema.json` from authoritative `attributes.yaml` components and rewrites
   local component references to JSON Schema `$defs`.
+- `generate_release_runtime_data.rb` validates shared TAXONOMY and TAG policies,
+  then deterministically derives the release's Rego runtime data used for
+  taxonomy and tag validation.
 - `validate_trade_connections.rb` checks Trade flow targets, concrete references
   against the shared root policy registry, policy registry uniqueness, and the
   generated Trade error view.
@@ -76,25 +79,48 @@ permanent integer releases. It is not copied into individual release bundles.
   exact schema pointers, flow and policy targets, generated-registry equality,
   and the complete included/deferred migration map. Pass `--source-root` to
   compare the map with the separately checked-out pinned legacy source.
-- `generate_error_registry.rb` deterministically generates or checks the
-  combined release-local Trade and Logistics error registry. The shared policy registry is maintained by
+- `generate_error_registry.rb` deterministically generates or checks the shared
+  root Beckn protocol, Trade, and Logistics error registry. It requires the
+  Beckn catalogue to match the active draft's `ErrorCode` enum exactly and
+  validates sector `protocol_code` mappings against that catalogue. Passing a
+  schema v1 release path is retained only for validating immutable Release 1.
+  The shared policy registry is maintained by
   `tools/policies/generate_registry.rb`.
 - `record_artifact_checksums.rb` records or checks vendored artifact checksums
   while a release is a draft, refreshes maintained-artifact released checksums,
   and records the complete normative artifact inventory once it is published.
 - `validate_release_scope.rb` ensures validated content is present and excluded
   content is absent from a release directory, including the versioned `rules/`
-  area for manifest schema v2.
+  area for manifest schema v2, and rejects release-local errors in v2 releases.
 - `validate_artifact_checksums.rb` verifies every vendored draft artifact, and
   every artifact in a published release, against the manifest. Published v1
-  roots are `schema/`, `flows/`, and `errors/`; v2 also inventories `rules/`.
+  roots are `schema/`, `flows/`, and `errors/`; v2 inventories `schema/` and
+  `rules/`, with shared flows and errors outside the release checksums.
   Draft manifests reject checksum entries for ION-authored files.
 - `validate_release_immutability.rb` rejects changes to any release whose
   manifest is already `published`.
+- `validate_release_tag.rb` verifies the post-merge annotated `releaseN` tag,
+  its expected publication commit, and the tagged immutable release directory.
 - `validate_release.rb` is the complete local and CI entry point.
+  Its Rego scaffold regression evaluates shared root flow examples against the
+  targeted release rules.
 - `create_release.rb` safely copies a published release into the next integer
-  draft, rewrites the release namespace, and clears publication-only metadata.
-  It is dry-run-only unless `--write` is supplied.
+  draft, rewrites release URLs, Rego package paths, and release-local rule IDs,
+  records the draft's vendored checksums, and clears publication-only metadata.
+  It does not rewrite shared flows or errors; their release-qualified references
+  advance only when that shared artifact changes. Copied Rego bundles are
+  removed because their signatures become invalid; build a fresh bundle after
+  creation. The command is dry-run-only unless `--write` is supplied.
+
+After creating a draft that contains executable rules, regenerate the rule
+registry and build a freshly signed development bundle before running the
+complete gate:
+
+```bash
+ruby tools/rego/generate_registry.rb --write releases/release3
+ruby tools/rego/build_bundle.rb --write --ephemeral-sign releases/release3
+ruby tools/release/validate_release.rb releases/release3
+```
 
 ## Run the complete Release 1 gate
 
@@ -152,6 +178,19 @@ the entire checked-out tree with matching bytes and media types:
 ruby tools/release/validate_deployed_urls.rb releases/release1
 ```
 
+Create an annotated tag at the merged publication commit and verify the full
+repository snapshot before protecting the tag:
+
+```bash
+git tag -a releaseN -m "ION spec Release N" <publication-commit>
+ruby tools/release/validate_release_tag.rb --expected-commit <publication-commit> releases/releaseN
+git push origin releaseN
+```
+
+The tag preserves the exact shared `flows/`, `policies/`, and `errors/` trees
+used when the release was published. The release-tag workflow repeats this
+check when the tag is pushed.
+
 For a preview origin that mirrors the same path layout, pass its release root
 URL explicitly with `--base-url`.
 
@@ -179,6 +218,7 @@ ruby tools/release/tests/validate_deployed_urls_test.rb
 ruby tools/release/tests/validate_artifact_checksums_test.rb
 ruby tools/release/tests/validate_release_scope_test.rb
 ruby tools/release/tests/validate_release_immutability_test.rb
+ruby tools/release/tests/validate_release_tag_test.rb
 ruby tools/release/tests/generate_error_registry_test.rb
 ruby tools/release/tests/validate_logistics_performance_states_test.rb
 ruby tools/release/tests/validate_logistics_connections_test.rb

@@ -1,0 +1,19 @@
+{
+  "@context": "https://schema.ion.id/release2/schema/extension/trade/TradeOffer/v1/context.jsonld",
+  "@type": "ion:IONTradeOffer",
+  "offerType": "DISCOUNT",
+  "price": {
+    "currency": "IDR",
+    "value": 90000,
+    "components": [
+      {"type": "UNIT", "currency": "IDR", "value": 100000},
+      {"type": "DISCOUNT", "currency": "IDR", "value": -10000}
+    ]
+  },
+  "mechanics": {
+    "discount": {
+      "discount": {"type": "PERCENT", "value": 10, "cap": 20000},
+      "appliesTo": "ITEM"
+    }
+  }
+}

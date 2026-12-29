@@ -26,11 +26,11 @@ class CreateReleaseTest < Minitest::Test
       assert_nil manifest["publishedAt"]
       assert_nil manifest["toolingCommit"]
       assert_equal "https://schema.ion.id/release2/", manifest["publicBaseUrl"]
-      assert_empty manifest["artifactChecksums"]
+      assert_equal ["schema/vendored/thing.yaml"], manifest.fetch("artifactChecksums").keys
       assert_includes manifest.fetch("notes").first, "Release 2"
       refute_includes manifest.fetch("notes").first, "Release 1"
       assert_includes manifest.dig("implementationGuidance", "areas", "logistics", "notes").first, "Release 3"
-      assert_includes File.read(File.join(target, "schema", "thing.yaml")), "schema.ion.id/release2/"
+      assert_includes File.read(File.join(target, "schema", "vendored", "thing.yaml")), "schema.ion.id/release2/"
       assert_includes File.read(File.join(target, "README.md")), "Status: DRAFT"
       assert_includes File.read(File.join(target, "NOTICES.md")), "Draft Release 2 baseline"
     end
@@ -55,7 +55,17 @@ class CreateReleaseTest < Minitest::Test
       assert_equal 3, manifest["release"]
       assert_equal "release3", manifest["name"]
       assert_equal "validated", manifest.dig("contentStatus", "rules")
-      assert_includes File.read(File.join(target, "rules", "policy.rego")), "package ion.release3"
+      assert File.exist?(File.join(target, "rules", "rego", "ion", "release3", "policy.rego"))
+      refute File.exist?(File.join(target, "rules", "rego", "ion", "release2"))
+      policy = File.read(File.join(target, "rules", "rego", "ion", "release3", "policy.rego"))
+      assert_includes policy, "package ion.release3"
+      assert_includes policy, "ION-R3-COM-0001"
+      assert_includes policy, "test_ION_R3_COM_0001"
+      refute File.exist?(File.join(target, "rules", "bundles", "ion-release2-policy.tar.gz"))
+      refute File.exist?(File.join(target, "rules", "bundles", "ion-release2-policy-public.pem"))
+      assert_equal 1, manifest.fetch("artifactChecksums").length
+      assert_includes File.read(File.join(File.dirname(File.dirname(source)), "flows", "example.json")), "release2"
+      assert_includes File.read(File.join(File.dirname(File.dirname(source)), "errors", "example.yaml")), "release2"
     end
   end
 
@@ -63,13 +73,30 @@ class CreateReleaseTest < Minitest::Test
 
   def with_published_release(release_number: 1, schema_version: 1, with_rules: false)
     Dir.mktmpdir do |root|
-      source = File.join(root, "release#{release_number}")
-      target = File.join(root, "release#{release_number + 1}")
+      releases = File.join(root, "releases")
+      source = File.join(releases, "release#{release_number}")
+      target = File.join(releases, "release#{release_number + 1}")
       FileUtils.mkdir_p(File.join(source, "schema"))
       if with_rules
-        FileUtils.mkdir_p(File.join(source, "rules"))
-        File.write(File.join(source, "rules", "policy.rego"), "package ion.release#{release_number}\n")
+        rego_root = File.join(source, "rules", "rego", "ion", "release#{release_number}")
+        FileUtils.mkdir_p(rego_root)
+        File.write(
+          File.join(rego_root, "policy.rego"),
+          "package ion.release#{release_number}\n# ion_rule_id: ION-R#{release_number}-COM-0001\n" \
+          "test_ION_R#{release_number}_COM_0001 := true\n"
+        )
+        bundle_root = File.join(source, "rules", "bundles")
+        FileUtils.mkdir_p(bundle_root)
+        File.binwrite(File.join(bundle_root, "ion-release#{release_number}-policy.tar.gz"), "stale bundle")
+        File.write(File.join(bundle_root, "ion-release#{release_number}-policy-public.pem"), "stale key")
       end
+      FileUtils.mkdir_p(File.join(root, "flows"))
+      FileUtils.mkdir_p(File.join(root, "errors"))
+      File.write(
+        File.join(root, "flows", "example.json"),
+        %({"$ref":"https://schema.ion.id/release#{release_number}/schema/thing.yaml","docs":"releases/release#{release_number}/README.md"}\n)
+      )
+      File.write(File.join(root, "errors", "example.yaml"), "schema_ref: https://schema.ion.id/release#{release_number}/schema/thing.yaml\n")
       File.write(
         File.join(source, "release.yaml"),
         {
@@ -80,7 +107,13 @@ class CreateReleaseTest < Minitest::Test
           "publishedAt" => "2026-11-21T00:00:00Z",
           "publicBaseUrl" => "https://schema.ion.id/release#{release_number}/",
           "toolingCommit" => "a" * 40,
-          "artifactChecksums" => { "schema/thing.yaml" => "b" * 64 },
+          "artifactChecksums" => { "schema/vendored/thing.yaml" => "b" * 64 },
+          "dependencies" => [
+            {
+              "vendoredPath" => "schema/vendored/thing.yaml",
+              "releasedSha256" => "b" * 64
+            }
+          ],
           "contentStatus" => schema_version == 2 ? { "rules" => "validated" } : {},
           "implementationGuidance" => {
             "areas" => {
@@ -95,7 +128,8 @@ class CreateReleaseTest < Minitest::Test
           ]
         }.to_yaml
       )
-      File.write(File.join(source, "schema", "thing.yaml"), "$ref: https://schema.ion.id/release#{release_number}/schema/thing.yaml\n")
+      FileUtils.mkdir_p(File.join(source, "schema", "vendored"))
+      File.write(File.join(source, "schema", "vendored", "thing.yaml"), "$ref: https://schema.ion.id/release#{release_number}/schema/vendored/thing.yaml\n")
       File.write(
         File.join(source, "README.md"),
         "> **Status: PUBLISHED — `current` channel.**\n\nRelease #{release_number} was published on 21 November 2026 as the inaugural `current` release.\nEvery file in this directory is now immutable.\n\nRun the publication gate to verify the immutable release and its channel\nassignment:\n"

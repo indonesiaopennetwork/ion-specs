@@ -22,6 +22,17 @@ module FixtureRepository
       "context" => { "action" => action },
       "message" => { "example" => name }
     }
+    if action == "catalog/publish"
+      payload["message"] = {
+        "catalogs" => [
+          { "bppId" => "source-bpp", "bppUri" => "https://source.example/bpp" }
+        ],
+        "publishDirectives" => [
+          { "catalogId" => "catalog-1", "visibleTo" => ["source-network"] },
+          { "catalogId" => "catalog-2" }
+        ]
+      }
+    end
     payload["_meta"] = { "description" => "Description for #{name}" } if metadata
     path = File.join(directory, "#{name}.json")
     File.write(path, "#{JSON.pretty_generate(payload)}\n")
@@ -40,6 +51,14 @@ module FixtureRepository
       name: "cancel_partial",
       action: "cancel"
     )
+  end
+
+  def write_shared_example(flows, sector: "trade", kind: "patterns", flow: "storefront", version: "v1", name:, action:)
+    directory = File.join(flows, sector, kind, flow, version, "examples")
+    FileUtils.mkdir_p(directory)
+    path = File.join(directory, "#{name}.json")
+    File.write(path, JSON.pretty_generate("context" => { "action" => action }, "message" => {}))
+    path
   end
 
   def item_at(collection, *names)

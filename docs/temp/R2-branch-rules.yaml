@@ -1,0 +1,155 @@
+version: 1.0.0
+scope: Trade R2 optional common branches; mutually supported at integration; not universal Storefront requirements
+contractPath: message.contract
+branches:
+  cost-plus-customer-charge:
+    requirementIds:
+    - C33
+    initiator: BAP
+    initialAction: init
+    contractMutation: null
+    protocolPhases: []
+    rule: IONPayment.customerCharges first appears authoritatively in the BAP's init, only when contractAttributes.commercialModel
+      is COST_PLUS, after the BPP's on_select network quote and customer disclosure. It must be absent for ALL_INCLUSIVE
+      or an omitted model. The BPP preserves it in on_init without accepting liability for it. Every entry is BAP-owned,
+      has excludedFromNetworkOrderValue true, and is excluded from Offer and Contract consideration breakup, IONPayment.amount,
+      settlementAccounts, network-value refunds, and reconciliation.
+  quantity-reduction:
+    requirementIds:
+    - C21
+    - C38
+    initiator: BAP
+    initialAction: update
+    contractMutation: QUANTITY_REDUCTION
+    protocolPhases:
+    - PREVIEW
+    - COMMIT
+    rule: Reprice promotion eligibility; on_update returns accepted current snapshot and refund event if paid.
+  short-supply:
+    requirementIds:
+    - C22
+    - C38
+    - QC-01
+    - OFD-03
+    initiator: BPP
+    initialAction: on_update
+    contractMutation: SHORT_SUPPLY
+    protocolPhases:
+    - PREVIEW
+    - COMMIT
+    rule: QC/OFD only for unilateral reduction, agreed partialFulfilmentAccepted, independent remainder and no increased
+      charge. Otherwise explicit acceptance. Retain allocated discount.
+  substitution:
+    requirementIds:
+    - C22
+    - QC-01
+    - OFD-01
+    initiator: BPP
+    initialAction: on_update
+    contractMutation: SUBSTITUTION
+    protocolPhases:
+    - PREVIEW
+    - COMMIT
+    rule: The preview Contract replaces the commitment resource and offer and carries the complete revised quote,
+      refund or additional payment. BAP explicitly accepts through update with the preview digest; BPP on_update
+      commits after any required payment. Never replace silently.
+  delivery-change:
+    requirementIds:
+    - C20
+    initiator: BAP
+    initialAction: update
+    contractMutation: DELIVERY_CHANGE
+    protocolPhases:
+    - PREVIEW
+    - COMMIT
+    rule: Address/serviceability and changed fee revalidated; instructions accepted if fulfilment stage permits.
+  split-shipment:
+    requirementIds:
+    - C18
+    - C19
+    initiator: BPP
+    initialAction: on_update
+    contractMutation: SPLIT_SHIPMENT
+    protocolPhases:
+    - PREVIEW
+    - COMMIT
+    rule: Exact active forward quantities conserved. No extra charges or deteriorated commitment without BAP consent.
+  return:
+    requirementIds:
+    - C28
+    - C39
+    initiator: BAP
+    initialAction: update
+    contractMutation: RETURN
+    protocolPhases:
+    - PREVIEW
+    - COMMIT
+    rule: Request affected quantities; accepted return creates linked reverse performance. Pickup/drop-off, inspection
+      and refund timing according to policy. Disputes use support.
+  replacement:
+    requirementIds:
+    - C29
+    initiator: BAP
+    initialAction: update
+    contractMutation: REPLACEMENT
+    protocolPhases:
+    - PREVIEW
+    - COMMIT
+    rule: Link replacement performance to original; no duplicate sale; cost responsibility from policy.
+  exchange:
+    requirementIds:
+    - C29
+    initiator: BAP
+    initialAction: update
+    contractMutation: EXCHANGE
+    protocolPhases:
+    - PREVIEW
+    - COMMIT
+    rule: Return original product then new independently priced contract via select/init/confirm referencing parentContractId.
+      No overwrite of original. Credit/refund and new payment separately tracked.
+  delivery-failure:
+    requirementIds:
+    - C23
+    initiator: BPP
+    initialAction: on_status
+    contractMutation: null
+    protocolPhases: []
+    rule: Use DELIVERY_ATTEMPT_FAILED then reattempt or DELIVERY_FAILED. Record every delivery or self-pickup handover
+      in TradePerformance.handoverAttempts with its channel, verification result, stable reason, next action and time.
+      Final failure links its policy-governed fee, refund, replacement or RTO artifact through financialEffect; it
+      may create a linked RTO performance via on_update. Never echo a usable OTP or pickup code.
+  cancellation:
+    requirementIds:
+    - C24
+    - C25
+    - C26
+    - C27
+    initiator: BAP
+    initialAction: cancel
+    contractMutation: null
+    protocolPhases: []
+    rule: context.try=true previews no mutation; actual cancel/on_cancel handles whole order or whole line. Partial
+      unit reduction uses update.
+  payment-recovery:
+    requirementIds:
+    - C14
+    - C15
+    - C16
+    - C37
+    initiator: BAP
+    initialAction: confirm
+    contractMutation: null
+    protocolPhases: []
+    rule: PAID or verified AUTHORIZED before prepaid confirm. Retry same logical request on unknown result; status/on_status
+      recovery when order ID known. BPP irreversible fulfilment waits for ACK of accepted on_confirm or authenticated
+      equivalent state recovery. Definite rejection triggers reversal or refund.
+  food-remedy:
+    requirementIds:
+    - OFD-06
+    - C39
+    initiator: BAP
+    initialAction: support
+    contractMutation: null
+    protocolPhases: []
+    rule: Existing grievance resolution proposal/acceptance; original collector executes refund event or linked
+      replacement. No routine physical prepared-food returns.

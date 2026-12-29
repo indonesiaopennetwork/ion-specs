@@ -10,11 +10,9 @@ contentStatus:
   common: validated
   trade: validated
   logistics: validated
-  hospitality: validation-pending
+  hospitality: excluded
   finance: excluded
-  flows: validated
-  errors: validated
-  rules: validation-pending
+  rules: validated
 dependencyStatus: complete
 dependencies:
 - name: AcceptedPaymentMethod
@@ -433,7 +431,7 @@ maintainedArtifacts:
   upstreamCommit: a22300aa83796cb8dfc2b63cd9dd0e36a7f4d3a1
   upstreamUrl: https://raw.githubusercontent.com/beckn/protocol-specifications-v2/a22300aa83796cb8dfc2b63cd9dd0e36a7f4d3a1/api/v2.0.0/beckn.yaml
   upstreamSha256: 5afc7586ef1fbc378ea6abb139292dbe85750e4c5ea1a2fd410a40479aadc0f0
-  releasedSha256: 73780247e58cdec5b0c1edfa5a3bee8cc187bb50f63fc6ba793cbfa3f63d37b6
+  releasedSha256: 9168cbe0ab73e67b5519f66a61e6a38465f8af62f7b8d70377fc0bd4939623a4
   license: CC-BY-NC-SA-4.0
   transformations:
   - Corrected DiscoverAction.matchType.default to the declared ANY enum value.
@@ -442,6 +440,7 @@ maintainedArtifacts:
     202.
   - Added Support.supportAttributes following Beckn PR 204.
   - Added the NFH TrackingRequest component and used it for TrackAction requests.
+  - Aligned the digest wire identifier with ONIX 1.9.0 by using BLAKE-512.
 implementationGuidance:
   primaryProfile:
     id: ion-trade-pattern-storefront-v1
@@ -455,8 +454,7 @@ implementationGuidance:
       primaryProfile: ion-trade-pattern-storefront-v1
       notes:
       - Storefront is the recommended starting point for Release 2 implementations.
-      - Other Trade patterns are validated reference profiles with narrower implementation
-        coverage.
+      - Other Trade patterns are reference profiles with narrower implementation coverage.
     logistics:
       maturity: preview
       productionRecommended: false
@@ -509,38 +507,56 @@ toolingCommit: null
 notes:
 - Draft release envelope created during migration Phase 2.
 - Phase 2 added the release-owned executable-rules scaffold, representative Trade
-  and Logistics smoke inputs, and a pinned OPA toolchain. The area remains validation-pending
-  until the later authoring, packaging, signing, and ONIX gates are implemented.
+  and Logistics smoke inputs, and a pinned OPA toolchain.
 - Phase 3 added rule metadata validation, deterministic registry generation, and integrated
-  Release 2 gate coverage. The generated registry is intentionally empty until the
-  first substantive rule is introduced.
+  Release 2 gate coverage. The registry was initially empty and now contains the nine
+  validated rules included in the draft.
 - Phase 4 added allowlisted OPA bundle construction, logical source freshness, safe-archive
   and size validation, and ES256 signature verification with key ID default. The committed
-  bundle and public key are generated together with an ephemeral private key that is
-  destroyed after the build; the same artifact pair is selected for testing and publication.
+  bundle and public key are generated together with an ephemeral private key that
+  is destroyed after the build; the same artifact pair is selected for testing and
+  publication.
 - Phase 5 added three initial active rules covering paid settlements requiring paidAt,
   temporarily closed Trade providers require until, and centrally invoicing Trade
   providers require entityId. Their valid and invalid attributes remain schema-valid;
   Rego enforces the action-dependent network conditions.
+- Trade catalogue variant work restored the Release 2 SKU-family fields, added ordered
+  variantGroups and localized coded variantValues with conditional requirements, corrected
+  the seven pattern path sets, and added ION-R2-TRD-0003 for catalogue-wide family
+  consistency.
+- Trade catalogue price work defines tax-inclusive UNIT list prices and optional negative
+  DISCOUNT components that sum to the selling price, with ION-R2-TRD-0004 enforcing
+  the representation on publish and discovery.
 - Phase 6 proved signed-bundle loading and policy decisions through the actual ONIX
   policy-checker package at a pinned revision. The Docker-free integration remains
   an explicit optional author and pre-publication command rather than part of the
   ordinary specification validation gate.
+- The final draft signed bundle and public key were rebuilt together with an ephemeral
+  signing key and passed bundle verification plus the optional ONIX integration at
+  pinned revision bbfb517114e1cefc63b72423d8dfdc4ad13c0191. ION API, Common, Trade,
+  Logistics, and Rules are validated for publication review.
 - Beckn dependencies were vendored and the offline reference graph was closed during
   Phase 4.
 - Standalone Trade and Trade-required common packs, JSON-LD files, and examples were
   validated during Phase 5.
-- Release 2 contains standalone Trade and its required common packs plus Logistics
-  material under independent review. The Hospitality and Finance sectors are explicitly
-  excluded.
+- Release 2 contains validated standalone Trade, its required common packs, and Logistics
+  material. The Hospitality and Finance sectors are explicitly excluded.
 - Phase 8A initially included the Storefront v1 flow, 67 Trade or cross-sector policy
-  terms, and 8 Trade errors. Later Trade phases expanded this to seven reference flows,
-  the During-Transaction v1 and Cancellation v1 variants, and 10 Trade errors.
+  terms, and 8 Trade errors. Later Trade work expanded this to seven reference flows,
+  the During-Transaction v1 and Cancellation v1 variants, and the shared Trade error
+  set validated by the active-draft gate.
 - Logistics Phase 5 added 22 reviewed draft terms to the shared registry, bringing
   it to 89 terms. These terms are resolvable but are not ratified or effective.
 - Logistics Phase 6 added six patterns and nine included or scoped variants. Phase
   7 reviewed all 97 legacy errors, included 30 connected errors under the ION-Bxxxx
   convention, and explicitly deferred 67.
+- The reviewed Trade and Logistics errors were subsequently promoted to the shared
+  root errors registry. Manifest schema v2 no longer owns or checksums a release-local
+  errors directory; Release 2 validation resolves the shared entries to their release-qualified
+  schema targets and canonical shared flow targets.
+- Trade and Logistics flow definitions were promoted to the shared root flows tree.
+  Manifest schema v2 no longer owns or checksums a release-local flows directory;
+  the annotated release tag preserves the repository-wide publication snapshot.
 - Logistics Phase 8 passed the complete schema-directory and example-object validator
   runs, connection checks, source-disposition closure, and the full Release 2 gate.
   Logistics is validated with preview implementation maturity.
@@ -553,7 +569,7 @@ notes:
   ION then integrated the beckn.yaml changes proposed in Beckn pull request 202, making
   asynchronous callback envelopes carry exactly one of message or error. ION then
   added the optional Support.supportAttributes slot proposed in Beckn pull request
-  204. Release 2 publishes only this maintained protocol path; its upstream source
+  204. Release 2 will publish only this maintained protocol path; its upstream source
   and ION transformations are recorded under maintainedArtifacts.
 - Schema content groups core, common, extension, and vendored below schema/ rather
   than flattening them at the release root.

@@ -1,0 +1,18 @@
+{
+  "@context": "https://schema.ion.id/release2/schema/extension/trade/TradeOffer/v1/context.jsonld",
+  "@type": "ion:IONTradeOffer",
+  "offerType": "FREE_DELIVERY",
+  "price": {
+    "currency": "IDR",
+    "value": 80000,
+    "components": [
+      {"type": "UNIT", "currency": "IDR", "value": 80000}
+    ]
+  },
+  "mechanics": {
+    "freeDelivery": {
+      "minBasketAmount": 50000,
+      "maxDiscountAmount": 20000
+    }
+  }
+}

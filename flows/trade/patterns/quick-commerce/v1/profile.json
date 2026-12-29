@@ -1,0 +1,62 @@
+{
+  "id": "ion-trade-pattern-quick-commerce-v1",
+  "version": "1.0.0",
+  "sector": "trade",
+  "sectorCode": "A",
+  "status": "ready",
+  "implementationRole": "reference",
+  "implementationMaturity": "reference",
+  "description": "Storefront-derived rapid commerce with location availability, dark stores, optional reservations and restricted short supply.",
+  "applicableCategories": [
+    "grocery",
+    "fmcg"
+  ],
+  "spineFile": "./pattern.yaml",
+  "schemaPacksRequired": {
+    "common": [
+      "BusinessRegistration/v1",
+      "Payment/v1",
+      "Tax/v1",
+      "Address/v1",
+      "Settlement/v1",
+      "Grievance/v1"
+    ],
+    "trade": [
+      "TradeProvider/v1",
+      "TradeResource/v1",
+      "TradeOffer/v1",
+      "TradeConsideration/v1",
+      "TradePerformance/v1",
+      "TradeParticipant/v1",
+      "TradeContract/v1",
+      "TradeCommitment/v1",
+      "TradeSettlement/v1"
+    ]
+  },
+  "performanceStateMachine": "schema/extension/trade/TradePerformanceStates/v1/states.yaml#standard",
+  "requiredPolicyCategories": [
+    "RETURN",
+    "CANCELLATION",
+    "WARRANTY",
+    "DISPUTE",
+    "GRIEVANCE_SLA",
+    "PAYMENT_TERMS"
+  ],
+  "policyRegistryVersion": "2.0.0",
+  "includedBranches": [],
+  "type": "Pattern",
+  "patternName": "quick-commerce",
+  "policyRequirements": {
+    "requiredCategories": [
+      "CANCELLATION",
+      "RETURN",
+      "WARRANTY",
+      "DISPUTE",
+      "GRIEVANCE_SLA",
+      "PAYMENT_TERMS"
+    ],
+    "enforcedBy": "ONIX",
+    "enforcementPoint": "catalog/publish and on_confirm",
+    "note": "Offers on this flow MUST carry a concrete registered policyRef for each required category."
+  }
+}

@@ -20,6 +20,9 @@
       },
       {
         "path": "$.policies.returns.policyRef"
+      },
+      {
+        "path": "$.offerType"
       }
     ],
     "filterable": [
@@ -28,6 +31,9 @@
       },
       {
         "path": "$.policies.returns.policyRef"
+      },
+      {
+        "path": "$.offerType"
       }
     ],
     "sortable": [
@@ -37,7 +43,9 @@
   "minimalForDiscovery": [
     "policies.cancellation.policyRef",
     "policies.returns.allowed",
-    "policies.returns.policyRef"
+    "policies.returns.policyRef",
+    "offerType",
+    "mechanics"
   ],
   "x-ion-layer": {
     "generic": "TradeOffer",

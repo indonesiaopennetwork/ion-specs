@@ -15,8 +15,8 @@ module RegoRegistryTestSupport
     YAML
     write(File.join(release, "schema/core/api/v2.0.0/ion-additional.yaml"), "paths:\n  /reconcile: {}\n")
     write(File.join(release, "schema/extension/trade/TradeOffer/v1/attributes.yaml"), "openapi: 3.1.1\n")
-    write(File.join(release, "flows/trade/patterns/storefront/v1/pattern.yaml"), "id: storefront\n")
-    write(File.join(release, "errors/trade.yaml"), "[]\n")
+    write(File.join(root, "flows/trade/patterns/storefront/v1/pattern.yaml"), "id: storefront\n")
+    write(File.join(root, "errors/trade.yaml"), "[]\n")
     write(File.join(root, "policies/registry.json"), JSON.pretty_generate({"policies" => [{"iri" => "ion://policy/cancel.test.standard"}]}) + "\n")
     write(File.join(release, "rules/rego/ion/release2/trade/order.rego"), <<~REGO)
       package #{package_name}

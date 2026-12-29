@@ -1,0 +1,20 @@
+iri: ion://policy/settlement.after-delivery.7d
+version: "1.0.0"
+versionEffectiveFrom: null
+category: SETTLEMENT
+sector: trade
+status: draft
+
+displayText:
+  id: Pembayaran penjual dalam 7 hari setelah pesanan diterima
+  en: Seller payout within 7 days after delivery
+
+# This term defines payout timing only, not how funds move.
+settlementBasis: AFTER_DELIVERY
+settlementWindow: P7D
+
+applicableCategories: []
+applicableResourceTypes: []
+regulatoryBasis: []
+supersededBy: null
+deprecatedAt: null

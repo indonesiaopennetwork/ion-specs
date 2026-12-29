@@ -1,13 +1,13 @@
 # ION Release 2 executable rules
 
-**Status:** Draft — initial rules and direct ONIX integration validated
+**Status:** Draft — not assigned to a release channel
 
 This directory is the release-owned source and publication area for ION Rego
 business rules evaluated by the ONIX OPA Policy Checker. It is distinct from
 the independently governed shared policy terms under the repository root
 `policies/` directory.
 
-The initial vertical slice contains three active business rules. Inputs to which
+The current vertical slice contains nine active business rules. Inputs to which
 none applies still return a valid result with an empty violation array.
 
 ## Public contract
@@ -31,17 +31,16 @@ rules/
     trade/                 Trade rules
     logistics/             Logistics rules
   tests/                   Rego unit tests and full-envelope smoke inputs
-  data/data.json           Normative runtime data; currently empty
-  registry.json            Generated three-rule inventory
+  data/data.json           Generated normative runtime data
+  registry.json            Generated nine-rule inventory
   bundles/                 Canonical signed bundle and public key
 ```
 
 `registry.json` is generated deterministically from rule metadata and protected
-by a freshness check. The canonical bundle and public key are generated and
-published together. An ephemeral private key signs each build and is destroyed;
-it is never committed. The same artifact pair is used for testing and, once
-Release 2 is published, production. NPs select this release explicitly through
-direct ONIX `type: bundle` configuration.
+by a freshness check. The draft bundle and public key are generated together.
+An ephemeral private key signs each build and is destroyed; it is never
+committed. These artifacts are for development and interoperability testing
+until Release 2 is published.
 
 ## Initial active rules
 
@@ -50,11 +49,17 @@ direct ONIX `type: bundle` configuration.
 | `ION-R2-COM-0001` | Every settlement with payment status `PAID` declares `paidAt`. | `confirm`, `on_confirm`, `status`, `on_status` | `schema/common/Payment/v1/attributes.yaml` |
 | `ION-R2-TRD-0001` | A Trade provider marked `TEMPORARILY_CLOSED` declares the closure end in `until`. | `catalog/publish`, `on_discover` | `schema/extension/trade/TradeProvider/v1/attributes.yaml` |
 | `ION-R2-TRD-0002` | A Trade provider using `CENTRAL` invoicing declares its issuing `entityId`. | `catalog/publish`, `on_discover` | `schema/extension/trade/TradeProvider/v1/attributes.yaml` |
+| `ION-R2-TRD-0003` | Trade variant families declare one default SKU, consistent axes, unique combinations, and values aligned with canonical product attributes. | `catalog/publish`, `on_discover` | `schema/extension/trade/TradeResource/v1/attributes.yaml` |
+| `ION-R2-TRD-0004` | Catalogue Trade Offer prices declare one UNIT list price, an optional negative DISCOUNT, matching currencies, and components that sum to the selling price. | `catalog/publish`, `on_discover` | `schema/extension/trade/TradeOffer/v1/attributes.yaml` |
+| `ION-R2-TRD-0005` | Optional external categorisation uses an approved shared taxonomy policy. | `catalog/publish`, `on_discover` | `schema/extension/trade/TradeResource/v1/attributes.yaml` |
+| `ION-R2-TRD-0006` | Discovery filter values match their Resource paths and related-product hints do not self-reference. | `catalog/publish`, `on_discover` | `schema/extension/trade/TradeResource/v1/attributes.yaml` |
+| `ION-R2-TRD-0007` | Discovery tags are unique registered TAG policies with ordered, policy-bounded validity periods. | `catalog/publish`, `on_discover` | `schema/extension/trade/TradeResource/v1/attributes.yaml` |
+| `ION-R2-TRD-0008` | Bundle coverage matches unique grouped mechanics components, and grouped mechanics do not conflict with deprecated flat promotion fields. | `catalog/publish`, `on_discover` | `schema/extension/trade/TradeOffer/v1/attributes.yaml` |
 
 These are cross-field, action-gated requirements. Their target fields remain
 optional in JSON Schema by design, so no schema constraint was removed or
 weakened. Both valid and deliberately rule-invalid attribute objects pass their
-Release 2 packs before Rego is evaluated. All three use
+Release 2 packs before Rego is evaluated. All eight Trade rules use
 `POL_ELIGIBILITY_NOT_MET`: the message is structurally valid but does not meet
 an activated ION network-policy precondition.
 
@@ -94,24 +99,22 @@ release gate:
 ruby tools/rego/test_onix_integration.rb --onix-root /path/to/pinned/beckn-onix
 ```
 
-See [`../../../docs/rego/ONIX_Rego_Integration.md`](../../../docs/rego/ONIX_Rego_Integration.md)
+See [`../../../docs/OPA/ONIX_Rego_Integration.md`](../../../docs/OPA/ONIX_Rego_Integration.md)
 for the operator configuration and `tools/rego/README.md` for author
 prerequisites. Rule authors can follow the file-by-file
-[`rule creation workflow`](../../../docs/rego/ION_Rego_Rule_Creation_Workflow.md)
+[`rule creation workflow`](../../../docs/OPA/ION_Rego_Rule_Creation_Workflow.md)
 from requirement approval through bundle and publication handoff.
 
 ## Current limitations
 
 - No private signing key belongs in this release tree.
-- The bundle and public key are publishable artifacts only when the enclosing
-  Release 2 publication gate passes.
+- The draft bundle and public key may change until Release 2 is published.
 - This is a deliberately small starter set. The initial Trade/Storefront
   candidate inventory is documented; broader Trade implementation and the
   Logistics inventory remain future work.
-- Direct bundle loading is proven only against the pinned ONIX revision;
-  deployed `schema.ion.id` retrieval and NP adoption are publication work
-  because those public rule URLs do not yet exist.
+- Direct bundle loading is proven against the pinned ONIX revision. Public-origin
+  byte verification and production NP adoption are operational deployment work.
 
-See `docs/rego/` for the durable architecture and authoring guidance, and
-`docs/internal/rego/` for the delivery design, tooling record, and candidate
+See `docs/OPA/` for the durable architecture and authoring guidance, and
+`docs/temp/rego/` for the delivery design, tooling record, and candidate
 rule inventory.

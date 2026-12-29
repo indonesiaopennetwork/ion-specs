@@ -9,17 +9,25 @@ backed by the relevant validation commands.
 - A draft release may be edited inside its `releases/releaseN/` directory.
 - A published release is immutable. Make every correction in a new integer
   release; never edit or delete the published directory.
-- The repository does not maintain separate root-level `schema/`, `flows/`, or
-  `errors/` source trees. Future work in those areas belongs in the active draft
-  release. Policies are maintained in the root `policies/` tree outside the
-  integer release cycle.
+- The repository does not maintain a separate root-level `schema/` source tree;
+  schema work belongs in the active draft release. Flows, policies, and errors
+  are maintained in the root `flows/`, `policies/`, and `errors/` trees outside
+  the integer release cycle.
 - Only published releases may be assigned to `next`, `current`, or LTS. Channel
   changes do not authorize edits to their immutable contents.
+- Every publication must create and protect an annotated `releaseN` tag at the
+  merged publication commit. That tag is the historical snapshot of shared
+  flows, policies, and errors used by the release.
+- During the Council-authorized Release 2 publication retraction, Release 2 is
+  the authoritative active draft and Release 3 is its forward draft. A developer
+  changing Release 2 is responsible for applying the equivalent Release 3 change
+  in the same pull request, including translated release URLs, rule packages,
+  identifiers, and generated artifacts.
 
 ## Schema changes
 
-Follow [`docs/ION_Schema_Style_Guide.md`](docs/ION_Schema_Style_Guide.md) and
-[`docs/ION_Schema_Design_Guide.md`](docs/ION_Schema_Design_Guide.md).
+Follow [`docs/spec-governance/ION_Schema_Style_Guide.md`](docs/spec-governance/ION_Schema_Style_Guide.md) and
+[`docs/spec-governance/ION_Schema_Design_Guide.md`](docs/spec-governance/ION_Schema_Design_Guide.md).
 
 For every changed pack:
 
@@ -39,15 +47,19 @@ For every changed pack:
 Treat these artifacts as connected to the schemas they reference:
 
 - flow profile targets and schema paths must resolve;
+- flow changes must remain compatible where practical and identify the release
+  schemas against which they were validated;
 - policy references must be concrete registered IRIs;
-- policy IRIs and error codes must be unique and stable; and
+- policy IRIs and error codes must be unique and stable;
+- existing error codes should not be removed or materially redefined; deprecate
+  an error in place when continued use should be discouraged; and
 - generated registries must agree with their source files.
 
 Run the relevant generators when changing registry sources:
 
 ```bash
 ruby tools/policies/generate_registry.rb --write
-ruby tools/release/generate_error_registry.rb --write releases/releaseN
+ruby tools/release/generate_error_registry.rb --write
 ruby tools/release/record_artifact_checksums.rb --write releases/releaseN
 ```
 
@@ -88,6 +100,14 @@ Include:
 - schema, flow, policy, error, documentation, and tooling impacts;
 - commands actually run and their results; and
 - any intentionally deferred work.
+
+For a change to Release 2, also confirm:
+
+- every normative Release 2 change was manually forward-ported to Release 3;
+- release-qualified URLs, Rego packages, rule IDs, bundle names, and generated
+  artifacts were translated rather than copied blindly; and
+- both `ruby tools/release/validate_release.rb releases/release2` and
+  `ruby tools/release/validate_release.rb releases/release3` passed.
 
 Changes to release scope, publication status, channel assignment, vendored
 dependencies, semantic IRIs, required fields, or public schema names require ION

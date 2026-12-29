@@ -2,18 +2,9 @@
   "@context": "https://schema.ion.id/release2/schema/extension/trade/TradeResource/v1/context.jsonld",
   "@type": "ion:IONTradeResource",
   "_comment": "Example: Beras Pandan Wangi Organik — PLAIN resource (TRC-food-bev, agritech)",
-  "quantity": {
-    "value": 5,
-    "unit": "kilogram"
-  },
   "resourceStructure": "PLAIN",
   "resourceTangibility": "PHYSICAL",
-  "logisticsServiceType": "DOMESTIC_SURFACE",
   "ageRestricted": false,
-  "countryOfOrigin": "IDN",
-  "images": [
-    "https://cdn.pertanian.id/beras-pw-5kg.jpg"
-  ],
   "availability": {
     "status": "IN_STOCK",
     "maxOrderQty": 20,
@@ -22,25 +13,20 @@
   },
   "identity": {
     "brand": "UD Pertanian Pak Harto",
+    "originCountry": "IDN",
     "sku": "BERAS-PW-5KG"
   },
-  "productCode": {
-    "type": "ION_SKU",
-    "value": "BERAS-PW-CIANJUR-5KG"
-  },
-  "packaged": {
+  "packagedGoodsDeclaration": {
     "netQuantity": {
-      "value": 5,
-      "unit": "KILOGRAM"
+      "unitQuantity": 5,
+      "unitCode": "KILOGRAM"
     },
     "manufacturerOrPacker": {
       "type": "MANUFACTURER",
       "name": "UD Pertanian Pak Harto",
       "address": "Desa Sukaresmi, Kec. Sukaresmi, Kab. Cianjur, Jawa Barat 43264"
     },
-    "expiryDate": "2027-03-15",
-    "commonOrGenericName": "Beras Pandan Wangi",
-    "hsnCode": "1006.30"
+    "commonOrGenericName": "Beras Pandan Wangi"
   },
   "regulatory": {
     "registrations": [
@@ -82,6 +68,5 @@
       "unitQuantity": 5,
       "unitText": "kg"
     }
-  },
-  "itemRating": 4.7
+  }
 }

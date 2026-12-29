@@ -1,0 +1,139 @@
+{
+  "@context": {
+    "ion": "https://schema.ion.id/core/address/v1#",
+    "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "beckn": "https://schema.beckn.io/",
+    "schema": "https://schema.org/",
+    "skos": "http://www.w3.org/2004/02/skos/core#",
+    "owl": "http://www.w3.org/2002/07/owl#"
+  },
+  "@graph": [
+    {
+      "@id": "ion:IONAddress",
+      "@type": "rdfs:Class",
+      "rdfs:label": "IONAddress",
+      "rdfs:comment": "Complete Indonesian postal address combining the standard Beckn Address wire fields with Indonesian administrative subdivisions and delivery details."
+    },
+    {
+      "@id": "schema:addressCountry",
+      "@type": "rdf:Property",
+      "rdfs:label": "addressCountry",
+      "rdfs:comment": "Country name or ISO-3166-1 alpha-2 code; use ID for an Indonesian address."
+    },
+    {
+      "@id": "schema:addressLocality",
+      "@type": "rdf:Property",
+      "rdfs:label": "addressLocality",
+      "rdfs:comment": "City or locality name, such as Jakarta Pusat."
+    },
+    {
+      "@id": "schema:addressRegion",
+      "@type": "rdf:Property",
+      "rdfs:label": "addressRegion",
+      "rdfs:comment": "Province or region name, such as DKI Jakarta."
+    },
+    {
+      "@id": "schema:extendedAddress",
+      "@type": "rdf:Property",
+      "rdfs:label": "extendedAddress",
+      "rdfs:comment": "Apartment, suite, floor, care-of, or other supplemental address information."
+    },
+    {
+      "@id": "schema:streetAddress",
+      "@type": "rdf:Property",
+      "rdfs:label": "streetAddress",
+      "rdfs:comment": "Building name or number and street name."
+    },
+    {
+      "@id": "ion:provinsiCode",
+      "@type": "rdf:Property",
+      "rdfs:label": "provinsiCode",
+      "rdfs:comment": "Two-digit province code in the selected administrative code system."
+    },
+    {
+      "@id": "ion:kecamatan",
+      "@type": "rdf:Property",
+      "rdfs:label": "kecamatan",
+      "rdfs:comment": "Name of the district (kecamatan) or its regional equivalent."
+    },
+    {
+      "@id": "ion:rt",
+      "@type": "rdf:Property",
+      "rdfs:label": "rt",
+      "rdfs:comment": "Rukun Tetangga — neighborhood group, typically ~40 households. Critical for last-mile delivery in Indonesia — riders use RT/RW to locate specific houses in dense residential areas.\n"
+    },
+    {
+      "@id": "ion:rw",
+      "@type": "rdf:Property",
+      "rdfs:label": "rw",
+      "rdfs:comment": "Rukun Warga — association of RTs, typically ~400 people. Used together with RT for precise address resolution.\n"
+    },
+    {
+      "@id": "ion:postalCode",
+      "@type": "rdf:Property",
+      "rdfs:label": "postalCode",
+      "rdfs:comment": "Indonesian kodepos (postal code). 5 digits. Distinct from Beckn core area_code which conflates many country-specific codes.\n"
+    },
+    {
+      "@id": "ion:addressType",
+      "@type": "rdf:Property",
+      "rdfs:label": "addressType",
+      "rdfs:comment": "Address classification. Affects delivery SLA and surcharges — offices have restricted delivery hours, apartments require lobby/concierge handling, warehouses accept larger shipments. BOARDING_HOUSE (kost) is common in Indonesian urban delivery.\n"
+    },
+    {
+      "@id": "ion:receiverInstructions",
+      "@type": "rdf:Property",
+      "rdfs:label": "receiverInstructions",
+      "rdfs:comment": "Instructions for delivery receiver. Distinct from buyerInstructions — used for gift orders where receiver != buyer, and for handover preferences (leave at door, signature required, call first).\n"
+    },
+    {
+      "@id": "ion:gpsAccuracyMeters",
+      "@type": "rdf:Property",
+      "rdfs:label": "gpsAccuracyMeters",
+      "rdfs:comment": "Accuracy of GPS coordinate in metres. Required for pin-point delivery addresses in unaddressed areas (kampung, peri-urban). Affects agent last-mile routing.\n"
+    },
+    {
+      "@id": "ion:landmark",
+      "@type": "rdf:Property",
+      "rdfs:label": "landmark",
+      "rdfs:comment": "Notable nearby landmark for finding the address. Common in Indonesian urban delivery where street numbering is inconsistent.\n"
+    },
+    {
+      "@id": "ion:blockUnit",
+      "@type": "rdf:Property",
+      "rdfs:label": "blockUnit",
+      "rdfs:comment": "Block/unit identifier for apartments and complexes. Beckn core 'door' captures house number; this captures block/floor/unit where applicable.\n"
+    },
+    {
+      "@id": "ion:desaKelurahan",
+      "@type": "rdf:Property",
+      "rdfs:label": "desaKelurahan",
+      "rdfs:comment": "Name of the village (desa), urban village (kelurahan), or its regional equivalent."
+    },
+    {
+      "@id": "ion:administrativeCodeSystem",
+      "@type": "rdf:Property",
+      "rdfs:label": "administrativeCodeSystem",
+      "rdfs:comment": "Coding system applicable to all administrative area codes supplied in this address. BPS refers to Badan Pusat Statistik. KEMENDAGRI refers to Kementerian Dalam Negeri. BPS codes use digits without separators; Kemendagri codes may use either digits without separators or dots between administrative levels."
+    },
+    {
+      "@id": "ion:kabupatenKotaCode",
+      "@type": "rdf:Property",
+      "rdfs:label": "kabupatenKotaCode",
+      "rdfs:comment": "Kabupaten or kota code in the selected administrative code system."
+    },
+    {
+      "@id": "ion:kecamatanCode",
+      "@type": "rdf:Property",
+      "rdfs:label": "kecamatanCode",
+      "rdfs:comment": "Kecamatan code in the selected administrative code system."
+    },
+    {
+      "@id": "ion:desaKelurahanCode",
+      "@type": "rdf:Property",
+      "rdfs:label": "desaKelurahanCode",
+      "rdfs:comment": "Desa or kelurahan code in the selected administrative code system."
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "@context": "https://schema.ion.id/release2/schema/extension/trade/TradeOffer/v1/context.jsonld",
+  "@type": "ion:IONTradeOffer",
+  "offerType": "BUNDLE",
+  "price": {
+    "currency": "IDR",
+    "value": 150000,
+    "components": [
+      {"type": "UNIT", "currency": "IDR", "value": 150000}
+    ]
+  },
+  "mechanics": {
+    "bundle": {
+      "components": [
+        {"resourceId": "RESOURCE-SHAMPOO-500ML", "quantity": 1},
+        {"resourceId": "RESOURCE-CONDITIONER-500ML", "quantity": 1}
+      ]
+    }
+  }
+}

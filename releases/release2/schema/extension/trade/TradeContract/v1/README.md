@@ -66,6 +66,13 @@ Use inherited `invoicePreferences.taxId` for an invoice tax identifier:
 - Customs declarations belong to the associated `IONLogisticsContract`.
 - Detailed reconciliation belongs to `IONReconcile`.
 
+## Examples
+
+- [`examples/cost-plus-contract.json`](examples/cost-plus-contract.json) — the
+  accepted COST_PLUS model and inventory-reservation deadline.
+- [`examples/exchange-child-contract.json`](examples/exchange-child-contract.json)
+  — a child Contract linked to the original transaction for an exchange.
+
 ## Conditional requirements
 
 Conditional mandatoriness is enforced by ION network policy rather than this

@@ -33,14 +33,31 @@ module IonLogisticsErrors
     end
   end
 
+  def localized_text?(value, keys)
+    value.is_a?(Hash) && (value.keys - keys).empty? &&
+      keys.all? { |key| value[key].is_a?(String) && !value[key].empty? }
+  end
+
   def validate(release_root, repository_root:, map_path:, source_root: nil)
     release_root = Pathname.new(release_root).expand_path
     repository_root = Pathname.new(repository_root).expand_path
     map_path = Pathname.new(map_path).expand_path
     failures = []
 
-    source_path = release_root.join("errors/logistics.yaml")
-    registry_path = release_root.join("errors/registry.json")
+    manifest = load_yaml(release_root.join("release.yaml"))
+    shared_errors = manifest.fetch("schemaVersion", 1) >= 2
+    error_root = shared_errors ? repository_root : release_root
+    release_url_target = lambda do |value|
+      match = value.to_s.match(%r{\Ahttps://schema\.ion\.id/release([1-9][0-9]*)/(.+)\z})
+      next nil unless match
+      next nil if match[1].to_i > manifest.fetch("release")
+
+      relative_path = match[2].split("#", 2).first
+      repository_root.join("releases", "release#{match[1]}", relative_path)
+    end
+
+    source_path = error_root.join("errors/logistics.yaml")
+    registry_path = error_root.join("errors/registry.json")
     entries = load_yaml(source_path)
     unless entries.is_a?(Array)
       return ["#{source_path}: top level must be an array"]
@@ -63,6 +80,12 @@ module IonLogisticsErrors
       failures << "#{label}: sector must be logistics" unless entry["sector"] == "logistics"
       failures << "#{label}: HTTP status must be 400..599" unless (400..599).cover?(entry["http_status"])
       failures << "#{label}: unsupported category #{entry['category']}" unless CATEGORIES.include?(entry["category"])
+      if shared_errors
+        failures << "#{label}: title must contain only non-empty id and en strings" unless localized_text?(entry["title"], %w[id en])
+        %w[description resolution].each do |field|
+          failures << "#{label}: #{field} must contain only a non-empty en string" unless localized_text?(entry[field], %w[en])
+        end
+      end
 
       apis = entry["affected_apis"]
       unless apis.is_a?(Array) && !apis.empty?
@@ -73,7 +96,15 @@ module IonLogisticsErrors
       end
 
       schema_ref = entry["schema_ref"]
-      schema_dir = release_root.join(schema_ref.to_s)
+      schema_dir = if schema_ref.to_s.match?(%r{\Ahttps?://})
+                     release_url_target.call(schema_ref)
+                   else
+                     release_root.join(schema_ref.to_s)
+                   end
+      unless schema_dir
+        failures << "#{label}: schema_ref uses an unsupported release target: #{schema_ref}"
+        next
+      end
       schema_path = schema_dir.join("attributes.yaml")
       unless schema_path.file?
         failures << "#{label}: schema target does not exist: #{schema_ref}"
@@ -86,6 +117,10 @@ module IonLogisticsErrors
       target = if flow_ref.nil?
                  nil
                elsif flow_ref.start_with?("https://schema.ion.id/policies/")
+                 repository_root.join(flow_ref.delete_prefix("https://schema.ion.id/").split("#", 2).first)
+               elsif (release_target = release_url_target.call(flow_ref))
+                 release_target
+               elsif flow_ref.start_with?("https://schema.ion.id/flows/")
                  repository_root.join(flow_ref.delete_prefix("https://schema.ion.id/").split("#", 2).first)
                elsif flow_ref.match?(%r{\Ahttps?://})
                  failures << "#{label}: unsupported external flow target: #{flow_ref}"
@@ -144,7 +179,9 @@ if $PROGRAM_NAME == __FILE__
     source_root: options[:source_root]
   )
   if failures.empty?
-    count = IonLogisticsErrors.load_yaml(release_root.join("errors/logistics.yaml")).length
+    manifest = IonLogisticsErrors.load_yaml(release_root.join("release.yaml"))
+    error_root = manifest.fetch("schemaVersion", 1) >= 2 ? repository_root : release_root
+    count = IonLogisticsErrors.load_yaml(error_root.join("errors/logistics.yaml")).length
     puts "Logistics error validation passed: #{count} included errors"
   else
     warn "Logistics error validation failed with #{failures.length} error(s):"

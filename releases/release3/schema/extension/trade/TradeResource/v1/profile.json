@@ -1,0 +1,93 @@
+{
+  "id": "ion-trade-resource-v1",
+  "version": "1.0.0",
+  "domain": "trade",
+  "name": "ION Trade Resource Extension (v1)",
+  "description": "Physical product attributes \u2014 all categories. Availability signal only, no stock count.",
+  "packSchema": "./schema.json",
+  "jsonldContext": "./context.jsonld",
+  "attachmentPoints": {
+    "resourceAttributes": [
+      "IONTradeResource"
+    ]
+  },
+  "extends": "beckn:Resource",
+  "type": "AttributePack",
+  "indexing": {
+    "indexable": [
+      {
+        "path": "$.resourceStructure"
+      },
+      {
+        "path": "$.resourceTangibility"
+      },
+      {
+        "path": "$.variantFamilyId"
+      },
+      {
+        "path": "$.variantValues"
+      },
+      {
+        "path": "$.availability"
+      },
+      {
+        "path": "$.categorisation[*].taxonomyRef"
+      },
+      {
+        "path": "$.categorisation[*].code"
+      },
+      {
+        "path": "$.categorisation[*].path"
+      },
+      {
+        "path": "$.discoveryHints.searchKeywords"
+      },
+      {
+        "path": "$.discoveryHints.relatedProducts"
+      },
+      {
+        "path": "$.discoveryHints.tags[*].tagRef"
+      }
+    ],
+    "filterable": [
+      {
+        "path": "$.resourceStructure"
+      },
+      {
+        "path": "$.resourceTangibility"
+      },
+      {
+        "path": "$.variantFamilyId"
+      },
+      {
+        "path": "$.variantGroups[*].id"
+      },
+      {
+        "path": "$.categorisation[*].taxonomyRef"
+      },
+      {
+        "path": "$.categorisation[*].code"
+      },
+      {
+        "path": "$.discoveryHints.filters[*].code"
+      },
+      {
+        "path": "$.discoveryHints.filters[*].values[*]"
+      }
+    ],
+    "sortable": []
+  },
+  "minimalForDiscovery": [
+    "resourceStructure",
+    "resourceTangibility",
+    "images",
+    "availability",
+    "ageRestricted",
+    "countryOfOrigin"
+  ],
+  "x-ion-layer": {
+    "generic": "TradeResource",
+    "ion": "IONTradeResource",
+    "splitVersion": "0.7.0"
+  }
+}

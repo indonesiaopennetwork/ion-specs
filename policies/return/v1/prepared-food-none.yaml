@@ -1,0 +1,51 @@
+iri: ion://policy/return.prepared-food.none
+version: "1.0.0"
+versionEffectiveFrom: null
+category: RETURN
+status: draft
+ratifiedAt: null
+
+displayText:
+  id: "Tidak ada pengembalian fisik rutin untuk makanan siap saji"
+  en: "No routine physical return for prepared food"
+
+description: >
+  Prepared food is not returned through the ordinary physical-return flow.
+  Missing, incorrect, damaged, unsafe or unsatisfactory food is handled through
+  support/on_support with an agreed refund, replacement or redelivery remedy.
+  A physical return requires a different registered prepared-food policy that
+  explicitly permits it.
+
+physicalReturnAllowed: false
+remedyChannel: SUPPORT
+remediesAllowed:
+  - PARTIAL_REFUND
+  - FULL_REFUND
+  - REPLACEMENT
+  - REDELIVERY
+
+returnWindowDays: 0
+windowStart: DELIVERED
+windowBusinessDaysOnly: false
+returnReasonsAllowed: []
+returnReasonsConditional: []
+evidenceRequired: NONE
+evidenceMinPhotos: 0
+refundAfterQC: false
+refundDestinationDefault: ORIGINAL_PAYMENT_METHOD
+
+applicableCrcs:
+  - TRC-restaurant-ordering
+applicableResourceTypes:
+  - PLAIN
+  - VARIANT
+  - WITH_EXTRAS
+  - COMPOSED
+  - BUNDLE
+
+regulatoryBasis:
+  - "UU 8/1999 tentang Perlindungan Konsumen Pasal 19"
+  - "Permendag 50/2020 tentang Ketentuan Perizinan Usaha Perdagangan Melalui Sistem Elektronik"
+
+supersededBy: null
+deprecatedAt: null

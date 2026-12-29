@@ -26,7 +26,8 @@ module IonPostman
   }.freeze
   COLLECTION_VARIABLES = [
     ["bap_adapter_url", "http://localhost:8081/bap/caller"],
-    ["bpp_adapter_url", ""],
+    ["bpp_adapter_url", "http://localhost:8082/bpp/caller"],
+    ["catalog_publish_url", "http://localhost:8082"],
     ["bap_id", ""],
     ["base_url", ""],
     ["bap_uri", "{{base_url}}/bap/receiver"],
@@ -35,6 +36,11 @@ module IonPostman
     ["networkId", ""],
     ["transaction_id", ""],
     ["bap_base_url", "http://localhost:8081"]
+  ].freeze
+  PRE_REQUEST_SCRIPT = [
+    "if (!pm.collectionVariables.get(\"transaction_id\")) {",
+    "  pm.collectionVariables.set(\"transaction_id\", pm.variables.replaceIn(\"{{$guid}}\"));",
+    "}"
   ].freeze
   POSTMAN_SCHEMA = "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
 
@@ -55,13 +61,17 @@ module IonPostman
   )
 
   class Discovery
-    def initialize(releases_root)
-      @releases_root = Pathname.new(File.expand_path(releases_root))
+    def initialize(source_root)
+      @source_root = Pathname.new(File.expand_path(source_root))
     end
 
     def call
       validate_root!
-      examples = release_directories.flat_map { |directory| discover_release(directory) }
+      examples = if release_directories.empty?
+                   discover_shared_flows
+                 else
+                   release_directories.flat_map { |directory| discover_release(directory) }
+                 end
       examples.sort_by do |example|
         [example.release_number, example.sector, example.kind, example.flow, example.version, example.name]
       end
@@ -70,18 +80,15 @@ module IonPostman
     private
 
     def validate_root!
-      return if @releases_root.directory?
+      return if @source_root.directory?
 
-      raise Error, "releases directory does not exist: #{@releases_root}"
+      raise Error, "flow example source directory does not exist: #{@source_root}"
     end
 
     def release_directories
-      directories = @releases_root.children.select do |path|
+      @release_directories ||= @source_root.children.select do |path|
         path.directory? && path.basename.to_s.match?(/\Arelease[1-9]\d*\z/)
-      end
-      raise Error, "no release directories found under #{@releases_root}" if directories.empty?
-
-      directories.sort_by { |path| release_number(path.basename.to_s) }
+      end.sort_by { |path| release_number(path.basename.to_s) }
     end
 
     def discover_release(directory)
@@ -91,8 +98,15 @@ module IonPostman
       paths.map { |path| load_example(Pathname.new(path)) }
     end
 
+    def discover_shared_flows
+      paths = Dir.glob(@source_root.join("**", "examples", "*").to_s).select { |path| File.file?(path) }.sort
+      raise Error, "shared flows contain no examples: #{@source_root}" if paths.empty?
+
+      paths.map { |path| load_shared_example(Pathname.new(path)) }
+    end
+
     def load_example(path)
-      relative = path.relative_path_from(@releases_root)
+      relative = path.relative_path_from(@source_root)
       parts = relative.each_filename.to_a
       unless valid_path?(parts)
         raise Error, "unsupported flow example path: #{relative}"
@@ -112,6 +126,39 @@ module IonPostman
         source_path: path.to_s,
         release: release,
         release_number: release_number(release),
+        sector: sector,
+        kind: kind,
+        flow: flow,
+        version: version,
+        name: File.basename(filename, ".json"),
+        action: action,
+        payload: payload
+      )
+    rescue JSON::ParserError => e
+      raise Error, "invalid JSON in #{relative}: #{e.message}"
+    end
+
+    def load_shared_example(path)
+      relative = path.relative_path_from(@source_root)
+      parts = relative.each_filename.to_a
+      unless parts.length == 6 && %w[patterns variants].include?(parts[1]) &&
+             parts[3].match?(/\Av[1-9]\d*\z/) && parts[4] == "examples"
+        raise Error, "unsupported shared flow example path: #{relative}"
+      end
+      raise Error, "flow example must be JSON: #{relative}" unless path.extname == ".json"
+
+      payload = JSON.parse(path.read)
+      raise Error, "flow example root must be an object: #{relative}" unless payload.is_a?(Hash)
+      action = payload.dig("context", "action")
+      unless action.is_a?(String) && !action.empty?
+        raise Error, "flow example is missing context.action: #{relative}"
+      end
+
+      sector, kind, flow, version, _examples, filename = parts
+      Example.new(
+        source_path: path.to_s,
+        release: "shared",
+        release_number: 0,
         sector: sector,
         kind: kind,
         flow: flow,
@@ -159,9 +206,35 @@ module IonPostman
       end
 
       CONTEXT_PLACEHOLDERS.each { |key, value| context[key] = value }
+      context.delete("senderId")
+      context.delete("receiverId")
+      context.delete("domain")
       context["transactionId"] = action == "discover" ? "{{$guid}}" : "{{transaction_id}}"
+      transform_catalog_publish!(transformed) if action == "catalog/publish"
       transformed
     end
+
+    def self.transform_catalog_publish!(payload)
+      catalogs = payload.dig("message", "catalogs")
+      unless catalogs.is_a?(Array) && catalogs.all? { |catalog| catalog.is_a?(Hash) }
+        raise Error, "catalog/publish message.catalogs must be an array of objects"
+      end
+
+      catalogs.each do |catalog|
+        catalog["bppId"] = "{{bpp_id}}"
+        catalog["bppUri"] = "{{bpp_uri}}"
+      end
+
+      publish_directives = payload.dig("message", "publishDirectives")
+      return if publish_directives.nil?
+
+      unless publish_directives.is_a?(Array) && publish_directives.all? { |directive| directive.is_a?(Hash) }
+        raise Error, "catalog/publish message.publishDirectives must be an array of objects"
+      end
+
+      publish_directives.each { |directive| directive["visibleTo"] = ["{{networkId}}"] }
+    end
+    private_class_method :transform_catalog_publish!
 
     def self.without_metadata(value)
       case value
@@ -182,11 +255,11 @@ module IonPostman
     DEFINITIONS = {
       buyer: {
         name: "ION Starter Kit Buyer App",
-        description: "ION buyer-side requests generated from release flow examples."
+        description: "ION buyer-side requests generated from shared flow examples."
       },
       seller: {
         name: "ION Starter Kit Seller App",
-        description: "ION seller and discovery-service requests generated from release flow examples."
+        description: "ION seller and discovery-service requests generated from shared flow examples."
       }
     }.freeze
 
@@ -206,7 +279,8 @@ module IonPostman
           "schema" => POSTMAN_SCHEMA
         },
         "item" => folder_items,
-        "variable" => collection_variables
+        "variable" => collection_variables,
+        "event" => collection_events
       }
     end
 
@@ -261,7 +335,13 @@ module IonPostman
 
     def request_item(example)
       payload = PayloadTransformer.call(example.payload, example.action)
-      adapter_variable = @role == :buyer ? "bap_adapter_url" : "bpp_adapter_url"
+      adapter_variable = if example.action == "catalog/publish"
+                           "catalog_publish_url"
+                         elsif @role == :buyer
+                           "bap_adapter_url"
+                         else
+                           "bpp_adapter_url"
+                         end
       request = {
         "method" => "POST",
         "header" => [
@@ -287,6 +367,18 @@ module IonPostman
       COLLECTION_VARIABLES.map do |key, value|
         { "key" => key, "value" => value, "type" => "string" }
       end
+    end
+
+    def collection_events
+      [
+        {
+          "listen" => "prerequest",
+          "script" => {
+            "type" => "text/javascript",
+            "exec" => PRE_REQUEST_SCRIPT
+          }
+        }
+      ]
     end
 
     def deterministic_id(name)
@@ -318,13 +410,13 @@ module IonPostman
   end
 
   class Generator
-    def initialize(releases_root:, output_dir:)
-      @releases_root = releases_root
+    def initialize(output_dir:, flows_root: nil, releases_root: nil)
+      @source_root = flows_root || releases_root
       @output_dir = File.expand_path(output_dir)
     end
 
     def call
-      examples = Discovery.new(@releases_root).call
+      examples = Discovery.new(@source_root).call
       outputs = {
         BUYER_FILENAME => CollectionBuilder.new(:buyer, examples).call,
         SELLER_FILENAME => CollectionBuilder.new(:seller, examples).call
@@ -342,7 +434,7 @@ module IonPostman
 
     def self.run(arguments, stdout: $stdout, stderr: $stderr)
       options = {
-        releases_root: File.join(REPOSITORY_ROOT, "releases"),
+        flows_root: File.join(REPOSITORY_ROOT, "flows"),
         output_dir: TOOL_ROOT
       }
       parser = option_parser(options)
@@ -354,7 +446,8 @@ module IonPostman
       end
 
       paths = Generator.new(
-        releases_root: options.fetch(:releases_root),
+        flows_root: options[:flows_root],
+        releases_root: options[:releases_root],
         output_dir: options.fetch(:output_dir)
       ).call
       paths.each { |path| stdout.puts "generated #{path}" }
@@ -368,7 +461,12 @@ module IonPostman
     def self.option_parser(options)
       OptionParser.new do |parser|
         parser.banner = "Usage: ruby generate_collections.rb [options]"
-        parser.on("--releases PATH", "Releases directory (default: repository releases/)") do |path|
+        parser.on("--flows PATH", "Shared flows directory (default: repository flows/)") do |path|
+          options[:flows_root] = path
+          options.delete(:releases_root)
+        end
+        parser.on("--releases PATH", "Legacy release-tree input") do |path|
+          options.delete(:flows_root)
           options[:releases_root] = path
         end
         parser.on("--output-dir PATH", "Directory for the two generated collections") do |path|

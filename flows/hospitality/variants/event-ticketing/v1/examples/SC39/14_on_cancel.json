@@ -1,0 +1,22 @@
+{
+  "context": {
+    "version": "2.0.0",
+    "networkId": "ion.example/test",
+    "ttl": "PT30S",
+    "action": "on_cancel",
+    "bapId": "buyer.example",
+    "bapUri": "https://buyer.example/beckn",
+    "transactionId": "620b62ed-2d5e-5a8b-b2d7-c2bdf0c1fb61",
+    "messageId": "af0066ab-6925-5400-85ec-8f0fbd63d901",
+    "timestamp": "2027-02-10T14:01:10+07:00",
+    "bppId": "seller.example",
+    "bppUri": "https://seller.example/beckn",
+    "requestDigest": {
+      "digest": "BLAKE-512=gErsKbs8/7lry+v8u7oCRU3nI4i2FUfiZ3uUAh5OZYPAL7tpXG+8r/XbZm0UfXjLfDqIlY36wTz8joCha+4CPQ=="
+    }
+  },
+  "error": {
+    "code": "POL_CANCELLATION_NOT_ALLOWED",
+    "message": "Ticket already redeemed"
+  }
+}

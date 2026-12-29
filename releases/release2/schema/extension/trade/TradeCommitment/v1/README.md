@@ -22,6 +22,13 @@ Use these core locations as the authoritative commitment references:
 Do not repeat those values in `commitmentAttributes`. The extension properties
 are optional unless an active flow or business rule requires them.
 
+## Examples
+
+- [`examples/promotion-allocation.json`](examples/promotion-allocation.json) —
+  the promotion amount allocated to a selected offer.
+- [`examples/food-customisation-commitment.json`](examples/food-customisation-commitment.json)
+  — selected prepared-food choices and customer instructions.
+
 ## Per-step required fields
 
 The Release 2 [Storefront pattern](../../../../../flows/trade/patterns/storefront/v1/pattern.yaml)
@@ -35,7 +42,7 @@ lists the required fields at each included API step.
 
 Missing an inherited or network-required commitment field is rejected according
 to the active ONIX validation profile. See the Release 2
-[Trade error registry](../../../../../errors/README.md) for included errors.
+[Trade error registry](../../../../../../../errors/README.md) for included errors.
 
 ## Changelog
 

@@ -1,0 +1,28 @@
+name: Release tag validation
+
+on:
+  push:
+    tags:
+      - "release*"
+
+permissions:
+  contents: read
+
+jobs:
+  validate-release-tag:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.3"
+      - name: Verify annotated publication snapshot
+        env:
+          RELEASE_TAG: ${{ github.ref_name }}
+          PUBLICATION_COMMIT: ${{ github.sha }}
+        run: >-
+          ruby tools/release/validate_release_tag.rb
+          --expected-commit "$PUBLICATION_COMMIT"
+          "releases/$RELEASE_TAG"

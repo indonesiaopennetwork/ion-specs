@@ -1,0 +1,26 @@
+{
+  "@context": "https://schema.ion.id/release2/schema/extension/trade/TradeOffer/v1/context.jsonld",
+  "@type": "ion:IONTradeOffer",
+  "offerType": "FLASH_SALE",
+  "validity": {
+    "@type": "beckn:TimePeriod",
+    "schema:startDate": "2026-12-12T12:00:00+07:00",
+    "schema:endDate": "2026-12-12T14:00:00+07:00"
+  },
+  "price": {
+    "currency": "IDR",
+    "value": 75000,
+    "components": [
+      {"type": "UNIT", "currency": "IDR", "value": 100000},
+      {"type": "DISCOUNT", "currency": "IDR", "value": -25000}
+    ]
+  },
+  "mechanics": {
+    "discount": {
+      "discount": {"type": "PERCENT", "value": 25, "cap": 25000},
+      "appliesTo": "ITEM"
+    }
+  },
+  "totalStockCap": 100,
+  "perUserQuantityCap": 2
+}

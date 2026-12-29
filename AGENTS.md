@@ -9,17 +9,18 @@ files, in this order:
 
 1. `README.md` for the current release scope, repository layout, and documentation
    entry points.
-2. `docs/ION_Release_Architecture.md` for the governing release and URL decisions.
-3. `docs/ION_Release_Channel_Policy.md` for the publication, stabilization,
+2. `docs/spec-governance/ION_Release_Architecture.md` for the governing release and URL decisions.
+3. `docs/spec-governance/ION_Release_Channel_Policy.md` for the publication, stabilization,
    current, and LTS lifecycle.
 4. `releases/release1/release.yaml` for the machine-readable scope, dependency
    provenance, checksums, and publication state.
 5. `releases/release1/README.md` for the Release 1 contents and validation entry
    points.
-6. `docs/internal/ION_Release1_Migration_Inventory.md` for completed migration work,
+6. `docs/temp/ION_Release1_Migration_Inventory.md` for completed migration work,
    exclusions, and deferred work.
 7. `tools/release/README.md` for release construction and validation tooling.
-8. `docs/ION_Schema_Style_Guide.md` and `docs/ION_Schema_Design_Guide.md` before
+8. `docs/spec-governance/ION_Schema_Style_Guide.md` and
+   `docs/spec-governance/ION_Schema_Design_Guide.md` before
    changing schema packs.
 
 Do not use ignored session notes (`session.md`, `todo.md`, `questions.md`, and
@@ -40,9 +41,10 @@ similar files) as authoritative project state. They may be local and stale.
 
 - Release 1 is **published** in the `current` channel and its release directory is
   immutable. The `release1` tag records its published commit.
-- Release 2 is the active **draft**. Normative schema, flow, and error work now
-  belongs under `releases/release2/`.
-- The release layout is `releases/releaseN/{schema,flows,errors}`. Within
+- Release 2 is the active **draft**. Normative schema work belongs under
+  `releases/release2/`; shared flow and error work belongs under root `flows/`
+  and `errors/`.
+- The schemaVersion 2 release layout is `releases/releaseN/{schema,rules}`. Within
   `schema/`, the content classes are `core/`, `common/`, `extension/`, and
   `vendored/`; do not flatten them back to the release root.
 - Release 1 contains nine Trade packs, four common packs required by Trade, seven
@@ -56,9 +58,9 @@ similar files) as authoritative project state. They may be local and stale.
   immutable upstream schema dependencies.
 - Release 1 intentionally excludes Hospitality and Finance. Their artifacts are
   absent from the release.
-- The repository has no separate root `schema/`, `flows/`, or `errors/` source
-  trees. Normative work in those areas belongs in the active draft release.
-  Root `policies/` is the canonical policy source and registry.
+- The repository has no separate root `schema/` source tree. Normative schema
+  work belongs in the active draft release. Root `flows/`, `policies/`, and
+  `errors/` are the canonical shared sources and registries.
 - Each schema pack's `attributes.yaml` is its primary authoring source. Keep its
   JSON Schema, JSON-LD, profile, renderer, examples, README, and attachment
   annotations aligned.
@@ -136,10 +138,10 @@ similar files) as authoritative project state. They may be local and stale.
 
 - When policy sources change, regenerate the shared registry with
   `ruby tools/policies/generate_registry.rb --write`. When error source files
-  change, regenerate their release-local views with
-  `ruby tools/release/generate_error_registry.rb --write releases/release2`,
-  review them, and then refresh release artifact checksums with
-  `ruby tools/release/record_artifact_checksums.rb --write releases/release2`.
+  change, regenerate the shared registry with
+  `ruby tools/release/generate_error_registry.rb --write` and review it. Root
+  errors are not included in release artifact checksums. Shared flows are also
+  outside release artifact checksums and are validated against the active draft.
 - The external deep schema validator is maintained in the ION testbed. In this
   workspace it can be run with:
 

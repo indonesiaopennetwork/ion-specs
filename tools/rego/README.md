@@ -49,7 +49,7 @@ The test exercises the actual ONIX `opapolicychecker` package and verifies:
 
 It asserts ONIX's HTTP-400 plugin error contract without starting a full adapter.
 Schema-before-policy ordering is deployment configuration and is documented in
-the operator guide at `docs/rego/ONIX_Rego_Integration.md`.
+the operator guide at `docs/OPA/ONIX_Rego_Integration.md`.
 
 Maintainers can also run the GitHub Actions workflow **Optional Rego ONIX
 integration** manually with `workflow_dispatch`. It has no pull-request or push
@@ -218,7 +218,7 @@ ION_OPA=/absolute/path/to/opa ruby -Itools/rego/tests -e \
 
 ## Current limitations
 
-- The registry contains only the three starter rules; comprehensive Trade and
+- The registry contains nine starter rules; comprehensive Trade and
   Logistics coverage is not yet implemented.
 - The bundle and public key share one GitHub-backed publication origin; this is
   operationally simple but is not an independent trust channel.

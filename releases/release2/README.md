@@ -2,13 +2,14 @@
 
 > **Status: DRAFT — not assigned to a release channel.**
 
-Release 2 is the mutable successor to the published Release 1 baseline. It
+Release 2 is the active mutable successor to the Release 1 baseline. It
 defines the ION API additions, common attribute packs, Trade and Logistics
-extensions, reference flows, errors, the executable-rules scaffold, and
+extensions, the executable-rules scaffold, and
 pinned Beckn dependencies included in this release.
 
-Release 2 is the active mutable draft. It is not assigned to a release channel,
-and its public URLs are unsupported until publication.
+The Council retracted Release 2's premature publication before it was announced.
+Release 2 remains mutable and unsupported until a later publication decision.
+Release 1 remains the recommended `current` release.
 
 ## Implementation maturity
 
@@ -22,10 +23,10 @@ and connection gates; it does not by itself claim production experience.
 | Other Trade profiles | Reference | Validated reference profiles with narrower implementation coverage; adopt after establishing Storefront where applicable. |
 | Logistics | Preview | Evaluation and interoperability testing only; not recommended for production use in Release 2. |
 
-Release 2 Logistics is normative and validation-complete, but it has not received
+Release 2 Logistics is validation-complete, but it has not received
 sufficient implementation and interoperability testing to be considered battle
-ready. Because a published release is immutable, any normative refinements found
-during evaluation will be made in Release 2.
+ready. Normative refinements may continue in this draft and must be manually
+forward-ported to Release 3 by the developer making the change.
 
 ## Release contents
 
@@ -44,8 +45,9 @@ standalone attribute packs.
 
 ### Common attribute packs
 
-[`schema/common/`](schema/common/) contains eight reusable v1 packs:
+[`schema/common/`](schema/common/) contains nine reusable v1 packs:
 
+- `AdministrativeArea`
 - `Address`
 - `BusinessRegistration`
 - `Grievance`
@@ -70,11 +72,21 @@ standalone attribute packs.
 - `TradeResource`
 - `TradeSettlement`
 
-[`flows/trade/`](flows/trade/) provides seven v1 reference patterns:
+The shared [`flows/trade/`](../../flows/trade/) tree provides seven v1 reference patterns:
 Storefront, Made-to-Order, Live Commerce, Digital Goods, Business Procurement,
 Marketplace In-house, and Marketplace Listed. It also includes the
 During-Transaction and Cancellation v1 variant families. Each flow declares
 the schema packs, state machines, and policies it requires.
+
+Complete Trade pattern and variant action payloads are maintained beside their
+owning definitions in the shared [`flows/trade/`](../../flows/trade/) tree.
+They evolve with those shared flows and are not divided by integer release;
+object-level examples remain beside their owning schema packs.
+
+Versioned external product taxonomies approved for optional Trade Resource
+`categorisation[]` entries are governed by the repository-level
+[shared policy registry](../../policies/README.md). Release 2 derives the
+taxonomy runtime data used by its executable rules from those shared policies.
 
 ### Logistics
 
@@ -91,38 +103,41 @@ packs:
 - `LogisticsResource`
 - `LogisticsTracking`
 
-[`flows/logistics/`](flows/logistics/) provides six base transaction patterns,
+The shared [`flows/logistics/`](../../flows/logistics/) tree provides six base transaction patterns,
 nine included or scoped variant families, and the shared
 `LogisticsPerformanceStates` v1 execution-state registry.
 
-### Errors and policies
+### Shared errors and policies
 
-[`errors/`](errors/) contains 10 Trade errors and 30 Logistics errors.
-`trade.yaml` and `logistics.yaml` are the authoritative sector sources;
-`registry.json` is their generated combined index.
+The repository-level [`errors/`](../../errors/README.md) contains the shared
+Trade and Logistics error sources and their generated combined registry. The
+initial shared set was promoted from this draft, and its release-qualified
+schema and flow references remain connected to Release 2.
 
-Policies have an independent governance lifecycle and are not copied into the
-release. Flow and error documents refer to stable `ion://policy/...` IRIs in the
-shared registry published at
+Flows, errors, and policies have independent governance lifecycles and are not
+copied into the release. Flow and error documents refer to stable `ion://policy/...`
+IRIs in the shared registry published at
 [`https://schema.ion.id/policies/registry.json`](https://schema.ion.id/policies/registry.json).
 
 ### Executable rules
 
 [`rules/`](rules/) contains the Release 2 scaffold for ION-authored Rego
 business rules that depend on this release's message, schema, and flow
-contracts. Its stable public query is `data.ion.release2.result`. The initial
-vertical slice enforces one common payment condition and two Trade provider
-conditions. Its generated registry and canonical signed draft bundle are
-freshness-checked; broader sector coverage and publication readiness are later
-phases. The optional direct ONIX integration has been proven against a pinned
-ONIX revision. Operators can follow the
-[`ONIX Rego integration guide`](../../docs/rego/ONIX_Rego_Integration.md) to
+contracts. Its stable public query is `data.ion.release2.result`. The current
+vertical slice enforces one common payment condition and eight Trade conditions,
+including promotion-mechanics consistency. Its generated registry and canonical
+signed bundle are freshness-checked. The draft bundle and public key were
+rebuilt together and passed verification plus direct integration against
+the pinned ONIX revision. Broader sector rule coverage is intentionally deferred.
+Operators can follow the
+[`ONIX Rego integration guide`](../../docs/OPA/ONIX_Rego_Integration.md) to
 load and test the draft bundle.
 
 Executable rules are release-owned artifacts and are distinct from the shared
-policy terms in root `policies/`. The area remains `validation-pending`: direct
-plugin compatibility is proven, but remote direct-bundle distribution,
-publication, and NP interoperability are not complete.
+policy terms in root `policies/`. The area is validated for publication review:
+source, metadata, registry, tests, flow regression, signed-bundle verification,
+and pinned ONIX interoperability gates pass. Retrieval from the deployed public
+origin remains a post-publication verification step.
 
 ### Vendored dependencies
 
@@ -153,20 +168,27 @@ upstream baseline:
 ## Scope
 
 The authoritative scope and validation state are defined by
-[`release.yaml`](release.yaml). Trade, Logistics, their common dependencies,
-flows, and errors are validated. Executable rules are validation-pending.
+[`release.yaml`](release.yaml). Trade, Logistics, and their common dependencies
+are validated. The connected shared flows and error registry are validated by
+the Release 2 gate. Executable rules are validated.
 Hospitality and Finance are excluded. The
 standalone core API contracts, `ion-beckn.yaml` and `ion-additional.yaml`, have completed review and
 are validated for Release 2.
 
 The contents of this directory define the release boundary. Material elsewhere
 in the repository is not part of Release 2 unless a release artifact explicitly
-references it, as with the shared policy registry.
+references it, as with the shared flows, policy registry, and error registry.
+
+## Release notes
+
+[`RELEASE_NOTES.md`](RELEASE_NOTES.md) describes Release 2's breaking,
+additive, corrective, and documentation-only changes relative to Release 1.
 
 ## Public URLs
 
-After publication, every file maps to a permanent URL by removing the
-repository-only `releases/` path segment:
+Every file maps to its planned public URL by removing the repository-only
+`releases/` path segment. These draft URLs are unsupported and may change until
+publication:
 
 ```text
 Repository: releases/release2/<path>
@@ -188,6 +210,7 @@ namespaces; they are not retrieval dependencies.
 ```text
 release2/
   release.yaml              Release scope, state, provenance, and checksums
+  RELEASE_NOTES.md          Compatibility impact and release changes
   NOTICES.md                Dependency attribution and modifications
   schema/
     core/                   ION-maintained API contracts
@@ -195,10 +218,6 @@ release2/
     extension/trade/        Trade attribute packs
     extension/logistics/    Logistics attribute packs
     vendored/beckn/         Pinned Beckn dependencies and licenses
-  flows/
-    trade/                  Trade reference patterns and variants
-    logistics/              Logistics patterns, variants, and state machines
-  errors/                   Sector error sources and generated registry
   rules/                    Rego sources, tests, data, and future bundles
 ```
 
@@ -212,16 +231,18 @@ ruby tools/release/validate_release.rb releases/release2
 
 The gate verifies the pinned OPA toolchain, Rego source metadata, registry and
 signed-bundle freshness, formatting and compilation, rule tests and smoke inputs,
-release-tool tests, manifest, scope, generated registries, artifact checksums,
+release-tool tests, manifest, scope, shared generated registries, artifact checksums,
 offline references, public-path mapping, and Trade and Logistics connections.
 
-The publication form is expected to fail while the manifest remains a draft:
+The publication form is intentionally expected to fail while Release 2 remains
+a draft:
 
 ```bash
 ruby tools/release/validate_release.rb --publication releases/release2
 ```
 
-After the release is merged to `main` and deployed, verify the public origin:
+After a future publication is merged to `main` and deployed, verify the public
+origin:
 
 ```bash
 ruby tools/release/validate_deployed_urls.rb releases/release2
@@ -231,11 +252,7 @@ For tooling details, see [`tools/release/README.md`](../../tools/release/README.
 
 ## Release policy
 
-- [Release Architecture](../../docs/ION_Release_Architecture.md) defines the
+- [Release Architecture](../../docs/spec-governance/ION_Release_Architecture.md) defines the
   bundle structure, permanent URL scheme, and immutability rules.
-- [Release Channel Policy](../../docs/ION_Release_Channel_Policy.md) defines
+- [Release Channel Policy](../../docs/spec-governance/ION_Release_Channel_Policy.md) defines
   publication into `next`, stabilization, promotion to `current`, and LTS.
-
-### Hospitality — Event Ticketing (candidate scope)
-
-HSP-06 / HSC-events: proposed event-ticketing variant of experience-booking. Seven draft packs and fixture flows are included for offline engineering review. Scope approval, legal review, rule execution and ONIX testing are still required. Do not publish or deploy this candidate.

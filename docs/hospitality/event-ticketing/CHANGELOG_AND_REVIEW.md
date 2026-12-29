@@ -1,5 +1,8 @@
 # v0.3 conformance audit and remediation
 
+Historical Release 2 review. The current draft is the
+[Release 3 candidate](../../../flows/hospitality/variants/event-ticketing/v1/README.md).
+
 Baseline: uploaded `ion-specs-main (2).zip` and `ion-onix-main.zip`, SHA-256 recorded in conformance/input-provenance.json. Upstream commit history absent from ZIP. Original v0.2 and both archives unchanged.
 
 ## Findings
@@ -39,4 +42,4 @@ The actual `ruby tools/release/validate_release.rb releases/release2` is still n
 3. Full versus partial cancellation and zero-payable contract need precise core semantic clarifications. Do not weaken core schemas simply to pass examples.
 4. IDR minor/major conversion and synthetic fee/due-date/account assumptions are local fixture choices. Review canonical finance, tax and buyer-fee terms.
 5. Rule changes to existing metadata tools enable sector HSP; actual OPA formatting, compilation and signed-bundle rebuild remain required.
-6. All 43 scenario IDs have primary examples; exception and concurrency branches are not fully executed. See api-examples/BRANCH_TEST_PLAN.md.
+6. All 43 scenario IDs have primary examples; exception and concurrency branches are not fully executed. See the [branch test plan](../../../flows/hospitality/variants/event-ticketing/v1/api-examples/BRANCH_TEST_PLAN.md).

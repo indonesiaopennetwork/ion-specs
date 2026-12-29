@@ -16,6 +16,8 @@ class ValidateManifestTest < Minitest::Test
 
   def test_valid_version_2_draft_requires_rules_status
     @manifest["schemaVersion"] = 2
+    @manifest["contentStatus"].delete("flows")
+    @manifest["contentStatus"].delete("errors")
     @manifest["contentStatus"]["rules"] = "review-required"
 
     assert_empty IonReleaseManifest.validate(@manifest)
@@ -31,6 +33,8 @@ class ValidateManifestTest < Minitest::Test
 
   def test_version_2_requires_rules_status
     @manifest["schemaVersion"] = 2
+    @manifest["contentStatus"].delete("flows")
+    @manifest["contentStatus"].delete("errors")
 
     errors = IonReleaseManifest.validate(@manifest)
 
@@ -85,6 +89,26 @@ class ValidateManifestTest < Minitest::Test
     assert_includes errors, "contentStatus has unknown areas: policies"
   end
 
+  def test_error_status_is_not_part_of_version_2_release_manifest
+    @manifest["schemaVersion"] = 2
+    @manifest["contentStatus"].delete("flows")
+    @manifest["contentStatus"]["rules"] = "review-required"
+
+    errors = IonReleaseManifest.validate(@manifest)
+
+    assert_includes errors, "contentStatus has unknown areas: errors"
+  end
+
+  def test_flow_status_is_not_part_of_version_2_release_manifest
+    @manifest["schemaVersion"] = 2
+    @manifest["contentStatus"].delete("errors")
+    @manifest["contentStatus"]["rules"] = "review-required"
+
+    errors = IonReleaseManifest.validate(@manifest)
+
+    assert_includes errors, "contentStatus has unknown areas: flows"
+  end
+
   def test_published_release_rejects_pending_content_and_dependencies
     @manifest["status"] = "published"
     @manifest["publishedAt"] = "2026-08-21T00:00:00Z"
@@ -100,6 +124,8 @@ class ValidateManifestTest < Minitest::Test
 
   def test_published_version_2_release_rejects_pending_rules
     @manifest["schemaVersion"] = 2
+    @manifest["contentStatus"].delete("flows")
+    @manifest["contentStatus"].delete("errors")
     @manifest["contentStatus"]["rules"] = "review-required"
     @manifest["status"] = "published"
     @manifest["publishedAt"] = "2026-08-21T00:00:00Z"
@@ -118,6 +144,8 @@ class ValidateManifestTest < Minitest::Test
     assert_includes IonReleaseManifest.validate(@manifest), "implementationGuidance.areas has unknown area: rules"
 
     @manifest["schemaVersion"] = 2
+    @manifest["contentStatus"].delete("flows")
+    @manifest["contentStatus"].delete("errors")
     @manifest["contentStatus"]["rules"] = "review-required"
 
     refute_includes IonReleaseManifest.validate(@manifest), "implementationGuidance.areas has unknown area: rules"

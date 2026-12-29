@@ -50,17 +50,17 @@ cross-border, and domestic flows require rails such as `RTGS`, `SKN`, `SWIFT`,
 
 ## Related attribute packs
 
-- `core/payment/v1` owns buyer-facing payment declaration fields such as
+- `common/Payment/v1` owns the `IONPayment` declaration used by transaction
+  messages, including buyer-facing payment fields such as
   collector, collection timing, payment status, and typed instrument details.
 - The settlement terms are published with each offer: the payout terms
   (`settlementBasis`, `settlementWindow`) in `IONTradeOffer.policies.settlement`
   and the buyer finder fee in `IONTradeConsideration.buyerFinderFee` on the
   offer's consideration.
-  `common/Settlement/v1` `IONSettlementReconciliation` carries the order's
-  payment settlement and its figures from `init`. Neither can live here
-  because RetailSettlement requires `settledAt` and `settledAmount`, which do
-  not exist before the order is settled.
-- `common/Settlement/v1` owns reconciliation calculations, disputes, tax
+  `common/Settlement/v1` `IONSettlementReconciliation` carries participant
+  entitlement figures only in `/reconcile` and `/on_reconcile`. It does not
+  replace `IONPayment` in transaction messages.
+- `common/Settlement/v1` owns reconciliation calculations, disputes,
   withholding, and the per-contract settlement breakdown.
 - `trade/consideration/v1` owns monetary obligations and price changes,
   including additional charges created by an exchange or contract update.
@@ -88,5 +88,6 @@ another ISO 4217 currency.
 | v1 | 2026-06-02 | Initial release |
 | v1 cleanup | 2026-07-23 | Inherited RetailSettlement v2.1 and removed duplicate payment and reconciliation fields |
 | v1 | 2026-09-29 | Added optional ION-layer `settlementBasis` and `settlementWindow` |
-| v1 | 2026-10-12 | Moved `settlementBasis` and `settlementWindow` to `IONSettlementReconciliation` (`common/Settlement/v1`) so they can be agreed in `init`/`on_init` |
+| v1 | 2026-10-12 | Moved `settlementBasis` and `settlementWindow` definitions to `common/Settlement/v1` |
 | v1 | 2026-10-19 | Settlement terms moved to the offer (`IONTradeOffer.policies.settlement`, and the buyer finder fee `IONTradeConsideration.buyerFinderFee` on the offer's consideration) |
+| v1 | 2026-12-02 | Clarified that transaction messages use `IONPayment` and reconciliation messages use `IONSettlementReconciliation` |

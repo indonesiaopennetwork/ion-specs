@@ -1,0 +1,20 @@
+iri: ion://policy/settlement.after-delivery.1d
+version: "1.0.0"
+versionEffectiveFrom: null
+category: SETTLEMENT
+sector: trade
+status: draft
+
+displayText:
+  id: Pembayaran penjual dalam 1 hari setelah pesanan diterima
+  en: Seller payout within 1 day after delivery
+
+# This term defines payout timing only, not how funds move.
+settlementBasis: AFTER_DELIVERY
+settlementWindow: P1D
+
+applicableCategories: []
+applicableResourceTypes: []
+regulatoryBasis: []
+supersededBy: null
+deprecatedAt: null

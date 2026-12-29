@@ -1,11 +1,14 @@
 #!/usr/bin/env ruby
 
 require "date"
+require "digest"
 require "fileutils"
 require "optparse"
 require "pathname"
 require "tmpdir"
 require "yaml"
+
+require_relative "validate_artifact_checksums"
 
 module IonReleaseCreate
   RELEASE_NAME = /\Arelease([1-9][0-9]*)\z/
@@ -32,9 +35,12 @@ module IonReleaseCreate
     staged = temporary.join(target.basename)
     begin
       FileUtils.cp_r(source.to_s, staged.to_s)
+      remove_release_specific_bundles(staged, source_number)
       rewrite_tree(staged, source_number, target_number)
+      rename_release_paths(staged, source_number, target_number)
       reset_manifest(staged, load_manifest(staged), target_number)
       reset_release_documents(staged, target_number)
+      record_draft_checksums(staged)
       FileUtils.mv(staged.to_s, target.to_s)
     ensure
       FileUtils.remove_entry(temporary.to_s) if temporary.exist?
@@ -64,6 +70,10 @@ module IonReleaseCreate
     target_name = "release#{target_number}"
     source_label = "Release #{source_number}"
     target_label = "Release #{target_number}"
+    source_rule_prefix = "ION-R#{source_number}-"
+    target_rule_prefix = "ION-R#{target_number}-"
+    source_test_prefix = "ION_R#{source_number}_"
+    target_test_prefix = "ION_R#{target_number}_"
 
     Dir.glob(root.join("**/*").to_s, File::FNM_DOTMATCH).sort.each do |path_string|
       path = Pathname.new(path_string)
@@ -73,8 +83,34 @@ module IonReleaseCreate
       text = body.dup.force_encoding(Encoding::UTF_8)
       next unless text.valid_encoding? && !text.include?("\0")
 
-      rewritten = text.gsub(source_name, target_name).gsub(source_label, target_label)
+      rewritten = text
+        .gsub(source_name, target_name)
+        .gsub(source_label, target_label)
+        .gsub(source_rule_prefix, target_rule_prefix)
+        .gsub(source_test_prefix, target_test_prefix)
       path.binwrite(rewritten) if rewritten != text
+    end
+  end
+
+  def rename_release_paths(root, source_number, target_number)
+    source_name = "release#{source_number}"
+    target_name = "release#{target_number}"
+    paths = Dir.glob(root.join("**/*").to_s, File::FNM_DOTMATCH)
+      .map { |path| Pathname.new(path) }
+      .reject { |path| [".", ".."].include?(path.basename.to_s) }
+      .sort_by { |path| -path.each_filename.count }
+
+    paths.each do |path|
+      renamed = path.basename.to_s.gsub(source_name, target_name)
+      next if renamed == path.basename.to_s
+
+      path.rename(path.dirname.join(renamed))
+    end
+  end
+
+  def remove_release_specific_bundles(root, source_number)
+    Dir.glob(root.join("rules/bundles/ion-release#{source_number}-policy{.tar.gz,-public.pem}").to_s).each do |path|
+      FileUtils.rm_f(path)
     end
   end
 
@@ -105,6 +141,25 @@ module IonReleaseCreate
     output = YAML.dump(manifest).sub(/\A---\n/, "")
     output = output.gsub(/^(publishedAt|toolingCommit):[ \t]*$/, '\\1: null')
     root.join("release.yaml").write(output)
+  end
+
+  def record_draft_checksums(root)
+    manifest_path = root.join("release.yaml")
+    manifest = load_manifest(root)
+    checksums = IonArtifactChecksums.checksummed_artifact_files(root, manifest).to_h do |relative_path|
+      [relative_path, Digest::SHA256.file(root.join(relative_path)).hexdigest]
+    end
+    manifest.fetch("dependencies", []).each do |dependency|
+      dependency["releasedSha256"] = checksums.fetch(dependency.fetch("vendoredPath"))
+    end
+    manifest.fetch("maintainedArtifacts", []).each do |artifact|
+      artifact["releasedSha256"] = Digest::SHA256.file(root.join(artifact.fetch("path"))).hexdigest
+    end
+    manifest["artifactChecksums"] = checksums
+
+    output = YAML.dump(manifest).sub(/\A---\n/, "")
+    output = output.gsub(/^(publishedAt|toolingCommit):[ \t]*$/, '\\1: null')
+    manifest_path.write(output)
   end
 
   def reset_release_documents(root, target_number)
@@ -148,7 +203,8 @@ if $PROGRAM_NAME == __FILE__
     source = ARGV.fetch(0)
     target = ARGV.fetch(1)
     result = IonReleaseCreate.create(source, target, write: options[:write])
-    puts "#{result.fetch('mode')}: #{result.fetch('source')} -> #{result.fetch('target')} (#{result.fetch('files')} files)"
+    puts "#{result.fetch('mode')}: #{result.fetch('source')} -> #{result.fetch('target')} " \
+         "(#{result.fetch('files')} release files)"
   rescue IndexError, OptionParser::ParseError, ArgumentError => e
     warn e.message
     warn parser

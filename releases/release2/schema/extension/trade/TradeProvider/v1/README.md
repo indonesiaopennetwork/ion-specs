@@ -9,6 +9,12 @@ verification.
 
 See `attributes.yaml` for complete field definitions.
 
+## Participant extension
+
+`participantExtension` is one optional opaque key-value object for Network
+Participant-defined provider data. Keys are strings, values may be any JSON
+value, and the ION schema does not constrain or interpret the entries.
+
 ## Implementation guidance
 
 The following fields are implementation guidance rather than normative Release 2
@@ -26,6 +32,16 @@ from Trade flow material included in the release.
   locations while retaining the Beckn `Location` geo and address shape. These
   identifiers are the reference targets for performance
   `fulfillingLocationId` values and location-scoped provider rules.
+- `serviceabilityByCategory[]` accepts the existing `geo` representation, the
+  common `AdministrativeArea/v1` representation, or both. Existing geo-only
+  payloads remain valid. An omitted `locationId` makes the rule provider-wide;
+  the fulfilling location is selected during contracting. When both area forms
+  are present, the destination must match both.
+- `providerCategories[]` and `serviceabilityByCategory[].categoryId` use the
+  same open `TRC-*` identifier space as `TradeResource.crc`. The suggested
+  values are informative because Release 2 does not yet publish a normative CRC
+  registry. Legacy provider-category slugs remain schema-valid strings but are
+  noncanonical for new Release 2 catalogues.
 - `businessRegistration` composes `IONBusinessRegistration`; the actual `nib`
   replaces the former registration boolean.
 - `trustMarks[]` contains signed or verifiable Beckn Documents instead of a
@@ -34,6 +50,13 @@ from Trade flow material included in the release.
   verification summary.
 - `categoryLicenses[]` records category scope, licence identifiers, validity,
   issuer, and typed documentary evidence.
+
+## Examples
+
+- [`examples/dark-store-provider.json`](examples/dark-store-provider.json) — a
+  provider with a dark-store fulfilment location and category availability.
+- [`examples/cloud-kitchen-provider.json`](examples/cloud-kitchen-provider.json)
+  — a prepared-food provider operating a cloud-kitchen location.
 
 ## Per-step required fields
 
@@ -47,7 +70,7 @@ publish step.
 
 ## Common rejection reasons
 
-See the Release 2 [Trade error registry](../../../../../errors/README.md) for the
+See the shared [Trade error registry](../../../../../../../errors/README.md) for the
 error codes included in this release.
 
 ## Changelog

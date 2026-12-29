@@ -1,0 +1,24 @@
+{
+  "_comment": "Source metadata: releases/release3/flows/trade/examples/r2-candidate/commercial-and-fulfilment.json fragment 8/8; pack=TradeConsideration. Focused extension fragments: cost-plus, seller-defined delivery, dark-store availability, optional reservation, promotion allocation and two performances. Illustrative IDs; not an end-to-end transaction.",
+  "@context": "https://schema.ion.id/release3/schema/extension/trade/TradeConsideration/v1/context.jsonld",
+  "@type": "ion:IONTradeConsideration",
+  "totalAmount": 125000,
+  "currency": "IDR",
+  "breakup": [
+    {
+      "type": "BASE_PRICE",
+      "title": "3 units",
+      "amount": 150000
+    },
+    {
+      "type": "DISCOUNT",
+      "title": "Seller promotion",
+      "amount": -30000
+    },
+    {
+      "type": "DELIVERY_CHARGE",
+      "title": "Regular",
+      "amount": 5000
+    }
+  ]
+}
