@@ -1,0 +1,13 @@
+id: ion-hospitality-variant-grievance-v1
+version: 1.0.0
+variantType: grievance
+sector: ion:hospitality
+status: draft
+description: The parties use the common support flow for an order grievance and record the agreed remedy.
+applicablePatterns:
+- event-booking
+affectedActions:
+- support
+- on_support
+scenarios:
+  SC43: docs/scenarios/SC43.sequence.json

@@ -1,0 +1,26 @@
+id: ion-hospitality-variant-exact-seat-v1
+version: 1.0.0
+variantType: exact-seat
+sector: ion:hospitality
+status: draft
+description: The buyer selects specific seat IDs. The seller quotes and holds the whole requested set
+  and records the assigned seat on each ticket.
+applicablePatterns:
+- event-booking
+affectedActions:
+- on_discover
+- select
+- on_select
+- init
+- on_init
+- on_confirm
+scenarios:
+  SC03: docs/scenarios/SC03.sequence.json
+  SC08: docs/scenarios/SC08.sequence.json
+  SC22: docs/scenarios/SC22.sequence.json
+businessRules:
+- Each session venueRef resolves to exactly one venue in the discovery catalogue.
+- An exact-seat offer points to a session with a usable layoutRef and layoutRevision.
+- The buyer requests seat IDs and the layout revision at select. The seller checks availability and holds
+  the entire requested set at init.
+- Each issued ticket records its own assigned seat.

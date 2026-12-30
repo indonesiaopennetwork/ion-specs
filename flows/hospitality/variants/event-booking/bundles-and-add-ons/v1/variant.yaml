@@ -1,0 +1,15 @@
+id: ion-hospitality-variant-bundles-and-add-ons-v1
+version: 1.0.0
+variantType: bundles-and-add-ons
+sector: ion:hospitality
+status: draft
+description: The offer distinguishes included benefits from optional add-ons; the selection records the
+  options the buyer chooses.
+applicablePatterns:
+- event-booking
+affectedActions:
+- on_discover
+- select
+- on_select
+scenarios:
+  SC12: docs/scenarios/SC12.sequence.json

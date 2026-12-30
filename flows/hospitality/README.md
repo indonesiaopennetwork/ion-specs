@@ -1,12 +1,12 @@
 # ION Hospitality flows
 
-The Hospitality flow tree uses versioned [patterns](patterns/) and
-[variants](variants/) for Release 3.
+[Event Booking v1](patterns/event-booking/v1/README.md) is the draft Release 3
+pattern for event admission. Start with the general-admission happy path and
+see the [variant index](variants/event-booking/README.md) for exact seating and the other
+ticketing capabilities.
 
-- [Experience Booking v1](patterns/experience-booking/v1/README.md) shows the
-  primary booking journey through a general-admission event example.
-- [Event Ticketing v1](variants/event-ticketing/v1/README.md) covers changes
-  to the baseline, including exact seats, tables, multiple sessions and
-  post-booking scenarios.
+The [scenario trace](patterns/event-booking/v1/docs/scenario-trace.json)
+identifies the owning flow, sequence, and wire folder for each scenario.
 
-Both profiles are draft candidates pending semantic and runtime review.
+[Supporting Event Booking documents](docs/event-booking/README.md) include the
+business requirements, technical design, and runtime test plan.

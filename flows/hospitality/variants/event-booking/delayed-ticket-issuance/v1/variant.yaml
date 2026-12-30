@@ -1,0 +1,16 @@
+id: ion-hospitality-variant-delayed-ticket-issuance-v1
+version: 1.0.0
+variantType: delayed-ticket-issuance
+sector: ion:hospitality
+status: draft
+description: A booking can be confirmed while its tickets are awaiting issuance. The seller later reports
+  issuance or retry outcomes for the existing tickets.
+applicablePatterns:
+- event-booking
+affectedActions:
+- on_confirm
+- status
+- on_status
+scenarios:
+  SC19: docs/scenarios/SC19.sequence.json
+  SC20: docs/scenarios/SC20.sequence.json

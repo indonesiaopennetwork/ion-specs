@@ -1,0 +1,28 @@
+{
+  "id": "ion-hospitality-variant-exact-seat-v1",
+  "version": "1.0.0",
+  "type": "Variant",
+  "variantName": "exact-seat",
+  "branchName": "exact-seat",
+  "sector": "ion:hospitality",
+  "status": "draft",
+  "description": "The buyer selects specific seat IDs. The seller quotes and holds the whole requested set and records the assigned seat on each ticket.",
+  "branchFile": "./variant.yaml",
+  "applicablePatterns": [
+    "event-booking"
+  ],
+  "schemaPacksRequired": {
+    "common": [
+      "Settlement/v1"
+    ],
+    "hospitality": [
+      "HospitalityProvider/v1",
+      "HospitalityResource/v1",
+      "HospitalityOffer/v1",
+      "HospitalityCommitment/v1",
+      "HospitalityConsideration/v1",
+      "HospitalityContract/v1",
+      "HospitalityPerformance/v1"
+    ]
+  }
+}

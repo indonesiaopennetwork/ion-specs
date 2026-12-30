@@ -1,0 +1,17 @@
+id: ion-hospitality-variant-admission-controls-v1
+version: 1.0.0
+variantType: admission-controls
+sector: ion:hospitality
+status: draft
+description: Tickets carry named or bearer rights, entry and re-entry limits, and zone restrictions. The
+  seller reports admission or credential status.
+applicablePatterns:
+- event-booking
+affectedActions:
+- on_confirm
+- status
+- on_status
+scenarios:
+  SC17: docs/scenarios/SC17.sequence.json
+  SC18: docs/scenarios/SC18.sequence.json
+  SC38: docs/scenarios/SC38.sequence.json

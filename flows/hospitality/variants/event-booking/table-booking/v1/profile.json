@@ -1,0 +1,28 @@
+{
+  "id": "ion-hospitality-variant-table-booking-v1",
+  "version": "1.0.0",
+  "type": "Variant",
+  "variantName": "table-booking",
+  "branchName": "table-booking",
+  "sector": "ion:hospitality",
+  "status": "draft",
+  "description": "The buyer books an entire table or individual table seats. Whole-table and child-seat allocations draw on the same inventory.",
+  "branchFile": "./variant.yaml",
+  "applicablePatterns": [
+    "event-booking"
+  ],
+  "schemaPacksRequired": {
+    "common": [
+      "Settlement/v1"
+    ],
+    "hospitality": [
+      "HospitalityProvider/v1",
+      "HospitalityResource/v1",
+      "HospitalityOffer/v1",
+      "HospitalityCommitment/v1",
+      "HospitalityConsideration/v1",
+      "HospitalityContract/v1",
+      "HospitalityPerformance/v1"
+    ]
+  }
+}

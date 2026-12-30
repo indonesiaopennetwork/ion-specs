@@ -1,0 +1,28 @@
+{
+  "id": "ion-hospitality-variant-organiser-changes-v1",
+  "version": "1.0.0",
+  "type": "Variant",
+  "variantName": "organiser-changes",
+  "branchName": "organiser-changes",
+  "sector": "ion:hospitality",
+  "status": "draft",
+  "description": "The seller reports event cancellation, postponement, venue changes, or non-delivery and the resulting options for the buyer.",
+  "branchFile": "./variant.yaml",
+  "applicablePatterns": [
+    "event-booking"
+  ],
+  "schemaPacksRequired": {
+    "common": [
+      "Settlement/v1"
+    ],
+    "hospitality": [
+      "HospitalityProvider/v1",
+      "HospitalityResource/v1",
+      "HospitalityOffer/v1",
+      "HospitalityCommitment/v1",
+      "HospitalityConsideration/v1",
+      "HospitalityContract/v1",
+      "HospitalityPerformance/v1"
+    ]
+  }
+}

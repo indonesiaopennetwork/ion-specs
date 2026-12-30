@@ -1,0 +1,29 @@
+{
+  "id": "ion-hospitality-variant-grievance-v1",
+  "version": "1.0.0",
+  "type": "Variant",
+  "variantName": "grievance",
+  "branchName": "grievance",
+  "sector": "ion:hospitality",
+  "status": "draft",
+  "description": "The parties use the common support flow for an order grievance and record the agreed remedy.",
+  "branchFile": "./variant.yaml",
+  "applicablePatterns": [
+    "event-booking"
+  ],
+  "schemaPacksRequired": {
+    "common": [
+      "Settlement/v1",
+      "Grievance/v1"
+    ],
+    "hospitality": [
+      "HospitalityProvider/v1",
+      "HospitalityResource/v1",
+      "HospitalityOffer/v1",
+      "HospitalityCommitment/v1",
+      "HospitalityConsideration/v1",
+      "HospitalityContract/v1",
+      "HospitalityPerformance/v1"
+    ]
+  }
+}
