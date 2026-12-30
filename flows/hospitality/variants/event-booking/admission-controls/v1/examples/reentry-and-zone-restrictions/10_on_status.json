@@ -12,7 +12,7 @@
     "bppId": "seller.example",
     "bppUri": "https://seller.example/beckn",
     "requestDigest": {
-      "digest": "BLAKE-512=UCw2OuCi7JcoVGWXY3CGbRbc6N93Zbbowa8PTRgZMDE4WUkJTwibdKQ6JXiDizvYxsP5dyVMnMQ4LZ8EyqeHrA=="
+      "digest": "BLAKE-512=qQ9J8QKpXbD0J0uG3BSK1d589l+mrEohoCgTy1Nol0vSdf1pe+FKtTL5IzBAH2ruYho+cUcIExZ8BO6oArc5PQ=="
     }
   },
   "message": {
@@ -78,8 +78,9 @@
                   "@type": "ion:IONHospitalityResource",
                   "crc": "HSC-events",
                   "event": {
-                    "eventId": "EV-SC03",
-                    "organiserRef": "ORG1",
+                    "organiser": {
+                      "name": "Nusantara Events"
+                    },
                     "timezone": "Asia/Jakarta",
                     "revision": 1,
                     "state": "SCHEDULED",
@@ -88,7 +89,20 @@
                         "sessionId": "S1",
                         "startsAt": "2027-02-10T14:00:00+07:00",
                         "endsAt": "2027-02-10T17:00:00+07:00",
-                        "venueRef": "VENUE1",
+                        "venue": {
+                          "descriptor": {
+                            "name": "Jakarta Example Arena"
+                          },
+                          "location": {
+                            "geo": {
+                              "type": "Point",
+                              "coordinates": [
+                                106.827,
+                                -6.175
+                              ]
+                            }
+                          }
+                        },
                         "layoutRevision": "L1",
                         "entryOpensAt": "2027-02-10T13:00:00+07:00",
                         "entryClosesAt": "2027-02-10T16:00:00+07:00"

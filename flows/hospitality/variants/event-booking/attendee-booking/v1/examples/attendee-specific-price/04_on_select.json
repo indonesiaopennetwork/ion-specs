@@ -12,7 +12,7 @@
     "bppId": "seller.example",
     "bppUri": "https://seller.example/beckn",
     "requestDigest": {
-      "digest": "BLAKE-512=O3LIRr5wFsGCfXUQxsYGrW1FL5eMK8UuBX7eCd+spGM9kK//tk0QNArrhg6Dd1ZcUQtUz4vtfSX7++wXI0gv7w=="
+      "digest": "BLAKE-512=Phu/0mjYCtM4kKI7PM2YBuMZywNW+ipW3DFMBOPBwWtFCFCnAYJe3m7xo8e+EgO+xN6hucoMTJJ/76Qz55nQ6Q=="
     }
   },
   "message": {
@@ -77,8 +77,9 @@
                   "@type": "ion:IONHospitalityResource",
                   "crc": "HSC-events",
                   "event": {
-                    "eventId": "EV-SC13",
-                    "organiserRef": "ORG1",
+                    "organiser": {
+                      "name": "Nusantara Events"
+                    },
                     "timezone": "Asia/Jakarta",
                     "revision": 1,
                     "state": "SCHEDULED",
@@ -87,7 +88,20 @@
                         "sessionId": "S1",
                         "startsAt": "2027-02-10T14:00:00+07:00",
                         "endsAt": "2027-02-10T17:00:00+07:00",
-                        "venueRef": "VENUE1",
+                        "venue": {
+                          "descriptor": {
+                            "name": "Jakarta Example Arena"
+                          },
+                          "location": {
+                            "geo": {
+                              "type": "Point",
+                              "coordinates": [
+                                106.827,
+                                -6.175
+                              ]
+                            }
+                          }
+                        },
                         "layoutRevision": "L1"
                       }
                     ]
@@ -178,8 +192,9 @@
                   "@type": "ion:IONHospitalityResource",
                   "crc": "HSC-events",
                   "event": {
-                    "eventId": "EV-SC13",
-                    "organiserRef": "ORG1",
+                    "organiser": {
+                      "name": "Nusantara Events"
+                    },
                     "timezone": "Asia/Jakarta",
                     "revision": 1,
                     "state": "SCHEDULED",
@@ -188,7 +203,20 @@
                         "sessionId": "S1",
                         "startsAt": "2027-02-10T14:00:00+07:00",
                         "endsAt": "2027-02-10T17:00:00+07:00",
-                        "venueRef": "VENUE1",
+                        "venue": {
+                          "descriptor": {
+                            "name": "Jakarta Example Arena"
+                          },
+                          "location": {
+                            "geo": {
+                              "type": "Point",
+                              "coordinates": [
+                                106.827,
+                                -6.175
+                              ]
+                            }
+                          }
+                        },
                         "layoutRevision": "L1"
                       }
                     ]

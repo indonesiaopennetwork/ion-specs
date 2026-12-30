@@ -40,7 +40,9 @@
     "endsAt": "ion:endsAt",
     "entryOpensAt": "ion:entryOpensAt",
     "entryClosesAt": "ion:entryClosesAt",
-    "venueRef": "ion:venueRef",
+    "venue": "ion:venue",
+    "descriptor": "beckn:descriptor",
+    "location": "beckn:location",
     "layoutRevision": "ion:layoutRevision",
     "poolId": "ion:poolId",
     "mode": "ion:mode",
@@ -248,10 +250,22 @@
       "rdfs:comment": "Latest entry instant."
     },
     {
-      "@id": "ion:venueRef",
+      "@id": "ion:venue",
       "@type": "rdf:Property",
-      "rdfs:label": "venueRef",
-      "rdfs:comment": "Venue or core location reference."
+      "rdfs:label": "venue",
+      "rdfs:comment": "Venue for this session."
+    },
+    {
+      "@id": "beckn:descriptor",
+      "@type": "rdf:Property",
+      "rdfs:label": "descriptor",
+      "rdfs:comment": "Display information about the venue."
+    },
+    {
+      "@id": "beckn:location",
+      "@type": "rdf:Property",
+      "rdfs:label": "location",
+      "rdfs:comment": "Geographic location of the venue."
     },
     {
       "@id": "ion:layoutRevision",

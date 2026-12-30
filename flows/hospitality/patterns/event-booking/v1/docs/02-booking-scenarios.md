@@ -98,8 +98,8 @@ Discovery identifies a marketplace Seller App and the organiser it represents. T
 
 | Message and direction | What changes | JSON path | Sample value |
 | --- | --- | --- | --- |
-| [02 `on_discover`](../examples/direct-seller-and-marketplace/02_on_discover.json) · Discovery service → BAP | The Provider carries the seller model and organiser references. | `message.catalogs[0].provider.providerAttributes.sellerModel` | `"MARKETPLACE"` |
-|  |  | `message.catalogs[0].provider.providerAttributes.organiserRefs` | `["ORG1"]` |
+| [02 `on_discover`](../examples/direct-seller-and-marketplace/02_on_discover.json) · Discovery service → BAP | The Provider identifies the seller model. The Resource describes the event organiser. | `message.catalogs[0].provider.providerAttributes.sellerModel` | `"MARKETPLACE"` |
+|  |  | `message.catalogs[0].resources[0].resourceAttributes.event.organiser.name` | `"Nusantara Events"` |
 
 **Review note.** The [direct-seller catalogue fragment](scenarios/SC41.direct-seller-catalogue-fragment.json) carries `provider.providerAttributes.sellerModel = "DIRECT"`. This path starts at the fragment root. Inventory ownership and partitioning still need participant integration evidence.
 

@@ -16,17 +16,11 @@
         },
         "event": {
           "type": "object",
-          "description": "Event identity and schedule shared by admission offers.",
+          "description": "Event details and schedule shared by admission offers. Resource.id identifies the event resource.",
           "properties": {
-            "eventId": {
-              "type": "string",
-              "description": "Stable event ID.",
-              "minLength": 1
-            },
-            "organiserRef": {
-              "type": "string",
-              "description": "Organiser identity reference.",
-              "minLength": 1
+            "organiser": {
+              "$ref": "https://schema.ion.id/release3/schema/vendored/beckn/schemas/Descriptor/2.1/attributes.yaml#/components/schemas/Descriptor",
+              "description": "Display information about the event organiser. A website URL may appear in shortDesc or longDesc."
             },
             "eventType": {
               "type": "string",
@@ -83,10 +77,22 @@
                     "description": "Latest entry instant.",
                     "format": "date-time"
                   },
-                  "venueRef": {
-                    "type": "string",
-                    "description": "Venue or core location reference.",
-                    "minLength": 1
+                  "venue": {
+                    "type": "object",
+                    "description": "Venue for this session.",
+                    "properties": {
+                      "descriptor": {
+                        "$ref": "https://schema.ion.id/release3/schema/vendored/beckn/schemas/Descriptor/2.1/attributes.yaml#/components/schemas/Descriptor"
+                      },
+                      "location": {
+                        "$ref": "https://schema.ion.id/release3/schema/vendored/beckn/schemas/Location/2.0/attributes.yaml#/components/schemas/Location"
+                      }
+                    },
+                    "required": [
+                      "descriptor",
+                      "location"
+                    ],
+                    "additionalProperties": false
                   },
                   "layoutRevision": {
                     "type": "string",
@@ -95,6 +101,7 @@
                   },
                   "layoutRef": {
                     "type": "string",
+                    "format": "uri",
                     "minLength": 1,
                     "description": "Authenticated or public layout resource reference; no live inventory guarantee."
                   }
@@ -103,7 +110,7 @@
                   "sessionId",
                   "startsAt",
                   "endsAt",
-                  "venueRef"
+                  "venue"
                 ],
                 "additionalProperties": false
               },
@@ -112,8 +119,7 @@
             }
           },
           "required": [
-            "eventId",
-            "organiserRef",
+            "organiser",
             "timezone",
             "revision",
             "state",

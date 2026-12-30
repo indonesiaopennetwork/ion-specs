@@ -24,15 +24,6 @@ components:
             - TABLE_SEAT
           minItems: 1
           uniqueItems: true
-        organiserRefs:
-          type: array
-          description: Organisers represented by this provider.
-          items:
-            type: string
-            description: Opaque identifier scoped to the authoritative provider.
-            minLength: 1
-          minItems: 1
-          uniqueItems: true
         deliveryModes:
           type: array
           description: Supported admission delivery methods.

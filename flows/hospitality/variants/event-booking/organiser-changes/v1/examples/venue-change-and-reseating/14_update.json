@@ -13,7 +13,7 @@
     "bppUri": "https://seller.example/beckn",
     "try": false,
     "requestDigest": {
-      "digest": "BLAKE-512=omYRGBvX9BDeb9VjCtaSxVNaxb2CgFMK0OZhhSUrGj5G0Wc/NjSttlcFxH/YrtDM15pA7c2fKiIn+2muPZAhoA=="
+      "digest": "BLAKE-512=NGLuOBtsBomNLKOoBgH/vhVphWCY0WLwCrpqIRieVGXK0REfTTtwB4Qw3e9kGWSt5Wpdz4H2mhbETVWRp7Zlaw=="
     }
   },
   "message": {
@@ -79,8 +79,9 @@
                   "@type": "ion:IONHospitalityResource",
                   "crc": "HSC-events",
                   "event": {
-                    "eventId": "EV-SC05",
-                    "organiserRef": "ORG1",
+                    "organiser": {
+                      "name": "Nusantara Events"
+                    },
                     "timezone": "Asia/Jakarta",
                     "revision": 2,
                     "state": "SCHEDULED",
@@ -89,7 +90,20 @@
                         "sessionId": "S1",
                         "startsAt": "2027-02-10T14:00:00+07:00",
                         "endsAt": "2027-02-10T17:00:00+07:00",
-                        "venueRef": "VENUE2",
+                        "venue": {
+                          "descriptor": {
+                            "name": "Jakarta Example Hall"
+                          },
+                          "location": {
+                            "geo": {
+                              "type": "Point",
+                              "coordinates": [
+                                106.845,
+                                -6.208
+                              ]
+                            }
+                          }
+                        },
                         "layoutRevision": "L2"
                       }
                     ]
@@ -273,7 +287,20 @@
               "sessionId": "S1",
               "startsAt": "2027-02-10T14:00:00+07:00",
               "endsAt": "2027-02-10T17:00:00+07:00",
-              "venueRef": "VENUE2",
+              "venue": {
+                "descriptor": {
+                  "name": "Jakarta Example Hall"
+                },
+                "location": {
+                  "geo": {
+                    "type": "Point",
+                    "coordinates": [
+                      106.845,
+                      -6.208
+                    ]
+                  }
+                }
+              },
               "layoutRevision": "L2"
             }
           ],

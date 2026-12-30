@@ -6,9 +6,8 @@ contract_actions := {"select", "on_select", "init", "on_init", "confirm", "on_co
 
 catalog_actions := {"catalog/publish", "on_discover"}
 
-valid_catalog_resource(resource, attributes) if {
+valid_catalog_resource(attributes) if {
 	attributes.crc == "HSC-events"
-	resource.id == attributes.event.eventId
 }
 
 valid_catalog_offer(catalog, offer, attributes) if {
@@ -32,8 +31,8 @@ valid_seat_count(allocation) if {
 }
 
 # METADATA
-# title: Event catalogue resource classification and identity
-# description: Requires the Event Ticketing resource CRC and core identity to agree.
+# title: Event catalogue resource classification
+# description: Requires the Event Booking resource to use the HSC-events catalogue resource category.
 # scope: rule
 # custom:
 #   ion_rule_id: ION-R3-HSP-0001
@@ -57,8 +56,8 @@ violations contains violation if {
 	resource := input.message.catalogs[ci].resources[ri]
 	attributes := object.get(resource, "resourceAttributes", {})
 	object.get(attributes, "@type", "") == "ion:IONHospitalityResource"
-	not valid_catalog_resource(resource, attributes)
-	violation := {"code": "POL_ELIGIBILITY_NOT_MET", "message": sprintf("[ION-R3-HSP-0001] message.catalogs[%d].resources[%d]: invalid event identity or CRC", [ci, ri])}
+	not valid_catalog_resource(attributes)
+	violation := {"code": "POL_ELIGIBILITY_NOT_MET", "message": sprintf("[ION-R3-HSP-0001] message.catalogs[%d].resources[%d]: invalid event CRC", [ci, ri])}
 }
 
 # METADATA

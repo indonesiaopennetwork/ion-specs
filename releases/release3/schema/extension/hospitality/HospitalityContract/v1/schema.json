@@ -195,10 +195,22 @@
                     "description": "Latest entry instant.",
                     "format": "date-time"
                   },
-                  "venueRef": {
-                    "type": "string",
-                    "description": "Venue or core location reference.",
-                    "minLength": 1
+                  "venue": {
+                    "type": "object",
+                    "description": "Venue for this session.",
+                    "properties": {
+                      "descriptor": {
+                        "$ref": "https://schema.ion.id/release3/schema/vendored/beckn/schemas/Descriptor/2.1/attributes.yaml#/components/schemas/Descriptor"
+                      },
+                      "location": {
+                        "$ref": "https://schema.ion.id/release3/schema/vendored/beckn/schemas/Location/2.0/attributes.yaml#/components/schemas/Location"
+                      }
+                    },
+                    "required": [
+                      "descriptor",
+                      "location"
+                    ],
+                    "additionalProperties": false
                   },
                   "layoutRevision": {
                     "type": "string",
@@ -210,7 +222,7 @@
                   "sessionId",
                   "startsAt",
                   "endsAt",
-                  "venueRef"
+                  "venue"
                 ],
                 "additionalProperties": false
               },

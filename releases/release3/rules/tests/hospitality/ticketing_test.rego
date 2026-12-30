@@ -4,11 +4,11 @@ import rego.v1
 
 # ION-R3-HSP-0001
 test_valid_resource if {
-	valid_catalog_resource({"id": "E1"}, {"crc": "HSC-events", "event": {"eventId": "E1"}})
+	valid_catalog_resource({"crc": "HSC-events"})
 }
 
 test_invalid_resource if {
-	not valid_catalog_resource({"id": "E1"}, {"crc": "HSC-events", "event": {"eventId": "E2"}})
+	not valid_catalog_resource({"crc": "HSC-accommodation"})
 }
 
 # ION-R3-HSP-0002

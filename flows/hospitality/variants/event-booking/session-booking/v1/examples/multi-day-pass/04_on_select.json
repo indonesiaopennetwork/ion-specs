@@ -12,7 +12,7 @@
     "bppId": "seller.example",
     "bppUri": "https://seller.example/beckn",
     "requestDigest": {
-      "digest": "BLAKE-512=yydtin9UXDGAFPAcCTYk7E1ZmWzwkf7n3RY9Xi1VgK7AqvV6mQfa0yE0Uurj/+PmwdgEul1qDghltbbWZYcc2Q=="
+      "digest": "BLAKE-512=sp2X/0n9B6jynt4HmxnCBgS6HVQypKRNCpFkXxU9RZ95AfhACtJj3XZ1Jr5cY247g5NSmeBo/yvTyPF6g8s6+A=="
     }
   },
   "message": {
@@ -76,8 +76,9 @@
                   "@type": "ion:IONHospitalityResource",
                   "crc": "HSC-events",
                   "event": {
-                    "eventId": "EV-SC01",
-                    "organiserRef": "ORG1",
+                    "organiser": {
+                      "name": "Nusantara Events"
+                    },
                     "timezone": "Asia/Jakarta",
                     "revision": 1,
                     "state": "SCHEDULED",
@@ -86,14 +87,40 @@
                         "sessionId": "S1",
                         "startsAt": "2027-02-10T14:00:00+07:00",
                         "endsAt": "2027-02-10T17:00:00+07:00",
-                        "venueRef": "VENUE1",
+                        "venue": {
+                          "descriptor": {
+                            "name": "Jakarta Example Arena"
+                          },
+                          "location": {
+                            "geo": {
+                              "type": "Point",
+                              "coordinates": [
+                                106.827,
+                                -6.175
+                              ]
+                            }
+                          }
+                        },
                         "layoutRevision": "L1"
                       },
                       {
                         "sessionId": "S2",
                         "startsAt": "2027-02-11T14:00:00+07:00",
                         "endsAt": "2027-02-11T17:00:00+07:00",
-                        "venueRef": "VENUE1",
+                        "venue": {
+                          "descriptor": {
+                            "name": "Jakarta Example Arena"
+                          },
+                          "location": {
+                            "geo": {
+                              "type": "Point",
+                              "coordinates": [
+                                106.827,
+                                -6.175
+                              ]
+                            }
+                          }
+                        },
                         "layoutRevision": "L1"
                       }
                     ]

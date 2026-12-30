@@ -43,7 +43,9 @@ SC01 gets its price at selection. [Callback](../examples/on_discover.json)
 | `message.catalogs[0].resources[0].descriptor.name` | `"Nusantara Music Festival"` | Event name for the buyer. |
 | `message.catalogs[0].resources[0].resourceAttributes.event.sessions[0].sessionId` | `"S1"` | Bookable occurrence. |
 | `message.catalogs[0].resources[0].resourceAttributes.event.sessions[0].startsAt` | `"2027-02-10T14:00:00+07:00"` | When that occurrence begins. |
-| `message.catalogs[0].resources[0].resourceAttributes.event.sessions[0].venueRef` | `"VENUE1"` | Venue for that occurrence. |
+| `message.catalogs[0].resources[0].resourceAttributes.event.organiser.name` | `"Nusantara Events"` | Event organiser displayed to the buyer. |
+| `message.catalogs[0].resources[0].resourceAttributes.event.sessions[0].venue.descriptor.name` | `"Jakarta Example Arena"` | Display name of the venue for this session. |
+| `message.catalogs[0].resources[0].resourceAttributes.event.sessions[0].venue.location.geo.coordinates` | `[106.827, -6.175]` | Venue longitude and latitude in GeoJSON order. |
 | `message.catalogs[0].offers[0].id` | `"O1"` | Commercial offer the buyer can choose. |
 | `message.catalogs[0].offers[0].resourceIds[0]` | `"EV-SC01"` | Event which the offer sells admission to. |
 | `message.catalogs[0].offers[0].offerAttributes.allocationMode` | `"GENERAL_ADMISSION"` | Capacity by quantity. |
@@ -92,7 +94,7 @@ capacity is still available to other buyers. [Callback](../examples/on_select.js
 
 The Buyer App takes quote `Q1` into checkout, asks the seller to hold the
 quoted admissions, and supplies payment intent. This digital admission
-example introduces a payment method and collector. The venue reference was
+example introduces a payment method and collector. The session venue was
 already part of the event session at discovery. [Request](../examples/init.json)
 
 | JSON path | Value | Meaning |

@@ -18,13 +18,14 @@ session identifies the venue and layout revision.
 | JSON path in `on_discover` | Sample value | Evidence |
 | --- | --- | --- |
 | `message.catalogs[0].offers[0].offerAttributes.allocationMode` | `"EXACT_SEAT"` | Current fixture |
-| `message.catalogs[0].resources[0].resourceAttributes.event.sessions[0].venueRef` | `"VENUE1"` | Current fixture |
+| `message.catalogs[0].resources[0].resourceAttributes.event.sessions[0].venue.descriptor.name` | `"Jakarta Example Arena"` | Current fixture |
+| `message.catalogs[0].resources[0].resourceAttributes.event.sessions[0].venue.location.geo.coordinates` | `[106.827, -6.175]` | Current fixture |
 | `message.catalogs[0].resources[0].resourceAttributes.event.sessions[0].layoutRevision` | `"L1"` | Current fixture |
-| `message.catalogs[0].provider.providerAttributes.venues[0].id` | `"VENUE1"` | Example to add for the agreed venue lookup |
 | `message.catalogs[0].resources[0].resourceAttributes.event.sessions[0].layoutRef` | `"https://seller.example/layouts/awards/L1"` | Illustrative link to add for the agreed seat-map rule |
 
-The Buyer App resolves the venue by ID and opens the layout for session `S1`,
-revision `L1`, to present selectable IDs such as `A12` and `A13`.
+The Buyer App reads the venue directly from the session. With a working
+layout link for session `S1`, revision `L1`, it can present selectable IDs
+such as `A12` and `A13`.
 Availability remains the Seller App's responsibility. The illustrative URL is
 a placeholder, and the seat map's document format is still open.
 [SC03 discovery callback](../examples/numbered-seats/02_on_discover.json)

@@ -42,7 +42,8 @@ A venue change also changes the seating layout. The proposal identifies the new 
 
 | Message and direction | What changes | JSON path | Sample value |
 | --- | --- | --- | --- |
-| [11 `on_update`](../examples/venue-change-and-reseating/11_on_update.json) · BPP → BAP | The seller gives the proposed venue and layout plus a replacement allocation. | `message.contract.contractAttributes.change.proposedSessions[0].venueRef` | `"VENUE2"` |
+| [11 `on_update`](../examples/venue-change-and-reseating/11_on_update.json) · BPP → BAP | The seller gives the proposed venue and layout plus a replacement allocation. | `message.contract.contractAttributes.change.proposedSessions[0].venue.descriptor.name` | `"Jakarta Example Hall"` |
+|  |  | `message.contract.contractAttributes.change.proposedSessions[0].venue.location.geo.coordinates` | `[106.845, -6.208]` |
 |  |  | `message.contract.contractAttributes.change.proposedSessions[0].layoutRevision` | `"L2"` |
 |  |  | `message.contract.contractAttributes.change.replacementAllocations[0].layoutRevision` | `"L2"` |
 | [14 `update`](../examples/venue-change-and-reseating/14_update.json) · BAP → BPP | The Buyer App accepts the change in commit mode. | `context.try` | `false` |
