@@ -9,81 +9,67 @@
       "properties": {
         "currency": {
           "type": "string",
-          "description": "ISO 4217 currency code.",
-          "pattern": "^[A-Z]{3}$"
+          "enum": [
+            "IDR"
+          ],
+          "description": "Currency for the quote and its price breakdown."
         },
-        "components": {
+        "totalAmount": {
+          "description": "Total quoted amount payable in IDR.",
+          "allOf": [
+            {
+              "$ref": "https://schema.ion.id/release3/schema/vendored/beckn/schemas/RetailConsideration/2.1/attributes.yaml#/components/schemas/RetailConsideration/properties/totalAmount"
+            },
+            {
+              "minimum": 0
+            }
+          ]
+        },
+        "breakup": {
           "type": "array",
-          "description": "Price components expressed in minor units for the declared currency; inclusive components are informational.",
+          "description": "Breakdown of charges and discounts in IDR.",
+          "minItems": 1,
           "items": {
             "type": "object",
-            "description": "Monetary component.",
             "properties": {
-              "componentId": {
-                "type": "string",
-                "description": "Component identity.",
-                "minLength": 1
+              "title": {
+                "$ref": "https://schema.ion.id/release3/schema/vendored/beckn/schemas/RetailConsideration/2.1/attributes.yaml#/components/schemas/RetailConsideration/properties/breakup/items/properties/title"
               },
-              "lineRef": {
-                "type": "string",
-                "description": "Affected commitment or entitlement.",
-                "minLength": 1
+              "type": {
+                "$ref": "https://schema.ion.id/release3/schema/vendored/beckn/schemas/RetailConsideration/2.1/attributes.yaml#/components/schemas/RetailConsideration/properties/breakup/items/properties/type"
               },
-              "kind": {
-                "type": "string",
-                "description": "Component role.",
-                "enum": [
-                  "BASE",
-                  "FEE",
-                  "TAX",
-                  "DISCOUNT"
+              "amount": {
+                "$ref": "https://schema.ion.id/release3/schema/vendored/beckn/schemas/RetailConsideration/2.1/attributes.yaml#/components/schemas/RetailConsideration/properties/breakup/items/properties/amount",
+                "description": "Line amount in IDR. Discounts carry a negative amount."
+              },
+              "taxDetail": {
+                "allOf": [
+                  {
+                    "$ref": "https://schema.ion.id/release3/schema/vendored/beckn/schemas/RetailConsideration/2.1/attributes.yaml#/components/schemas/RetailConsideration/properties/breakup/items/properties/taxDetail"
+                  },
+                  {
+                    "$ref": "https://schema.ion.id/release3/schema/common/Tax/v1/attributes.yaml#/components/schemas/IONTaxDetail"
+                  }
                 ]
               },
-              "amountMinor": {
-                "type": "integer",
-                "minimum": 0,
-                "description": "Nonnegative magnitude in currency minor units."
-              },
-              "included": {
-                "type": "boolean",
-                "description": "Already included in base price."
+              "commitmentId": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Core Commitment ID priced by this line, when the charge applies to a specific Commitment."
               },
               "funderRef": {
                 "type": "string",
-                "description": "Party funding discount.",
-                "minLength": 1
+                "minLength": 1,
+                "description": "Party funding the discount."
               }
             },
             "required": [
-              "componentId",
-              "kind",
-              "amountMinor",
-              "included"
+              "title",
+              "type",
+              "amount"
             ],
             "additionalProperties": false
-          },
-          "minItems": 1,
-          "uniqueItems": false
-        },
-        "payableMinor": {
-          "type": "integer",
-          "minimum": 0,
-          "description": "Agreed amount payable in minor units."
-        },
-        "paymentState": {
-          "type": "string",
-          "description": "Booking payment projection for ticket workflow; common Settlement is authoritative for payment and financial entitlements.",
-          "enum": [
-            "NOT_REQUIRED",
-            "PENDING",
-            "VERIFIED",
-            "FAILED"
-          ]
-        },
-        "paymentRef": {
-          "type": "string",
-          "description": "Reference to common Settlement evidence; do not capture or execute payment from this projection.",
-          "minLength": 1
+          }
         },
         "refunds": {
           "type": "array",
@@ -217,9 +203,7 @@
       },
       "required": [
         "currency",
-        "components",
-        "payableMinor",
-        "paymentState"
+        "totalAmount"
       ],
       "additionalProperties": true,
       "x-beckn-attaches-to": "Consideration.considerationAttributes",

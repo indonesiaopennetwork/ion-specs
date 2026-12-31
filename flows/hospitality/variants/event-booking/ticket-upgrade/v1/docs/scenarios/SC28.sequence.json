@@ -13,7 +13,7 @@
       "file": "02_on_discover.json",
       "action": "on_discover",
       "direction": "Discovery service → BAP",
-      "note": "Asynchronous business result; transport ACK is not confirmation."
+      "note": "Discovery exposes the original admission Offer and the VIP upgrade Offer O2."
     },
     {
       "file": "03_select.json",
@@ -67,25 +67,25 @@
       "file": "11_update.json",
       "action": "update",
       "direction": "BAP → BPP",
-      "note": "Quote upgrade; old ticket retained while replacement held."
+      "note": "The buyer proposes the desired VIP Commitment for T1 and asks the seller to quote it."
     },
     {
       "file": "12_on_update.json",
       "action": "on_update",
       "direction": "BPP → BAP",
-      "note": "Quote upgrade; old ticket retained while replacement held."
+      "note": "The seller returns a full preview with proposed CM2, the Rp300,000 upgrade quote, and pending payment terms."
     },
     {
       "file": "13_update.json",
       "action": "update",
       "direction": "BAP → BPP",
-      "note": "Accept exact preview and additional payment; BPP commits replacement then releases old seat atomically."
+      "note": "The buyer accepts CM2 and C2, binds the seller preview via requestDigest, and submits payment evidence."
     },
     {
       "file": "14_on_update.json",
       "action": "on_update",
       "direction": "BPP → BAP",
-      "note": "Accept exact preview and additional payment; BPP commits replacement then releases old seat atomically."
+      "note": "The seller verifies payment and returns the applied upgrade. T1 now uses VIP1 and T2 keeps A13."
     },
     {
       "file": "15_status.json",
@@ -101,6 +101,6 @@
     }
   ],
   "notes": [
-    "Upgrade example uses a candidate additional-payment binding and revised commitment; BPP must verify added payment, hold VIP capacity and rotate admission credential atomically. Failure branch preserves original booking; runtime proof pending."
+    "The original entitlement remains valid until the seller applies the update. The seller verifies the added payment and atomically swaps the seats and updates the credential. The failed upgrade branch remains a runtime test."
   ]
 }

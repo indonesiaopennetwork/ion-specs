@@ -144,16 +144,15 @@
             "@context": "https://schema.ion.id/release3/schema/extension/hospitality/HospitalityConsideration/v1/context.jsonld",
             "@type": "ion:IONHospitalityConsideration",
             "currency": "IDR",
-            "components": [
+            "totalAmount": 1200000,
+            "breakup": [
               {
-                "componentId": "BASE1",
-                "kind": "BASE",
-                "amountMinor": 120000000,
-                "included": false
+                "title": "Numbered-seat admission",
+                "type": "BASE_PRICE",
+                "amount": 1200000,
+                "commitmentId": "CM1"
               }
             ],
-            "payableMinor": 120000000,
-            "paymentState": "PENDING",
             "buyerFinderFee": {
               "feeAmount": 60000
             }
@@ -166,8 +165,8 @@
           "considerationId": "C1",
           "status": "DRAFT",
           "settlementAttributes": {
-            "@context": "https://schema.ion.id/release3/schema/common/Settlement/v1/context.jsonld",
-            "@type": "ion:IONSettlementReconciliation",
+            "@context": "https://schema.ion.id/release3/schema/common/Payment/v1/context.jsonld",
+            "@type": "ion:IONPayment",
             "method": "EWALLET",
             "methodDetail": {
               "provider": "TEST_WALLET",
@@ -177,30 +176,17 @@
             "timing": "ON_ORDER",
             "status": "PENDING",
             "currency": "IDR",
-            "orderAmount": {
-              "value": 1200000
-            },
-            "commission": {
-              "value": 60000
-            },
-            "withholdingAmount": {
-              "value": 0
-            },
-            "refundAmount": {
-              "value": 0
-            },
-            "netPayable": {
-              "value": 1140000
-            },
             "settlementAccounts": [
               {
                 "holderRole": "BAP",
                 "bankCode": "MANDIRI",
                 "accountNumber": "0000000001",
-                "accountName": "Synthetic BAP"
+                "accountName": "Synthetic BAP",
+                "allocationFor": "BAP",
+                "allocatedAmount": 60000
               }
             ],
-            "orderDate": "2027-02-01"
+            "amount": 1200000
           }
         }
       ]

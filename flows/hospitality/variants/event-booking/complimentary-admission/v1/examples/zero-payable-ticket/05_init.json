@@ -137,16 +137,15 @@
             "@context": "https://schema.ion.id/release3/schema/extension/hospitality/HospitalityConsideration/v1/context.jsonld",
             "@type": "ion:IONHospitalityConsideration",
             "currency": "IDR",
-            "components": [
+            "totalAmount": 0,
+            "breakup": [
               {
-                "componentId": "BASE1",
-                "kind": "BASE",
-                "amountMinor": 0,
-                "included": false
+                "title": "General admission",
+                "type": "BASE_PRICE",
+                "amount": 0,
+                "commitmentId": "CM1"
               }
-            ],
-            "payableMinor": 0,
-            "paymentState": "NOT_REQUIRED"
+            ]
           }
         }
       ]

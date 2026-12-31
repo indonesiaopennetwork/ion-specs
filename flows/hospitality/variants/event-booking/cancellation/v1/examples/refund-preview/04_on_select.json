@@ -144,16 +144,15 @@
             "@context": "https://schema.ion.id/release3/schema/extension/hospitality/HospitalityConsideration/v1/context.jsonld",
             "@type": "ion:IONHospitalityConsideration",
             "currency": "IDR",
-            "components": [
+            "totalAmount": 300000,
+            "breakup": [
               {
-                "componentId": "BASE1",
-                "kind": "BASE",
-                "amountMinor": 30000000,
-                "included": false
+                "title": "Numbered-seat admission",
+                "type": "BASE_PRICE",
+                "amount": 300000,
+                "commitmentId": "CM1"
               }
-            ],
-            "payableMinor": 30000000,
-            "paymentState": "PENDING"
+            ]
           }
         }
       ]

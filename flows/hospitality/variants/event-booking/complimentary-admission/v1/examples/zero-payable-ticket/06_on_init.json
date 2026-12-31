@@ -12,7 +12,7 @@
     "bppId": "seller.example",
     "bppUri": "https://seller.example/beckn",
     "requestDigest": {
-      "digest": "BLAKE-512=fHB1vFQNEtvluIh/kgM2DF4UgwVYdF1v5f+og7ac2JGLmpTelxbOrxzAQRgs2W3gze8xyE7LWyaR7DgOwpftyw=="
+      "digest": "BLAKE-512=a0yYSeRuBsGPH/GhsyvW4u0hT+lcF0bec9dpfP6B5PO3Cww2DOaV9HcWnK4P0l0RS/BPSrAOuhO04Bfn+KKuUQ=="
     }
   },
   "message": {
@@ -145,16 +145,15 @@
             "@context": "https://schema.ion.id/release3/schema/extension/hospitality/HospitalityConsideration/v1/context.jsonld",
             "@type": "ion:IONHospitalityConsideration",
             "currency": "IDR",
-            "components": [
+            "totalAmount": 0,
+            "breakup": [
               {
-                "componentId": "BASE1",
-                "kind": "BASE",
-                "amountMinor": 0,
-                "included": false
+                "title": "General admission",
+                "type": "BASE_PRICE",
+                "amount": 0,
+                "commitmentId": "CM1"
               }
-            ],
-            "payableMinor": 0,
-            "paymentState": "NOT_REQUIRED"
+            ]
           }
         }
       ],

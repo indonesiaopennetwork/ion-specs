@@ -49,7 +49,7 @@ the same seats and quotes Rp600,000 in SC03.
 | `select` | `message.contract.commitments[0].commitmentAttributes.allocations[0].allocationState` | `"REQUESTED"` |
 | `on_select` | `message.contract.commitments[0].commitmentAttributes.allocations[0].seatIds` | `["A12","A13"]` |
 | `on_select` | `message.contract.commitments[0].commitmentAttributes.allocations[0].allocationState` | `"PROPOSED"` |
-| `on_select` | `message.contract.consideration[0].considerationAttributes.payableMinor` | `60000000` |
+| `on_select` | `message.contract.consideration[0].considerationAttributes.totalAmount` | `600000` |
 
 The price uses the candidate's existing units. The quote does not grant
 either seat. [SC03 select request](../examples/numbered-seats/03_select.json) · [SC03 quote](../examples/numbered-seats/04_on_select.json)

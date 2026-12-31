@@ -45,8 +45,11 @@ The buyer cancels one of four independently issued tickets. The seller records p
 |  |  | `message.contract.performance[0].performanceAttributes.admissionState` | `"REVOKED"` |
 |  |  | `message.contract.performance[1].performanceAttributes.admissionState` | `"ACTIVE"` |
 |  |  | `message.contract.consideration[0].considerationAttributes.refunds[0].ticketIds` | `["T1"]` |
+|  | The payment uses the same refund ID and reports execution progress. | `message.contract.settlements[0].settlementAttributes.refundEvents[0].id` | `"RF-SC27"` |
+|  |  | `message.contract.settlements[0].settlementAttributes.refundEvents[0].status` | `"INITIATED"` |
 | [18 `on_status`](../examples/partial-ticket-cancellation/18_on_status.json) · BPP → BAP | The seller later reports the completed refund. | `message.contract.consideration[0].considerationAttributes.refunds[0].amountMinor` | `24000000` |
 |  |  | `message.contract.consideration[0].considerationAttributes.refunds[0].state` | `"COMPLETED"` |
+|  | The payment records the cumulative amount returned in IDR. | `message.contract.settlements[0].settlementAttributes.refund.refundAmount` | `240000` |
 
 ## SC37 · No-show and used-ticket cancellation
 

@@ -36,7 +36,7 @@ Payment fails before confirmation. The seller releases the hold and reports the 
 
 | Message and direction | What changes | JSON path | Sample value |
 | --- | --- | --- | --- |
-| [08 `on_status`](../examples/payment-failed-before-confirmation/08_on_status.json) · BPP → BAP | The failure callback to status reports the payment, hold, and booking states. | `message.contract.consideration[0].considerationAttributes.paymentState` | `"FAILED"` |
+| [08 `on_status`](../examples/payment-failed-before-confirmation/08_on_status.json) · BPP → BAP | The failure callback to status reports the payment, hold, and booking states. | `message.contract.settlements[0].settlementAttributes.status` | `"FAILED"` |
 |  |  | `message.contract.commitments[0].commitmentAttributes.hold.state` | `"RELEASED"` |
 |  |  | `message.contract.contractAttributes.bookingState` | `"FAILED"` |
 
@@ -48,10 +48,10 @@ The Buyer App has payment evidence but did not receive the confirmation callback
 
 | Message and direction | What changes | JSON path | Sample value |
 | --- | --- | --- | --- |
-| [07 `confirm`](../examples/payment-succeeded-confirmation-uncertain/07_confirm.json) · BAP → BPP | The Buyer App sends its original confirmation with a payment reference. | `message.contract.consideration[0].considerationAttributes.paymentRef` | `"PAY1"` |
+| [07 `confirm`](../examples/payment-succeeded-confirmation-uncertain/07_confirm.json) · BAP → BPP | The Buyer App sends its original confirmation with a payment reference. | `message.contract.settlements[0].settlementAttributes.gatewayRef` | `"PAY1"` |
 |  |  | `message.contract.contractAttributes.operationRef` | `"OP-SC34"` |
 | [08 `status`](../examples/payment-succeeded-confirmation-uncertain/08_status.json) · BAP → BPP | The Buyer App queries the same contract. | `message.contract.id` | `"599c9b1d-1ec4-5584-af11-0d5434fb8e70"` |
-| [09 `on_status`](../examples/payment-succeeded-confirmation-uncertain/09_on_status.json) · BPP → BAP | The seller returns a verified, confirmed booking with issued tickets. | `message.contract.consideration[0].considerationAttributes.paymentState` | `"VERIFIED"` |
+| [09 `on_status`](../examples/payment-succeeded-confirmation-uncertain/09_on_status.json) · BPP → BAP | The seller returns a verified, confirmed booking with issued tickets. | `message.contract.settlements[0].settlementAttributes.status` | `"PAID"` |
 |  |  | `message.contract.contractAttributes.bookingState` | `"CONFIRMED"` |
 |  |  | `message.contract.performance[0].performanceAttributes.issuanceState` | `"ISSUED"` |
 
@@ -82,11 +82,11 @@ The buyer retries the same business operation. The seller returns the original b
 | Message and direction | What changes | JSON path | Sample value |
 | --- | --- | --- | --- |
 | [07 `confirm`](../examples/duplicate-booking-recovery/07_confirm.json) · BAP → BPP | First confirmation identifies the business operation and payment. | `message.contract.contractAttributes.operationRef` | `"OP-SC36"` |
-|  |  | `message.contract.consideration[0].considerationAttributes.paymentRef` | `"PAY1"` |
+|  |  | `message.contract.settlements[0].settlementAttributes.gatewayRef` | `"PAY1"` |
 | [08 `on_confirm`](../examples/duplicate-booking-recovery/08_on_confirm.json) · BPP → BAP | First callback confirms the original ticket. | `message.contract.id` | `"d928d5d8-6f2e-5bee-9ae9-676159cbc757"` |
 |  |  | `message.contract.performance[0].performanceAttributes.ticketId` | `"T1"` |
 | [11 `confirm`](../examples/duplicate-booking-recovery/11_confirm.json) · BAP → BPP | Retry repeats the operation reference and payment reference. | `message.contract.contractAttributes.operationRef` | `"OP-SC36"` |
-|  |  | `message.contract.consideration[0].considerationAttributes.paymentRef` | `"PAY1"` |
+|  |  | `message.contract.settlements[0].settlementAttributes.gatewayRef` | `"PAY1"` |
 | [12 `on_confirm`](../examples/duplicate-booking-recovery/12_on_confirm.json) · BPP → BAP | The seller returns the same contract and ticket identity. | `message.contract.id` | `"d928d5d8-6f2e-5bee-9ae9-676159cbc757"` |
 |  |  | `message.contract.performance[0].performanceAttributes.ticketId` | `"T1"` |
 

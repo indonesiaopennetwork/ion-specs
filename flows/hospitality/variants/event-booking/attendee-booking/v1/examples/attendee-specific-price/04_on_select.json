@@ -256,24 +256,21 @@
             "@context": "https://schema.ion.id/release3/schema/extension/hospitality/HospitalityConsideration/v1/context.jsonld",
             "@type": "ion:IONHospitalityConsideration",
             "currency": "IDR",
-            "components": [
+            "totalAmount": 250000,
+            "breakup": [
               {
-                "componentId": "BASE1",
-                "lineRef": "CM1",
-                "kind": "BASE",
-                "amountMinor": 15000000,
-                "included": false
+                "title": "Adult admission",
+                "type": "BASE_PRICE",
+                "amount": 150000,
+                "commitmentId": "CM1"
               },
               {
-                "componentId": "BASE2",
-                "lineRef": "CM2",
-                "kind": "BASE",
-                "amountMinor": 10000000,
-                "included": false
+                "title": "Student admission",
+                "type": "BASE_PRICE",
+                "amount": 100000,
+                "commitmentId": "CM2"
               }
-            ],
-            "payableMinor": 25000000,
-            "paymentState": "PENDING"
+            ]
           }
         }
       ]

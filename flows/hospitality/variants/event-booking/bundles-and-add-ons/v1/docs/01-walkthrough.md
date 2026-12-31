@@ -16,8 +16,8 @@ A table package includes dinner. Optional parking is a separate add-on in the sc
 |  | Optional parking has its own offer ID. | `message.catalogs[0].offers[0].addOns[0].id` | `"O-PARKING"` |
 |  | The parking Offer links the separately described parking pass. | `message.catalogs[0].offers[0].addOns[0].resourceIds` | `["PARKING"]` |
 | [03 `select`](../examples/bundle-and-optional-add-on/03_select.json) · BAP → BPP | The buyer requests the package, which includes eight meals for the selected table. | `message.contract.commitments[0].resources[1].quantity.unitQuantity` | `8` |
-| [04 `on_select`](../examples/bundle-and-optional-add-on/04_on_select.json) · BPP → BAP | The selected table produces the base quote. | `message.contract.consideration[0].considerationAttributes.components[0].kind` | `"BASE"` |
-|  |  | `message.contract.consideration[0].considerationAttributes.payableMinor` | `400000000` |
+| [04 `on_select`](../examples/bundle-and-optional-add-on/04_on_select.json) · BPP → BAP | The selected table produces the base quote. | `message.contract.consideration[0].considerationAttributes.breakup[0].type` | `"BASE_PRICE"` |
+|  |  | `message.contract.consideration[0].considerationAttributes.totalAmount` | `4000000` |
 
 ### If the buyer chooses paid parking
 
@@ -34,4 +34,4 @@ in `on_select` and includes it in the total.
 | `select` | `message.contract.commitments[1].offer.resourceIds` | `["PARKING"]` |
 | `select` | `message.contract.commitments[1].resources[0].resource.id` | `"PARKING"` |
 | `select` | `message.contract.commitments[1].resources[0].quantity.unitQuantity` | `1` |
-| `on_select` | `message.contract.consideration[0].considerationAttributes.components[1].lineRef` | `"CM2"` |
+| `on_select` | `message.contract.consideration[0].considerationAttributes.breakup[1].commitmentId` | `"CM2"` |

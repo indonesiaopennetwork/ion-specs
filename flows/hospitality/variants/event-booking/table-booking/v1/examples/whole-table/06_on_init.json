@@ -12,7 +12,7 @@
     "bppId": "seller.example",
     "bppUri": "https://seller.example/beckn",
     "requestDigest": {
-      "digest": "BLAKE-512=ZCps/8mWnb5QagAyrp4NcsVN4m2JB6O+nHGuPkA+rl48mZ66M3uYPcR6JEXypRaOl2JHUrgA6UtLg2zBmtiDhA=="
+      "digest": "BLAKE-512=NDhzGocQNo6ivslE3cziHtt+s9P98GIlTHwAeCYNmdA3/BUrLujGgXn9buKtGUvBC/g073V9W1W30EvYobF8VA=="
     }
   },
   "message": {
@@ -157,16 +157,15 @@
             "@context": "https://schema.ion.id/release3/schema/extension/hospitality/HospitalityConsideration/v1/context.jsonld",
             "@type": "ion:IONHospitalityConsideration",
             "currency": "IDR",
-            "components": [
+            "totalAmount": 4000000,
+            "breakup": [
               {
-                "componentId": "BASE1",
-                "kind": "BASE",
-                "amountMinor": 400000000,
-                "included": false
+                "title": "Whole-table package",
+                "type": "BASE_PRICE",
+                "amount": 4000000,
+                "commitmentId": "CM1"
               }
             ],
-            "payableMinor": 400000000,
-            "paymentState": "PENDING",
             "buyerFinderFee": {
               "feeAmount": 0
             }
@@ -179,8 +178,8 @@
           "considerationId": "C1",
           "status": "DRAFT",
           "settlementAttributes": {
-            "@context": "https://schema.ion.id/release3/schema/common/Settlement/v1/context.jsonld",
-            "@type": "ion:IONSettlementReconciliation",
+            "@context": "https://schema.ion.id/release3/schema/common/Payment/v1/context.jsonld",
+            "@type": "ion:IONPayment",
             "method": "EWALLET",
             "methodDetail": {
               "provider": "TEST_WALLET",
@@ -190,36 +189,25 @@
             "timing": "ON_ORDER",
             "status": "PENDING",
             "currency": "IDR",
-            "orderAmount": {
-              "value": 4000000
-            },
-            "commission": {
-              "value": 0
-            },
-            "withholdingAmount": {
-              "value": 0
-            },
-            "refundAmount": {
-              "value": 0
-            },
-            "netPayable": {
-              "value": 4000000
-            },
             "settlementAccounts": [
               {
                 "holderRole": "BAP",
                 "bankCode": "MANDIRI",
                 "accountNumber": "0000000001",
-                "accountName": "Synthetic BAP"
+                "accountName": "Synthetic BAP",
+                "allocationFor": "BAP",
+                "allocatedAmount": 0
               },
               {
                 "holderRole": "BPP",
                 "bankCode": "BCA",
                 "accountNumber": "0000000002",
-                "accountName": "Synthetic BPP"
+                "accountName": "Synthetic BPP",
+                "allocationFor": "BPP",
+                "allocatedAmount": 4000000
               }
             ],
-            "orderDate": "2027-02-01"
+            "amount": 4000000
           }
         }
       ],

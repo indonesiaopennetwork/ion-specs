@@ -431,7 +431,7 @@ maintainedArtifacts:
   upstreamCommit: a22300aa83796cb8dfc2b63cd9dd0e36a7f4d3a1
   upstreamUrl: https://raw.githubusercontent.com/beckn/protocol-specifications-v2/a22300aa83796cb8dfc2b63cd9dd0e36a7f4d3a1/api/v2.0.0/beckn.yaml
   upstreamSha256: 5afc7586ef1fbc378ea6abb139292dbe85750e4c5ea1a2fd410a40479aadc0f0
-  releasedSha256: 73bc4d44613b796f24ebac1463bfcb8083679f76e11f0ade89a462d2306156fe
+  releasedSha256: 8672f9ef638c2e1b342f0772311cc4c6ddcff444ac956bcdcb9401065166540f
   license: CC-BY-NC-SA-4.0
   transformations:
   - Corrected DiscoverAction.matchType.default to the declared ANY enum value.
@@ -443,6 +443,8 @@ maintainedArtifacts:
   - Aligned the digest wire identifier with ONIX 1.9.0 by using BLAKE-512.
   - Required AddOn.type to distinguish Resource and Offer branches. Offer add-ons
     may omit resourceIds.
+  - Documented the confirmation exception for flows with an accepted zero-payable
+    quote and no payment evidence.
 implementationGuidance:
   primaryProfile:
     id: ion-trade-pattern-storefront-v1

@@ -137,23 +137,22 @@
             "@context": "https://schema.ion.id/release3/schema/extension/hospitality/HospitalityConsideration/v1/context.jsonld",
             "@type": "ion:IONHospitalityConsideration",
             "currency": "IDR",
-            "components": [
+            "totalAmount": 405000,
+            "breakup": [
               {
-                "componentId": "BASE1",
-                "kind": "BASE",
-                "amountMinor": 45000000,
-                "included": false
+                "title": "General admission (3 tickets)",
+                "type": "BASE_PRICE",
+                "amount": 450000,
+                "commitmentId": "CM1"
               },
               {
-                "componentId": "PROMO1",
-                "kind": "DISCOUNT",
-                "amountMinor": 4500000,
-                "included": false,
+                "title": "Promotion discount",
+                "type": "DISCOUNT",
+                "amount": -45000,
+                "commitmentId": "CM1",
                 "funderRef": "ORG1"
               }
             ],
-            "payableMinor": 40500000,
-            "paymentState": "PENDING",
             "buyerFinderFee": {
               "feeAmount": 0
             }
@@ -166,8 +165,8 @@
           "considerationId": "C1",
           "status": "DRAFT",
           "settlementAttributes": {
-            "@context": "https://schema.ion.id/release3/schema/common/Settlement/v1/context.jsonld",
-            "@type": "ion:IONSettlementReconciliation",
+            "@context": "https://schema.ion.id/release3/schema/common/Payment/v1/context.jsonld",
+            "@type": "ion:IONPayment",
             "method": "EWALLET",
             "methodDetail": {
               "provider": "TEST_WALLET",
@@ -177,30 +176,17 @@
             "timing": "ON_ORDER",
             "status": "PENDING",
             "currency": "IDR",
-            "orderAmount": {
-              "value": 405000
-            },
-            "commission": {
-              "value": 0
-            },
-            "withholdingAmount": {
-              "value": 0
-            },
-            "refundAmount": {
-              "value": 0
-            },
-            "netPayable": {
-              "value": 405000
-            },
             "settlementAccounts": [
               {
                 "holderRole": "BAP",
                 "bankCode": "MANDIRI",
                 "accountNumber": "0000000001",
-                "accountName": "Synthetic BAP"
+                "accountName": "Synthetic BAP",
+                "allocationFor": "BAP",
+                "allocatedAmount": 0
               }
             ],
-            "orderDate": "2027-02-01"
+            "amount": 405000
           }
         }
       ]

@@ -64,10 +64,13 @@ phases:
     businessRules:
     - Each Commitment allocation mode matches the selected Offer allocationMode.
     - The seller proposes an allocation and quote at on_select.
+    - The quote expresses totalAmount and breakup amounts in IDR. A price line tied to a Commitment carries its commitmentId, and discounts use negative amounts.
     - The seller holds capacity at init and returns the hold and offered policies in on_init.
-    - The buyer pays after receiving the hold and sends accepted policies and payment evidence in confirm.
+    - When payment is due, the buyer pays after receiving the hold and sends accepted policies and payment evidence in confirm.
     - At confirm the seller uses holdId to retrieve the reserved basket and verifies the submitted selection against it.
-    - The seller verifies payment and commits the booking once.
+    - The seller reports IONPayment status PAID in a callback only after independently verifying the payment for the linked Consideration.
+    - For the complimentary-admission variant, the seller verifies the accepted quote is zero and confirms without a payment declaration.
+    - The seller commits the booking once after applying the relevant payment rule.
   status:
     steps:
     - step: status

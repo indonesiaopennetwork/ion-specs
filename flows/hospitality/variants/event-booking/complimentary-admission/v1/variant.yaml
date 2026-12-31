@@ -12,5 +12,9 @@ affectedActions:
 - on_init
 - confirm
 - on_confirm
+businessRules:
+- The seller verifies that the accepted quote for the booking has zero payable.
+- The buyer confirms with the accepted terms and existing hold. The transaction omits payment intent and payment evidence.
+- The seller commits capacity and issues the ticket without creating a payment record.
 scenarios:
   SC11: docs/scenarios/SC11.sequence.json

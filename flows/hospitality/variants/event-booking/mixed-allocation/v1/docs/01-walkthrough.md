@@ -17,6 +17,6 @@ One basket contains two numbered seats and two general-admission places. The sel
 | [06 `on_init`](../examples/seated-and-general-admission/06_on_init.json) · BPP → BAP | Both lines carry the same hold reference. The quote accounts for each line. | `message.contract.commitments[0].commitmentAttributes.hold.holdId` | `"H1"` |
 |  |  | `message.contract.commitments[1].commitmentAttributes.hold.holdId` | `"H1"` |
 |  |  | `message.contract.commitments[1].commitmentAttributes.allocations[0].allocationState` | `"HELD"` |
-|  |  | `message.contract.consideration[0].considerationAttributes.components[1].lineRef` | `"CM2"` |
+|  |  | `message.contract.consideration[0].considerationAttributes.breakup[1].commitmentId` | `"CM2"` |
 
 **Review note.** The fixture shows a successful combined hold. The runtime plan covers failure of one pool and release of the whole basket.

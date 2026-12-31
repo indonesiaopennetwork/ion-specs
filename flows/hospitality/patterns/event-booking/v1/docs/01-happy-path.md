@@ -87,22 +87,27 @@ capacity is still available to other buyers. [Callback](../examples/on_select.js
 | `message.contract.commitments[0].commitmentAttributes.quoteExpiresAt` | `"2027-02-01T14:05:00+07:00"` | Last valid time boundary for the proposal. |
 | `message.contract.consideration[0].id` | `"C1"` | Identifier for the priced consideration. |
 | `message.contract.consideration[0].considerationAttributes.currency` | `"IDR"` | Quote currency. |
-| `message.contract.consideration[0].considerationAttributes.components[0].kind` | `"BASE"` | Base price component. |
-| `message.contract.consideration[0].considerationAttributes.payableMinor` | `45000000` | Total Rp450,000 as encoded in the candidate fixture. |
+| `message.contract.consideration[0].considerationAttributes.breakup[0].type` | `"BASE_PRICE"` | Base admission charge. |
+| `message.contract.consideration[0].considerationAttributes.breakup[0].title` | `"General admission (3 tickets)"` | Buyer-facing explanation of the charge. |
+| `message.contract.consideration[0].considerationAttributes.breakup[0].amount` | `450000` | Total for all three admissions in IDR. |
+| `message.contract.consideration[0].considerationAttributes.breakup[0].commitmentId` | `"CM1"` | Identifies the Commitment this charge prices. |
+| `message.contract.consideration[0].considerationAttributes.totalAmount` | `450000` | Total quote in IDR. |
 
 ## 3. Prepare checkout and hold capacity
 
 ### `init` — Buyer App to Seller App
 
-The Buyer App takes quote `Q1` into checkout, asks the seller to hold the
-quoted admissions, and supplies payment intent. This digital admission
-example introduces a payment method and collector. The session venue was
-already part of the event session at discovery. [Request](../examples/init.json)
+The Buyer App takes quote `Q1` into checkout and asks the seller to hold the
+quoted admissions. It supplies payment intent as `ion:IONPayment` on the core
+Settlement. The session venue was already part of the event session at
+discovery. [Request](../examples/init.json)
 
 | JSON path | Value | Meaning |
 | --- | --- | --- |
 | `message.contract.commitments[0].commitmentAttributes.quoteRef` | `"Q1"` | Carried forward to identify the quote being taken into checkout. |
 | `message.contract.settlements[0].considerationId` | `"C1"` | Links the draft payment record to the quoted charge. |
+| `message.contract.settlements[0].settlementAttributes["@type"]` | `"ion:IONPayment"` | Buyer-facing payment declaration. |
+| `message.contract.settlements[0].settlementAttributes.amount` | `450000` | Order payment amount in IDR. |
 | `message.contract.settlements[0].settlementAttributes.method` | `"EWALLET"` | Payment method in this example. |
 | `message.contract.settlements[0].settlementAttributes.collectedBy` | `"BAP"` | Buyer App collects payment in this example. |
 | `message.contract.settlements[0].settlementAttributes.status` | `"PENDING"` | Payment has yet to be made. |
@@ -143,7 +148,6 @@ and verifies payment before committing capacity. [Request](../examples/confirm.j
 | `message.contract.contractAttributes.acceptedPolicies[0].version` | `"1.0.0"` | Matches the offered snapshot version and its accompanying digest. |
 | `message.contract.settlements[0].settlementAttributes.gatewayRef` | `"PAY1"` | Synthetic payment provider reference submitted as evidence. |
 | `message.contract.settlements[0].settlementAttributes.paidAt` | `"2027-02-01T14:00:32+07:00"` | Payment time in the fixture. |
-| `message.contract.consideration[0].considerationAttributes.paymentRef` | `"PAY1"` | The same payment reference also appears in Hospitality Consideration. |
 
 ### `on_confirm` — Seller App to Buyer App
 
@@ -157,7 +161,7 @@ the original commitment. SC01 issues three records, `T1`, `T2`, and `T3`.
 | `message.contract.status.code` | `"ACTIVE"` | Beckn contract becomes active. |
 | `message.contract.contractAttributes.bookingState` | `"CONFIRMED"` | Hospitality booking outcome. |
 | `message.contract.commitments[0].commitmentAttributes.allocations[0].allocationState` | `"COMMITTED"` | Seller converted the hold to committed capacity. |
-| `message.contract.consideration[0].considerationAttributes.paymentState` | `"VERIFIED"` | Seller reports that it verified payment. |
+| `message.contract.settlements[0].settlementAttributes.status` | `"PAID"` | The Seller App reports PAID after independently verifying the payment for the linked Consideration. |
 | `message.contract.performance[0].id` | `"T1"` | First ticket's Performance ID. |
 | `message.contract.performance[0].commitmentIds[0]` | `"CM1"` | Basket line that this ticket fulfils. |
 | `message.contract.performance[0].performanceAttributes.allocations[0].admissions` | `1` | One admission under this individual ticket. |
@@ -204,14 +208,12 @@ This scenario ends before the venue checks any of the tickets at the gate.
    `admissions` records how many admissions that allocation covers for its
    session. In SC01 both values are `3`. A whole-table purchase can be one unit
    and cover eight admissions.
-3. **Choose one authoritative payment reference and define settlement state.**
-   The paid request carries `PAY1` under both Consideration and Settlement.
-   The seller's confirmation also says `message.contract.settlements[0].status`
+3. **Define settlement state.** The payment reference `PAY1` is carried by
+   `IONPayment.gatewayRef`. The seller's confirmation says `message.contract.settlements[0].status`
    is `"COMPLETE"`. Check whether that status represents the buyer's payment,
    the discharge of obligations between apps, or both under this profile.
-   Check the money convention as well. SC01 encodes Rp450,000 as
-   `payableMinor: 45000000` in Consideration and as
-   `settlementAttributes.orderAmount.value: 450000` in Settlement.
+   SC01 records Rp450,000 in both the quote's `totalAmount` and the
+   payment's `settlementAttributes.amount`.
 4. **Check the missing billing data.** SC01 has no `message.contract.participants`
    at `init` or `confirm`. The maintained ION action descriptions call for
    participant billing details, even though the core Contract schema accepts

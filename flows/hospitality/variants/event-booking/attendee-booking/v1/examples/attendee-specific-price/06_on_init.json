@@ -12,7 +12,7 @@
     "bppId": "seller.example",
     "bppUri": "https://seller.example/beckn",
     "requestDigest": {
-      "digest": "BLAKE-512=w2hCyhUD8dsFg9ZTLh1+7bo7S2Xr6gof8YvqVzNqUyZyXV6LU/ez1b0Nd+f8HHWvN6wUaEFaMQBCe6XXfdO2kg=="
+      "digest": "BLAKE-512=pA5UujJI/0iHBP4BsLGp6Rg1B32bH+qUiF8pcESCXz7SKH1UZCcNtQQNE0VtmbCvSI1HUNzwCbraXwcagLmquw=="
     }
   },
   "message": {
@@ -266,24 +266,21 @@
             "@context": "https://schema.ion.id/release3/schema/extension/hospitality/HospitalityConsideration/v1/context.jsonld",
             "@type": "ion:IONHospitalityConsideration",
             "currency": "IDR",
-            "components": [
+            "totalAmount": 250000,
+            "breakup": [
               {
-                "componentId": "BASE1",
-                "lineRef": "CM1",
-                "kind": "BASE",
-                "amountMinor": 15000000,
-                "included": false
+                "title": "Adult admission",
+                "type": "BASE_PRICE",
+                "amount": 150000,
+                "commitmentId": "CM1"
               },
               {
-                "componentId": "BASE2",
-                "lineRef": "CM2",
-                "kind": "BASE",
-                "amountMinor": 10000000,
-                "included": false
+                "title": "Student admission",
+                "type": "BASE_PRICE",
+                "amount": 100000,
+                "commitmentId": "CM2"
               }
             ],
-            "payableMinor": 25000000,
-            "paymentState": "PENDING",
             "buyerFinderFee": {
               "feeAmount": 0
             }
@@ -296,8 +293,8 @@
           "considerationId": "C1",
           "status": "DRAFT",
           "settlementAttributes": {
-            "@context": "https://schema.ion.id/release3/schema/common/Settlement/v1/context.jsonld",
-            "@type": "ion:IONSettlementReconciliation",
+            "@context": "https://schema.ion.id/release3/schema/common/Payment/v1/context.jsonld",
+            "@type": "ion:IONPayment",
             "method": "EWALLET",
             "methodDetail": {
               "provider": "TEST_WALLET",
@@ -307,36 +304,25 @@
             "timing": "ON_ORDER",
             "status": "PENDING",
             "currency": "IDR",
-            "orderAmount": {
-              "value": 250000
-            },
-            "commission": {
-              "value": 0
-            },
-            "withholdingAmount": {
-              "value": 0
-            },
-            "refundAmount": {
-              "value": 0
-            },
-            "netPayable": {
-              "value": 250000
-            },
             "settlementAccounts": [
               {
                 "holderRole": "BAP",
                 "bankCode": "MANDIRI",
                 "accountNumber": "0000000001",
-                "accountName": "Synthetic BAP"
+                "accountName": "Synthetic BAP",
+                "allocationFor": "BAP",
+                "allocatedAmount": 0
               },
               {
                 "holderRole": "BPP",
                 "bankCode": "BCA",
                 "accountNumber": "0000000002",
-                "accountName": "Synthetic BPP"
+                "accountName": "Synthetic BPP",
+                "allocationFor": "BPP",
+                "allocatedAmount": 250000
               }
             ],
-            "orderDate": "2027-02-01"
+            "amount": 250000
           }
         }
       ],

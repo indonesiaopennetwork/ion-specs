@@ -32,6 +32,14 @@ union whose Resource and Offer branches overlap. Participants moving
 AddOn payloads to Release 3 must add the appropriate type tag and use the
 same Release 3 schema at both endpoints.
 
+## Release 3 zero-payable checkout
+
+A flow that explicitly supports zero-payable confirmation can omit payment
+evidence when the Seller App verifies that the accepted quote has no amount
+due. Hospitality's complimentary-admission variant uses this exception and
+still holds capacity, accepts terms, and confirms the booking. Payment proof
+is required when an amount is due.
+
 ## Future improvements
 In future releases we will continue to improve the base spec. Due to time contraint, we have purposefully skipped a couple of them listed below. 
 
