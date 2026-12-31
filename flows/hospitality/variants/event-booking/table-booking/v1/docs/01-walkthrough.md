@@ -12,7 +12,7 @@ One table purchase grants eight individual admissions. The Commitment describes 
 | --- | --- | --- | --- |
 | [03 `select`](../examples/whole-table/03_select.json) · BAP → BPP | The buyer selects one table even though its allocation grants eight admissions. | `message.contract.commitments[0].commitmentAttributes.allocations[0].mode` | `"WHOLE_TABLE"` |
 |  |  | `message.contract.commitments[0].commitmentAttributes.allocations[0].tableId` | `"T7"` |
-|  |  | `message.contract.commitments[0].commitmentAttributes.quantity` | `1` |
+|  |  | `message.contract.commitments[0].resources[0].quantity.unitQuantity` | `1` |
 |  |  | `message.contract.commitments[0].commitmentAttributes.allocations[0].admissions` | `8` |
 |  |  | `message.contract.commitments[0].commitmentAttributes.allocations[0].seatIds` | `["T7-1","T7-2","T7-3","T7-4","T7-5","T7-6","T7-7","T7-8"]` |
 | [06 `on_init`](../examples/whole-table/06_on_init.json) · BPP → BAP | The seller holds the child seats as one allocation. | `message.contract.commitments[0].commitmentAttributes.allocations[0].allocationState` | `"HELD"` |

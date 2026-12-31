@@ -19,6 +19,19 @@ A table package includes dinner. Optional parking is a separate add-on in the sc
 | [04 `on_select`](../examples/bundle-and-optional-add-on/04_on_select.json) · BPP → BAP | The selected table produces the base quote. | `message.contract.consideration[0].considerationAttributes.components[0].kind` | `"BASE"` |
 |  |  | `message.contract.consideration[0].considerationAttributes.payableMinor` | `400000000` |
 
-**Optional parking.** The buyer sees the parking Offer in discovery and
-selects the table package alone. This sequence quotes the table and included
-dinner. A separate scenario can exercise choosing parking and its charge.
+### If the buyer chooses paid parking
+
+The runnable SC12 sequence selects the table and included dinner. If the
+buyer also selects parking, the Buyer App adds a second Commitment in
+`select`. The parking line uses the advertised parking Offer and parking
+Resource. The Seller App links the quoted parking component to that line
+in `on_select` and includes it in the total.
+
+| Action | JSON path | Illustrative value |
+| --- | --- | --- |
+| `select` | `message.contract.commitments[1].id` | `"CM2"` |
+| `select` | `message.contract.commitments[1].offer.id` | `"O-PARKING"` |
+| `select` | `message.contract.commitments[1].offer.resourceIds` | `["PARKING"]` |
+| `select` | `message.contract.commitments[1].resources[0].resource.id` | `"PARKING"` |
+| `select` | `message.contract.commitments[1].resources[0].quantity.unitQuantity` | `1` |
+| `on_select` | `message.contract.consideration[0].considerationAttributes.components[1].lineRef` | `"CM2"` |

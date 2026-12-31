@@ -9,8 +9,6 @@
     "xsd": "http://www.w3.org/2001/XMLSchema#",
     "schema": "https://schema.org/",
     "IONHospitalityCommitment": "ion:IONHospitalityCommitment",
-    "offerRef": "ion:offerRef",
-    "quantity": "ion:quantity",
     "allocations": "ion:allocations",
     "sessionId": "ion:sessionId",
     "poolId": "ion:poolId",
@@ -27,12 +25,9 @@
     "hold": "ion:hold",
     "holdId": "ion:holdId",
     "expiresAt": "ion:expiresAt",
-    "basketDigest": "ion:basketDigest",
     "state": "ion:state",
     "attendeeRefs": "ion:attendeeRefs",
-    "attendeeType": "ion:attendeeType",
     "eligibilityRef": "ion:eligibilityRef",
-    "selectedAddOnRefs": "ion:selectedAddOnRefs",
     "allocationState": "ion:allocationState",
     "accessibleSeatId": "ion:accessibleSeatId",
     "companionSeatId": "ion:companionSeatId"
@@ -43,18 +38,6 @@
       "@type": "rdfs:Class",
       "rdfs:label": "IONHospitalityCommitment",
       "rdfs:comment": "Draft hospitality commitment extension for event admission ticketing."
-    },
-    {
-      "@id": "ion:offerRef",
-      "@type": "rdf:Property",
-      "rdfs:label": "offerRef",
-      "rdfs:comment": "Selected offer identity."
-    },
-    {
-      "@id": "ion:quantity",
-      "@type": "rdf:Property",
-      "rdfs:label": "quantity",
-      "rdfs:comment": "Purchased offer units, not necessarily admission count."
     },
     {
       "@id": "ion:allocations",
@@ -144,19 +127,13 @@
       "@id": "ion:holdId",
       "@type": "rdf:Property",
       "rdfs:label": "holdId",
-      "rdfs:comment": "Opaque hold identifier."
+      "rdfs:comment": "Opaque seller-issued identifier used to look up the reserved basket."
     },
     {
       "@id": "ion:expiresAt",
       "@type": "rdf:Property",
       "rdfs:label": "expiresAt",
       "rdfs:comment": "Exclusive expiry boundary."
-    },
-    {
-      "@id": "ion:basketDigest",
-      "@type": "rdf:Property",
-      "rdfs:label": "basketDigest",
-      "rdfs:comment": "Hash of accepted basket."
     },
     {
       "@id": "ion:state",
@@ -171,22 +148,10 @@
       "rdfs:comment": "Opaque attendee references; no identity documents."
     },
     {
-      "@id": "ion:attendeeType",
-      "@type": "rdf:Property",
-      "rdfs:label": "attendeeType",
-      "rdfs:comment": "Eligibility price class."
-    },
-    {
       "@id": "ion:eligibilityRef",
       "@type": "rdf:Property",
       "rdfs:label": "eligibilityRef",
       "rdfs:comment": "Opaque eligibility verification reference."
-    },
-    {
-      "@id": "ion:selectedAddOnRefs",
-      "@type": "rdf:Property",
-      "rdfs:label": "selectedAddOnRefs",
-      "rdfs:comment": "Explicitly chosen optional add-ons."
     },
     {
       "@id": "ion:allocationState",

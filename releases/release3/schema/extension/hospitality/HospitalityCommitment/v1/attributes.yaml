@@ -9,14 +9,6 @@ components:
       type: object
       description: Draft hospitality commitment extension for event admission ticketing.
       properties:
-        offerRef:
-          type: string
-          description: Selected offer identity.
-          minLength: 1
-        quantity:
-          type: integer
-          minimum: 1
-          description: Purchased offer units, not necessarily admission count.
         allocations:
           type: array
           description: Capacity requested or allocated for each session.
@@ -186,16 +178,12 @@ components:
           properties:
             holdId:
               type: string
-              description: Opaque hold identifier.
+              description: Opaque seller-issued identifier used to look up the reserved basket.
               minLength: 1
             expiresAt:
               type: string
               description: Exclusive expiry boundary.
               format: date-time
-            basketDigest:
-              type: string
-              description: Hash of accepted basket.
-              pattern: ^[a-f0-9]{64}$
             state:
               type: string
               description: Hold status.
@@ -207,7 +195,6 @@ components:
           required:
           - holdId
           - expiresAt
-          - basketDigest
           - state
           additionalProperties: false
         attendeeRefs:
@@ -219,29 +206,11 @@ components:
             minLength: 1
           minItems: 1
           uniqueItems: true
-        attendeeType:
-          type: string
-          enum:
-          - ADULT
-          - CHILD
-          - STUDENT
-          - SENIOR
-          description: Eligibility price class.
         eligibilityRef:
           type: string
           minLength: 1
           description: Opaque eligibility verification reference.
-        selectedAddOnRefs:
-          type: array
-          items:
-            type: string
-            minLength: 1
-            description: Selected add-on.
-          minItems: 1
-          description: Explicitly chosen optional add-ons.
       required:
-      - offerRef
-      - quantity
       - allocations
       additionalProperties: true
       x-beckn-attaches-to: Commitment.commitmentAttributes

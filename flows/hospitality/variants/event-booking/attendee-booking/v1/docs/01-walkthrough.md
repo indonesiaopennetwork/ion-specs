@@ -12,8 +12,8 @@ The seller publishes separate adult and student admission offers. The buyer sele
 | --- | --- | --- | --- |
 | [02 `on_discover`](../examples/attendee-specific-price/02_on_discover.json) · Discovery service → BAP | The student Offer declares the attendee class and its eligibility condition. | `message.catalogs[0].offers[1].offerAttributes.attendeeType` | `"STUDENT"` |
 |  |  | `message.catalogs[0].offers[1].offerAttributes.eligibilityRequired` | `true` |
-| [03 `select`](../examples/attendee-specific-price/03_select.json) · BAP → BPP | The buyer identifies the adult and student lines separately and supplies the student eligibility reference. | `message.contract.commitments[0].commitmentAttributes.attendeeType` | `"ADULT"` |
-|  |  | `message.contract.commitments[1].commitmentAttributes.attendeeType` | `"STUDENT"` |
+| [03 `select`](../examples/attendee-specific-price/03_select.json) · BAP → BPP | The buyer identifies the adult and student lines separately and supplies the student eligibility reference. | `message.contract.commitments[0].offer.offerAttributes.attendeeType` | `"ADULT"` |
+|  |  | `message.contract.commitments[1].offer.offerAttributes.attendeeType` | `"STUDENT"` |
 |  |  | `message.contract.commitments[1].commitmentAttributes.eligibilityRef` | `"ELIG-VERIFIED-1"` |
 
 ## SC14 · Corporate bulk booking

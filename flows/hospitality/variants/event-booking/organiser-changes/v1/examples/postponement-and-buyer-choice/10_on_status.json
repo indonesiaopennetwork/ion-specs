@@ -12,7 +12,7 @@
     "bppId": "seller.example",
     "bppUri": "https://seller.example/beckn",
     "requestDigest": {
-      "digest": "BLAKE-512=GzQ8qjGU8reUnynQ9SrExfV4ZN7paNXh7Pkj5p4Mel+7ZQt1iX4QUPf9lEmEmei3EtgpSsDhy6BTqouSOMGGcA=="
+      "digest": "BLAKE-512=c20JvUqEebsFFWQeg9mNtR0PQWc2Od3Pj5A+ow1bFMx1EKJ90t5lGegWwrbxhezRUjVnTq1oSRI3YzbTaqKygA=="
     }
   },
   "message": {
@@ -119,8 +119,6 @@
           "commitmentAttributes": {
             "@context": "https://schema.ion.id/release3/schema/extension/hospitality/HospitalityCommitment/v1/context.jsonld",
             "@type": "ion:IONHospitalityCommitment",
-            "offerRef": "O1",
-            "quantity": 3,
             "allocations": [
               {
                 "sessionId": "S1",
@@ -135,7 +133,6 @@
             "hold": {
               "holdId": "H1",
               "expiresAt": "2027-02-01T14:05:00+07:00",
-              "basketDigest": "f230dc8598d1d2a5ddae056a3acb7db4e54dcbaefcbdb28c78cf516551326936",
               "state": "COMMITTED"
             }
           }

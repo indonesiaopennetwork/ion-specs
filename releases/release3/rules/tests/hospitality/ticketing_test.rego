@@ -26,7 +26,8 @@ test_invalid_offer if {
 
 # ION-R3-HSP-0003
 test_invalid_commitment if {
-	not valid_commitment_reference({"offer": {"id": "O1"}}, {"offerRef": "O2"})
+	event := {"id": "E1", "resourceAttributes": {"@type": "ion:IONHospitalityResource"}}
+	not valid_commitment_reference({"offer": {"id": "O1", "resourceIds": ["MISSING"]}, "resources": [{"resource": event}]})
 }
 
 # ION-R3-HSP-0004
@@ -36,4 +37,31 @@ test_duplicate_seats if {
 
 test_correct_seats if {
 	valid_seat_count({"seatIds": ["A1", "A2"], "admissions": 2})
+}
+
+# ION-R3-HSP-0005
+mode_test_packet(offer_attributes) := {
+	"context": {"action": "select"},
+	"message": {"contract": {"commitments": [{
+		"offer": {"id": "O1", "resourceIds": ["E1"], "offerAttributes": offer_attributes},
+		"resources": [{"resource": {"id": "E1", "resourceAttributes": {"@type": "ion:IONHospitalityResource"}}}],
+		"commitmentAttributes": {
+			"@type": "ion:IONHospitalityCommitment",
+			"allocations": [{"mode": "GENERAL_ADMISSION", "allocationState": "REQUESTED"}],
+		},
+	}]}},
+}
+
+test_matching_allocation_mode if {
+	count(violations) == 0 with input as mode_test_packet({"allocationMode": "GENERAL_ADMISSION"})
+}
+
+test_mismatched_allocation_mode if {
+	some v in violations with input as mode_test_packet({"allocationMode": "EXACT_SEAT"})
+	startswith(v.message, "[ION-R3-HSP-0005]")
+}
+
+test_missing_offer_allocation_mode if {
+	some v in violations with input as mode_test_packet({})
+	startswith(v.message, "[ION-R3-HSP-0005]")
 }

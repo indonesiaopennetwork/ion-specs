@@ -12,7 +12,7 @@
     "bppId": "seller.example",
     "bppUri": "https://seller.example/beckn",
     "requestDigest": {
-      "digest": "BLAKE-512=ZD0E/BwJrvSjJxlgZu5WpUg98CMns9b2IxfU4zInhzzDtNIyeVYtKzVkC7yEPbvA6u7iR+r0rDcsQ557hLAiHA=="
+      "digest": "BLAKE-512=Fh3kTHpza3wfKDYm6xsaK3QEj5hbe6YX5HuikH9HUXAOOPcdNuc2FwkVQzuymS/+KAeNmZrRiXL3qfhiyNYdFw=="
     }
   },
   "message": {
@@ -118,8 +118,6 @@
           "commitmentAttributes": {
             "@context": "https://schema.ion.id/release3/schema/extension/hospitality/HospitalityCommitment/v1/context.jsonld",
             "@type": "ion:IONHospitalityCommitment",
-            "offerRef": "O1",
-            "quantity": 1,
             "allocations": [
               {
                 "sessionId": "S1",
@@ -130,8 +128,7 @@
               }
             ],
             "quoteRef": "Q1",
-            "quoteExpiresAt": "2027-02-01T14:05:00+07:00",
-            "attendeeType": "ADULT"
+            "quoteExpiresAt": "2027-02-01T14:05:00+07:00"
           }
         },
         {
@@ -234,8 +231,6 @@
           "commitmentAttributes": {
             "@context": "https://schema.ion.id/release3/schema/extension/hospitality/HospitalityCommitment/v1/context.jsonld",
             "@type": "ion:IONHospitalityCommitment",
-            "offerRef": "O2",
-            "quantity": 1,
             "allocations": [
               {
                 "sessionId": "S1",
@@ -247,7 +242,6 @@
             ],
             "quoteRef": "Q1",
             "quoteExpiresAt": "2027-02-01T14:05:00+07:00",
-            "attendeeType": "STUDENT",
             "eligibilityRef": "ELIG-VERIFIED-1"
           }
         }

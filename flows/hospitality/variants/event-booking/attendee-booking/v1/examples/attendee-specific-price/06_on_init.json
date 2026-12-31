@@ -12,7 +12,7 @@
     "bppId": "seller.example",
     "bppUri": "https://seller.example/beckn",
     "requestDigest": {
-      "digest": "BLAKE-512=SMVo/3SzW+A9dMwbv+eCz1aV6+uttLl7gRtzJFvQssULH9irriX61f/iA1TwKzOoRoUU0SPTm22QiT92KtUvaQ=="
+      "digest": "BLAKE-512=w2hCyhUD8dsFg9ZTLh1+7bo7S2Xr6gof8YvqVzNqUyZyXV6LU/ez1b0Nd+f8HHWvN6wUaEFaMQBCe6XXfdO2kg=="
     }
   },
   "message": {
@@ -118,8 +118,6 @@
           "commitmentAttributes": {
             "@context": "https://schema.ion.id/release3/schema/extension/hospitality/HospitalityCommitment/v1/context.jsonld",
             "@type": "ion:IONHospitalityCommitment",
-            "offerRef": "O1",
-            "quantity": 1,
             "allocations": [
               {
                 "sessionId": "S1",
@@ -134,10 +132,8 @@
             "hold": {
               "holdId": "H1",
               "expiresAt": "2027-02-01T14:05:00+07:00",
-              "basketDigest": "f230dc8598d1d2a5ddae056a3acb7db4e54dcbaefcbdb28c78cf516551326936",
               "state": "HELD"
-            },
-            "attendeeType": "ADULT"
+            }
           }
         },
         {
@@ -240,8 +236,6 @@
           "commitmentAttributes": {
             "@context": "https://schema.ion.id/release3/schema/extension/hospitality/HospitalityCommitment/v1/context.jsonld",
             "@type": "ion:IONHospitalityCommitment",
-            "offerRef": "O2",
-            "quantity": 1,
             "allocations": [
               {
                 "sessionId": "S1",
@@ -256,10 +250,8 @@
             "hold": {
               "holdId": "H1",
               "expiresAt": "2027-02-01T14:05:00+07:00",
-              "basketDigest": "f230dc8598d1d2a5ddae056a3acb7db4e54dcbaefcbdb28c78cf516551326936",
               "state": "HELD"
             },
-            "attendeeType": "STUDENT",
             "eligibilityRef": "ELIG-VERIFIED-1"
           }
         }

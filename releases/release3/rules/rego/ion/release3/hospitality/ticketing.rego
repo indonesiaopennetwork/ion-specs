@@ -20,8 +20,8 @@ valid_catalog_offer(catalog, offer) if {
 	resource.id in offer.resourceIds
 }
 
-valid_commitment_reference(commitment, attributes) if {
-	attributes.offerRef == commitment.offer.id
+valid_commitment_reference(commitment) if {
+	commitment.offer.id != ""
 	some entry in commitment.resources
 	event_resource(entry.resource)
 	entry.resource.id in commitment.offer.resourceIds
@@ -96,7 +96,7 @@ violations contains violation if {
 
 # METADATA
 # title: Commitment offer and event reference integrity
-# description: Requires a hospitality commitment to identify its offer and resolve the event resource in the commitment.
+# description: Requires the core Offer ID and an Offer resourceIds entry that resolves to an event Resource in the Commitment.
 # scope: rule
 # custom:
 #   ion_rule_id: ION-R3-HSP-0003
@@ -130,7 +130,7 @@ violations contains violation if {
 	commitment := input.message.contract.commitments[ci]
 	attributes := object.get(commitment, "commitmentAttributes", {})
 	object.get(attributes, "@type", "") == "ion:IONHospitalityCommitment"
-	not valid_commitment_reference(commitment, attributes)
+	not valid_commitment_reference(commitment)
 	violation := {"code": "POL_ELIGIBILITY_NOT_MET", "message": sprintf("[ION-R3-HSP-0003] message.contract.commitments[%d]: inconsistent offer or event reference", [ci])}
 }
 
@@ -177,4 +177,46 @@ violations contains violation if {
 	allocation.allocationState in {"PROPOSED", "HELD", "COMMITTED"}
 	not valid_seat_count(allocation)
 	violation := {"code": "POL_ELIGIBILITY_NOT_MET", "message": sprintf("[ION-R3-HSP-0004] message.contract.commitments[%d].commitmentAttributes.allocations[%d]: assigned seat count or uniqueness mismatch", [ci, ai])}
+}
+
+# METADATA
+# title: Allocation mode matches selected Offer
+# description: Requires the selected Offer to declare the same allocationMode as each Hospitality Commitment allocation.
+# scope: rule
+# custom:
+#   ion_rule_id: ION-R3-HSP-0005
+#   sector: hospitality
+#   actions:
+#   - select
+#   - on_select
+#   - init
+#   - on_init
+#   - confirm
+#   - on_confirm
+#   - status
+#   - on_status
+#   - update
+#   - on_update
+#   - cancel
+#   - on_cancel
+#   error_code: POL_ELIGIBILITY_NOT_MET
+#   status: active
+#   schema_paths:
+#   - schema/extension/hospitality/HospitalityCommitment/v1/attributes.yaml
+#   - schema/extension/hospitality/HospitalityOffer/v1/attributes.yaml
+#   flow_paths:
+#   - flows/hospitality/patterns/event-booking/v1/pattern.yaml
+#   error_paths: []
+#   policy_iris: []
+#   config_keys: []
+#   data_paths: []
+violations contains violation if {
+	input.context.action in contract_actions
+	some ci, ai
+	commitment := input.message.contract.commitments[ci]
+	attributes := commitment.commitmentAttributes
+	object.get(attributes, "@type", "") == "ion:IONHospitalityCommitment"
+	allocation := attributes.allocations[ai]
+	not commitment.offer.offerAttributes.allocationMode == allocation.mode
+	violation := {"code": "POL_ELIGIBILITY_NOT_MET", "message": sprintf("[ION-R3-HSP-0005] message.contract.commitments[%d].commitmentAttributes.allocations[%d].mode: must match offer.offerAttributes.allocationMode", [ci, ai])}
 }

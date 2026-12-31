@@ -132,11 +132,13 @@ while the hold remains valid. [Callback](../examples/on_init.json)
 ### `confirm` — Buyer App to Seller App
 
 The Buyer App explicitly accepts the offered policy snapshots and submits its
-payment evidence. It carries forward the contract and hold ID. The Seller App
-still needs to verify payment and commit the capacity. [Request](../examples/confirm.json)
+payment evidence. It carries forward the contract and hold ID. The Seller App uses that ID to
+look up the reserved basket, checks that the submitted selection matches,
+and verifies payment before committing capacity. [Request](../examples/confirm.json)
 
 | JSON path | Value | Meaning |
 | --- | --- | --- |
+| `message.contract.commitments[0].commitmentAttributes.hold.holdId` | `"H1"` | Identifies the reserved basket on the Seller App. |
 | `message.contract.contractAttributes.acceptedPolicies[0].policyRef` | `"ion://policy/cancel.event.until-48h"` | Buyer accepts this cancellation policy snapshot along with the other offered terms. |
 | `message.contract.contractAttributes.acceptedPolicies[0].version` | `"1.0.0"` | Matches the offered snapshot version and its accompanying digest. |
 | `message.contract.settlements[0].settlementAttributes.gatewayRef` | `"PAY1"` | Synthetic payment provider reference submitted as evidence. |
@@ -167,14 +169,17 @@ the original commitment. SC01 issues three records, `T1`, `T2`, and `T3`.
 
 ### `status` — Buyer App to Seller App
 
-The Buyer App asks for the latest state of the existing contract. The lookup
-ID is the business input. The example also carries commitments because the
-current core Contract schema requires them.
+The Seller App uses `message.contract.id` to look up the booking. The core
+Contract schema also requires `commitments`, so the Buyer App sends the last
+Commitments it received from the Seller App for that Contract. In SC01
+those are from `on_confirm`. The `on_status` callback supplies the current state.
 [Request](../examples/status.json)
 
 | JSON path | Value | Meaning |
 | --- | --- | --- |
 | `message.contract.id` | `"564852c4-a737-5de5-89fc-af6dd3c5d85f"` | Identifies the booking whose status is requested. |
+| `message.contract.commitments[0].status.descriptor.code` | `"ACTIVE"` | Last Commitment state returned by the seller. |
+| `message.contract.commitments[0].commitmentAttributes.allocations[0].allocationState` | `"COMMITTED"` | Last allocation state returned by the seller. |
 
 ### `on_status` — Seller App to Buyer App
 
@@ -194,11 +199,11 @@ This scenario ends before the venue checks any of the tickets at the gate.
    policy reference belongs on the Offer. The exact version offered and
    accepted for a booking belongs in the contract's policy snapshots. These
    serve different business purposes.
-2. **Choose which field owns each quantity.** In `select`, the resource
-   quantity, `commitmentAttributes.quantity`, and individual allocation
-   `admissions` all carry `3`. A per-session allocation has a reason to
-   exist. Confirm whether the extra Hospitality aggregate quantity has
-   independent meaning and how it is tied to the core quantity.
+2. **Distinguish resource quantities and session admissions.** Core
+   `resources[].quantity` records purchased Resource units. Each allocation's
+   `admissions` records how many admissions that allocation covers for its
+   session. In SC01 both values are `3`. A whole-table purchase can be one unit
+   and cover eight admissions.
 3. **Choose one authoritative payment reference and define settlement state.**
    The paid request carries `PAY1` under both Consideration and Settlement.
    The seller's confirmation also says `message.contract.settlements[0].status`
@@ -213,9 +218,3 @@ This scenario ends before the venue checks any of the tickets at the gate.
    a payload without a participants array. Confirm the minimum information
    needed for this bearer-ticket journey.
    [Init and Confirm action descriptions](../../../../../../releases/release3/schema/core/api/v2.0.0/ion-beckn.yaml)
-5. **Keep the status request from asserting stale allocation state.** Its
-   repeated commitment carries `allocationState` as `"REQUESTED"` even
-   though the seller already returned `"COMMITTED"`. Preserve the core
-   schema's required commitment structure and decide which checkout data the
-   request needs to carry. The callback is the source of the current state.
-   [Status request example](../examples/status.json)

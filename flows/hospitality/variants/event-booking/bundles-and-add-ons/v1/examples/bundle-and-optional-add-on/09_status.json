@@ -60,7 +60,7 @@
           "id": "CM1",
           "status": {
             "descriptor": {
-              "code": "DRAFT"
+              "code": "ACTIVE"
             }
           },
           "resources": [
@@ -127,8 +127,6 @@
           "commitmentAttributes": {
             "@context": "https://schema.ion.id/release3/schema/extension/hospitality/HospitalityCommitment/v1/context.jsonld",
             "@type": "ion:IONHospitalityCommitment",
-            "offerRef": "O1",
-            "quantity": 1,
             "allocations": [
               {
                 "sessionId": "S1",
@@ -147,9 +145,16 @@
                   "T7-8"
                 ],
                 "layoutRevision": "L1",
-                "allocationState": "REQUESTED"
+                "allocationState": "COMMITTED"
               }
-            ]
+            ],
+            "quoteRef": "Q1",
+            "quoteExpiresAt": "2027-02-01T14:05:00+07:00",
+            "hold": {
+              "holdId": "H1",
+              "expiresAt": "2027-02-01T14:05:00+07:00",
+              "state": "COMMITTED"
+            }
           }
         }
       ]

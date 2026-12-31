@@ -3,7 +3,7 @@
   "schemaVersion": 1,
   "release": 3,
   "publicQuery": "data.ion.release3.result",
-  "count": 13,
+  "count": 14,
   "rules": [
     {
       "id": "ION-R3-COM-0001",
@@ -109,7 +109,7 @@
     {
       "id": "ION-R3-HSP-0003",
       "title": "Commitment offer and event reference integrity",
-      "description": "Requires a hospitality commitment to identify its offer and resolve the event resource in the commitment.",
+      "description": "Requires the core Offer ID and an Offer resourceIds entry that resolves to an event Resource in the Commitment.",
       "sector": "hospitality",
       "actions": [
         "cancel",
@@ -180,6 +180,50 @@
         "flows/hospitality/variants/event-booking/exact-seat/v1/variant.yaml",
         "flows/hospitality/variants/event-booking/mixed-allocation/v1/variant.yaml",
         "flows/hospitality/variants/event-booking/table-booking/v1/variant.yaml"
+      ],
+      "errorPaths": [
+
+      ],
+      "policyIris": [
+
+      ],
+      "configKeys": [
+
+      ],
+      "dataPaths": [
+
+      ],
+      "status": "active"
+    },
+    {
+      "id": "ION-R3-HSP-0005",
+      "title": "Allocation mode matches selected Offer",
+      "description": "Requires the selected Offer to declare the same allocationMode as each Hospitality Commitment allocation.",
+      "sector": "hospitality",
+      "actions": [
+        "cancel",
+        "confirm",
+        "init",
+        "on_cancel",
+        "on_confirm",
+        "on_init",
+        "on_select",
+        "on_status",
+        "on_update",
+        "select",
+        "status",
+        "update"
+      ],
+      "package": "ion.release3.hospitality.ticketing",
+      "ruleName": "violations",
+      "sourceModule": "rules/rego/ion/release3/hospitality/ticketing.rego",
+      "errorCode": "POL_ELIGIBILITY_NOT_MET",
+      "schemaPaths": [
+        "schema/extension/hospitality/HospitalityCommitment/v1/attributes.yaml",
+        "schema/extension/hospitality/HospitalityOffer/v1/attributes.yaml"
+      ],
+      "flowPaths": [
+        "flows/hospitality/patterns/event-booking/v1/pattern.yaml"
       ],
       "errorPaths": [
 

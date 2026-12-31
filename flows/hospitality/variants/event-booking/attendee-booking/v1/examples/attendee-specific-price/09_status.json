@@ -61,7 +61,7 @@
           "id": "CM1",
           "status": {
             "descriptor": {
-              "code": "DRAFT"
+              "code": "ACTIVE"
             }
           },
           "resources": [
@@ -116,18 +116,22 @@
           "commitmentAttributes": {
             "@context": "https://schema.ion.id/release3/schema/extension/hospitality/HospitalityCommitment/v1/context.jsonld",
             "@type": "ion:IONHospitalityCommitment",
-            "offerRef": "O1",
-            "quantity": 1,
             "allocations": [
               {
                 "sessionId": "S1",
                 "poolId": "POOL-GENERAL_ADMISSION",
                 "mode": "GENERAL_ADMISSION",
                 "admissions": 1,
-                "allocationState": "REQUESTED"
+                "allocationState": "COMMITTED"
               }
             ],
-            "attendeeType": "ADULT"
+            "quoteRef": "Q1",
+            "quoteExpiresAt": "2027-02-01T14:05:00+07:00",
+            "hold": {
+              "holdId": "H1",
+              "expiresAt": "2027-02-01T14:05:00+07:00",
+              "state": "COMMITTED"
+            }
           }
         },
         {
@@ -175,7 +179,7 @@
           "id": "CM2",
           "status": {
             "descriptor": {
-              "code": "DRAFT"
+              "code": "ACTIVE"
             }
           },
           "resources": [
@@ -230,18 +234,22 @@
           "commitmentAttributes": {
             "@context": "https://schema.ion.id/release3/schema/extension/hospitality/HospitalityCommitment/v1/context.jsonld",
             "@type": "ion:IONHospitalityCommitment",
-            "offerRef": "O2",
-            "quantity": 1,
             "allocations": [
               {
                 "sessionId": "S1",
                 "poolId": "POOL-GENERAL_ADMISSION",
                 "mode": "GENERAL_ADMISSION",
                 "admissions": 1,
-                "allocationState": "REQUESTED"
+                "allocationState": "COMMITTED"
               }
             ],
-            "attendeeType": "STUDENT",
+            "quoteRef": "Q1",
+            "quoteExpiresAt": "2027-02-01T14:05:00+07:00",
+            "hold": {
+              "holdId": "H1",
+              "expiresAt": "2027-02-01T14:05:00+07:00",
+              "state": "COMMITTED"
+            },
             "eligibilityRef": "ELIG-VERIFIED-1"
           }
         }

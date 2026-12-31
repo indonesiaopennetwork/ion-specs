@@ -62,9 +62,11 @@ phases:
       direction: callback
       example: examples/on_confirm.json
     businessRules:
+    - Each Commitment allocation mode matches the selected Offer allocationMode.
     - The seller proposes an allocation and quote at on_select.
     - The seller holds capacity at init and returns the hold and offered policies in on_init.
     - The buyer pays after receiving the hold and sends accepted policies and payment evidence in confirm.
+    - At confirm the seller uses holdId to retrieve the reserved basket and verifies the submitted selection against it.
     - The seller verifies payment and commits the booking once.
   status:
     steps:
