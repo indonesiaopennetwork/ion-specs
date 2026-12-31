@@ -9,8 +9,6 @@
     "xsd": "http://www.w3.org/2001/XMLSchema#",
     "schema": "https://schema.org/",
     "IONHospitalityProvider": "ion:IONHospitalityProvider",
-    "allocationModes": "ion:allocationModes",
-    "deliveryModes": "ion:deliveryModes",
     "sellerModel": "ion:sellerModel"
   },
   "@graph": [
@@ -19,18 +17,6 @@
       "@type": "rdfs:Class",
       "rdfs:label": "IONHospitalityProvider",
       "rdfs:comment": "Draft hospitality provider extension for event admission ticketing."
-    },
-    {
-      "@id": "ion:allocationModes",
-      "@type": "rdf:Property",
-      "rdfs:label": "allocationModes",
-      "rdfs:comment": "Allocation modes implemented by this provider."
-    },
-    {
-      "@id": "ion:deliveryModes",
-      "@type": "rdf:Property",
-      "rdfs:label": "deliveryModes",
-      "rdfs:comment": "Supported admission delivery methods."
     },
     {
       "@id": "ion:sellerModel",
