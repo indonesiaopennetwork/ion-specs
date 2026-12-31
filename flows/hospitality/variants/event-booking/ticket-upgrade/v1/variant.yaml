@@ -1,0 +1,17 @@
+id: ion-hospitality-variant-ticket-upgrade-v1
+version: 1.0.0
+variantType: ticket-upgrade
+sector: ion:hospitality
+status: draft
+description: The buyer previews an upgrade and accepts the changed allocation and price. Existing rights
+  remain valid until the upgrade is committed.
+applicablePatterns:
+- event-booking
+affectedActions:
+- on_discover
+- update
+- on_update
+- status
+- on_status
+scenarios:
+  SC28: docs/scenarios/SC28.sequence.json

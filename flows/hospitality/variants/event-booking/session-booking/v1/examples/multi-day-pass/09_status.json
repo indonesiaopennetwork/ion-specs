@@ -1,0 +1,166 @@
+{
+  "context": {
+    "version": "2.0.0",
+    "networkId": "ion.example/test",
+    "ttl": "PT30S",
+    "action": "status",
+    "bapId": "buyer.example",
+    "bapUri": "https://buyer.example/beckn",
+    "transactionId": "2dd38157-107a-528f-ad67-e1094a979f62",
+    "messageId": "7d9ff0a6-19d2-5f67-b55d-9a838c72a3b0",
+    "timestamp": "2027-02-01T14:00:45+07:00",
+    "bppId": "seller.example",
+    "bppUri": "https://seller.example/beckn"
+  },
+  "message": {
+    "contract": {
+      "id": "3eddc961-6916-58f3-9f39-f9220a319d10",
+      "commitments": [
+        {
+          "offer": {
+            "id": "O1",
+            "resourceIds": [
+              "EV-SC01"
+            ],
+            "offerAttributes": {
+              "@context": "https://schema.ion.id/release3/schema/extension/hospitality/HospitalityOffer/v1/context.jsonld",
+              "@type": "ion:IONHospitalityOffer",
+              "admissionClass": "REGULAR",
+              "allocationMode": "GENERAL_ADMISSION",
+              "rights": {
+                "sessionIds": [
+                  "S1",
+                  "S2"
+                ],
+                "maxEntriesPerSession": 1,
+                "named": false,
+                "reentryAllowed": false
+              },
+              "poolIds": [
+                "POOL-GENERAL_ADMISSION"
+              ],
+              "maxAdmissions": 20,
+              "policies": {
+                "cancellation": {
+                  "policyRef": "ion://policy/cancel.event.until-48h"
+                },
+                "organiserCancellation": {
+                  "policyRef": "ion://policy/cancel.event.organiser-full"
+                },
+                "admission": {
+                  "policyRef": "ion://policy/admission.event.standard"
+                }
+              }
+            },
+            "validity": {
+              "startDate": "2026-12-01T00:00:00+07:00",
+              "endDate": "2027-02-10T14:00:00+07:00"
+            }
+          },
+          "id": "CM1",
+          "status": {
+            "descriptor": {
+              "code": "ACTIVE"
+            }
+          },
+          "resources": [
+            {
+              "resource": {
+                "id": "EV-SC01",
+                "descriptor": {
+                  "name": "Nusantara Music Festival"
+                },
+                "resourceAttributes": {
+                  "@context": "https://schema.ion.id/release3/schema/extension/hospitality/HospitalityResource/v1/context.jsonld",
+                  "@type": "ion:IONHospitalityResource",
+                  "crc": "HSC-events",
+                  "event": {
+                    "organiser": {
+                      "name": "Nusantara Events"
+                    },
+                    "timezone": "Asia/Jakarta",
+                    "revision": 1,
+                    "state": "SCHEDULED",
+                    "sessions": [
+                      {
+                        "sessionId": "S1",
+                        "startsAt": "2027-02-10T14:00:00+07:00",
+                        "endsAt": "2027-02-10T17:00:00+07:00",
+                        "venue": {
+                          "descriptor": {
+                            "name": "Jakarta Example Arena"
+                          },
+                          "location": {
+                            "geo": {
+                              "type": "Point",
+                              "coordinates": [
+                                106.827,
+                                -6.175
+                              ]
+                            }
+                          }
+                        },
+                        "layoutRevision": "L1"
+                      },
+                      {
+                        "sessionId": "S2",
+                        "startsAt": "2027-02-11T14:00:00+07:00",
+                        "endsAt": "2027-02-11T17:00:00+07:00",
+                        "venue": {
+                          "descriptor": {
+                            "name": "Jakarta Example Arena"
+                          },
+                          "location": {
+                            "geo": {
+                              "type": "Point",
+                              "coordinates": [
+                                106.827,
+                                -6.175
+                              ]
+                            }
+                          }
+                        },
+                        "layoutRevision": "L1"
+                      }
+                    ]
+                  }
+                }
+              },
+              "quantity": {
+                "unitQuantity": 3,
+                "unitText": "admissions"
+              }
+            }
+          ],
+          "commitmentAttributes": {
+            "@context": "https://schema.ion.id/release3/schema/extension/hospitality/HospitalityCommitment/v1/context.jsonld",
+            "@type": "ion:IONHospitalityCommitment",
+            "allocations": [
+              {
+                "sessionId": "S1",
+                "poolId": "POOL-GENERAL_ADMISSION",
+                "mode": "GENERAL_ADMISSION",
+                "admissions": 3,
+                "allocationState": "COMMITTED"
+              },
+              {
+                "sessionId": "S2",
+                "poolId": "POOL-GENERAL_ADMISSION",
+                "mode": "GENERAL_ADMISSION",
+                "admissions": 3,
+                "allocationState": "COMMITTED"
+              }
+            ],
+            "quoteRef": "Q1",
+            "quoteExpiresAt": "2027-02-01T14:05:00+07:00",
+            "hold": {
+              "holdId": "H1",
+              "expiresAt": "2027-02-01T14:05:00+07:00",
+              "state": "COMMITTED"
+            }
+          }
+        }
+      ]
+    }
+  }
+}

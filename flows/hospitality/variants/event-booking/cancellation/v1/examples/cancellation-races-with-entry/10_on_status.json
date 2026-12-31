@@ -1,0 +1,338 @@
+{
+  "context": {
+    "version": "2.0.0",
+    "networkId": "ion.example/test",
+    "ttl": "PT30S",
+    "action": "on_status",
+    "bapId": "buyer.example",
+    "bapUri": "https://buyer.example/beckn",
+    "transactionId": "620b62ed-2d5e-5a8b-b2d7-c2bdf0c1fb61",
+    "messageId": "1ea1a426-74a1-5b3b-9ba6-d565fd4b8d4b",
+    "timestamp": "2027-02-01T14:00:50+07:00",
+    "bppId": "seller.example",
+    "bppUri": "https://seller.example/beckn",
+    "requestDigest": {
+      "digest": "BLAKE-512=A3rpfuM9d38mpccgyr14ngHKWmGiDyLIJcE3TRWdUxHV4hwZtcfDNnk+3WSy29n7ePRiEcTjQ6Hp7RaNUH0xcg=="
+    }
+  },
+  "message": {
+    "contract": {
+      "commitments": [
+        {
+          "offer": {
+            "id": "O1",
+            "resourceIds": [
+              "EV-SC03"
+            ],
+            "offerAttributes": {
+              "@context": "https://schema.ion.id/release3/schema/extension/hospitality/HospitalityOffer/v1/context.jsonld",
+              "@type": "ion:IONHospitalityOffer",
+              "admissionClass": "REGULAR",
+              "allocationMode": "EXACT_SEAT",
+              "rights": {
+                "sessionIds": [
+                  "S1"
+                ],
+                "maxEntriesPerSession": 1,
+                "named": false,
+                "reentryAllowed": false
+              },
+              "poolIds": [
+                "POOL-EXACT_SEAT"
+              ],
+              "maxAdmissions": 20,
+              "policies": {
+                "cancellation": {
+                  "policyRef": "ion://policy/cancel.event.until-48h"
+                },
+                "organiserCancellation": {
+                  "policyRef": "ion://policy/cancel.event.organiser-full"
+                },
+                "admission": {
+                  "policyRef": "ion://policy/admission.event.standard"
+                }
+              }
+            },
+            "validity": {
+              "startDate": "2026-12-01T00:00:00+07:00",
+              "endDate": "2027-02-10T14:00:00+07:00"
+            }
+          },
+          "id": "CM1",
+          "status": {
+            "descriptor": {
+              "code": "ACTIVE"
+            }
+          },
+          "resources": [
+            {
+              "resource": {
+                "id": "EV-SC03",
+                "descriptor": {
+                  "name": "Nusantara Awards"
+                },
+                "resourceAttributes": {
+                  "@context": "https://schema.ion.id/release3/schema/extension/hospitality/HospitalityResource/v1/context.jsonld",
+                  "@type": "ion:IONHospitalityResource",
+                  "crc": "HSC-events",
+                  "event": {
+                    "organiser": {
+                      "name": "Nusantara Events"
+                    },
+                    "timezone": "Asia/Jakarta",
+                    "revision": 1,
+                    "state": "SCHEDULED",
+                    "sessions": [
+                      {
+                        "sessionId": "S1",
+                        "startsAt": "2027-02-10T14:00:00+07:00",
+                        "endsAt": "2027-02-10T17:00:00+07:00",
+                        "venue": {
+                          "descriptor": {
+                            "name": "Jakarta Example Arena"
+                          },
+                          "location": {
+                            "geo": {
+                              "type": "Point",
+                              "coordinates": [
+                                106.827,
+                                -6.175
+                              ]
+                            }
+                          }
+                        },
+                        "layoutRevision": "L1"
+                      }
+                    ]
+                  }
+                }
+              },
+              "quantity": {
+                "unitQuantity": 2,
+                "unitText": "admissions"
+              }
+            }
+          ],
+          "commitmentAttributes": {
+            "@context": "https://schema.ion.id/release3/schema/extension/hospitality/HospitalityCommitment/v1/context.jsonld",
+            "@type": "ion:IONHospitalityCommitment",
+            "allocations": [
+              {
+                "sessionId": "S1",
+                "poolId": "POOL-EXACT_SEAT",
+                "mode": "EXACT_SEAT",
+                "admissions": 2,
+                "seatIds": [
+                  "A12",
+                  "A13"
+                ],
+                "layoutRevision": "L1",
+                "allocationState": "COMMITTED"
+              }
+            ],
+            "quoteRef": "Q1",
+            "quoteExpiresAt": "2027-02-01T14:05:00+07:00",
+            "hold": {
+              "holdId": "H1",
+              "expiresAt": "2027-02-01T14:05:00+07:00",
+              "state": "COMMITTED"
+            }
+          }
+        }
+      ],
+      "consideration": [
+        {
+          "id": "C1",
+          "status": {
+            "code": "AGREED"
+          },
+          "considerationAttributes": {
+            "@context": "https://schema.ion.id/release3/schema/extension/hospitality/HospitalityConsideration/v1/context.jsonld",
+            "@type": "ion:IONHospitalityConsideration",
+            "currency": "IDR",
+            "totalAmount": 600000,
+            "breakup": [
+              {
+                "title": "Numbered-seat admission",
+                "type": "BASE_PRICE",
+                "amount": 600000,
+                "commitmentId": "CM1"
+              }
+            ],
+            "buyerFinderFee": {
+              "feeAmount": 0
+            }
+          }
+        }
+      ],
+      "settlements": [
+        {
+          "id": "PAYMENT-1",
+          "considerationId": "C1",
+          "status": "COMPLETE",
+          "settlementAttributes": {
+            "@context": "https://schema.ion.id/release3/schema/common/Payment/v1/context.jsonld",
+            "@type": "ion:IONPayment",
+            "method": "EWALLET",
+            "methodDetail": {
+              "provider": "TEST_WALLET",
+              "amount": 600000.0
+            },
+            "collectedBy": "BAP",
+            "timing": "ON_ORDER",
+            "status": "PAID",
+            "currency": "IDR",
+            "gatewayRef": "PAY1",
+            "paidAt": "2027-02-01T14:00:32+07:00",
+            "settlementAccounts": [
+              {
+                "holderRole": "BAP",
+                "bankCode": "MANDIRI",
+                "accountNumber": "0000000001",
+                "accountName": "Synthetic BAP",
+                "allocationFor": "BAP",
+                "allocatedAmount": 0
+              },
+              {
+                "holderRole": "BPP",
+                "bankCode": "BCA",
+                "accountNumber": "0000000002",
+                "accountName": "Synthetic BPP",
+                "allocationFor": "BPP",
+                "allocatedAmount": 600000
+              }
+            ],
+            "amount": 600000
+          }
+        }
+      ],
+      "id": "3c315297-c03e-550a-85f2-7e9a0586e276",
+      "contractAttributes": {
+        "@context": "https://schema.ion.id/release3/schema/extension/hospitality/HospitalityContract/v1/context.jsonld",
+        "@type": "ion:IONHospitalityContract",
+        "bookingRef": "BOOK-SC39",
+        "revision": 1,
+        "eventRevision": 1,
+        "bookingState": "CONFIRMED",
+        "acceptedPolicies": [
+          {
+            "policyRef": "ion://policy/cancel.event.until-48h",
+            "version": "1.0.0",
+            "digest": "a133de924d4355ef813318a18ead644659b9c095a9b6ca047e9a88a2440a1c6d"
+          },
+          {
+            "policyRef": "ion://policy/cancel.event.organiser-full",
+            "version": "1.0.0",
+            "digest": "6f753cae396d1b579f4b8dc484e7cbe73723102a6646f5dcc1918e4b214a55c7"
+          },
+          {
+            "policyRef": "ion://policy/admission.event.standard",
+            "version": "1.0.0",
+            "digest": "2b1493ab9d3a49a2be22fde1d4e67b906a59f4930c812fc2fbae59661fed679e"
+          }
+        ],
+        "operationRef": "OP-SC39",
+        "offeredPolicies": [
+          {
+            "policyRef": "ion://policy/cancel.event.until-48h",
+            "version": "1.0.0",
+            "digest": "a133de924d4355ef813318a18ead644659b9c095a9b6ca047e9a88a2440a1c6d"
+          },
+          {
+            "policyRef": "ion://policy/cancel.event.organiser-full",
+            "version": "1.0.0",
+            "digest": "6f753cae396d1b579f4b8dc484e7cbe73723102a6646f5dcc1918e4b214a55c7"
+          },
+          {
+            "policyRef": "ion://policy/admission.event.standard",
+            "version": "1.0.0",
+            "digest": "2b1493ab9d3a49a2be22fde1d4e67b906a59f4930c812fc2fbae59661fed679e"
+          }
+        ]
+      },
+      "status": {
+        "code": "ACTIVE"
+      },
+      "performance": [
+        {
+          "id": "T1",
+          "commitmentIds": [
+            "CM1"
+          ],
+          "performanceAttributes": {
+            "@context": "https://schema.ion.id/release3/schema/extension/hospitality/HospitalityPerformance/v1/context.jsonld",
+            "@type": "ion:IONHospitalityPerformance",
+            "ticketId": "T1",
+            "bookingRef": "BOOK-SC39",
+            "offerRef": "O1",
+            "rights": {
+              "sessionIds": [
+                "S1"
+              ],
+              "maxEntriesPerSession": 1,
+              "named": false,
+              "reentryAllowed": false
+            },
+            "allocations": [
+              {
+                "sessionId": "S1",
+                "poolId": "POOL-EXACT_SEAT",
+                "mode": "EXACT_SEAT",
+                "admissions": 1,
+                "seatIds": [
+                  "A12"
+                ],
+                "layoutRevision": "L1",
+                "allocationState": "COMMITTED"
+              }
+            ],
+            "issuanceState": "ISSUED",
+            "admissionState": "ACTIVE",
+            "deliveryMode": "DIGITAL",
+            "deliveryRef": "DEL1",
+            "revision": 1
+          }
+        },
+        {
+          "id": "T2",
+          "commitmentIds": [
+            "CM1"
+          ],
+          "performanceAttributes": {
+            "@context": "https://schema.ion.id/release3/schema/extension/hospitality/HospitalityPerformance/v1/context.jsonld",
+            "@type": "ion:IONHospitalityPerformance",
+            "ticketId": "T2",
+            "bookingRef": "BOOK-SC39",
+            "offerRef": "O1",
+            "rights": {
+              "sessionIds": [
+                "S1"
+              ],
+              "maxEntriesPerSession": 1,
+              "named": false,
+              "reentryAllowed": false
+            },
+            "allocations": [
+              {
+                "sessionId": "S1",
+                "poolId": "POOL-EXACT_SEAT",
+                "mode": "EXACT_SEAT",
+                "admissions": 1,
+                "seatIds": [
+                  "A13"
+                ],
+                "layoutRevision": "L1",
+                "allocationState": "COMMITTED"
+              }
+            ],
+            "issuanceState": "ISSUED",
+            "admissionState": "ACTIVE",
+            "deliveryMode": "DIGITAL",
+            "deliveryRef": "DEL2",
+            "revision": 1
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,134 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schema.ion.id/release3/schema/extension/hospitality/HospitalityResource/v1",
+  "$ref": "#/$defs/IONHospitalityResource",
+  "$defs": {
+    "IONHospitalityResource": {
+      "type": "object",
+      "description": "Draft hospitality resource extension for event admission ticketing.",
+      "properties": {
+        "crc": {
+          "type": "string",
+          "description": "Catalogue resource category. This draft is scoped to events.",
+          "enum": [
+            "HSC-events"
+          ]
+        },
+        "event": {
+          "type": "object",
+          "description": "Event details and schedule shared by admission offers. Resource.id identifies the event resource.",
+          "minProperties": 1,
+          "properties": {
+            "organiser": {
+              "$ref": "https://schema.ion.id/release3/schema/vendored/beckn/schemas/Descriptor/2.1/attributes.yaml#/components/schemas/Descriptor",
+              "description": "Display information about the event organiser. A website URL may appear in shortDesc or longDesc."
+            },
+            "eventType": {
+              "type": "string",
+              "description": "Machine-filterable event type; descriptive text belongs in core Descriptor."
+            },
+            "timezone": {
+              "type": "string",
+              "description": "IANA venue time zone."
+            },
+            "revision": {
+              "type": "integer",
+              "minimum": 1,
+              "description": "Monotonic event revision."
+            },
+            "state": {
+              "type": "string",
+              "description": "Event lifecycle.",
+              "enum": [
+                "SCHEDULED",
+                "POSTPONED",
+                "CANCELLED",
+                "COMPLETED"
+              ]
+            },
+            "sessions": {
+              "type": "array",
+              "description": "Scheduled occurrences.",
+              "items": {
+                "type": "object",
+                "description": "Scheduled occurrence of an event.",
+                "properties": {
+                  "sessionId": {
+                    "type": "string",
+                    "description": "Session identity.",
+                    "minLength": 1
+                  },
+                  "startsAt": {
+                    "type": "string",
+                    "description": "Start instant.",
+                    "format": "date-time"
+                  },
+                  "endsAt": {
+                    "type": "string",
+                    "description": "End instant.",
+                    "format": "date-time"
+                  },
+                  "entryOpensAt": {
+                    "type": "string",
+                    "description": "Earliest entry instant.",
+                    "format": "date-time"
+                  },
+                  "entryClosesAt": {
+                    "type": "string",
+                    "description": "Latest entry instant.",
+                    "format": "date-time"
+                  },
+                  "venue": {
+                    "type": "object",
+                    "description": "Venue for this session.",
+                    "properties": {
+                      "descriptor": {
+                        "$ref": "https://schema.ion.id/release3/schema/vendored/beckn/schemas/Descriptor/2.1/attributes.yaml#/components/schemas/Descriptor"
+                      },
+                      "location": {
+                        "$ref": "https://schema.ion.id/release3/schema/vendored/beckn/schemas/Location/2.0/attributes.yaml#/components/schemas/Location"
+                      }
+                    },
+                    "minProperties": 1,
+                    "additionalProperties": false
+                  },
+                  "layoutRevision": {
+                    "type": "string",
+                    "description": "Immutable seating layout revision.",
+                    "minLength": 1
+                  },
+                  "layoutRef": {
+                    "type": "string",
+                    "format": "uri",
+                    "minLength": 1,
+                    "description": "Authenticated or public layout resource reference; no live inventory guarantee."
+                  }
+                },
+                "required": [
+                  "sessionId"
+                ],
+                "additionalProperties": false
+              },
+              "minItems": 1,
+              "uniqueItems": false
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "crc",
+        "event"
+      ],
+      "additionalProperties": true,
+      "x-beckn-attaches-to": "Resource.resourceAttributes",
+      "x-ion-layer": "ion",
+      "x-ion-experimental": true,
+      "x-jsonld": {
+        "@context": "https://schema.ion.id/release3/schema/extension/hospitality/HospitalityResource/v1/context.jsonld",
+        "@type": "ion:IONHospitalityResource"
+      },
+      "x-recommended-parent": "Resource.resourceAttributes"
+    }
+  }
+}

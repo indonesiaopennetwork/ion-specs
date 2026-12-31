@@ -1,0 +1,17 @@
+id: ion-hospitality-variant-attendee-booking-v1
+version: 1.0.0
+variantType: attendee-booking
+sector: ion:hospitality
+status: draft
+description: The buyer selects an attendee-specific price or makes a named bulk booking. The seller checks
+  the applicable eligibility, limit, and registration rules.
+applicablePatterns:
+- event-booking
+affectedActions:
+- select
+- on_select
+- init
+- on_init
+scenarios:
+  SC13: docs/scenarios/SC13.sequence.json
+  SC14: docs/scenarios/SC14.sequence.json

@@ -1,0 +1,18 @@
+id: ion-hospitality-variant-session-booking-v1
+version: 1.0.0
+variantType: session-booking
+sector: ion:hospitality
+status: draft
+description: Recurring occurrences have separate capacity. A multi-day pass extends the allocation across
+  all included sessions.
+applicablePatterns:
+- event-booking
+affectedActions:
+- on_discover
+- select
+- init
+- on_init
+- on_confirm
+scenarios:
+  SC15: docs/scenarios/SC15.sequence.json
+  SC16: docs/scenarios/SC16.sequence.json

@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schema.ion.id/release3/schema/extension/hospitality/HospitalityProvider/v1",
+  "$ref": "#/$defs/IONHospitalityProvider",
+  "$defs": {
+    "IONHospitalityProvider": {
+      "type": "object",
+      "description": "Draft hospitality provider extension for event admission ticketing.",
+      "properties": {
+        "sellerModel": {
+          "type": "string",
+          "enum": [
+            "DIRECT",
+            "MARKETPLACE"
+          ],
+          "description": "Commercial seller relationship."
+        }
+      },
+      "additionalProperties": true,
+      "x-beckn-attaches-to": "Provider.providerAttributes",
+      "x-ion-layer": "ion",
+      "x-ion-experimental": true,
+      "x-jsonld": {
+        "@context": "https://schema.ion.id/release3/schema/extension/hospitality/HospitalityProvider/v1/context.jsonld",
+        "@type": "ion:IONHospitalityProvider"
+      },
+      "x-recommended-parent": "Provider.providerAttributes"
+    }
+  }
+}

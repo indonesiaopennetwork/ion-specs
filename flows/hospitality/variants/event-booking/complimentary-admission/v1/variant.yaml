@@ -1,0 +1,20 @@
+id: ion-hospitality-variant-complimentary-admission-v1
+version: 1.0.0
+variantType: complimentary-admission
+sector: ion:hospitality
+status: draft
+description: Zero payable admission still uses capacity and goes through confirmation without a payment
+  reference.
+applicablePatterns:
+- event-booking
+affectedActions:
+- on_select
+- on_init
+- confirm
+- on_confirm
+businessRules:
+- The seller verifies that the accepted quote for the booking has zero payable.
+- The buyer confirms with the accepted terms and existing hold. The transaction omits payment intent and payment evidence.
+- The seller commits capacity and issues the ticket without creating a payment record.
+scenarios:
+  SC11: docs/scenarios/SC11.sequence.json

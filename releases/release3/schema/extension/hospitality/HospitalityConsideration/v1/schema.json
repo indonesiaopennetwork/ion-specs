@@ -1,0 +1,219 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schema.ion.id/release3/schema/extension/hospitality/HospitalityConsideration/v1",
+  "$ref": "#/$defs/IONHospitalityConsideration",
+  "$defs": {
+    "IONHospitalityConsideration": {
+      "type": "object",
+      "description": "Draft hospitality consideration extension for event admission ticketing.",
+      "properties": {
+        "currency": {
+          "type": "string",
+          "enum": [
+            "IDR"
+          ],
+          "description": "Currency for the quote and its price breakdown."
+        },
+        "totalAmount": {
+          "description": "Total quoted amount payable in IDR.",
+          "allOf": [
+            {
+              "$ref": "https://schema.ion.id/release3/schema/vendored/beckn/schemas/RetailConsideration/2.1/attributes.yaml#/components/schemas/RetailConsideration/properties/totalAmount"
+            },
+            {
+              "minimum": 0
+            }
+          ]
+        },
+        "breakup": {
+          "type": "array",
+          "description": "Breakdown of charges and discounts in IDR.",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "properties": {
+              "title": {
+                "$ref": "https://schema.ion.id/release3/schema/vendored/beckn/schemas/RetailConsideration/2.1/attributes.yaml#/components/schemas/RetailConsideration/properties/breakup/items/properties/title"
+              },
+              "type": {
+                "$ref": "https://schema.ion.id/release3/schema/vendored/beckn/schemas/RetailConsideration/2.1/attributes.yaml#/components/schemas/RetailConsideration/properties/breakup/items/properties/type"
+              },
+              "amount": {
+                "$ref": "https://schema.ion.id/release3/schema/vendored/beckn/schemas/RetailConsideration/2.1/attributes.yaml#/components/schemas/RetailConsideration/properties/breakup/items/properties/amount",
+                "description": "Line amount in IDR. Discounts carry a negative amount."
+              },
+              "taxDetail": {
+                "allOf": [
+                  {
+                    "$ref": "https://schema.ion.id/release3/schema/vendored/beckn/schemas/RetailConsideration/2.1/attributes.yaml#/components/schemas/RetailConsideration/properties/breakup/items/properties/taxDetail"
+                  },
+                  {
+                    "$ref": "https://schema.ion.id/release3/schema/common/Tax/v1/attributes.yaml#/components/schemas/IONTaxDetail"
+                  }
+                ]
+              },
+              "commitmentId": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Core Commitment ID priced by this line, when the charge applies to a specific Commitment."
+              },
+              "funderRef": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Party funding the discount."
+              }
+            },
+            "required": [
+              "title",
+              "type",
+              "amount"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "refunds": {
+          "type": "array",
+          "description": "Operational ticket/attempt refund obligations and completion projection; canonical Settlement holds financial amounts. Never execute a refund twice from this projection.",
+          "items": {
+            "type": "object",
+            "description": "Refund operation.",
+            "properties": {
+              "refundId": {
+                "type": "string",
+                "description": "Stable refund operation ID.",
+                "minLength": 1
+              },
+              "ticketIds": {
+                "type": "array",
+                "description": "Affected ticket identities.",
+                "items": {
+                  "type": "string",
+                  "description": "Opaque identifier scoped to the authoritative provider.",
+                  "minLength": 1
+                },
+                "minItems": 1,
+                "uniqueItems": true
+              },
+              "amountMinor": {
+                "type": "integer",
+                "minimum": 0,
+                "description": "Amount owed or refunded."
+              },
+              "state": {
+                "type": "string",
+                "description": "Refund lifecycle.",
+                "enum": [
+                  "OWED",
+                  "PROCESSING",
+                  "COMPLETED",
+                  "FAILED"
+                ]
+              },
+              "paymentRef": {
+                "type": "string",
+                "description": "Original payment reference.",
+                "minLength": 1
+              },
+              "scope": {
+                "type": "string",
+                "enum": [
+                  "TICKET",
+                  "PAYMENT_ATTEMPT"
+                ],
+                "description": "Refund target type."
+              },
+              "attemptRef": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Stable failed booking attempt."
+              }
+            },
+            "required": [
+              "refundId",
+              "amountMinor",
+              "state",
+              "paymentRef",
+              "scope"
+            ],
+            "additionalProperties": false,
+            "allOf": [
+              {
+                "if": {
+                  "properties": {
+                    "scope": {
+                      "enum": [
+                        "TICKET"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "scope"
+                  ]
+                },
+                "then": {
+                  "required": [
+                    "ticketIds"
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "scope": {
+                      "enum": [
+                        "PAYMENT_ATTEMPT"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "scope"
+                  ]
+                },
+                "then": {
+                  "required": [
+                    "attemptRef"
+                  ],
+                  "not": {
+                    "required": [
+                      "ticketIds"
+                    ]
+                  }
+                }
+              }
+            ]
+          },
+          "minItems": 0,
+          "uniqueItems": false
+        },
+        "buyerFinderFee": {
+          "type": "object",
+          "description": "Agreed BAP finder fee, separate from customer payable; canonical settlement commission equals feeAmount. Amount in currency major units.",
+          "additionalProperties": false,
+          "required": [
+            "feeAmount"
+          ],
+          "properties": {
+            "feeAmount": {
+              "type": "number",
+              "minimum": 0,
+              "description": "Agreed BAP fee in currency major units, not part of the customer total."
+            }
+          }
+        }
+      },
+      "required": [
+        "currency",
+        "totalAmount"
+      ],
+      "additionalProperties": true,
+      "x-beckn-attaches-to": "Consideration.considerationAttributes",
+      "x-ion-layer": "ion",
+      "x-ion-experimental": true,
+      "x-jsonld": {
+        "@context": "https://schema.ion.id/release3/schema/extension/hospitality/HospitalityConsideration/v1/context.jsonld",
+        "@type": "ion:IONHospitalityConsideration"
+      },
+      "x-recommended-parent": "Consideration.considerationAttributes"
+    }
+  }
+}

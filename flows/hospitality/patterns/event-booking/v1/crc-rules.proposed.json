@@ -1,0 +1,38 @@
+{
+  "sector": "ion:hospitality",
+  "businessCategory": "HSP-06",
+  "x-ion-crc-rules": [
+    {
+      "crc": "HSC-events",
+      "profile": "event-booking",
+      "required": [
+        "event"
+      ],
+      "note": "Event Booking requires an event block. When an offer names sessions, their IDs resolve against the event Resource. Exact Seat has additional session and layout requirements."
+    }
+  ],
+  "allocationModeRules": {
+    "EXACT_SEAT": [
+      "seatIds",
+      "layoutRevision"
+    ],
+    "AUTO_ASSIGN_RESULT": [
+      "seatIds",
+      "layoutRevision"
+    ],
+    "SECTION_UNASSIGNED": [
+      "sectionId"
+    ],
+    "WHOLE_TABLE": [
+      "tableId",
+      "seatIds",
+      "layoutRevision"
+    ],
+    "TABLE_SEAT": [
+      "tableId",
+      "seatIds",
+      "layoutRevision"
+    ]
+  },
+  "note": "Candidate profile-scoped mapping, not upstream Rego syntax."
+}

@@ -1,0 +1,23 @@
+id: ion-hospitality-variant-cancellation-v1
+version: 1.0.0
+variantType: cancellation
+sector: ion:hospitality
+status: draft
+description: The buyer may preview or request cancellation. The cases cover scope, ineligible tickets,
+  retained rights, refunds, and the subsequent reconciliation adjustment.
+applicablePatterns:
+- event-booking
+affectedActions:
+- cancel
+- on_cancel
+- on_status
+- reconcile
+- on_reconcile
+scenarios:
+  SC25: docs/scenarios/SC25.sequence.json
+  SC26: docs/scenarios/SC26.sequence.json
+  SC27: docs/scenarios/SC27.sequence.json
+  SC37: docs/scenarios/SC37.sequence.json
+  SC39: docs/scenarios/SC39.sequence.json
+  SC40: docs/scenarios/SC40.sequence.json
+  SC44: docs/scenarios/SC44.sequence.json

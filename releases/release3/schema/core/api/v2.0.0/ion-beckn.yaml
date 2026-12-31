@@ -348,19 +348,17 @@ paths:
   /init:
     post:
       summary: CN initiates final contract — submits billing, fulfillment and payment intent
-      description: "The CN sends billing, fulfillment, and payment intent details\
-        \ to the PN so that the PN can generate a final draft contract including\
-        \ personalized payment terms.\n\nAdditional preconditions: A /select request\
-        \ MUST have completed and the CN MUST have received an /on_select callback\
-        \ with a priced quote before this endpoint may be called.\n\nThe message MUST\
-        \ contain an InitAction with a Contract object that includes participant billing\
-        \ details, performance (fulfillment) preferences, and initial payment intent.\
-        \ The PN uses this information to finalize payment terms.\n\nCallback relationship:\
-        \ After generating the final draft contract with payment terms, the PN MUST\
-        \ send an /on_init callback to the CN. The PN MUST NOT request payment before\
-        \ the /on_init stage. The CN MUST correlate the callback using the messageId\
-        \ from Context.\n\nResponse codes: Ack, AckNoCallback, NackBadRequest, NackUnauthorized,\
-        \ ServerError."
+      description: >-
+        The CN sends billing details, fulfillment preferences, and, when payment is due,
+        payment intent so the PN can prepare the final draft contract.
+
+        A /select request MUST have completed and the CN MUST have received an
+        /on_select callback with a priced quote. The message MUST contain an
+        InitAction. The PN MUST send an /on_init callback with the final draft
+        and MUST NOT request payment before that stage. The CN MUST correlate the
+        callback using context.messageId.
+
+        Response codes: Ack, AckNoCallback, NackBadRequest, NackUnauthorized, ServerError.
       operationId: init
       tags:
       - Contracting / Ordering
@@ -405,20 +403,19 @@ paths:
   /on_init:
     post:
       summary: PN returns final draft contract with payment terms
-      description: "The PN calls this endpoint on the CN, delivering the final draft\
-        \ contract that includes personalized payment terms, billing confirmation,\
-        \ and any settlement conditions.\n\nAdditional preconditions: A /init request\
-        \ MUST have been sent by the CN and accepted (200 Ack) by the PN before\
-        \ this callback is triggered. The PN MUST NOT request or collect payment\
-        \ before this stage.\n\nFor a successful outcome, the message MUST contain an OnInitAction with a Contract\
-        \ object that reflects the finalized draft state including payment terms, billing\
-        \ confirmation, and settlement placeholders. The CN reviews these terms before\
-        \ proceeding to /confirm. For a failed outcome, the error field MUST contain\
-        \ an AsyncError.\n\nCallback relationship: This endpoint is triggered\
-        \ by the PN after generating the final draft contract in response to /init.\
-        \ The CN MUST use the messageId in Context to correlate this callback and\
-        \ SHOULD present the payment terms to the consumer for acceptance before calling\
-        \ /confirm.\n\nResponse codes: Ack, NackBadRequest, NackUnauthorized, ServerError."
+      description: >-
+        The PN returns the final draft contract after accepting /init with 200 Ack.
+        The PN MUST NOT request or collect payment before this stage.
+
+        For a successful outcome, the message MUST contain an OnInitAction with
+        finalized terms, including billing confirmation and, when payment is due,
+        payment terms and settlement placeholders. For a failed outcome, the error
+        field MUST contain an AsyncError.
+
+        The CN MUST correlate the callback using context.messageId and SHOULD
+        present the final terms to the consumer before calling /confirm.
+
+        Response codes: Ack, NackBadRequest, NackUnauthorized, ServerError.
       operationId: onInit
       tags:
       - Contracting / Ordering
@@ -460,20 +457,24 @@ paths:
   /confirm:
     post:
       summary: CN confirms the contract
-      description: "The CN signals unconditional acceptance of all negotiated terms\
-        \ and provides payment proof or a payment reference to the PN, requesting\
-        \ that the PN convert the draft contract into a binding commitment.\n\nAdditional\
-        \ preconditions: An /on_init callback MUST have been received by the CN carrying\
-        \ the final draft contract with payment terms. The consumer MUST have accepted\
-        \ those terms before this endpoint may be called.\n\nThe message MUST contain\
-        \ a ConfirmAction with the full Contract object including payment proof or\
-        \ reference in the settlements array. The PN uses this evidence to verify\
-        \ payment and activate the contract.\n\nCallback relationship: After verifying\
-        \ payment and activating the contract, the PN MUST send an /on_confirm callback\
-        \ to the CN carrying the confirmed Contract with its assigned ID and initial\
-        \ fulfillment state. The CN MUST correlate the callback using the messageId\
-        \ from Context.\n\nResponse codes: Ack, AckNoCallback, NackBadRequest, NackUnauthorized,\
-        \ ServerError."
+      description: >-
+        The CN signals unconditional acceptance of the negotiated terms and asks
+        the PN to convert the draft contract into a binding commitment. The CN
+        MUST have received /on_init with the final draft and the consumer MUST
+        have accepted its terms.
+
+        The message MUST contain a ConfirmAction with the full Contract. When
+        payment is due, a Settlement entry MUST carry payment proof or a
+        reference that the PN can verify. A flow that explicitly supports
+        zero-payable confirmation may omit payment evidence if the PN verifies
+        that the accepted quote has no amount due.
+
+        After checking the applicable payment requirements and activating the
+        contract, the PN MUST send /on_confirm with the assigned ID and the
+        initial fulfillment state. The CN MUST correlate the callback using
+        context.messageId.
+
+        Response codes: Ack, AckNoCallback, NackBadRequest, NackUnauthorized, ServerError.
       operationId: confirm
       tags:
       - Contracting / Ordering
@@ -518,21 +519,22 @@ paths:
   /on_confirm:
     post:
       summary: PN returns the confirmed contract
-      description: "The PN calls this endpoint on the CN, delivering the confirmed\
-        \ contract with its PN-assigned identifier and the initial performance state\
-        \ after verifying payment and activating the commitment.\n\nAdditional preconditions:\
-        \ A /confirm request MUST have been sent by the CN and accepted (200 Ack)\
-        \ by the PN. The PN MUST have verified payment proof before triggering this\
-        \ callback.\n\nFor a successful outcome, the message MUST contain an OnConfirmAction with the Contract\
-        \ object whose status is set to ACTIVE, whose id field carries the PN-assigned\
-        \ contract identifier, and whose performance array reflects the initial fulfillment\
-        \ state. For a failed outcome, the error field MUST contain an AsyncError.\n\nCallback\
-        \ relationship: This endpoint is triggered by the PN after\
-        \ verifying payment and activating the contract in response to /confirm. The\
-        \ CN MUST use the messageId in Context to correlate this callback and MUST\
-        \ store the contract id for subsequent status, track, update, cancel, rate,\
-        \ and support interactions.\n\nResponse codes: Ack, NackBadRequest, NackUnauthorized,\
-        \ ServerError."
+      description: >-
+        The PN returns the confirmation outcome after accepting /confirm with
+        200 Ack. Before sending a successful callback, the PN MUST verify
+        payment when it is due or verify that the applicable zero-payable
+        requirements were met.
+
+        For a successful outcome, the message MUST contain an OnConfirmAction.
+        The Contract status MUST be ACTIVE, its ID MUST be the PN-assigned ID,
+        and its performance array MUST reflect the initial fulfillment state.
+        For a failed outcome, the error field MUST contain an AsyncError.
+
+        The CN MUST correlate the callback using context.messageId and store
+        the contract ID for subsequent status, track, update, cancel, rate, and
+        support interactions.
+
+        Response codes: Ack, NackBadRequest, NackUnauthorized, ServerError.
       operationId: onConfirm
       tags:
       - Contracting / Ordering
@@ -2300,17 +2302,13 @@ components:
 
     ConfirmAction:
       title: Confirm Action
-      description: "The real-world act by which the CN expresses the consumer's\
-        \ unconditional acceptance of all previously negotiated terms and commits to\
-        \ the contract by providing payment proof or a payment reference, requesting\
-        \ the PN to convert the draft contract into a binding commitment.\n\nThis\
-        \ schema appears at the culmination of the negotiation phase of the value-exchange\
-        \ lifecycle (after discover, select, and init). The CN produces it as the\
-        \ message payload of a /confirm request; the PN consumes it to verify payment\
-        \ and activate the contract.\n\nRelationship: Composes the Contract schema\
-        \ as its primary carrier. The Contract MUST include populated commitments,\
-        \ participant billing details, and at least one Settlement entry carrying\
-        \ the payment proof or reference."
+      description: >-
+        The CN accepts the negotiated terms and asks the PN to activate the
+        contract. The Contract MUST include populated commitments and participant
+        billing details. When payment is due, it MUST include at least one
+        Settlement carrying payment proof or a reference. A flow that explicitly
+        supports zero-payable confirmation may omit payment evidence if the PN
+        verifies that the accepted quote has no amount due.
       properties:
         contract:
           $ref: '#/components/schemas/Contract'
@@ -2342,16 +2340,12 @@ components:
 
     InitAction:
       title: Init Action
-      description: "The real-world act by which the CN provides the consumer's billing\
-        \ details, fulfillment preferences, and initial payment intent to the PN,\
-        \ enabling the PN to generate a final draft contract with personalized payment\
-        \ terms.\n\nThis schema appears in the negotiation phase of the value-exchange\
-        \ lifecycle, between the select and confirm steps. The CN produces it as\
-        \ the message payload of an /init request; the PN consumes it to finalize\
-        \ contract terms and payment conditions.\n\nRelationship: Composes the Contract\
-        \ schema as its primary carrier. The Contract MUST include participant billing\
-        \ details and performance preferences reflecting the consumer's fulfillment\
-        \ requirements."
+      description: >-
+        The CN sends the information needed for the PN to finalize the draft
+        contract between select and confirm. The Contract MUST include participant
+        billing details and performance preferences reflecting the consumer's
+        fulfillment requirements. The CN supplies initial payment intent when
+        payment is due.
       additionalProperties: false
       properties:
         contract:
@@ -2381,17 +2375,12 @@ components:
 
     OnConfirmAction:
       title: OnConfirmAction
-      description: "The real-world act by which the PN delivers the confirmed and\
-        \ active contract to the CN, including the PN-assigned contract identifier\
-        \ and initial performance state, after verifying the consumer's payment and\
-        \ activating the commitment.\n\nThis schema appears at the conclusion of the\
-        \ negotiation phase of the value-exchange lifecycle. The PN produces it as\
-        \ the message payload of an /on_confirm callback; the CN consumes it to inform\
-        \ the consumer that the transaction is confirmed and to store the contract\
-        \ id for subsequent lifecycle interactions.\n\nRelationship: Composes the\
-        \ Contract schema as its primary carrier. The Contract status code MUST be\
-        \ ACTIVE, the id field MUST carry the PN-assigned contract identifier, and\
-        \ the performance array MUST reflect the initial fulfillment state."
+      description: >-
+        The PN delivers the confirmed contract after verifying payment when
+        due or checking the applicable zero-payable requirements. The Contract's
+        status code MUST be ACTIVE, its ID MUST be the PN-assigned ID, and the
+        performance array MUST reflect the initial fulfillment state. The CN
+        stores the contract ID for subsequent lifecycle interactions.
       additionalProperties: false
       properties:
         contract:
@@ -2425,16 +2414,11 @@ components:
 
     OnInitAction:
       title: On Init Action
-      description: "The real-world act by which the PN delivers the final draft contract\
-        \ to the CN, including personalized payment terms, billing confirmation, and\
-        \ settlement conditions that the consumer must accept before confirming the\
-        \ transaction.\n\nThis schema appears in the negotiation phase of the value-exchange\
-        \ lifecycle, between init and confirm. The PN produces it as the message\
-        \ payload of an /on_init callback; the CN consumes it to present the final\
-        \ terms to the consumer for acceptance.\n\nRelationship: Composes the Contract\
-        \ schema as its primary carrier. The Contract MUST include finalized consideration\
-        \ amounts, payment terms in the settlements array, and billing details reflecting\
-        \ the consumer's submission."
+      description: >-
+        The PN delivers the final draft contract after init for the consumer to
+        review. The Contract MUST include finalized consideration amounts and
+        billing details reflecting the consumer's submission. When payment is
+        due, it MUST include payment terms in the settlements array.
       additionalProperties: false
       properties:
         contract:
@@ -2698,12 +2682,24 @@ components:
         \ or up-sell items, monetary contributions such as donations, or domain-specific\
         \ supplements such as travel insurance, accessibility assistance, or supplementary\
         \ services that have no independent existence outside the context of the primary\
-        \ resource.\n\nRelationship: Defined as a oneOf composed of either a Resource\
-        \ or an Offer schema, allowing add-ons to model both tangible supplementary\
-        \ goods and structured offer terms."
+        \ resource.\n\nRelationship: The type field identifies the add-on as a Resource or an Offer."
+      type: object
+      required: [type]
+      properties:
+        type:
+          type: string
+          description: The core object represented by this add-on.
       oneOf:
-        - $ref: '#/components/schemas/Resource'
-        - $ref: '#/components/schemas/Offer'
+        - allOf:
+            - $ref: '#/components/schemas/Resource'
+            - properties:
+                type:
+                  enum: [Resource]
+        - allOf:
+            - $ref: '#/components/schemas/Offer'
+            - properties:
+                type:
+                  enum: [Offer]
 
     Address:
       description: "A structured postal address representing the civic location of\

@@ -1,0 +1,18 @@
+id: ion-hospitality-variant-organiser-changes-v1
+version: 1.0.0
+variantType: organiser-changes
+sector: ion:hospitality
+status: draft
+description: The seller reports event cancellation, postponement, venue changes, or non-delivery and the
+  resulting options for the buyer.
+applicablePatterns:
+- event-booking
+affectedActions:
+- on_update
+- update
+- on_status
+scenarios:
+  SC29: docs/scenarios/SC29.sequence.json
+  SC30: docs/scenarios/SC30.sequence.json
+  SC31: docs/scenarios/SC31.sequence.json
+  SC32: docs/scenarios/SC32.sequence.json

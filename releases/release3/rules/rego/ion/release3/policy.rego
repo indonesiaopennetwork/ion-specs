@@ -1,6 +1,7 @@
 package ion.release3
 
 import data.ion.release3.common.payment
+import data.ion.release3.hospitality.ticketing
 import data.ion.release3.trade.offer_mechanics
 import data.ion.release3.trade.offer_price
 import data.ion.release3.trade.provider
@@ -40,6 +41,10 @@ violations contains violation if {
 
 violations contains violation if {
 	some violation in resource_variants.violations
+}
+
+violations contains violation if {
+	some violation in ticketing.violations
 }
 
 result := {

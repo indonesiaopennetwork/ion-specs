@@ -1,0 +1,28 @@
+{
+  "id": "ion-hospitality-variant-ticket-upgrade-v1",
+  "version": "1.0.0",
+  "type": "Variant",
+  "variantName": "ticket-upgrade",
+  "branchName": "ticket-upgrade",
+  "sector": "ion:hospitality",
+  "status": "draft",
+  "description": "The buyer previews an upgrade and accepts the changed allocation and price. Existing rights remain valid until the upgrade is committed.",
+  "branchFile": "./variant.yaml",
+  "applicablePatterns": [
+    "event-booking"
+  ],
+  "schemaPacksRequired": {
+    "common": [
+      "Settlement/v1"
+    ],
+    "hospitality": [
+      "HospitalityProvider/v1",
+      "HospitalityResource/v1",
+      "HospitalityOffer/v1",
+      "HospitalityCommitment/v1",
+      "HospitalityConsideration/v1",
+      "HospitalityContract/v1",
+      "HospitalityPerformance/v1"
+    ]
+  }
+}

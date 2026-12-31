@@ -1,0 +1,28 @@
+{
+  "id": "ion-hospitality-variant-bundles-and-add-ons-v1",
+  "version": "1.0.0",
+  "type": "Variant",
+  "variantName": "bundles-and-add-ons",
+  "branchName": "bundles-and-add-ons",
+  "sector": "ion:hospitality",
+  "status": "draft",
+  "description": "The offer distinguishes included benefits from optional add-ons; the selection records the options the buyer chooses.",
+  "branchFile": "./variant.yaml",
+  "applicablePatterns": [
+    "event-booking"
+  ],
+  "schemaPacksRequired": {
+    "common": [
+      "Settlement/v1"
+    ],
+    "hospitality": [
+      "HospitalityProvider/v1",
+      "HospitalityResource/v1",
+      "HospitalityOffer/v1",
+      "HospitalityCommitment/v1",
+      "HospitalityConsideration/v1",
+      "HospitalityContract/v1",
+      "HospitalityPerformance/v1"
+    ]
+  }
+}

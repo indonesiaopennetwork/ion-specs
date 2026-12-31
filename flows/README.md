@@ -7,7 +7,8 @@ experience grows.
 
 [`trade/`](trade/) contains Trade patterns and variants. [`logistics/`](logistics/)
 contains Logistics patterns, variants, and the shared performance-state
-registry. Flow definitions identify the schema packs and policies needed for
+registry. [`hospitality/`](hospitality/README.md) contains the draft Event Booking
+pattern and its variants for Release 3. Flow definitions identify the schema packs and policies needed for
 validation; the repository release gate validates the current flows against the
 active draft release.
 

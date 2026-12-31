@@ -13,7 +13,7 @@ class SharedFlowExamplesTest < Minitest::Test
     files = Dir[@flows.join("**/examples/**/*.json")].sort +
       Dir[@flows.join("core/**/*.json")].sort
 
-    assert_equal 104, files.length
+    assert_equal 624, files.length
 
     files.each do |file|
       payload = JSON.parse(File.read(file))

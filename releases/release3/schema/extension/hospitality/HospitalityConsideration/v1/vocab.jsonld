@@ -1,0 +1,155 @@
+{
+  "@context": {
+    "@version": 1.1,
+    "@protected": true,
+    "ion": "https://schema.ion.id/hospitality/consideration/v1#",
+    "beckn": "https://schema.beckn.io/",
+    "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "schema": "https://schema.org/",
+    "IONHospitalityConsideration": "ion:IONHospitalityConsideration",
+    "currency": "ion:currency",
+    "amountMinor": "ion:amountMinor",
+    "funderRef": "ion:funderRef",
+    "paymentRef": "ion:paymentRef",
+    "refunds": "ion:refunds",
+    "refundId": "ion:refundId",
+    "ticketIds": "ion:ticketIds",
+    "state": "ion:state",
+    "scope": "ion:scope",
+    "attemptRef": "ion:attemptRef",
+    "buyerFinderFee": "ion:buyerFinderFee",
+    "feeAmount": "ion:feeAmount",
+    "rccna": "https://schema.beckn.io/RetailConsideration#",
+    "totalAmount": "rccna:totalAmount",
+    "breakup": "rccna:breakup",
+    "title": "rccna:breakupTitle",
+    "type": "rccna:breakupType",
+    "amount": "rccna:breakupAmount",
+    "taxDetail": "rccna:taxDetail",
+    "commitmentId": "ion:commitmentId"
+  },
+  "@graph": [
+    {
+      "@id": "ion:IONHospitalityConsideration",
+      "@type": "rdfs:Class",
+      "rdfs:label": "IONHospitalityConsideration",
+      "rdfs:comment": "Draft hospitality consideration extension for event admission ticketing."
+    },
+    {
+      "@id": "ion:currency",
+      "@type": "rdf:Property",
+      "rdfs:label": "currency",
+      "rdfs:comment": "ISO 4217 currency code."
+    },
+    {
+      "@id": "ion:amountMinor",
+      "@type": "rdf:Property",
+      "rdfs:label": "amountMinor",
+      "rdfs:comment": "Refund amount in currency minor units."
+    },
+    {
+      "@id": "ion:funderRef",
+      "@type": "rdf:Property",
+      "rdfs:label": "funderRef",
+      "rdfs:comment": "Party funding discount."
+    },
+    {
+      "@id": "ion:paymentRef",
+      "@type": "rdf:Property",
+      "rdfs:label": "paymentRef",
+      "rdfs:comment": "Original payment reference for a refund."
+    },
+    {
+      "@id": "ion:refunds",
+      "@type": "rdf:Property",
+      "rdfs:label": "refunds",
+      "rdfs:comment": "Refund obligations independent of ticket state."
+    },
+    {
+      "@id": "ion:refundId",
+      "@type": "rdf:Property",
+      "rdfs:label": "refundId",
+      "rdfs:comment": "Stable refund operation ID."
+    },
+    {
+      "@id": "ion:ticketIds",
+      "@type": "rdf:Property",
+      "rdfs:label": "ticketIds",
+      "rdfs:comment": "Affected ticket identities."
+    },
+    {
+      "@id": "ion:state",
+      "@type": "rdf:Property",
+      "rdfs:label": "state",
+      "rdfs:comment": "Refund lifecycle."
+    },
+    {
+      "@id": "ion:scope",
+      "@type": "rdf:Property",
+      "rdfs:label": "scope",
+      "rdfs:comment": "scope"
+    },
+    {
+      "@id": "ion:attemptRef",
+      "@type": "rdf:Property",
+      "rdfs:label": "attemptRef",
+      "rdfs:comment": "Stable failed booking attempt."
+    },
+    {
+      "@id": "ion:buyerFinderFee",
+      "@type": "rdf:Property",
+      "rdfs:label": "buyerFinderFee",
+      "rdfs:comment": "Agreed BAP fee; separate from buyer consideration."
+    },
+    {
+      "@id": "ion:feeAmount",
+      "@type": "rdf:Property",
+      "rdfs:label": "feeAmount",
+      "rdfs:comment": "Fee in major units."
+    },
+    {
+      "@id": "rccna:totalAmount",
+      "@type": "rdf:Property",
+      "rdfs:label": "totalAmount",
+      "rdfs:comment": "Total quoted amount payable in IDR."
+    },
+    {
+      "@id": "rccna:breakup",
+      "@type": "rdf:Property",
+      "rdfs:label": "breakup",
+      "rdfs:comment": "Breakdown of charges and discounts in IDR."
+    },
+    {
+      "@id": "rccna:breakupTitle",
+      "@type": "rdf:Property",
+      "rdfs:label": "title",
+      "rdfs:comment": "Buyer-readable description of the price line."
+    },
+    {
+      "@id": "rccna:breakupType",
+      "@type": "rdf:Property",
+      "rdfs:label": "type",
+      "rdfs:comment": "Type of charge or discount."
+    },
+    {
+      "@id": "rccna:breakupAmount",
+      "@type": "rdf:Property",
+      "rdfs:label": "amount",
+      "rdfs:comment": "Amount of the price line in IDR."
+    },
+    {
+      "@id": "rccna:taxDetail",
+      "@type": "rdf:Property",
+      "rdfs:label": "taxDetail",
+      "rdfs:comment": "Tax rate and inclusion details for a tax line."
+    },
+    {
+      "@id": "ion:commitmentId",
+      "@type": "rdf:Property",
+      "rdfs:label": "commitmentId",
+      "rdfs:comment": "Core Commitment ID priced by this line."
+    }
+  ]
+}

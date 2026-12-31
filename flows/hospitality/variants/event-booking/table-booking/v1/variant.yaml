@@ -1,0 +1,19 @@
+id: ion-hospitality-variant-table-booking-v1
+version: 1.0.0
+variantType: table-booking
+sector: ion:hospitality
+status: draft
+description: The buyer books an entire table or individual table seats. Whole-table and child-seat allocations
+  draw on the same inventory.
+applicablePatterns:
+- event-booking
+affectedActions:
+- on_discover
+- select
+- on_select
+- init
+- on_init
+- on_confirm
+scenarios:
+  SC05: docs/scenarios/SC05.sequence.json
+  SC06: docs/scenarios/SC06.sequence.json

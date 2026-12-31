@@ -1,0 +1,16 @@
+id: ion-hospitality-variant-section-admission-v1
+version: 1.0.0
+variantType: section-admission
+sector: ion:hospitality
+status: draft
+description: The buyer selects a section and quantity. The seller holds capacity in that section without
+  assigning specific seats.
+applicablePatterns:
+- event-booking
+affectedActions:
+- select
+- on_select
+- init
+- on_init
+scenarios:
+  SC02: docs/scenarios/SC02.sequence.json

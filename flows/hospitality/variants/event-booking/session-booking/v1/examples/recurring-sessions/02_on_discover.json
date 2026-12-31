@@ -1,0 +1,140 @@
+{
+  "context": {
+    "version": "2.0.0",
+    "networkId": "ion.example/test",
+    "ttl": "PT30S",
+    "action": "on_discover",
+    "bapId": "buyer.example",
+    "bapUri": "https://buyer.example/beckn",
+    "transactionId": "df777369-2eb8-556e-8340-06244dc13f44",
+    "messageId": "dd555174-9660-592a-a9de-bfa73ea51c00",
+    "timestamp": "2027-02-01T14:00:10+07:00",
+    "requestDigest": {
+      "digest": "BLAKE-512=vg5gVQn/G8J5HloBsO38d7x6ZQRrJNtk6gr9Cmto0OfgeEG5ymqaxf0/CbOD/FgZOLCLA8+sxOKIIi1RqwHCww=="
+    }
+  },
+  "message": {
+    "catalogs": [
+      {
+        "id": "CAT-SC15",
+        "bppId": "seller.example",
+        "bppUri": "https://seller.example/beckn",
+        "descriptor": {
+          "name": "Nusantara Awards"
+        },
+        "provider": {
+          "id": "ORG1",
+          "descriptor": {
+            "name": "Illustrative event organiser"
+          }
+        },
+        "resources": [
+          {
+            "id": "EV-SC15",
+            "descriptor": {
+              "name": "Nusantara Awards"
+            },
+            "resourceAttributes": {
+              "@context": "https://schema.ion.id/release3/schema/extension/hospitality/HospitalityResource/v1/context.jsonld",
+              "@type": "ion:IONHospitalityResource",
+              "crc": "HSC-events",
+              "event": {
+                "organiser": {
+                  "name": "Nusantara Events"
+                },
+                "timezone": "Asia/Jakarta",
+                "revision": 1,
+                "state": "SCHEDULED",
+                "sessions": [
+                  {
+                    "sessionId": "S1",
+                    "startsAt": "2027-02-10T18:00:00+07:00",
+                    "endsAt": "2027-02-10T20:00:00+07:00",
+                    "venue": {
+                      "descriptor": {
+                        "name": "Jakarta Example Arena"
+                      },
+                      "location": {
+                        "geo": {
+                          "type": "Point",
+                          "coordinates": [
+                            106.827,
+                            -6.175
+                          ]
+                        }
+                      }
+                    },
+                    "layoutRevision": "L1"
+                  },
+                  {
+                    "sessionId": "S2",
+                    "startsAt": "2027-02-10T21:00:00+07:00",
+                    "endsAt": "2027-02-10T23:00:00+07:00",
+                    "venue": {
+                      "descriptor": {
+                        "name": "Jakarta Example Arena"
+                      },
+                      "location": {
+                        "geo": {
+                          "type": "Point",
+                          "coordinates": [
+                            106.827,
+                            -6.175
+                          ]
+                        }
+                      }
+                    },
+                    "layoutRevision": "L1",
+                    "entryOpensAt": "2027-02-10T20:30:00+07:00",
+                    "entryClosesAt": "2027-02-10T21:15:00+07:00"
+                  }
+                ]
+              }
+            }
+          }
+        ],
+        "offers": [
+          {
+            "id": "O1",
+            "resourceIds": [
+              "EV-SC15"
+            ],
+            "offerAttributes": {
+              "@context": "https://schema.ion.id/release3/schema/extension/hospitality/HospitalityOffer/v1/context.jsonld",
+              "@type": "ion:IONHospitalityOffer",
+              "admissionClass": "REGULAR",
+              "allocationMode": "EXACT_SEAT",
+              "rights": {
+                "sessionIds": [
+                  "S2"
+                ],
+                "maxEntriesPerSession": 1,
+                "named": false,
+                "reentryAllowed": false
+              },
+              "poolIds": [
+                "POOL-EXACT_SEAT"
+              ],
+              "maxAdmissions": 20,
+              "policies": {
+                "cancellation": {
+                  "policyRef": "ion://policy/cancel.event.until-48h"
+                },
+                "organiserCancellation": {
+                  "policyRef": "ion://policy/cancel.event.organiser-full"
+                },
+                "admission": {
+                  "policyRef": "ion://policy/admission.event.standard"
+                }
+              }
+            },
+            "validity": {
+              "startDate": "2026-12-01T00:00:00+07:00",
+              "endDate": "2027-02-10T14:00:00+07:00"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

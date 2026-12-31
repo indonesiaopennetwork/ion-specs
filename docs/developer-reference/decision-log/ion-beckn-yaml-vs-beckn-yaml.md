@@ -20,6 +20,26 @@ The following are some of the improvements done to schema objects authored by NF
 3. NFH does not currently have a participant extension object. We created a generic participant object in IONParticipant. 
 4. In order to indicate the Provider location that will be fulfilling, we need to refer to locations. However NFH locations do not have an ID. So we use our own IdentifiableLocation object and add a new array called providerLocations that will have details including the id. This id can be cross refrenced (e.g. fulfillingLocationId)
 
+## Release 3 AddOn validation
+
+In [Release 3's ION protocol](../../../releases/release3/schema/core/api/v2.0.0/ion-beckn.yaml),
+each `Offer.addOns[]` entry supplies `type: Resource` or `type: Offer`. The
+type determines which core object schema applies. An Offer-form add-on can
+include `resourceIds` or omit it, as with a donation.
+
+The type field is required only inside `AddOn`. Release 2 used an untagged
+union whose Resource and Offer branches overlap. Participants moving
+AddOn payloads to Release 3 must add the appropriate type tag and use the
+same Release 3 schema at both endpoints.
+
+## Release 3 zero-payable checkout
+
+A flow that explicitly supports zero-payable confirmation can omit payment
+evidence when the Seller App verifies that the accepted quote has no amount
+due. Hospitality's complimentary-admission variant uses this exception and
+still holds capacity, accepts terms, and confirms the booking. Payment proof
+is required when an amount is due.
+
 ## Future improvements
 In future releases we will continue to improve the base spec. Due to time contraint, we have purposefully skipped a couple of them listed below. 
 

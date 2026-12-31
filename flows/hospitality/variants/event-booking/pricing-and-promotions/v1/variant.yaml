@@ -1,0 +1,16 @@
+id: ion-hospitality-variant-pricing-and-promotions-v1
+version: 1.0.0
+variantType: pricing-and-promotions
+sector: ion:hospitality
+status: draft
+description: Seller quotes may reflect sales windows, dynamic prices, or promotion and group pricing.
+  Requote when the previous quote expires or changes.
+applicablePatterns:
+- event-booking
+affectedActions:
+- on_select
+- init
+- on_init
+scenarios:
+  SC09: docs/scenarios/SC09.sequence.json
+  SC10: docs/scenarios/SC10.sequence.json

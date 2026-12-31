@@ -1,0 +1,16 @@
+id: ion-hospitality-variant-auto-assign-seats-v1
+version: 1.0.0
+variantType: auto-assign-seats
+sector: ion:hospitality
+status: draft
+description: The buyer requests adjacent seats and the seller proposes the actual seat IDs before the
+  buyer requests a hold.
+applicablePatterns:
+- event-booking
+affectedActions:
+- select
+- on_select
+- init
+- on_init
+scenarios:
+  SC04: docs/scenarios/SC04.sequence.json

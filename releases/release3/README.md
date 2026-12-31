@@ -165,13 +165,20 @@ upstream baseline:
 
 [`NOTICES.md`](NOTICES.md) records the exact provenance and modification history.
 
+## Hospitality event ticketing
+
+The draft [Event Booking pattern](../../flows/hospitality/patterns/event-booking/v1/README.md)
+covers HSP-06 / HSC-events. Its [ticketing variants](../../flows/hospitality/variants/event-booking/README.md)
+include exact seating and other admission capabilities. Seven
+draft Hospitality packs and four candidate rules are included for review.
+
 ## Scope
 
 The authoritative scope and validation state are defined by
 [`release.yaml`](release.yaml). Trade, Logistics, and their common dependencies
 are validated. The connected shared flows and error registry are validated by
 the Release 3 gate. Executable rules are validated.
-Hospitality and Finance are excluded. The
+Hospitality event ticketing is a draft candidate pending validation. Finance is excluded. The
 standalone core API contracts, `ion-beckn.yaml` and `ion-additional.yaml`, have completed review and
 are validated for Release 3.
 

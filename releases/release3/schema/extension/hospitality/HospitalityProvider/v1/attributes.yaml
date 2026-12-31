@@ -1,0 +1,25 @@
+openapi: 3.1.0
+info:
+  title: IONHospitalityProvider
+  version: 1.0.0-draft.3
+paths: {}
+components:
+  schemas:
+    IONHospitalityProvider:
+      type: object
+      description: Draft hospitality provider extension for event admission ticketing.
+      properties:
+        sellerModel:
+          type: string
+          enum:
+          - DIRECT
+          - MARKETPLACE
+          description: Commercial seller relationship.
+      additionalProperties: true
+      x-beckn-attaches-to: Provider.providerAttributes
+      x-ion-layer: ion
+      x-ion-experimental: true
+      x-jsonld:
+        '@context': https://schema.ion.id/release3/schema/extension/hospitality/HospitalityProvider/v1/context.jsonld
+        '@type': ion:IONHospitalityProvider
+      x-recommended-parent: Provider.providerAttributes
