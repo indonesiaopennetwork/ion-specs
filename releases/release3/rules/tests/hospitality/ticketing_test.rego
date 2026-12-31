@@ -12,8 +12,16 @@ test_invalid_resource if {
 }
 
 # ION-R3-HSP-0002
+test_offer_can_include_non_event_resource if {
+	event := {"id": "E1", "resourceAttributes": {"@type": "ion:IONHospitalityResource"}}
+	dinner := {"id": "DINNER"}
+	valid_catalog_offer({"resources": [event, dinner]}, {"resourceIds": ["DINNER", "E1"]})
+}
+
 test_invalid_offer if {
-	not valid_catalog_offer({"resources": [{"id": "E1"}]}, {"resourceIds": ["E2"]}, {"eventRef": "E2"})
+	event := {"id": "E1", "resourceAttributes": {"@type": "ion:IONHospitalityResource"}}
+	dinner := {"id": "DINNER"}
+	not valid_catalog_offer({"resources": [event, dinner]}, {"resourceIds": ["DINNER", "MISSING"]})
 }
 
 # ION-R3-HSP-0003

@@ -7,11 +7,6 @@
       "type": "object",
       "description": "Draft hospitality offer extension for event admission ticketing.",
       "properties": {
-        "eventRef": {
-          "type": "string",
-          "description": "Event resource identity.",
-          "minLength": 1
-        },
         "admissionClass": {
           "type": "string",
           "description": "Admission category identifier.",
@@ -69,12 +64,6 @@
               "description": "Re-entry is permitted within the entry limit."
             }
           },
-          "required": [
-            "sessionIds",
-            "maxEntriesPerSession",
-            "named",
-            "reentryAllowed"
-          ],
           "additionalProperties": false
         },
         "poolIds": {
@@ -87,16 +76,6 @@
           },
           "minItems": 1,
           "uniqueItems": true
-        },
-        "salesStart": {
-          "type": "string",
-          "description": "First sale instant.",
-          "format": "date-time"
-        },
-        "salesEnd": {
-          "type": "string",
-          "description": "End of sales window.",
-          "format": "date-time"
         },
         "maxAdmissions": {
           "type": "integer",
@@ -111,48 +90,21 @@
         "holdDurationSeconds": {
           "type": "integer",
           "minimum": 1,
-          "description": "Maximum hold duration offered."
+          "description": "Indicative hold duration in seconds. The actual hold and expiry are returned in on_init."
         },
         "availableAdmissions": {
           "type": "integer",
           "minimum": 0,
-          "description": "Indicative available admissions, never a lock."
+          "description": "Indicative admissions available under this offer at availabilityAsOf. Does not reserve capacity."
         },
         "availabilityAsOf": {
           "type": "string",
-          "description": "Snapshot time.",
+          "description": "Time at which the advertised availability was observed.",
           "format": "date-time"
-        },
-        "layoutRef": {
-          "type": "string",
-          "description": "Optional non-secret layout document reference.",
-          "format": "uri"
         },
         "eligibilityCode": {
           "type": "string",
           "description": "Eligibility rule reference, not personal evidence."
-        },
-        "includedBenefits": {
-          "type": "array",
-          "description": "Included benefit references.",
-          "items": {
-            "type": "string",
-            "description": "Opaque identifier scoped to the authoritative provider.",
-            "minLength": 1
-          },
-          "minItems": 1,
-          "uniqueItems": true
-        },
-        "optionalAddOnRefs": {
-          "type": "array",
-          "description": "Optional add-on offer references.",
-          "items": {
-            "type": "string",
-            "description": "Opaque identifier scoped to the authoritative provider.",
-            "minLength": 1
-          },
-          "minItems": 1,
-          "uniqueItems": true
         },
         "policies": {
           "type": "object",
@@ -279,11 +231,6 @@
               "additionalProperties": false
             }
           },
-          "required": [
-            "cancellation",
-            "organiserCancellation",
-            "admission"
-          ],
           "additionalProperties": false
         },
         "attendeeType": {
@@ -301,17 +248,6 @@
           "description": "Requires eligibility verification."
         }
       },
-      "required": [
-        "eventRef",
-        "admissionClass",
-        "allocationMode",
-        "rights",
-        "poolIds",
-        "salesStart",
-        "salesEnd",
-        "maxAdmissions",
-        "policies"
-      ],
       "additionalProperties": true,
       "x-beckn-attaches-to": "Offer.offerAttributes",
       "x-ion-layer": "ion",

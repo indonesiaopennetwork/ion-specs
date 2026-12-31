@@ -17,6 +17,7 @@
         "event": {
           "type": "object",
           "description": "Event details and schedule shared by admission offers. Resource.id identifies the event resource.",
+          "minProperties": 1,
           "properties": {
             "organiser": {
               "$ref": "https://schema.ion.id/release3/schema/vendored/beckn/schemas/Descriptor/2.1/attributes.yaml#/components/schemas/Descriptor",
@@ -88,10 +89,7 @@
                         "$ref": "https://schema.ion.id/release3/schema/vendored/beckn/schemas/Location/2.0/attributes.yaml#/components/schemas/Location"
                       }
                     },
-                    "required": [
-                      "descriptor",
-                      "location"
-                    ],
+                    "minProperties": 1,
                     "additionalProperties": false
                   },
                   "layoutRevision": {
@@ -107,10 +105,7 @@
                   }
                 },
                 "required": [
-                  "sessionId",
-                  "startsAt",
-                  "endsAt",
-                  "venue"
+                  "sessionId"
                 ],
                 "additionalProperties": false
               },
@@ -118,13 +113,6 @@
               "uniqueItems": false
             }
           },
-          "required": [
-            "organiser",
-            "timezone",
-            "revision",
-            "state",
-            "sessions"
-          ],
           "additionalProperties": false
         }
       },

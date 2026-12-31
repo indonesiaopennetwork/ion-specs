@@ -90,7 +90,6 @@
             "offerAttributes": {
               "@context": "https://schema.ion.id/release3/schema/extension/hospitality/HospitalityOffer/v1/context.jsonld",
               "@type": "ion:IONHospitalityOffer",
-              "eventRef": "EV-SC05",
               "admissionClass": "REGULAR",
               "allocationMode": "WHOLE_TABLE",
               "rights": {
@@ -104,8 +103,6 @@
               "poolIds": [
                 "POOL-WHOLE_TABLE"
               ],
-              "salesStart": "2026-12-01T00:00:00+07:00",
-              "salesEnd": "2027-02-10T14:00:00+07:00",
               "maxAdmissions": 20,
               "policies": {
                 "cancellation": {
@@ -121,6 +118,10 @@
                   "policyRef": "ion://policy/change.event.choice"
                 }
               }
+            },
+            "validity": {
+              "startDate": "2026-12-01T00:00:00+07:00",
+              "endDate": "2027-02-10T14:00:00+07:00"
             }
           }
         ]

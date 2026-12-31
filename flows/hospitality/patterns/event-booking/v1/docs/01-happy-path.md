@@ -48,6 +48,8 @@ SC01 gets its price at selection. [Callback](../examples/on_discover.json)
 | `message.catalogs[0].resources[0].resourceAttributes.event.sessions[0].venue.location.geo.coordinates` | `[106.827, -6.175]` | Venue longitude and latitude in GeoJSON order. |
 | `message.catalogs[0].offers[0].id` | `"O1"` | Commercial offer the buyer can choose. |
 | `message.catalogs[0].offers[0].resourceIds[0]` | `"EV-SC01"` | Event which the offer sells admission to. |
+| `message.catalogs[0].offers[0].validity.startDate` | `"2026-12-01T00:00:00+07:00"` | Start of offer validity. |
+| `message.catalogs[0].offers[0].validity.endDate` | `"2027-02-10T14:00:00+07:00"` | End of offer validity. |
 | `message.catalogs[0].offers[0].offerAttributes.allocationMode` | `"GENERAL_ADMISSION"` | Capacity by quantity. |
 | `message.catalogs[0].offers[0].offerAttributes.rights.sessionIds[0]` | `"S1"` | Session included in this offer. |
 | `message.catalogs[0].offers[0].offerAttributes.rights.maxEntriesPerSession` | `1` | Single-entry offer. |

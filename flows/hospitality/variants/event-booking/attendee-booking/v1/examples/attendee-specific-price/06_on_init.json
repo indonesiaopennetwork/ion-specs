@@ -12,7 +12,7 @@
     "bppId": "seller.example",
     "bppUri": "https://seller.example/beckn",
     "requestDigest": {
-      "digest": "BLAKE-512=74s0v3o20/7v0cZ/1R0DeWiZ6+h0VBvB9OeEkTqGw9BpoP58RadyqKWuTClTrSz5SZgiS2LVBu0fYEtXyEMGLg=="
+      "digest": "BLAKE-512=SMVo/3SzW+A9dMwbv+eCz1aV6+uttLl7gRtzJFvQssULH9irriX61f/iA1TwKzOoRoUU0SPTm22QiT92KtUvaQ=="
     }
   },
   "message": {
@@ -27,7 +27,6 @@
             "offerAttributes": {
               "@context": "https://schema.ion.id/release3/schema/extension/hospitality/HospitalityOffer/v1/context.jsonld",
               "@type": "ion:IONHospitalityOffer",
-              "eventRef": "EV-SC13",
               "admissionClass": "ADULT",
               "allocationMode": "GENERAL_ADMISSION",
               "rights": {
@@ -41,8 +40,6 @@
               "poolIds": [
                 "POOL-GENERAL_ADMISSION"
               ],
-              "salesStart": "2026-12-01T00:00:00+07:00",
-              "salesEnd": "2027-02-10T14:00:00+07:00",
               "maxAdmissions": 20,
               "policies": {
                 "cancellation": {
@@ -57,6 +54,10 @@
               },
               "attendeeType": "ADULT",
               "eligibilityRequired": false
+            },
+            "validity": {
+              "startDate": "2026-12-01T00:00:00+07:00",
+              "endDate": "2027-02-10T14:00:00+07:00"
             }
           },
           "id": "CM1",
@@ -148,7 +149,6 @@
             "offerAttributes": {
               "@context": "https://schema.ion.id/release3/schema/extension/hospitality/HospitalityOffer/v1/context.jsonld",
               "@type": "ion:IONHospitalityOffer",
-              "eventRef": "EV-SC13",
               "admissionClass": "STUDENT",
               "allocationMode": "GENERAL_ADMISSION",
               "rights": {
@@ -162,8 +162,6 @@
               "poolIds": [
                 "POOL-GENERAL_ADMISSION"
               ],
-              "salesStart": "2026-12-01T00:00:00+07:00",
-              "salesEnd": "2027-02-10T14:00:00+07:00",
               "maxAdmissions": 20,
               "policies": {
                 "cancellation": {
@@ -178,6 +176,10 @@
               },
               "attendeeType": "STUDENT",
               "eligibilityRequired": true
+            },
+            "validity": {
+              "startDate": "2026-12-01T00:00:00+07:00",
+              "endDate": "2027-02-10T14:00:00+07:00"
             }
           },
           "id": "CM2",

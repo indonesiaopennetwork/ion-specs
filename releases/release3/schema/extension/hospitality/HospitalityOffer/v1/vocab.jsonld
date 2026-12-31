@@ -9,7 +9,6 @@
     "xsd": "http://www.w3.org/2001/XMLSchema#",
     "schema": "https://schema.org/",
     "IONHospitalityOffer": "ion:IONHospitalityOffer",
-    "eventRef": "ion:eventRef",
     "admissionClass": "ion:admissionClass",
     "allocationMode": "ion:allocationMode",
     "rights": "ion:rights",
@@ -19,17 +18,12 @@
     "named": "ion:named",
     "reentryAllowed": "ion:reentryAllowed",
     "poolIds": "ion:poolIds",
-    "salesStart": "ion:salesStart",
-    "salesEnd": "ion:salesEnd",
     "maxAdmissions": "ion:maxAdmissions",
     "minAdmissions": "ion:minAdmissions",
     "holdDurationSeconds": "ion:holdDurationSeconds",
     "availableAdmissions": "ion:availableAdmissions",
     "availabilityAsOf": "ion:availabilityAsOf",
-    "layoutRef": "ion:layoutRef",
     "eligibilityCode": "ion:eligibilityCode",
-    "includedBenefits": "ion:includedBenefits",
-    "optionalAddOnRefs": "ion:optionalAddOnRefs",
     "policies": "ion:policies",
     "cancellation": "ion:cancellation",
     "policyRef": "ion:policyRef",
@@ -49,12 +43,6 @@
       "@type": "rdfs:Class",
       "rdfs:label": "IONHospitalityOffer",
       "rdfs:comment": "Draft hospitality offer extension for event admission ticketing."
-    },
-    {
-      "@id": "ion:eventRef",
-      "@type": "rdf:Property",
-      "rdfs:label": "eventRef",
-      "rdfs:comment": "Event resource identity."
     },
     {
       "@id": "ion:admissionClass",
@@ -111,18 +99,6 @@
       "rdfs:comment": "Eligible authoritative capacity pools."
     },
     {
-      "@id": "ion:salesStart",
-      "@type": "rdf:Property",
-      "rdfs:label": "salesStart",
-      "rdfs:comment": "First sale instant."
-    },
-    {
-      "@id": "ion:salesEnd",
-      "@type": "rdf:Property",
-      "rdfs:label": "salesEnd",
-      "rdfs:comment": "End of sales window."
-    },
-    {
       "@id": "ion:maxAdmissions",
       "@type": "rdf:Property",
       "rdfs:label": "maxAdmissions",
@@ -138,43 +114,25 @@
       "@id": "ion:holdDurationSeconds",
       "@type": "rdf:Property",
       "rdfs:label": "holdDurationSeconds",
-      "rdfs:comment": "Maximum hold duration offered."
+      "rdfs:comment": "Indicative hold duration in seconds. The actual hold and expiry are returned in on_init."
     },
     {
       "@id": "ion:availableAdmissions",
       "@type": "rdf:Property",
       "rdfs:label": "availableAdmissions",
-      "rdfs:comment": "Indicative available admissions, never a lock."
+      "rdfs:comment": "Indicative admissions available under this offer at availabilityAsOf. Does not reserve capacity."
     },
     {
       "@id": "ion:availabilityAsOf",
       "@type": "rdf:Property",
       "rdfs:label": "availabilityAsOf",
-      "rdfs:comment": "Snapshot time."
-    },
-    {
-      "@id": "ion:layoutRef",
-      "@type": "rdf:Property",
-      "rdfs:label": "layoutRef",
-      "rdfs:comment": "Optional non-secret layout document reference."
+      "rdfs:comment": "Time at which the advertised availability was observed."
     },
     {
       "@id": "ion:eligibilityCode",
       "@type": "rdf:Property",
       "rdfs:label": "eligibilityCode",
       "rdfs:comment": "Eligibility rule reference, not personal evidence."
-    },
-    {
-      "@id": "ion:includedBenefits",
-      "@type": "rdf:Property",
-      "rdfs:label": "includedBenefits",
-      "rdfs:comment": "Included benefit references."
-    },
-    {
-      "@id": "ion:optionalAddOnRefs",
-      "@type": "rdf:Property",
-      "rdfs:label": "optionalAddOnRefs",
-      "rdfs:comment": "Optional add-on offer references."
     },
     {
       "@id": "ion:policies",

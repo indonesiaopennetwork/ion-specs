@@ -6,12 +6,9 @@
       "crc": "HSC-events",
       "profile": "event-booking",
       "required": [
-        "event.organiser",
-        "event.timezone",
-        "event.sessions",
-        "event.revision"
+        "event"
       ],
-      "note": "Event-ticketing scoped rule; do not apply to all experiences without review."
+      "note": "Event Booking requires an event block. When an offer names sessions, their IDs resolve against the event Resource. Exact Seat has additional session and layout requirements."
     }
   ],
   "allocationModeRules": {

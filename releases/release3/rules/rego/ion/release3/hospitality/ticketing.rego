@@ -10,18 +10,21 @@ valid_catalog_resource(attributes) if {
 	attributes.crc == "HSC-events"
 }
 
-valid_catalog_offer(catalog, offer, attributes) if {
-	attributes.eventRef in offer.resourceIds
+event_resource(resource) if {
+	resource.resourceAttributes["@type"] == "ion:IONHospitalityResource"
+}
+
+valid_catalog_offer(catalog, offer) if {
 	some resource in catalog.resources
-	resource.id == attributes.eventRef
+	event_resource(resource)
+	resource.id in offer.resourceIds
 }
 
 valid_commitment_reference(commitment, attributes) if {
 	attributes.offerRef == commitment.offer.id
-	event_ref := commitment.offer.offerAttributes.eventRef
-	event_ref in commitment.offer.resourceIds
-	some resource in commitment.resources
-	resource.resource.id == event_ref
+	some entry in commitment.resources
+	event_resource(entry.resource)
+	entry.resource.id in commitment.offer.resourceIds
 }
 
 valid_seat_count(allocation) if {
@@ -62,7 +65,7 @@ violations contains violation if {
 
 # METADATA
 # title: Event catalogue offer references
-# description: Requires eventRef to resolve to a resource in the same catalogue and in the core offer resourceIds.
+# description: Requires a core offer resourceIds entry to resolve to an event Resource in the same catalogue.
 # scope: rule
 # custom:
 #   ion_rule_id: ION-R3-HSP-0002
@@ -87,7 +90,7 @@ violations contains violation if {
 	offer := catalog.offers[oi]
 	attributes := object.get(offer, "offerAttributes", {})
 	object.get(attributes, "@type", "") == "ion:IONHospitalityOffer"
-	not valid_catalog_offer(catalog, offer, attributes)
+	not valid_catalog_offer(catalog, offer)
 	violation := {"code": "POL_ELIGIBILITY_NOT_MET", "message": sprintf("[ION-R3-HSP-0002] message.catalogs[%d].offers[%d]: unresolved event reference", [ci, oi])}
 }
 

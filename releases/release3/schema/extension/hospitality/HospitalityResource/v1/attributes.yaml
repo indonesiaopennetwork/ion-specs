@@ -17,6 +17,7 @@ components:
         event:
           type: object
           description: Event details and schedule shared by admission offers. Resource.id identifies the event resource.
+          minProperties: 1
           properties:
             organiser:
               $ref: https://schema.ion.id/release3/schema/vendored/beckn/schemas/Descriptor/2.1/attributes.yaml#/components/schemas/Descriptor
@@ -75,9 +76,7 @@ components:
                         $ref: https://schema.ion.id/release3/schema/vendored/beckn/schemas/Descriptor/2.1/attributes.yaml#/components/schemas/Descriptor
                       location:
                         $ref: https://schema.ion.id/release3/schema/vendored/beckn/schemas/Location/2.0/attributes.yaml#/components/schemas/Location
-                    required:
-                    - descriptor
-                    - location
+                    minProperties: 1
                     additionalProperties: false
                   layoutRevision:
                     type: string
@@ -91,18 +90,9 @@ components:
                       no live inventory guarantee.
                 required:
                 - sessionId
-                - startsAt
-                - endsAt
-                - venue
                 additionalProperties: false
               minItems: 1
               uniqueItems: false
-          required:
-          - organiser
-          - timezone
-          - revision
-          - state
-          - sessions
           additionalProperties: false
       required:
       - crc

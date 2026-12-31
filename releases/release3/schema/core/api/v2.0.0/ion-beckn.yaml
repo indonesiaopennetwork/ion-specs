@@ -2698,12 +2698,24 @@ components:
         \ or up-sell items, monetary contributions such as donations, or domain-specific\
         \ supplements such as travel insurance, accessibility assistance, or supplementary\
         \ services that have no independent existence outside the context of the primary\
-        \ resource.\n\nRelationship: Defined as a oneOf composed of either a Resource\
-        \ or an Offer schema, allowing add-ons to model both tangible supplementary\
-        \ goods and structured offer terms."
+        \ resource.\n\nRelationship: The type field identifies the add-on as a Resource or an Offer."
+      type: object
+      required: [type]
+      properties:
+        type:
+          type: string
+          description: The core object represented by this add-on.
       oneOf:
-        - $ref: '#/components/schemas/Resource'
-        - $ref: '#/components/schemas/Offer'
+        - allOf:
+            - $ref: '#/components/schemas/Resource'
+            - properties:
+                type:
+                  enum: [Resource]
+        - allOf:
+            - $ref: '#/components/schemas/Offer'
+            - properties:
+                type:
+                  enum: [Offer]
 
     Address:
       description: "A structured postal address representing the civic location of\

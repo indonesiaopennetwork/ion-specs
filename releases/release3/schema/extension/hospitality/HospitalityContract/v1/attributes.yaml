@@ -170,9 +170,7 @@ components:
                         $ref: https://schema.ion.id/release3/schema/vendored/beckn/schemas/Descriptor/2.1/attributes.yaml#/components/schemas/Descriptor
                       location:
                         $ref: https://schema.ion.id/release3/schema/vendored/beckn/schemas/Location/2.0/attributes.yaml#/components/schemas/Location
-                    required:
-                    - descriptor
-                    - location
+                    minProperties: 1
                     additionalProperties: false
                   layoutRevision:
                     type: string

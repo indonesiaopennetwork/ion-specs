@@ -4,15 +4,21 @@ Start with the [Event Booking happy path](../../../../../patterns/event-booking/
 
 ## SC12 · Bundle and optional add-on
 
-A table package advertises included dinner and optional parking.
+A table package includes dinner. Optional parking is a separate add-on in the scenario design.
 
 [Full message sequence](scenarios/SC12.sequence.json) · [All wire payloads](../examples/bundle-and-optional-add-on/)
 
 | Message and direction | What changes | JSON path | Sample value |
 | --- | --- | --- | --- |
-| [02 `on_discover`](../examples/bundle-and-optional-add-on/02_on_discover.json) · Discovery service → BAP | The Offer separates included rights and optional add-on references. | `message.catalogs[0].offers[0].offerAttributes.includedBenefits` | `["DINNER"]` |
-|  |  | `message.catalogs[0].offers[0].offerAttributes.optionalAddOnRefs` | `["PARKING"]` |
+| [02 `on_discover`](../examples/bundle-and-optional-add-on/02_on_discover.json) · Discovery service → BAP | The package Offer links the event and the included dinner. | `message.catalogs[0].offers[0].resourceIds` | `["EV-SC05", "DINNER"]` |
+|  | Dinner is independently described in the catalogue. | `message.catalogs[0].resources[1].descriptor.name` | `"Dinner included with the table"` |
+|  | The add-on type identifies optional parking as an Offer. | `message.catalogs[0].offers[0].addOns[0].type` | `"Offer"` |
+|  | Optional parking has its own offer ID. | `message.catalogs[0].offers[0].addOns[0].id` | `"O-PARKING"` |
+|  | The parking Offer links the separately described parking pass. | `message.catalogs[0].offers[0].addOns[0].resourceIds` | `["PARKING"]` |
+| [03 `select`](../examples/bundle-and-optional-add-on/03_select.json) · BAP → BPP | The buyer requests the package, which includes eight meals for the selected table. | `message.contract.commitments[0].resources[1].quantity.unitQuantity` | `8` |
 | [04 `on_select`](../examples/bundle-and-optional-add-on/04_on_select.json) · BPP → BAP | The selected table produces the base quote. | `message.contract.consideration[0].considerationAttributes.components[0].kind` | `"BASE"` |
 |  |  | `message.contract.consideration[0].considerationAttributes.payableMinor` | `400000000` |
 
-**Review note.** The candidate illustrates catalogue disclosure and the base quote. It does not show a paid parking selection or an added parking charge.
+**Optional parking.** The buyer sees the parking Offer in discovery and
+selects the table package alone. This sequence quotes the table and included
+dinner. A separate scenario can exercise choosing parking and its charge.

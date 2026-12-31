@@ -12,7 +12,7 @@
     "bppId": "seller.example",
     "bppUri": "https://seller.example/beckn",
     "requestDigest": {
-      "digest": "BLAKE-512=nuetKQwucBAC6Z97uT5btojtowR5n441mRh8mMu64yEYaSd0kg9/rlgoz7X3yqI943MOGu/HV7c+xim7irPUYg=="
+      "digest": "BLAKE-512=JwSmANUn5dYiTNow9HPYSUdHsH6nsSJ5mRryqq8Gd5BBf9cbaFUb9L3gddMCJzfdU72JGcAVl8M3I4zlTb55Ig=="
     }
   },
   "message": {
@@ -27,7 +27,6 @@
             "offerAttributes": {
               "@context": "https://schema.ion.id/release3/schema/extension/hospitality/HospitalityOffer/v1/context.jsonld",
               "@type": "ion:IONHospitalityOffer",
-              "eventRef": "EV-SC04",
               "admissionClass": "REGULAR",
               "allocationMode": "AUTO_ASSIGN",
               "rights": {
@@ -41,8 +40,6 @@
               "poolIds": [
                 "POOL-AUTO_ASSIGN"
               ],
-              "salesStart": "2026-12-01T00:00:00+07:00",
-              "salesEnd": "2027-02-10T14:00:00+07:00",
               "maxAdmissions": 20,
               "policies": {
                 "cancellation": {
@@ -55,6 +52,10 @@
                   "policyRef": "ion://policy/admission.event.standard"
                 }
               }
+            },
+            "validity": {
+              "startDate": "2026-12-01T00:00:00+07:00",
+              "endDate": "2027-02-10T14:00:00+07:00"
             }
           },
           "id": "CM1",

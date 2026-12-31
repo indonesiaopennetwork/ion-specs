@@ -12,7 +12,7 @@
     "bppId": "seller.example",
     "bppUri": "https://seller.example/beckn",
     "requestDigest": {
-      "digest": "BLAKE-512=05a/XlV/0EVqOnKkia29QwtyZpKpaoS0btqO4QEhoezOqpZKYtDF0s0eVuOjKaM+XK4uvZlaDXAqCupezL0eNg=="
+      "digest": "BLAKE-512=fOCA4VHQ4KPUf1pgqm+hx/8hGpv9On3XDWdB/KaJ2efad6FIn3o90DEj/okdruMELzC4CqrxXRyNHR6lNUKYxw=="
     }
   },
   "message": {
@@ -27,7 +27,6 @@
             "offerAttributes": {
               "@context": "https://schema.ion.id/release3/schema/extension/hospitality/HospitalityOffer/v1/context.jsonld",
               "@type": "ion:IONHospitalityOffer",
-              "eventRef": "EV-SC07",
               "admissionClass": "VIP",
               "allocationMode": "EXACT_SEAT",
               "rights": {
@@ -44,8 +43,6 @@
               "poolIds": [
                 "POOL-EXACT_SEAT"
               ],
-              "salesStart": "2026-12-01T00:00:00+07:00",
-              "salesEnd": "2027-02-10T14:00:00+07:00",
               "maxAdmissions": 20,
               "policies": {
                 "cancellation": {
@@ -58,6 +55,10 @@
                   "policyRef": "ion://policy/admission.event.standard"
                 }
               }
+            },
+            "validity": {
+              "startDate": "2026-12-01T00:00:00+07:00",
+              "endDate": "2027-02-10T14:00:00+07:00"
             }
           },
           "id": "CM1",
@@ -153,7 +154,6 @@
             "offerAttributes": {
               "@context": "https://schema.ion.id/release3/schema/extension/hospitality/HospitalityOffer/v1/context.jsonld",
               "@type": "ion:IONHospitalityOffer",
-              "eventRef": "EV-SC07",
               "admissionClass": "GENERAL",
               "allocationMode": "GENERAL_ADMISSION",
               "rights": {
@@ -167,8 +167,6 @@
               "poolIds": [
                 "POOL-GA"
               ],
-              "salesStart": "2026-12-01T00:00:00+07:00",
-              "salesEnd": "2027-02-10T14:00:00+07:00",
               "maxAdmissions": 20,
               "policies": {
                 "cancellation": {
@@ -181,6 +179,10 @@
                   "policyRef": "ion://policy/admission.event.standard"
                 }
               }
+            },
+            "validity": {
+              "startDate": "2026-12-01T00:00:00+07:00",
+              "endDate": "2027-02-10T14:00:00+07:00"
             }
           },
           "id": "CM2",

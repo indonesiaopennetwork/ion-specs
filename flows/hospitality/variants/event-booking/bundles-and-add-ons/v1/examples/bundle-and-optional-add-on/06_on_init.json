@@ -12,7 +12,7 @@
     "bppId": "seller.example",
     "bppUri": "https://seller.example/beckn",
     "requestDigest": {
-      "digest": "BLAKE-512=6/dZFqIozH1UmQTEvic0rm9yfpC1Z7nF2vziO6XjExqPwfNQBkon8xLWGIOAA719OotAcTwfumdK47/6HlyMGg=="
+      "digest": "BLAKE-512=NRmrZxFwFSYQlXQ6pABH/QZX54KJ+7O3jrGMFijC5hEwWvupfdKjRWaJKIPlxyG4VpQGPcKqVsPUzFmRm7Zerg=="
     }
   },
   "message": {
@@ -22,12 +22,12 @@
           "offer": {
             "id": "O1",
             "resourceIds": [
-              "EV-SC05"
+              "EV-SC05",
+              "DINNER"
             ],
             "offerAttributes": {
               "@context": "https://schema.ion.id/release3/schema/extension/hospitality/HospitalityOffer/v1/context.jsonld",
               "@type": "ion:IONHospitalityOffer",
-              "eventRef": "EV-SC05",
               "admissionClass": "REGULAR",
               "allocationMode": "WHOLE_TABLE",
               "rights": {
@@ -41,8 +41,6 @@
               "poolIds": [
                 "POOL-WHOLE_TABLE"
               ],
-              "salesStart": "2026-12-01T00:00:00+07:00",
-              "salesEnd": "2027-02-10T14:00:00+07:00",
               "maxAdmissions": 20,
               "policies": {
                 "cancellation": {
@@ -54,13 +52,11 @@
                 "admission": {
                   "policyRef": "ion://policy/admission.event.standard"
                 }
-              },
-              "includedBenefits": [
-                "DINNER"
-              ],
-              "optionalAddOnRefs": [
-                "PARKING"
-              ]
+              }
+            },
+            "validity": {
+              "startDate": "2026-12-01T00:00:00+07:00",
+              "endDate": "2027-02-10T14:00:00+07:00"
             }
           },
           "id": "CM1",
@@ -115,6 +111,18 @@
               "quantity": {
                 "unitQuantity": 1,
                 "unitText": "admissions"
+              }
+            },
+            {
+              "resource": {
+                "id": "DINNER",
+                "descriptor": {
+                  "name": "Dinner included with the table"
+                }
+              },
+              "quantity": {
+                "unitQuantity": 8,
+                "unitText": "meals"
               }
             }
           ],

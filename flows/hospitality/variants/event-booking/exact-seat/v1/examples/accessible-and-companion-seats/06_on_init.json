@@ -12,7 +12,7 @@
     "bppId": "seller.example",
     "bppUri": "https://seller.example/beckn",
     "requestDigest": {
-      "digest": "BLAKE-512=qutXKb/JAUIt2/sbnzFgWf2cJjJIF2R7N3iZzWvXKeozei0j22FHZAmYJyykMXER6eamJvSpM24N/+sqCmBblQ=="
+      "digest": "BLAKE-512=I1I/uVcL/FB8XPzk2BIUaPXIS8RGH6j5dzRUp3rGg1JegqhzlhinnYryTSHTCP/9+Up87FTIl4xd8z8J/PmlhA=="
     }
   },
   "message": {
@@ -27,7 +27,6 @@
             "offerAttributes": {
               "@context": "https://schema.ion.id/release3/schema/extension/hospitality/HospitalityOffer/v1/context.jsonld",
               "@type": "ion:IONHospitalityOffer",
-              "eventRef": "EV-SC03",
               "admissionClass": "REGULAR",
               "allocationMode": "EXACT_SEAT",
               "rights": {
@@ -41,8 +40,6 @@
               "poolIds": [
                 "POOL-EXACT_SEAT"
               ],
-              "salesStart": "2026-12-01T00:00:00+07:00",
-              "salesEnd": "2027-02-10T14:00:00+07:00",
               "maxAdmissions": 20,
               "policies": {
                 "cancellation": {
@@ -56,6 +53,10 @@
                 }
               },
               "eligibilityCode": "ACCESSIBLE_SEAT_AND_COMPANION"
+            },
+            "validity": {
+              "startDate": "2026-12-01T00:00:00+07:00",
+              "endDate": "2027-02-10T14:00:00+07:00"
             }
           },
           "id": "CM1",
